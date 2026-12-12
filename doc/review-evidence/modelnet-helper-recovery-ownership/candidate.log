@@ -1,0 +1,7 @@
+Pinned source and setup: 7bb07f2c99bdb4e1dd5dc125343bb1c4ab9ce06a
+Confirmed node-owned exit/retry, explicit socket without respawn, and actual RPC readiness readback.
+PASS managed recovery waits for the existing supervisor
+PASS external recovery keeps its existing ownership
+PASS existing store and socket are reused
+PASS bridge readiness uses a live answer and setup link resolves
+PASS other recovery sections are byte-identical
