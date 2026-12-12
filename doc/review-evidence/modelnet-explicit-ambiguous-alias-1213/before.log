@@ -1,0 +1,84 @@
+test_explicit_help_uses_no_socket (__main__.ModelCliArgvTest.test_explicit_help_uses_no_socket) ... ok
+test_generate_plain_prompt_with_opening_punctuation (__main__.ModelCliArgvTest.test_generate_plain_prompt_with_opening_punctuation) ... ok
+test_generate_preserves_json_options_and_explicit_prompt (__main__.ModelCliArgvTest.test_generate_preserves_json_options_and_explicit_prompt) ... ok
+test_generate_preserves_plain_prompt_and_json_array_text (__main__.ModelCliArgvTest.test_generate_preserves_plain_prompt_and_json_array_text) ... ok
+test_generate_still_requires_a_prompt (__main__.ModelCliArgvTest.test_generate_still_requires_a_prompt) ... ok
+test_help_can_be_used_as_a_model_reference (__main__.ModelCliArgvTest.test_help_can_be_used_as_a_model_reference) ... ok
+test_help_is_a_literal_alias_with_a_positional_socket (__main__.ModelCliArgvTest.test_help_is_a_literal_alias_with_a_positional_socket) ... ok
+test_help_is_a_literal_search_term_in_json_mode (__main__.ModelCliArgvTest.test_help_is_a_literal_search_term_in_json_mode) ... ok
+test_normal_search_is_unchanged (__main__.ModelCliArgvTest.test_normal_search_is_unchanged) ... ok
+test_remove_ambiguous_alias_changes_neither_model (__main__.ModelCliArgvTest.test_remove_ambiguous_alias_changes_neither_model) ... 
+  test_remove_ambiguous_alias_changes_neither_model (__main__.ModelCliArgvTest.test_remove_ambiguous_alias_changes_neither_model) (models=['12', '34']) ... FAIL
+  test_remove_ambiguous_alias_changes_neither_model (__main__.ModelCliArgvTest.test_remove_ambiguous_alias_changes_neither_model) (models=['34', '12']) ... FAIL
+test_remove_unique_alias_and_explicit_model_keep_legacy_behavior (__main__.ModelCliArgvTest.test_remove_unique_alias_and_explicit_model_keep_legacy_behavior) ... ok
+
+======================================================================
+FAIL: test_remove_ambiguous_alias_changes_neither_model (__main__.ModelCliArgvTest.test_remove_ambiguous_alias_changes_neither_model) (models=['12', '34'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<campaign-root>/alias/stock/test/util/modelnet_cli_argv_test.py", line 124, in test_remove_ambiguous_alias_changes_neither_model
+    self.assertEqual(
+AssertionError: Tuples differ: (0, [{'alias': 'QWEN-LOCAL', 'model_id': '[260 chars]'])]) != (1, [{'alias': 'qwen-local', 'model_id': '[259 chars][])])
+
+First differing element 0:
+0
+1
+
+- (0,
++ (1,
++  [{'alias': 'qwen-local',
++    'model_id': '121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212'},
+-  [{'alias': 'QWEN-LOCAL',
+?  ^
+
++   {'alias': 'QWEN-LOCAL',
+?  ^
+
+     'model_id': '343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434'}],
+-  [('getmodelaliases', []),
+?                          ^
+
++  [('getmodelaliases', [])])
+?                          ^^
+
+-   ('removemodelalias',
+-    ['121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212',
+-     'qwen-local'])])
+
+======================================================================
+FAIL: test_remove_ambiguous_alias_changes_neither_model (__main__.ModelCliArgvTest.test_remove_ambiguous_alias_changes_neither_model) (models=['34', '12'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<campaign-root>/alias/stock/test/util/modelnet_cli_argv_test.py", line 124, in test_remove_ambiguous_alias_changes_neither_model
+    self.assertEqual(
+AssertionError: Tuples differ: (0, [{'alias': 'qwen-local', 'model_id': '[260 chars]'])]) != (1, [{'alias': 'QWEN-LOCAL', 'model_id': '[259 chars][])])
+
+First differing element 0:
+0
+1
+
+- (0,
++ (1,
++  [{'alias': 'QWEN-LOCAL',
++    'model_id': '343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434'},
+-  [{'alias': 'qwen-local',
+?  ^
+
++   {'alias': 'qwen-local',
+?  ^
+
+     'model_id': '121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212'}],
+-  [('getmodelaliases', []),
+?                          ^
+
++  [('getmodelaliases', [])])
+?                          ^^
+
+-   ('removemodelalias',
+-    ['343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434',
+-     'QWEN-LOCAL'])])
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.206s
+
+FAILED (failures=2)
