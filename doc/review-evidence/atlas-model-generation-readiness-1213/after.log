@@ -1,0 +1,13 @@
+✔ Models follows helper readiness changes and clears unavailable observations (43.996417ms)
+✔ an initially unavailable observation does not use a conflicting direct read (0.552209ms)
+✔ Models can still read a profile before the first observation (0.474416ms)
+✔ a delayed direct profile cannot replace a newer observation (0.531541ms)
+✔ a disconnected view does not read or invent helper readiness (0.42025ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 128.577334

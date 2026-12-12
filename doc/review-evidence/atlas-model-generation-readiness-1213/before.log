@@ -1,0 +1,83 @@
+✖ Models follows helper readiness changes and clears unavailable observations (35.410458ms)
+✖ an initially unavailable observation does not use a conflicting direct read (0.937ms)
+✖ Models can still read a profile before the first observation (0.861375ms)
+✖ a delayed direct profile cannot replace a newer observation (0.653917ms)
+✔ a disconnected view does not read or invent helper readiness (0.471417ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 1
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 90.955916
+
+✖ failing tests:
+
+test at atlas/stock/gui/atlas/tests/model-host-profile-observation.test.mjs:44:1
+✖ Models follows helper readiness changes and clears unavailable observations (35.410458ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Local generate: yes/. Input:
+  
+  'ModelsAcquire, preserve, inspect and run verified local models. Downloads are not execution grants.This node on the model networkThis page does not fetch a model or spend.Local generate: noautomatic_spend_atoms: unknownshowmodelgetmodelwatchstatusgetmodelpolicyCatalogueDownloadsSharedCollectionsPreservationPeersIdentityCapabilitiesLocal catalogueNetwork search — explicit disclosureSearchImport / hostOpen model linkDirectoryBrowseTrendingNewSimilarSearch indexLAN discoverySearch coverage is partial. Availability advertisements do not prove byte verification or runtime permission.ModelFormatSizeVerified bytesIncompletemodel_idNo observed records.0–0 of 0 shown within the loaded scopePreviousNext'
+  
+      at TestContext.<anonymous> (file://<campaign-root>/atlas/stock/gui/atlas/tests/model-host-profile-observation.test.mjs:49:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ModelsAcquire, preserve, inspect and run verified local models. Downloads are not execution grants.This node on the model networkThis page does not fetch a model or spend.Local generate: noautomatic_spend_atoms: unknownshowmodelgetmodelwatchstatusgetmodelpolicyCatalogueDownloadsSharedCollectionsPreservationPeersIdentityCapabilitiesLocal catalogueNetwork search — explicit disclosureSearchImport / hostOpen model linkDirectoryBrowseTrendingNewSimilarSearch indexLAN discoverySearch coverage is partial. Availability advertisements do not prove byte verification or runtime permission.ModelFormatSizeVerified bytesIncompletemodel_idNo observed records.0–0 of 0 shown within the loaded scopePreviousNext',
+    expected: /Local generate: yes/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at atlas/stock/gui/atlas/tests/model-host-profile-observation.test.mjs:58:1
+✖ an initially unavailable observation does not use a conflicting direct read (0.937ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /Local generate:/. Input:
+  
+  'ModelsAcquire, preserve, inspect and run verified local models. Downloads are not execution grants.This node on the model networkThis page does not fetch a model or spend.Local generate: yesautomatic_spend_atoms: unknownshowmodelgetmodelwatchstatusgetmodelpolicyCatalogueDownloadsSharedCollectionsPreservationPeersIdentityCapabilitiesLocal catalogueNetwork search — explicit disclosureSearchImport / hostOpen model linkDirectoryBrowseTrendingNewSimilarSearch indexLAN discoverySearch coverage is partial. Availability advertisements do not prove byte verification or runtime permission.ModelFormatSizeVerified bytesIncompletemodel_idNo observed records.0–0 of 0 shown within the loaded scopePreviousNext'
+  
+      at TestContext.<anonymous> (file://<campaign-root>/atlas/stock/gui/atlas/tests/model-host-profile-observation.test.mjs:61:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ModelsAcquire, preserve, inspect and run verified local models. Downloads are not execution grants.This node on the model networkThis page does not fetch a model or spend.Local generate: yesautomatic_spend_atoms: unknownshowmodelgetmodelwatchstatusgetmodelpolicyCatalogueDownloadsSharedCollectionsPreservationPeersIdentityCapabilitiesLocal catalogueNetwork search — explicit disclosureSearchImport / hostOpen model linkDirectoryBrowseTrendingNewSimilarSearch indexLAN discoverySearch coverage is partial. Availability advertisements do not prove byte verification or runtime permission.ModelFormatSizeVerified bytesIncompletemodel_idNo observed records.0–0 of 0 shown within the loaded scopePreviousNext',
+    expected: /Local generate:/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at atlas/stock/gui/atlas/tests/model-host-profile-observation.test.mjs:65:1
+✖ Models can still read a profile before the first observation (0.861375ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /Local generate:/. Input:
+  
+  'ModelsAcquire, preserve, inspect and run verified local models. Downloads are not execution grants.This node on the model networkThis page does not fetch a model or spend.Local generate: yesautomatic_spend_atoms: unknownshowmodelgetmodelwatchstatusgetmodelpolicyCatalogueDownloadsSharedCollectionsPreservationPeersIdentityCapabilitiesLocal catalogueNetwork search — explicit disclosureSearchImport / hostOpen model linkDirectoryBrowseTrendingNewSimilarSearch indexLAN discoverySearch coverage is partial. Availability advertisements do not prove byte verification or runtime permission.ModelFormatSizeVerified bytesIncompletemodel_idNo observed records.0–0 of 0 shown within the loaded scopePreviousNext'
+  
+      at TestContext.<anonymous> (file://<campaign-root>/atlas/stock/gui/atlas/tests/model-host-profile-observation.test.mjs:71:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ModelsAcquire, preserve, inspect and run verified local models. Downloads are not execution grants.This node on the model networkThis page does not fetch a model or spend.Local generate: yesautomatic_spend_atoms: unknownshowmodelgetmodelwatchstatusgetmodelpolicyCatalogueDownloadsSharedCollectionsPreservationPeersIdentityCapabilitiesLocal catalogueNetwork search — explicit disclosureSearchImport / hostOpen model linkDirectoryBrowseTrendingNewSimilarSearch indexLAN discoverySearch coverage is partial. Availability advertisements do not prove byte verification or runtime permission.ModelFormatSizeVerified bytesIncompletemodel_idNo observed records.0–0 of 0 shown within the loaded scopePreviousNext',
+    expected: /Local generate:/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at atlas/stock/gui/atlas/tests/model-host-profile-observation.test.mjs:74:1
+✖ a delayed direct profile cannot replace a newer observation (0.653917ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Local generate: yes/. Input:
+  
+  'ModelsAcquire, preserve, inspect and run verified local models. Downloads are not execution grants.This node on the model networkThis page does not fetch a model or spend.Local generate: noautomatic_spend_atoms: unknownshowmodelgetmodelwatchstatusgetmodelpolicyCatalogueDownloadsSharedCollectionsPreservationPeersIdentityCapabilitiesLocal catalogueNetwork search — explicit disclosureSearchImport / hostOpen model linkDirectoryBrowseTrendingNewSimilarSearch indexLAN discoverySearch coverage is partial. Availability advertisements do not prove byte verification or runtime permission.ModelFormatSizeVerified bytesIncompletemodel_idNo observed records.0–0 of 0 shown within the loaded scopePreviousNext'
+  
+      at TestContext.<anonymous> (file://<campaign-root>/atlas/stock/gui/atlas/tests/model-host-profile-observation.test.mjs:81:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ModelsAcquire, preserve, inspect and run verified local models. Downloads are not execution grants.This node on the model networkThis page does not fetch a model or spend.Local generate: noautomatic_spend_atoms: unknownshowmodelgetmodelwatchstatusgetmodelpolicyCatalogueDownloadsSharedCollectionsPreservationPeersIdentityCapabilitiesLocal catalogueNetwork search — explicit disclosureSearchImport / hostOpen model linkDirectoryBrowseTrendingNewSimilarSearch indexLAN discoverySearch coverage is partial. Availability advertisements do not prove byte verification or runtime permission.ModelFormatSizeVerified bytesIncompletemodel_idNo observed records.0–0 of 0 shown within the loaded scopePreviousNext',
+    expected: /Local generate: yes/,
+    operator: 'match',
+    diff: 'simple'
+  }
