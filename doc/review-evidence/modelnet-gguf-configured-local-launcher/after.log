@@ -1,0 +1,14 @@
+test_bare_configured_executable_runs_with_current_directory_off_path (__main__.GenerateGGUFTest.test_bare_configured_executable_runs_with_current_directory_off_path) ... ok
+test_explicit_completion_disables_conversation (__main__.GenerateGGUFTest.test_explicit_completion_disables_conversation) ... ok
+test_failed_backend_returns_json_failure (__main__.GenerateGGUFTest.test_failed_backend_returns_json_failure) ... ok
+test_missing_first_shard_does_not_select_another_model (__main__.GenerateGGUFTest.test_missing_first_shard_does_not_select_another_model) ... ok
+test_old_or_custom_cli_keeps_existing_arguments (__main__.GenerateGGUFTest.test_old_or_custom_cli_keeps_existing_arguments) ... ok
+test_prefers_companion_completion_without_console_output (__main__.GenerateGGUFTest.test_prefers_companion_completion_without_console_output) ... ok
+test_selects_first_shard_of_the_discovered_model (__main__.GenerateGGUFTest.test_selects_first_shard_of_the_discovered_model) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.449s
+
+OK
+
+Runner exit 0
