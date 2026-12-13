@@ -1,0 +1,15 @@
+✔ changing the picker does not route a question to the previous local model (11.864541ms)
+✔ an existing matching native session can be used after reopening (0.442291ms)
+✔ changing to a model during a delayed grant keeps Ask unavailable (0.407125ms)
+✔ a declined replacement keeps the prior session and its identity intact (0.5785ms)
+✔ revoking the current session leaves the prompt available for a future grant (0.34425ms)
+✔ a delayed answer identifies the model that received the question (0.272125ms)
+✔ a failed status read leaves session state unknown until a successful grant (0.292ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 65.420709
