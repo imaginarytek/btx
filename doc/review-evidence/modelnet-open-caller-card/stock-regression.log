@@ -1,0 +1,21 @@
+test_file_previews (__main__.ModelCliOpenTest.test_file_previews) ... FAIL
+
+======================================================================
+FAIL: test_file_previews (__main__.ModelCliOpenTest.test_file_previews)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/wildwood/Documents/Playground/work/btx-lanes/session-3/daily-modelnet-open-card-1213/stock-regression/test/util/modelnet_cli_open_test.py", line 82, in test_file_previews
+    self.assert_preview(str(card))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/wildwood/Documents/Playground/work/btx-lanes/session-3/daily-modelnet-open-card-1213/stock-regression/test/util/modelnet_cli_open_test.py", line 66, in assert_preview
+    self.assertEqual(result["uri"], URI)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'btx://pqyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy[34 chars]wukv' != 'btx://pqwy06q0q7wwzy70aeq45sxnlvq3mr067yt4jzphzvn[38 chars]8l25'
+- btx://pqyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyeawukv
++ btx://pqwy06q0q7wwzy70aeq45sxnlvq3mr067yt4jzphzvnfn2c4zc24zxz665zdprf0nwgskvqq9cq365u9n8l25
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.016s
+
+FAILED (failures=1)
