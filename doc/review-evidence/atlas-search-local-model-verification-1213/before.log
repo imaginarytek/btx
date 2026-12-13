@@ -1,0 +1,64 @@
+✖ native search distinguishes installed and partial local models in the table (44.953417ms)
+✖ native search detail identifies verified local bytes and preserves the exact native record and id (2.076708ms)
+✔ network search displays local state only when the helper says the result is known locally (0.765ms)
+✔ the catalogue and legacy search still use their original top-level status fields (0.63325ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 133.723958
+
+✖ failing tests:
+
+test at atlas/stock/gui/atlas/tests/model-search-local-verification.test.mjs:71:1
+✖ native search distinguishes installed and partial local models in the table (44.953417ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '—',
+  +   '—'
+  -   'true',
+  -   'false'
+    ]
+  
+      at TestContext.<anonymous> (file://<campaign-root>/atlas/stock/gui/atlas/tests/model-search-local-verification.test.mjs:74:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '—', '—' ],
+    expected: [ 'true', 'false' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at atlas/stock/gui/atlas/tests/model-search-local-verification.test.mjs:79:1
+✖ native search detail identifies verified local bytes and preserves the exact native record and id (2.076708ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Verified local bytes/. Input:
+  
+  'Installed model×Verification incomplete / unknownByte verification is not quality evaluation, software admission or permission to execute.Exact source result{\n' +
+    '  "name": "Installed model",\n' +
+    '  "model_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",\n' +
+    '  "artifact_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",\n' +
+    '  "format": "GGUF",\n' +
+    '  "local": {\n' +
+    '    "known": true,\n' +
+    '    "downloaded": true,\n' +
+    '    "partial": false\n' +
+    '  }\n' +
+    '}showmodelgetmodelgetmodelavailabilitygetmodelprovidersgetmodelpeercountgetmodeldirectoryentrygetmodelsearchrecordgetmodelsharecardloadmodelgeneratemodelunloadmodelConfigure local assistantClose'
+  
+      at TestContext.<anonymous> (file://<campaign-root>/atlas/stock/gui/atlas/tests/model-search-local-verification.test.mjs:83:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Installed model×Verification incomplete / unknownByte verification is not quality evaluation, software admission or permission to execute.Exact source result{\n  "name": "Installed model",\n  "model_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",\n  "artifact_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",\n  "format": "GGUF",\n  "local": {\n    "known": true,\n    "downloaded": true,\n    "partial": false\n  }\n}showmodelgetmodelgetmodelavailabilitygetmodelprovidersgetmodelpeercountgetmodeldirectoryentrygetmodelsearchrecordgetmodelsharecardloadmodelgeneratemodelunloadmodelConfigure local assistantClose',
+    expected: /Verified local bytes/,
+    operator: 'match',
+    diff: 'simple'
+  }

@@ -1,0 +1,12 @@
+✔ native search distinguishes installed and partial local models in the table (64.559042ms)
+✔ native search detail identifies verified local bytes and preserves the exact native record and id (2.452041ms)
+✔ network search displays local state only when the helper says the result is known locally (1.820041ms)
+✔ the catalogue and legacy search still use their original top-level status fields (3.573459ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 284.33575
