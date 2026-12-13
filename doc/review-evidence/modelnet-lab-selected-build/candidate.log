@@ -1,0 +1,7 @@
+suite with a stale default: PASS helper=selected expected=selected
+suite without a default: PASS helper=selected expected=selected
+suite explicit override: PASS helper=override expected=override
+standalone default: PASS helper=default expected=default
+suite explicit missing helper: PASS helper=none expected=missing override diagnostic
+  btx-modeld missing: <scratch>/unavailable build/btx-modeld
+5/5 helper selections

@@ -1,0 +1,7 @@
+chosen build without legacy preview: FAIL preview=none expected=selected; e2e-os-handler: missing <scratch>/build-gcc13/bin/btx-open
+chosen build with legacy preview: FAIL preview=default expected=selected; e2e-os-handler: wallet
+chosen BIN with conflicting BIN_DIR: FAIL preview=conflicting expected=selected; e2e-os-handler: wallet
+standalone suite default: PASS preview=default expected=default; e2e-os-handler: wallet
+BIN_DIR-only suite: PASS preview=selected expected=selected; e2e-os-handler: wallet
+selected preview refuses before canonical display: FAIL preview=conflicting expected=selected; e2e-os-handler: wallet
+2/6 preview selections

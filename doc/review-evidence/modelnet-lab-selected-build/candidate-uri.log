@@ -1,0 +1,7 @@
+chosen build without legacy preview: PASS preview=selected expected=selected; e2e-os-handler: wallet
+chosen build with legacy preview: PASS preview=selected expected=selected; e2e-os-handler: wallet
+chosen BIN with conflicting BIN_DIR: PASS preview=selected expected=selected; e2e-os-handler: wallet
+standalone suite default: PASS preview=default expected=default; e2e-os-handler: wallet
+BIN_DIR-only suite: PASS preview=selected expected=selected; e2e-os-handler: wallet
+selected preview refuses before canonical display: PASS preview=selected expected=selected; e2e-os-handler: preview
+6/6 preview selections
