@@ -1,0 +1,86 @@
+✖ Models renders the native configured contacts as rows and preserves the original record (41.687042ms)
+✔ Models continues to render a legacy object observation as returned (1.011875ms)
+✔ Models distinguishes an empty peer list from a failing read (0.640875ms)
+✖ Swarms renders the native configured contacts as rows and preserves the original record (1.397ms)
+✔ Swarms continues to render a legacy object observation as returned (1.264625ms)
+✔ Swarms distinguishes an empty peer list from a failing read (0.713916ms)
+✖ the configured contact table stays bounded and skips empty addresses (0.984541ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 4
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 132.129833
+
+✖ failing tests:
+
+test at atlas/stock/gui/atlas/tests/model-peer-contacts.test.mjs:57:3
+✖ Models renders the native configured contacts as rows and preserves the original record (41.687042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   '203.0.113.7:19444',
+  -   'Configured contact',
+  -   '[2001:db8::9]:19444',
+  -   'Configured contact'
+  - ]
+  
+      at TestContext.<anonymous> (file://<campaign-root>/atlas/stock/gui/atlas/tests/model-peer-contacts.test.mjs:60:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ '203.0.113.7:19444', 'Configured contact', '[2001:db8::9]:19444', 'Configured contact' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at atlas/stock/gui/atlas/tests/model-peer-contacts.test.mjs:57:3
+✖ Swarms renders the native configured contacts as rows and preserves the original record (1.397ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   '203.0.113.7:19444',
+  -   'Configured contact',
+  -   '[2001:db8::9]:19444',
+  -   'Configured contact'
+  - ]
+  
+      at TestContext.<anonymous> (file://<campaign-root>/atlas/stock/gui/atlas/tests/model-peer-contacts.test.mjs:60:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ '203.0.113.7:19444', 'Configured contact', '[2001:db8::9]:19444', 'Configured contact' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at atlas/stock/gui/atlas/tests/model-peer-contacts.test.mjs:93:1
+✖ the configured contact table stays bounded and skips empty addresses (0.984541ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 200
+  
+      at TestContext.<anonymous> (file://<campaign-root>/atlas/stock/gui/atlas/tests/model-peer-contacts.test.mjs:96:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,15 @@
+✔ Models renders the native configured contacts as rows and preserves the original record (62.275042ms)
+✔ Models continues to render a legacy object observation as returned (11.452ms)
+✔ Models distinguishes an empty peer list from a failing read (6.044209ms)
+✔ Swarms renders the native configured contacts as rows and preserves the original record (4.190125ms)
+✔ Swarms continues to render a legacy object observation as returned (3.622459ms)
+✔ Swarms distinguishes an empty peer list from a failing read (2.295958ms)
+✔ the configured contact table stays bounded and skips empty addresses (0.322459ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 285.718917
