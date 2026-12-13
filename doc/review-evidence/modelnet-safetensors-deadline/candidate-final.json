@@ -1,0 +1,106 @@
+{
+  "fast": {
+    "elapsed_s": 0.295,
+    "reply": {
+      "ok": true,
+      "reply": {
+        "ok": true,
+        "generated": true,
+        "text": "fixture completion"
+      }
+    },
+    "child_exited": true,
+    "trace": [
+      "started",
+      "finished"
+    ]
+  },
+  "configured": {
+    "elapsed_s": 1.025,
+    "reply": {
+      "ok": false,
+      "error": "generate adapter timeout"
+    },
+    "child_exited": true,
+    "trace": [
+      "started"
+    ],
+    "same_process_retry": {
+      "ok": true,
+      "elapsed_ms": 156,
+      "reply": {
+        "ok": true,
+        "generated": true,
+        "text": "fixture completion"
+      }
+    }
+  },
+  "retry": {
+    "elapsed_s": 0.159,
+    "reply": {
+      "ok": true,
+      "reply": {
+        "ok": true,
+        "generated": true,
+        "text": "fixture completion"
+      }
+    },
+    "child_exited": true,
+    "trace": [
+      "started",
+      "finished"
+    ]
+  },
+  "unset": {
+    "elapsed_s": 3.165,
+    "reply": {
+      "ok": true,
+      "reply": {
+        "ok": true,
+        "generated": true,
+        "text": "fixture completion"
+      }
+    },
+    "child_exited": true,
+    "trace": [
+      "started",
+      "finished"
+    ]
+  },
+  "gguf_control": {
+    "elapsed_s": 3.16,
+    "reply": {
+      "ok": true,
+      "reply": {
+        "ok": true,
+        "generated": true,
+        "text": "fixture completion"
+      }
+    },
+    "child_exited": true,
+    "trace": [
+      "started",
+      "finished"
+    ]
+  },
+  "invalid": {
+    "elapsed_s": 0.0,
+    "reply": {
+      "ok": false,
+      "error": "BTX_GENERATE_TIMEOUT_S must be a positive integer"
+    },
+    "child_exited": null,
+    "trace": []
+  },
+  "output_limit": {
+    "elapsed_s": 0.13,
+    "reply": {
+      "ok": false,
+      "error": "generate adapter output limit"
+    },
+    "child_exited": true,
+    "trace": [
+      "started"
+    ]
+  }
+}

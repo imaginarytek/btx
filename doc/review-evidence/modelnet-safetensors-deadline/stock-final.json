@@ -1,0 +1,118 @@
+{
+  "fast": {
+    "elapsed_s": 0.378,
+    "reply": {
+      "ok": true,
+      "reply": {
+        "ok": true,
+        "generated": true,
+        "text": "fixture completion"
+      }
+    },
+    "child_exited": true,
+    "trace": [
+      "started",
+      "finished"
+    ]
+  },
+  "configured": {
+    "elapsed_s": 3.161,
+    "reply": {
+      "ok": true,
+      "reply": {
+        "ok": true,
+        "generated": true,
+        "text": "fixture completion"
+      }
+    },
+    "child_exited": true,
+    "trace": [
+      "started",
+      "finished"
+    ],
+    "same_process_retry": {
+      "ok": true,
+      "elapsed_ms": 159,
+      "reply": {
+        "ok": true,
+        "generated": true,
+        "text": "fixture completion"
+      }
+    }
+  },
+  "retry": {
+    "elapsed_s": 0.156,
+    "reply": {
+      "ok": true,
+      "reply": {
+        "ok": true,
+        "generated": true,
+        "text": "fixture completion"
+      }
+    },
+    "child_exited": true,
+    "trace": [
+      "started",
+      "finished"
+    ]
+  },
+  "unset": {
+    "elapsed_s": 3.161,
+    "reply": {
+      "ok": true,
+      "reply": {
+        "ok": true,
+        "generated": true,
+        "text": "fixture completion"
+      }
+    },
+    "child_exited": true,
+    "trace": [
+      "started",
+      "finished"
+    ]
+  },
+  "gguf_control": {
+    "elapsed_s": 3.163,
+    "reply": {
+      "ok": true,
+      "reply": {
+        "ok": true,
+        "generated": true,
+        "text": "fixture completion"
+      }
+    },
+    "child_exited": true,
+    "trace": [
+      "started",
+      "finished"
+    ]
+  },
+  "invalid": {
+    "elapsed_s": 0.158,
+    "reply": {
+      "ok": true,
+      "reply": {
+        "ok": true,
+        "generated": true,
+        "text": "fixture completion"
+      }
+    },
+    "child_exited": true,
+    "trace": [
+      "started",
+      "finished"
+    ]
+  },
+  "output_limit": {
+    "elapsed_s": 0.133,
+    "reply": {
+      "ok": false,
+      "error": "generate adapter output limit"
+    },
+    "child_exited": true,
+    "trace": [
+      "started"
+    ]
+  }
+}
