@@ -1,0 +1,11 @@
+test_explicit_branch_recovers_a_single_custom_checkout (__main__.ModelNetGitCloneTest) ... ok
+test_main_remains_the_preferred_branch (__main__.ModelNetGitCloneTest) ... ok
+test_master_without_main_remains_preferred (__main__.ModelNetGitCloneTest) ... ok
+test_multiple_custom_branches_keep_explicit_checkout (__main__.ModelNetGitCloneTest) ... ok
+test_plain_clone_checks_out_only_custom_branch (__main__.ModelNetGitCloneTest) ... ok
+test_single_custom_branch_still_defaults_when_a_tag_exists (__main__.ModelNetGitCloneTest) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.674s
+
+OK
