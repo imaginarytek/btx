@@ -1,0 +1,109 @@
+test_absolute_card_and_direct_references_keep_default_mode (__main__.ModelCliGetTest.test_absolute_card_and_direct_references_keep_default_mode) ... ok
+test_documented_relative_card_uses_callers_file (__main__.ModelCliGetTest.test_documented_relative_card_uses_callers_file) ... ok
+test_explicit_mode_is_forwarded (__main__.ModelCliGetTest.test_explicit_mode_is_forwarded) ... ok
+test_helper_side_card_with_same_name_does_not_win (__main__.ModelCliGetTest.test_helper_side_card_with_same_name_does_not_win) ... ok
+test_local_noncard_does_not_replace_a_model_name (__main__.ModelCliGetTest.test_local_noncard_does_not_replace_a_model_name) ... ok
+test_pull_and_resume_preserve_authoritative_helper_refusals (__main__.ModelCliGetTest.test_pull_and_resume_preserve_authoritative_helper_refusals) ... 
+  test_pull_and_resume_preserve_authoritative_helper_refusals (__main__.ModelCliGetTest.test_pull_and_resume_preserve_authoritative_helper_refusals) (verb='pull', target='btx://pqwy06q0q7wwzy70aeq45sxnlvq3mr067yt4jzphzvnfn2c4zc24zxz665zdprf0nwgskvqq9cq365u9n8l25') ... FAIL
+  test_pull_and_resume_preserve_authoritative_helper_refusals (__main__.ModelCliGetTest.test_pull_and_resume_preserve_authoritative_helper_refusals) (verb='pull', target='legacy-alias') ... FAIL
+  test_pull_and_resume_preserve_authoritative_helper_refusals (__main__.ModelCliGetTest.test_pull_and_resume_preserve_authoritative_helper_refusals) (verb='resume', target='btx://pqwy06q0q7wwzy70aeq45sxnlvq3mr067yt4jzphzvnfn2c4zc24zxz665zdprf0nwgskvqq9cq365u9n8l25') ... FAIL
+  test_pull_and_resume_preserve_authoritative_helper_refusals (__main__.ModelCliGetTest.test_pull_and_resume_preserve_authoritative_helper_refusals) (verb='resume', target='legacy-alias') ... FAIL
+test_pull_keeps_direct_names_absolute_cards_and_legacy_aliases (__main__.ModelCliGetTest.test_pull_keeps_direct_names_absolute_cards_and_legacy_aliases) ... ok
+test_pull_relative_card_uses_callers_file (__main__.ModelCliGetTest.test_pull_relative_card_uses_callers_file) ... ok
+test_pull_still_rejects_paid_mode_before_helper_call (__main__.ModelCliGetTest.test_pull_still_rejects_paid_mode_before_helper_call) ... ok
+test_spend_options_are_refused_before_helper_call (__main__.ModelCliGetTest.test_spend_options_are_refused_before_helper_call) ... ok
+
+======================================================================
+FAIL: test_pull_and_resume_preserve_authoritative_helper_refusals (__main__.ModelCliGetTest.test_pull_and_resume_preserve_authoritative_helper_refusals) (verb='pull', target='btx://pqwy06q0q7wwzy70aeq45sxnlvq3mr067yt4jzphzvnfn2c4zc24zxz665zdprf0nwgskvqq9cq365u9n8l25')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<campaign-root>/pull/stock/test/util/modelnet_cli_get_test.py", line 122, in test_pull_and_resume_preserve_authoritative_helper_refusals
+    self.assertEqual(
+AssertionError: Tuples differ: ('get[198 chars]LY']), ('getmodel', ['btx://pqwy06q0q7wwzy70ae[80 chars]'])]) != ('get[198 chars]LY'])])
+
+First differing element 1:
+[('ge[113 chars]LY']), ('getmodel', ['btx://pqwy06q0q7wwzy70ae[79 chars]Y'])]
+[('ge[113 chars]LY'])]
+
+  ('getmodel: HELPER_BUSY: too many retrieve jobs; wait for one to end or cancel '
+   'one',
+   [('getmodel',
+     ['btx://pqwy06q0q7wwzy70aeq45sxnlvq3mr067yt4jzphzvnfn2c4zc24zxz665zdprf0nwgskvqq9cq365u9n8l25',
+-     'FREE_ONLY']),
+-   ('getmodel',
+-    ['btx://pqwy06q0q7wwzy70aeq45sxnlvq3mr067yt4jzphzvnfn2c4zc24zxz665zdprf0nwgskvqq9cq365u9n8l25',
+      'FREE_ONLY'])])
+
+======================================================================
+FAIL: test_pull_and_resume_preserve_authoritative_helper_refusals (__main__.ModelCliGetTest.test_pull_and_resume_preserve_authoritative_helper_refusals) (verb='pull', target='legacy-alias')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<campaign-root>/pull/stock/test/util/modelnet_cli_get_test.py", line 122, in test_pull_and_resume_preserve_authoritative_helper_refusals
+    self.assertEqual(
+AssertionError: Tuples differ: ('get[91 chars]LY']), ('getmodelaliases', []), ('getmodel', [[110 chars]'])]) != ('get[91 chars]LY'])])
+
+First differing element 1:
+[('ge[34 chars]LY']), ('getmodelaliases', []), ('getmodel', [[109 chars]Y'])]
+[('ge[34 chars]LY'])]
+
+  ('getmodel: IO: cannot reopen the local model checkout',
+-  [('getmodel', ['legacy-alias', 'FREE_ONLY']),
+?                                              ^
+
++  [('getmodel', ['legacy-alias', 'FREE_ONLY'])])
+?                                              ^^
+
+-   ('getmodelaliases', []),
+-   ('getmodel',
+-    ['121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212',
+-     'FREE_ONLY'])])
+
+======================================================================
+FAIL: test_pull_and_resume_preserve_authoritative_helper_refusals (__main__.ModelCliGetTest.test_pull_and_resume_preserve_authoritative_helper_refusals) (verb='resume', target='btx://pqwy06q0q7wwzy70aeq45sxnlvq3mr067yt4jzphzvnfn2c4zc24zxz665zdprf0nwgskvqq9cq365u9n8l25')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<campaign-root>/pull/stock/test/util/modelnet_cli_get_test.py", line 122, in test_pull_and_resume_preserve_authoritative_helper_refusals
+    self.assertEqual(
+AssertionError: Tuples differ: ('get[198 chars]LY']), ('getmodel', ['btx://pqwy06q0q7wwzy70ae[80 chars]'])]) != ('get[198 chars]LY'])])
+
+First differing element 1:
+[('ge[113 chars]LY']), ('getmodel', ['btx://pqwy06q0q7wwzy70ae[79 chars]Y'])]
+[('ge[113 chars]LY'])]
+
+  ('getmodel: HELPER_BUSY: too many retrieve jobs; wait for one to end or cancel '
+   'one',
+   [('getmodel',
+     ['btx://pqwy06q0q7wwzy70aeq45sxnlvq3mr067yt4jzphzvnfn2c4zc24zxz665zdprf0nwgskvqq9cq365u9n8l25',
+-     'FREE_ONLY']),
+-   ('getmodel',
+-    ['btx://pqwy06q0q7wwzy70aeq45sxnlvq3mr067yt4jzphzvnfn2c4zc24zxz665zdprf0nwgskvqq9cq365u9n8l25',
+      'FREE_ONLY'])])
+
+======================================================================
+FAIL: test_pull_and_resume_preserve_authoritative_helper_refusals (__main__.ModelCliGetTest.test_pull_and_resume_preserve_authoritative_helper_refusals) (verb='resume', target='legacy-alias')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<campaign-root>/pull/stock/test/util/modelnet_cli_get_test.py", line 122, in test_pull_and_resume_preserve_authoritative_helper_refusals
+    self.assertEqual(
+AssertionError: Tuples differ: ('get[91 chars]LY']), ('getmodelaliases', []), ('getmodel', [[110 chars]'])]) != ('get[91 chars]LY'])])
+
+First differing element 1:
+[('ge[34 chars]LY']), ('getmodelaliases', []), ('getmodel', [[109 chars]Y'])]
+[('ge[34 chars]LY'])]
+
+  ('getmodel: IO: cannot reopen the local model checkout',
+-  [('getmodel', ['legacy-alias', 'FREE_ONLY']),
+?                                              ^
+
++  [('getmodel', ['legacy-alias', 'FREE_ONLY'])])
+?                                              ^^
+
+-   ('getmodelaliases', []),
+-   ('getmodel',
+-    ['121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212',
+-     'FREE_ONLY'])])
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.721s
+
+FAILED (failures=4)
