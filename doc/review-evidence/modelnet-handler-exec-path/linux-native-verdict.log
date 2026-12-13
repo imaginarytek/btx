@@ -1,0 +1,23 @@
+Ubuntu 24.04 x86-64, GitHub Actions run 49045469233, job 150861688424
+Tested product 2ebb7ef6401d5ac372ada27b0a8bd53ffc967705
+/usr/bin/gio
+2.80.0
+test_apostrophe_in_path (__main__.ModelNetHandlerExecTest.test_apostrophe_in_path) ... FAIL
+test_backslash_in_path (__main__.ModelNetHandlerExecTest.test_backslash_in_path) ... FAIL
+test_default_exec (__main__.ModelNetHandlerExecTest.test_default_exec) ... ok
+test_literal_percent_in_path (__main__.ModelNetHandlerExecTest.test_literal_percent_in_path) ... FAIL
+test_normal_explicit_path (__main__.ModelNetHandlerExecTest.test_normal_explicit_path) ... ok
+test_space_in_path (__main__.ModelNetHandlerExecTest.test_space_in_path) ... ok
+AssertionError: 1 != 0 : gio: Unable to load application information for ‘<scratch>/data/applications/btx-open.desktop‘
+AssertionError: 1 != 0 : gio: Unable to launch application ‘<scratch>/data/applications/btx-open.desktop’: Desktop file didn’t specify Exec field
+AssertionError: 1 != 0 : gio: Unable to launch application ‘<scratch>/data/applications/btx-open.desktop’: Program ‘<scratch>/BTXeady/btx-open’ not found in $PATH
+Ran 6 tests in 0.252s
+FAILED (failures=3)
+test_apostrophe_in_path (__main__.ModelNetHandlerExecTest.test_apostrophe_in_path) ... ok
+test_backslash_in_path (__main__.ModelNetHandlerExecTest.test_backslash_in_path) ... ok
+test_default_exec (__main__.ModelNetHandlerExecTest.test_default_exec) ... ok
+test_literal_percent_in_path (__main__.ModelNetHandlerExecTest.test_literal_percent_in_path) ... ok
+test_normal_explicit_path (__main__.ModelNetHandlerExecTest.test_normal_explicit_path) ... ok
+test_space_in_path (__main__.ModelNetHandlerExecTest.test_space_in_path) ... ok
+Ran 6 tests in 0.290s
+OK

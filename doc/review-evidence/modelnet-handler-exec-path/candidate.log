@@ -1,0 +1,11 @@
+test_apostrophe_in_path (__main__.ModelNetHandlerExecTest) ... ok
+test_backslash_in_path (__main__.ModelNetHandlerExecTest) ... ok
+test_default_exec (__main__.ModelNetHandlerExecTest) ... ok
+test_literal_percent_in_path (__main__.ModelNetHandlerExecTest) ... ok
+test_normal_explicit_path (__main__.ModelNetHandlerExecTest) ... ok
+test_space_in_path (__main__.ModelNetHandlerExecTest) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.177s
+
+OK

@@ -1,0 +1,58 @@
+test_apostrophe_in_path (__main__.ModelNetHandlerExecTest) ... ERROR
+test_backslash_in_path (__main__.ModelNetHandlerExecTest) ... FAIL
+test_default_exec (__main__.ModelNetHandlerExecTest) ... ok
+test_literal_percent_in_path (__main__.ModelNetHandlerExecTest) ... FAIL
+test_normal_explicit_path (__main__.ModelNetHandlerExecTest) ... ok
+test_space_in_path (__main__.ModelNetHandlerExecTest) ... ok
+
+======================================================================
+ERROR: test_apostrophe_in_path (__main__.ModelNetHandlerExecTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/stock/contrib/modelnet/test_os_handler_exec.py", line 83, in test_apostrophe_in_path
+    self.check_path("O'Connor")
+  File "<fixture>/stock/contrib/modelnet/test_os_handler_exec.py", line 68, in check_path
+    self.assertEqual(shlex.split(executable.replace("\\\\", "\\")), expected)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shlex.py", line 315, in split
+    return list(lex)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shlex.py", line 300, in __next__
+    token = self.get_token()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shlex.py", line 109, in get_token
+    raw = self.read_token()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shlex.py", line 191, in read_token
+    raise ValueError("No closing quotation")
+ValueError: No closing quotation
+
+======================================================================
+FAIL: test_backslash_in_path (__main__.ModelNetHandlerExecTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/stock/contrib/modelnet/test_os_handler_exec.py", line 74, in test_backslash_in_path
+    self.check_path("BTX\\Desktop")
+  File "<fixture>/stock/contrib/modelnet/test_os_handler_exec.py", line 68, in check_path
+    self.assertEqual(shlex.split(executable.replace("\\\\", "\\")), expected)
+AssertionError: Lists differ: ['/pr[26 chars]8ms0lscq667grl98pjc0000gn/T/tmp5_iplq7m/BTXDesktop/btx-open'] != ['/pr[26 chars]8ms0lscq667grl98pjc0000gn/T/tmp5_iplq7m/BTX\\Desktop/btx-open']
+
+First differing element 0:
+'/pri[24 chars]f8ms0lscq667grl98pjc0000gn/T/tmp5_iplq7m/BTXDesktop/btx-open'
+'/pri[24 chars]f8ms0lscq667grl98pjc0000gn/T/tmp5_iplq7m/BTX\\Desktop/btx-open'
+
+- ['<scratch>/BTXDesktop/btx-open']
++ ['<scratch>/BTX\\Desktop/btx-open']
+?                                                                           ++
+
+
+======================================================================
+FAIL: test_literal_percent_in_path (__main__.ModelNetHandlerExecTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/stock/contrib/modelnet/test_os_handler_exec.py", line 86, in test_literal_percent_in_path
+    self.check_path("BTX%ready")
+  File "<fixture>/stock/contrib/modelnet/test_os_handler_exec.py", line 63, in check_path
+    self.assertNotIn("%", executable.replace("%%", ""), executable)
+AssertionError: '%' unexpectedly found in '<scratch>/BTX%ready/btx-open' : <scratch>/BTX%ready/btx-open
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.126s
+
+FAILED (failures=2, errors=1)
