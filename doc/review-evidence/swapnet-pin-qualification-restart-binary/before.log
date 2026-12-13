@@ -1,0 +1,398 @@
+F....FF...existing files: ['NATIVE_LIFECYCLE_REPORT.json', 'events.json'] files after: ['NATIVE_LIFECYCLE_REPORT.json', 'events.json'] original bytes retained: True lab activity: 0
+existing files: ['events.json'] files after: ['events.json'] original bytes retained: True lab activity: 0
+existing files: ['NATIVE_LIFECYCLE_REPORT.json'] files after: ['NATIVE_LIFECYCLE_REPORT.json'] original bytes retained: True lab activity: 0
+existing files: ['.qualification-in-progress'] files after: ['.qualification-in-progress'] original bytes retained: True lab activity: 0
+..............................F.............  [100%]
+=================================== FAILURES ===================================
+_ RestartQualificationTest.test_alias_launch_uses_the_canonical_candidate_directory _
+
+self = <test_live_market_restart.RestartQualificationTest testMethod=test_alias_launch_uses_the_canonical_candidate_directory>
+
+    def test_alias_launch_uses_the_canonical_candidate_directory(self):
+        result, events = self.exercise({port: iter(['closed']) for port in (10001, 10002)},
+                                       [None, None], launch_from_alias=True)
+        print(f'alias launch: result={result!r}, events={events!r}')
+        self.assertEqual(result, 'PASS')
+>       self.assertEqual(events, ['closed', 'canonical launcher', 'launch-0',
+                                  'closed', 'canonical launcher', 'launch-1'])
+E       AssertionError: Lists differ: ['closed', 'alias launcher', 'launch-0', 'closed', 'a[22 chars]h-1'] != ['closed', 'canonical launcher', 'launch-0', 'closed'[30 chars]h-1']
+E       
+E       First differing element 1:
+E       'alias launcher'
+E       'canonical launcher'
+E       
+E       - ['closed', 'alias launcher', 'launch-0', 'closed', 'alias launcher', 'launch-1']
+E       + ['closed',
+E       +  'canonical launcher',
+E       +  'launch-0',
+E       +  'closed',
+E       +  'canonical launcher',
+E       +  'launch-1']
+
+launch/stock/contrib/swapnet/tests/test_live_market_restart.py:179: AssertionError
+----------------------------- Captured stdout call -----------------------------
+alias launch: result='PASS', events=['closed', 'alias launcher', 'launch-0', 'closed', 'alias launcher', 'launch-1']
+_ RestartQualificationTest.test_rechecks_candidate_after_shutdown_before_spawn _
+
+self = <test_live_market_restart.RestartQualificationTest testMethod=test_rechecks_candidate_after_shutdown_before_spawn>
+
+    def test_rechecks_candidate_after_shutdown_before_spawn(self):
+        result, events = self.exercise({port: iter(['closed']) for port in (10001, 10002)},
+                                       [None, None], replace_on_close=True)
+        print(f'replacement during shutdown: result={result!r}, events={events!r}')
+>       self.assertEqual((result, events), ('Candidate binary hash mismatch', ['closed']))
+E       AssertionError: Tuples differ: ('PASS', ['closed', 'launch-0', 'closed', 'launch-1']) != ('Candidate binary hash mismatch', ['closed'])
+E       
+E       First differing element 0:
+E       'PASS'
+E       'Candidate binary hash mismatch'
+E       
+E       - ('PASS', ['closed', 'launch-0', 'closed', 'launch-1'])
+E       + ('Candidate binary hash mismatch', ['closed'])
+
+launch/stock/contrib/swapnet/tests/test_live_market_restart.py:172: AssertionError
+----------------------------- Captured stdout call -----------------------------
+replacement during shutdown: result='PASS', events=['closed', 'launch-0', 'closed', 'launch-1']
+_ RestartQualificationTest.test_replaced_candidate_refuses_before_stopping_a_node _
+
+self = <test_live_market_restart.RestartQualificationTest testMethod=test_replaced_candidate_refuses_before_stopping_a_node>
+
+    def test_replaced_candidate_refuses_before_stopping_a_node(self):
+        result, events = self.exercise({port: iter(['closed']) for port in (10001, 10002)},
+                                       [None, None], replace_binary=True)
+        print(f'replaced candidate: result={result!r}, shutdown and launch events={events!r}')
+>       self.assertEqual((result, events), ('Candidate binary hash mismatch', []))
+E       AssertionError: Tuples differ: ('PASS', ['closed', 'launch-0', 'closed', 'launch-1']) != ('Candidate binary hash mismatch', [])
+E       
+E       First differing element 0:
+E       'PASS'
+E       'Candidate binary hash mismatch'
+E       
+E       - ('PASS', ['closed', 'launch-0', 'closed', 'launch-1'])
+E       + ('Candidate binary hash mismatch', [])
+
+launch/stock/contrib/swapnet/tests/test_live_market_restart.py:166: AssertionError
+----------------------------- Captured stdout call -----------------------------
+replaced candidate: result='PASS', shutdown and launch events=['closed', 'launch-0', 'closed', 'launch-1']
+_ RestartQualificationTest.test_stale_restart_executable_refuses_before_rpc_for_either_party (participant='a') _
+
+self = <test_live_market_restart.RestartQualificationTest testMethod=test_stale_restart_executable_refuses_before_rpc_for_either_party>
+
+    def test_stale_restart_executable_refuses_before_rpc_for_either_party(self):
+        cases = [{'name': 'settle'}, {'name': 'restart', 'scenario': 'restart'}]
+        for participant in ('a', 'b'):
+            with self.subTest(participant=participant):
+                commands = {'a': ['pinned'], 'b': ['pinned']}
+                commands[participant] = ['stale']
+                calls, error = self.preflight(cases, commands)
+                print(f'stale restart {participant}: {len(calls)} RPC calls, error={error!r}')
+>               self.assertEqual((calls, error), ([], f'Restart executable for {participant} must match candidate btxd'))
+E               AssertionError: Tuples differ: (['getblockchaininfo', 'getswapnetworkinfo'[118 chars], '') != ([], 'Restart executable for a must match candidate btxd')
+E               
+E               First differing element 0:
+E               ['getblockchaininfo', 'getswapnetworkinfo'[113 chars]nfo']
+E               []
+E               
+E               + ([], 'Restart executable for a must match candidate btxd')
+E               - (['getblockchaininfo',
+E               -   'getswapnetworkinfo',
+E               -   'getblockchaininfo',
+E               -   'getswapnetworkinfo',
+E               -   'setswapmode',
+E               -   'getswapnetworkinfo',
+E               -   'setswapmode',
+E               -   'getswapnetworkinfo'],
+E               -  '')
+
+launch/stock/contrib/swapnet/tests/test_live_market_restart.py:79: AssertionError
+_ RestartQualificationTest.test_stale_restart_executable_refuses_before_rpc_for_either_party (participant='b') _
+
+self = <test_live_market_restart.RestartQualificationTest testMethod=test_stale_restart_executable_refuses_before_rpc_for_either_party>
+
+    def test_stale_restart_executable_refuses_before_rpc_for_either_party(self):
+        cases = [{'name': 'settle'}, {'name': 'restart', 'scenario': 'restart'}]
+        for participant in ('a', 'b'):
+            with self.subTest(participant=participant):
+                commands = {'a': ['pinned'], 'b': ['pinned']}
+                commands[participant] = ['stale']
+                calls, error = self.preflight(cases, commands)
+                print(f'stale restart {participant}: {len(calls)} RPC calls, error={error!r}')
+>               self.assertEqual((calls, error), ([], f'Restart executable for {participant} must match candidate btxd'))
+E               AssertionError: Tuples differ: (['getblockchaininfo', 'getswapnetworkinfo'[118 chars], '') != ([], 'Restart executable for b must match candidate btxd')
+E               
+E               First differing element 0:
+E               ['getblockchaininfo', 'getswapnetworkinfo'[113 chars]nfo']
+E               []
+E               
+E               + ([], 'Restart executable for b must match candidate btxd')
+E               - (['getblockchaininfo',
+E               -   'getswapnetworkinfo',
+E               -   'getblockchaininfo',
+E               -   'getswapnetworkinfo',
+E               -   'setswapmode',
+E               -   'getswapnetworkinfo',
+E               -   'setswapmode',
+E               -   'getswapnetworkinfo'],
+E               -  '')
+
+launch/stock/contrib/swapnet/tests/test_live_market_restart.py:79: AssertionError
+_________ test_refund_refuses_wrong_restart_executable_before_funding __________
+
+tmp_path = PosixPath('<scratch>/pytest-7/test_refund_refuses_wrong_rest0')
+refund_restart_fixture = ({'a': {'url': 'http://127.0.0.1:30010', 'cookie': '/private/var/folders/zc/pcyzf8ms0lscq667grl98pjc0000gn/T/pytest-of...ulrequireproductpayload=0', '-daemon', '-modelnet=0', '-wallet=w']], responder_steps=[5.0], restart_reads=1, starts=1))
+
+    def test_refund_refuses_wrong_restart_executable_before_funding(tmp_path, refund_restart_fixture):
+        cfg, state = refund_restart_fixture
+        other = tmp_path / ('stale-btxd.exe' if sys.platform == 'win32' else 'stale-btxd')
+        other.write_bytes(b'older fixture')
+        other.chmod(0o700)
+        cfg['restart']['a'][0] = str(other)
+        (tmp_path / 'lab.json').write_text(json.dumps(cfg))
+        caught = None
+        try:
+            LAB['main'](['refund', '--dir', str(tmp_path)])
+        except ValueError as error:
+            caught = str(error)
+        print(f'refund mismatch: error={caught!r}, starts={state.starts}, stopped={state.stop_at is not None}, '
+              f'launches={len(state.launches)}')
+>       assert (caught, state.starts, state.stop_at, state.launches) == (
+            'Restart executable for a must match candidate btxd', 0, None, [],
+        )
+E       AssertionError: assert (None, 1, 0, ...0.0.1', ...]]) == ('Restart exe..., 0, None, [])
+E         
+E         At index 0 diff: None != 'Restart executable for a must match candidate btxd'
+E         Use -v to get more diff
+
+launch/stock/contrib/swapnet/tests/test_qualification_lab.py:339: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{
+ "swap_id": "fixture-swap",
+ "initiator": "refunded",
+ "responder": "refunded",
+ "secret_exposed": false,
+ "status": "PASS"
+}
+refund mismatch: error=None, starts=1, stopped=True, launches=1
+==================================== PASSES ====================================
+___ RestartQualificationTest.test_full_schedule_is_checked_before_maker_mode ___
+----------------------------- Captured stdout call -----------------------------
+uuuu
+_ RestartQualificationTest.test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode _
+----------------------------- Captured stdout call -----------------------------
+uuuu
+_ RestartQualificationTest.test_stale_restart_executable_refuses_before_rpc_for_either_party _
+----------------------------- Captured stdout call -----------------------------
+stale restart a: 8 RPC calls, error=''
+ustale restart b: 8 RPC calls, error=''
+u
+__________ test_pause_does_not_leak_into_the_next_qualification_case ___________
+----------------------------- Captured stdout call -----------------------------
+{
+  "schema_version": 1,
+  "tests": {
+    "pause": {
+      "status": "PASS",
+      "swap_id": "pause",
+      "evidence": "Actual node settlement states and original funding operation records; balance/reorg qualification remains separately required."
+    },
+    "settle": {
+      "status": "PASS",
+      "swap_id": "settle",
+      "evidence": "Actual node settlement states and original funding operation records; balance/reorg qualification remains separately required."
+    },
+    "refund_matrix": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "reorg_before_after_secret": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "exact_four_wallet_balance_reconciliation": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "cross_platform": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    }
+  },
+  "complete": false,
+  "production_authorized": false,
+  "test_driver": "real local RPC; no mocked chain substitution",
+  "candidate_build": {
+    "binary_sha256": "300b425eb953a4327bc311f2b1223fe5aa4b21fc73c13db7d85955dd78cb9845",
+    "build_receipt_sha256": "300b425eb953a4327bc311f2b1223fe5aa4b21fc73c13db7d85955dd78cb9845",
+    "harness_script_sha256": "99a8e7fc663238a876fb26156835b2215393e27897916f1eaa747062ff964c15"
+  }
+}
+{
+  "schema_version": 1,
+  "tests": {
+    "settle": {
+      "status": "PASS",
+      "swap_id": "settle",
+      "evidence": "Actual node settlement states and original funding operation records; balance/reorg qualification remains separately required."
+    },
+    "pause": {
+      "status": "PASS",
+      "swap_id": "pause",
+      "evidence": "Actual node settlement states and original funding operation records; balance/reorg qualification remains separately required."
+    },
+    "refund_matrix": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "reorg_before_after_secret": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "exact_four_wallet_balance_reconciliation": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "cross_platform": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    }
+  },
+  "complete": false,
+  "production_authorized": false,
+  "test_driver": "real local RPC; no mocked chain substitution",
+  "candidate_build": {
+    "binary_sha256": "300b425eb953a4327bc311f2b1223fe5aa4b21fc73c13db7d85955dd78cb9845",
+    "build_receipt_sha256": "300b425eb953a4327bc311f2b1223fe5aa4b21fc73c13db7d85955dd78cb9845",
+    "harness_script_sha256": "99a8e7fc663238a876fb26156835b2215393e27897916f1eaa747062ff964c15"
+  }
+}
+{
+  "schema_version": 1,
+  "tests": {
+    "settle": {
+      "status": "PASS",
+      "swap_id": "settle",
+      "evidence": "Actual node settlement states and original funding operation records; balance/reorg qualification remains separately required."
+    },
+    "refund_matrix": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "reorg_before_after_secret": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "exact_four_wallet_balance_reconciliation": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "cross_platform": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    }
+  },
+  "complete": false,
+  "production_authorized": false,
+  "test_driver": "real local RPC; no mocked chain substitution",
+  "candidate_build": {
+    "binary_sha256": "300b425eb953a4327bc311f2b1223fe5aa4b21fc73c13db7d85955dd78cb9845",
+    "build_receipt_sha256": "300b425eb953a4327bc311f2b1223fe5aa4b21fc73c13db7d85955dd78cb9845",
+    "harness_script_sha256": "99a8e7fc663238a876fb26156835b2215393e27897916f1eaa747062ff964c15"
+  }
+}
+{
+  "schema_version": 1,
+  "tests": {
+    "settle": {
+      "status": "PASS",
+      "swap_id": "settle",
+      "evidence": "Actual node settlement states and original funding operation records; balance/reorg qualification remains separately required."
+    },
+    "forced-failure": {
+      "status": "FAIL",
+      "error": "fixture failure before trade"
+    },
+    "later-restart": {
+      "status": "NOT_RUN",
+      "reason": "Qualification stopped after case forced-failure failed."
+    },
+    "later-offer": {
+      "status": "NOT_RUN",
+      "reason": "Qualification stopped after case forced-failure failed."
+    },
+    "refund_matrix": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "reorg_before_after_secret": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "exact_four_wallet_balance_reconciliation": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "cross_platform": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    }
+  },
+  "complete": false,
+  "production_authorized": false,
+  "test_driver": "real local RPC; no mocked chain substitution",
+  "candidate_build": {
+    "binary_sha256": "300b425eb953a4327bc311f2b1223fe5aa4b21fc73c13db7d85955dd78cb9845",
+    "build_receipt_sha256": "300b425eb953a4327bc311f2b1223fe5aa4b21fc73c13db7d85955dd78cb9845",
+    "harness_script_sha256": "99a8e7fc663238a876fb26156835b2215393e27897916f1eaa747062ff964c15"
+  }
+}
+case starts, verdicts, and final modes: [([('pause', 'maker', 'maker'), ('settle', 'maker', 'maker')], ['PASS', 'PASS'], ['maker', 'maker']), ([('settle', 'maker', 'maker'), ('pause', 'maker', 'maker')], ['PASS', 'PASS'], ['recovery', 'recovery']), ([('settle', 'maker', 'maker')], ['PASS'], ['maker', 'maker']), ([('settle', 'maker', 'maker'), ('forced-failure', 'maker', 'maker')], ['PASS', 'FAIL', 'NOT_RUN', 'NOT_RUN'], ['maker', 'maker'])]
+_____________ test_main_preserves_qualification_result_directories _____________
+----------------------------- Captured stdout call -----------------------------
+{
+  "schema_version": 1,
+  "tests": {
+    "refund_matrix": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "reorg_before_after_secret": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "exact_four_wallet_balance_reconciliation": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "cross_platform": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    }
+  },
+  "complete": false,
+  "production_authorized": false,
+  "test_driver": "real local RPC; no mocked chain substitution",
+  "preflight": {
+    "status": "FAIL",
+    "error": "fixture preflight failure"
+  }
+}
+fresh result: {'status': 'FAIL', 'error': 'fixture preflight failure'} lab activity: 3
+_ LiveMarketRunnerTest.test_rejected_preflight_does_not_report_build_identity __
+----------------------------- Captured stdout call -----------------------------
+uu
+_ LiveMarketRunnerTest.test_report_carries_build_identity_after_passing_or_failing_cases _
+----------------------------- Captured stdout call -----------------------------
+uu
+_______ LiveMarketRunnerTest.test_requests_match_the_market_application ________
+----------------------------- Captured stdout call -----------------------------
+uuu
+____________ test_refund_waits_for_initiator_rpc_listener_to_close _____________
+----------------------------- Captured stdout call -----------------------------
+{
+ "swap_id": "fixture-swap",
+ "initiator": "refunded",
+ "responder": "refunded",
+ "secret_exposed": false,
+ "status": "PASS"
+}
+6 failed, 50 passed, 4 deselected, 15 subtests passed in 0.31s
