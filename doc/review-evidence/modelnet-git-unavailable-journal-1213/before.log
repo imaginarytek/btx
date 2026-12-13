@@ -1,0 +1,15 @@
+Fresh repository lists successfully with zero refs
+Healthy repository returns the original main ref
+Unavailable journal: git exit=0, refs=0, state error=True
+Unavailable journal: clone exit=0, state error=True
+Restoring the original journal recovers the same main ref
+Traceback (most recent call last):
+  File "<campaign-root>/git/stock/contrib/modelnet/test_git_remote_btx_state_errors.py", line 135, in main
+    test()
+  File "<campaign-root>/git/stock/contrib/modelnet/test_git_remote_btx_state_errors.py", line 120, in test_unavailable_journal_is_not_an_empty_listing
+    assert refused.returncode != 0 and refused.stdout == b"" and "BTX035_STATE" in err, err
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: error: BTX035_STATE
+
+FAIL error: BTX035_STATE
+

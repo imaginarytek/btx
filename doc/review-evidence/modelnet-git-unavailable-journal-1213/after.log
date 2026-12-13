@@ -1,0 +1,6 @@
+Fresh repository lists successfully with zero refs
+Healthy repository returns the original main ref
+Unavailable journal: git exit=128, refs=0, state error=True
+Unavailable journal: clone exit=128, state error=True
+Restoring the original journal recovers the same main ref
+PASS
