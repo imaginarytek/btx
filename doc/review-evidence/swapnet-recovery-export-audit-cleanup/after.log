@@ -1,0 +1,7 @@
+.audit_rollback=ok previous_backup=unchanged retry_digest=matched offline_restore=ok unreceipted_files=0
+.collision_refusal=BACKUP_EXISTS prior_bytes_intact=True audit_unchanged=True
+.sqlite_error_primary=True cleanup_failure_chained=True
+..
+5 passed, 10 deselected in 4.19s
+.......
+7 passed in 5.78s

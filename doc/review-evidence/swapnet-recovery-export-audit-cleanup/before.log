@@ -1,0 +1,25 @@
+.audit_rollback=ok previous_backup=unchanged retry_digest=matched offline_restore=ok unreceipted_files=1
+Fcollision_refusal=None prior_bytes_intact=False audit_unchanged=False
+Fsqlite_error_primary=True cleanup_failure_chained=False
+F.
+=================================== FAILURES ===================================
+_____ test_export_audit_failure_preserves_existing_backup_and_allows_retry _____
+tests/test_runtime_recovery_v2.py:147: in test_export_audit_failure_preserves_existing_backup_and_allows_retry
+    assert unreceipted_count == 0, f'failed audit left {unreceipted_count} unreceipted backup file(s)'
+E   AssertionError: failed audit left 1 unreceipted backup file(s)
+E   assert 1 == 0
+_______________ test_export_refuses_an_existing_backup_filename ________________
+tests/test_runtime_recovery_v2.py:176: in test_export_refuses_an_existing_backup_filename
+    assert refusal == 'BACKUP_EXISTS'
+E   AssertionError: assert None == 'BACKUP_EXISTS'
+____________ test_export_preserves_the_audit_error_if_cleanup_fails ____________
+tests/test_runtime_recovery_v2.py:205: in test_export_preserves_the_audit_error_if_cleanup_fails
+    assert cleanup_chained
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_runtime_recovery_v2.py::test_export_audit_failure_preserves_existing_backup_and_allows_retry
+FAILED tests/test_runtime_recovery_v2.py::test_export_refuses_an_existing_backup_filename
+FAILED tests/test_runtime_recovery_v2.py::test_export_preserves_the_audit_error_if_cleanup_fails
+3 failed, 2 passed, 10 deselected in 4.21s
+.......
+7 passed in 5.76s
