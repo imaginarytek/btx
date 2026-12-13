@@ -1,0 +1,14 @@
+▶ Atlas validates the model link shown in the local preview
+  ✔ the unedited preview is the exact explicit review target (2.376667ms)
+  ✔ editing clears the stale preview and reparsing makes the replacement available for review (1.390875ms)
+  ✔ a changed draft cannot use the old action when no input event was delivered (0.462709ms)
+  ✔ peer and unsigned payment links retain their own preview actions (0.450459ms)
+✔ Atlas validates the model link shown in the local preview (181.769792ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 235.757458

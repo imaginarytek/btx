@@ -1,0 +1,65 @@
+▶ Atlas validates the model link shown in the local preview
+  ✔ the unedited preview is the exact explicit review target (1.54ms)
+  ✖ editing clears the stale preview and reparsing makes the replacement available for review (0.569666ms)
+  ✖ a changed draft cannot use the old action when no input event was delivered (0.355959ms)
+  ✔ peer and unsigned payment links retain their own preview actions (0.339542ms)
+✖ Atlas validates the model link shown in the local preview (67.501334ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 2
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.576709
+
+✖ failing tests:
+
+test at atlas/stock/gui/atlas/tests/model-link-preview.test.mjs:108:11
+✖ editing clears the stale preview and reparsing makes the replacement available for review (0.569666ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /btx:\/\/abcdefghij/. Input:
+  
+  'Preview BTX resource×Opening a URI never starts inference, joins a swarm, mines, or spends.Parse locallyExact source result{\n' +
+    '  "kind": "model",\n' +
+    '  "uri": "btx://abcdefghij"\n' +
+    '}Ask native node to validate resourceClose'
+  
+      at TestContext.<anonymous> (file://<campaign-root>/atlas/stock/gui/atlas/tests/model-link-preview.test.mjs:114:14)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at TestContext.test (node:internal/test_runner/test:378:20)
+      at TestContext.<anonymous> (file://<campaign-root>/atlas/stock/gui/atlas/tests/model-link-preview.test.mjs:108:11)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Preview BTX resource×Opening a URI never starts inference, joins a swarm, mines, or spends.Parse locallyExact source result{\n  "kind": "model",\n  "uri": "btx://abcdefghij"\n}Ask native node to validate resourceClose',
+    expected: /btx:\/\/abcdefghij/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at atlas/stock/gui/atlas/tests/model-link-preview.test.mjs:125:11
+✖ a changed draft cannot use the old action when no input event was delivered (0.355959ms)
+  AssertionError [ERR_ASSERTION]: changed unparsed text cannot open the native read form
+  + actual - expected
+  
+  + 'not a BTX URI'
+  - null
+  
+      at TestContext.<anonymous> (file://<campaign-root>/atlas/stock/gui/atlas/tests/model-link-preview.test.mjs:132:14)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at TestContext.test (node:internal/test_runner/test:378:20)
+      at TestContext.<anonymous> (file://<campaign-root>/atlas/stock/gui/atlas/tests/model-link-preview.test.mjs:125:11)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'not a BTX URI',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
