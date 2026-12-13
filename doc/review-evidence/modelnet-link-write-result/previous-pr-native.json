@@ -1,0 +1,51 @@
+{
+  "direct": {
+    "code": "INVALID_PARAMETER",
+    "message": "path exists and is not a share file",
+    "schema_version": 2
+  },
+  "refused": {
+    "exit": 0,
+    "stdout": {
+      "schema_version": 2,
+      "share": {
+        "uri": "btx://pq06un3xug7g6f2ap6w2pvwfa9qqvhzmhuekzwug2ecvm57flc3l5d32r4scgehpp0dxs28pmrzufn22sx2qz",
+        "copy_text": "btx://pq06un3xug7g6f2ap6w2pvwfa9qqvhzmhuekzwug2ecvm57flc3l5d32r4scgehpp0dxs28pmrzufn22sx2qz format=safetensors",
+        "family": "",
+        "format": "safetensors",
+        "quantization": "",
+        "signed": false,
+        "size_bytes": 10,
+        "file_count": 1
+      },
+      "link": {
+        "schema_version": 2,
+        "kind": "MODEL",
+        "uri": "btx://pq06un3xug7g6f2ap6w2pvwfa9qqvhzmhuekzwug2ecvm57flc3l5d32r4scgehpp0dxs28pmrzufn22sx2qz",
+        "copy_text": "btx://pq06un3xug7g6f2ap6w2pvwfa9qqvhzmhuekzwug2ecvm57flc3l5d32r4scgehpp0dxs28pmrzufn22sx2qz format=safetensors",
+        "family": "",
+        "format": "safetensors",
+        "quantization": "",
+        "signed": false
+      },
+      "automatic_spend_atoms": 0,
+      "next_actions": [
+        "openmodelshare",
+        "getmodel FREE_ONLY",
+        "automatic_spend_atoms stays 0"
+      ],
+      "uri": "btx://pq06un3xug7g6f2ap6w2pvwfa9qqvhzmhuekzwug2ecvm57flc3l5d32r4scgehpp0dxs28pmrzufn22sx2qz",
+      "copy_text": "btx://pq06un3xug7g6f2ap6w2pvwfa9qqvhzmhuekzwug2ecvm57flc3l5d32r4scgehpp0dxs28pmrzufn22sx2qz format=safetensors",
+      "family": "",
+      "format": "safetensors",
+      "quantization": "",
+      "signed": false
+    },
+    "stderr": ""
+  },
+  "card_written": true,
+  "stdout_preserved": true,
+  "directory_preserved": true,
+  "helper_exit": 0,
+  "cli_sha256": "e9517dc90de8b08a4e2a9536422289878aeafaaa0c4da1b578ab0ee3c5fe3ff7"
+}

@@ -1,0 +1,23 @@
+{
+  "direct": {
+    "code": "INVALID_PARAMETER",
+    "message": "path exists and is not a share file",
+    "schema_version": 2
+  },
+  "refused": {
+    "exit": 1,
+    "stdout": {
+      "schema_version": 2,
+      "ok": false,
+      "available": false,
+      "error": "exportmodellink: INVALID_PARAMETER: path exists and is not a share file",
+      "automatic_spend_atoms": 0
+    },
+    "stderr": ""
+  },
+  "card_written": true,
+  "stdout_preserved": true,
+  "directory_preserved": true,
+  "helper_exit": 0,
+  "cli_sha256": "3ffb808cc99e4729992993e6a8a7b246af4adb1d47181963807e2840f19546e4"
+}

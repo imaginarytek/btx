@@ -1,0 +1,26 @@
+test_absolute_output_keeps_its_path (<run_path>.ModelCliLinkTest) ... ok
+test_explicit_write_refusal_does_not_retry_as_stdout (<run_path>.ModelCliLinkTest) ... test_legacy_output_expands_tilde (<run_path>.ModelCliLinkTest) ... ok
+test_legacy_output_stays_local_and_requires_force_to_replace (<run_path>.ModelCliLinkTest) ... ok
+test_literal_tilde_in_native_operand_remains_literal (<run_path>.ModelCliLinkTest) ... ok
+test_no_output_operand_uses_native_stdout (<run_path>.ModelCliLinkTest) ... ok
+test_out_dash_requests_stdout (<run_path>.ModelCliLinkTest) ... ok
+test_out_equals_dash_requests_stdout (<run_path>.ModelCliLinkTest) ... ok
+test_out_equals_path_writes_in_caller_directory (<run_path>.ModelCliLinkTest) ... ok
+test_out_path_writes_in_caller_directory (<run_path>.ModelCliLinkTest) ... ok
+test_positional_dash_requests_stdout (<run_path>.ModelCliLinkTest) ... ok
+test_positional_path_writes_in_caller_directory (<run_path>.ModelCliLinkTest) ... ok
+test_stdout_flag_is_unchanged (<run_path>.ModelCliLinkTest) ... ok
+test_stdout_flag_overrides_explicit_file (<run_path>.ModelCliLinkTest) ... ok
+
+======================================================================
+FAIL: test_explicit_write_refusal_does_not_retry_as_stdout (<run_path>.ModelCliLinkTest) (code='INVALID_PARAMETER')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "candidate/test/util/modelnet_cli_link_test.py", line 142, in test_explicit_write_refusal_does_not_retry_as_stdout
+    self.invoke('--out', str(destination), write_error={'code': code, 'message': message})
+AssertionError: SystemExit not raised
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.244s
+
+FAILED (failures=1)
