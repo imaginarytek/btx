@@ -1,0 +1,38 @@
+[SwapNet and handoff]
+start four disposable regtest nodes
+mature only the buyer BTC and maker BTX inventory
+bind the native and external wallets
+publish one signed firm offer and review through the buyer
+accept once and record the first BTC payment
+restart both SwapNet nodes on their original datadirs
+settle on both chains
+wait for maker payment
+wait for maker payment
+wait for maker payment
+wait for maker payment
+settle on both chains
+settle on both chains
+settle on both chains
+settle on both chains
+Bitcoin regtest relay lagged at 115; submitting blocks through 121
+settle on both chains
+settle on both chains
+reconcile exact payments and balance changes
+paid once, checked receiving wallets, balanced both chains
+enable the packaged ModelNet helper in the same buyer wallet
+fund and settle the first ModelNet release from the SwapNet payout
+fund and settle the first ModelNet release from the SwapNet payout
+fund and settle the first ModelNet release from the SwapNet payout
+
+[ModelNet continuation]
+resume ModelNet using the same settled swap wallet and chain
+enable the packaged ModelNet helper in the same buyer wallet
+fund and settle the first ModelNet release from the SwapNet payout
+model-claim: original model funding accepted
+submit the second ModelNet release from traced change, then restart before confirmation
+model-refund: original model funding accepted
+verify early refusal and refund the same ModelNet outpoint at maturity
+verify early refusal and refund the same ModelNet outpoint at maturity
+
+[Terminal readback]
+PASS: original ModelNet payment refunded exactly once, confirmed after maturity and stable after restart

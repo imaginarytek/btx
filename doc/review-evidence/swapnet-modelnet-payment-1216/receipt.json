@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "swap_payout": [
+    "e5db1b11b1512da9a8941a5d7a8a226de4be41ec05a265797684183771d8ea4f",
+    0
+  ],
+  "swap_payout_atoms": 39981000,
+  "swap_terminal": "complete",
+  "model_claim": {
+    "release_id": "7b873c8a2d46a0048af39331705aeab7a6665408db4875c8dca4ac50f66f69073876f40fe26385aec607067ac698abcf",
+    "hosted_fixture_sha384": "771d76b0ab8d6bcec4736ec1492471fc2d690eda78ad58f79e09f76f05da9a30034714a34a5648d99348416cc2cd29de",
+    "payment_outpoint": [
+      "3ac61546c951512c01b77d4778002a56bd9b73219bf3349302134fd5a57cf0c3",
+      1
+    ],
+    "payment_inputs": [
+      [
+        "e5db1b11b1512da9a8941a5d7a8a226de4be41ec05a265797684183771d8ea4f",
+        0
+      ]
+    ],
+    "funded_atoms": 2000000,
+    "funding_fee_atoms": 3917,
+    "maturity": 180,
+    "terminal_txid": "23f694f16dd2f202697937de1eda73589bba3cf40e024edd55c477049e09761f",
+    "paid_atoms": 1900000,
+    "settlement_fee_atoms": 100000,
+    "state": "CLAIMED",
+    "confirmations": 1
+  },
+  "model_refund": {
+    "release_id": "11cb609c0d7d3d8b77b9e4a7bc92af9ce44867d9cf9f7d90d22f589d7fdc1c6ee929bfcf074e8e97c52d5aed8f6ad324",
+    "hosted_fixture_sha384": "771d76b0ab8d6bcec4736ec1492471fc2d690eda78ad58f79e09f76f05da9a30034714a34a5648d99348416cc2cd29de",
+    "payment_outpoint": [
+      "54d8b13436a56e52b0fabc8c8cc97f85ed672061b1c59f5cdf6076f8d1a0f368",
+      1
+    ],
+    "payment_inputs": [
+      [
+        "3ac61546c951512c01b77d4778002a56bd9b73219bf3349302134fd5a57cf0c3",
+        0
+      ]
+    ],
+    "funded_atoms": 2000000,
+    "funding_fee_atoms": 3917,
+    "maturity": 182,
+    "recovery_material_before_confirmation": true,
+    "restart_recovered_same_outpoint": [
+      "54d8b13436a56e52b0fabc8c8cc97f85ed672061b1c59f5cdf6076f8d1a0f368",
+      1
+    ],
+    "terminal_txid": "e9465fcda5f93318b1500269067e6825c2b4698f265bf0e6bbab56c4dccb52dd",
+    "paid_atoms": 1900000,
+    "settlement_fee_atoms": 100000,
+    "early_refusal": "non-final"
+  },
+  "funding_height": 171,
+  "refund_confirmation_height": 183,
+  "refund_confirmations": 1,
+  "original_locks": [
+    [
+      "54d8b13436a56e52b0fabc8c8cc97f85ed672061b1c59f5cdf6076f8d1a0f368",
+      1
+    ]
+  ],
+  "confirmed_original_outpoint_spends": [
+    "e9465fcda5f93318b1500269067e6825c2b4698f265bf0e6bbab56c4dccb52dd"
+  ],
+  "model_refund_state": "REFUNDED",
+  "wallet_received_atoms": 1900000,
+  "terminal_restart": true,
+  "rpc_readback_only": true,
+  "clean_shutdown": true,
+  "swap_funding_restart_preserved_original": true,
+  "bitcoin_test_block_relay_fallback": [
+    [
+      115,
+      121
+    ]
+  ],
+  "run_scope": {
+    "os": "macOS 26.7.3 (25G342), arm64",
+    "chain": "BTX and Bitcoin regtest",
+    "bitcoin_core": "30.4",
+    "paid_model_delivery": "NOT_RUN"
+  }
+}
