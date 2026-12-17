@@ -1,0 +1,12 @@
+2026-12-17T12:25:28Z
+============================= test session starts ==============================
+platform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- <fixture>/../swapnet-mode-transitions-1201/.venv/bin/python
+rootdir: <fixture>/quote-fix
+configfile: pyproject.toml
+collecting ... collected 19 items / 16 deselected / 3 selected
+
+quote-fix/tests/test_market_application.py::ApplicationTest::test_directed_public_quote_request_survives_transient_queue_error PASSED [ 33%]
+quote-fix/tests/test_market_application.py::ApplicationTest::test_public_offer_becomes_one_requester_bound_quote PASSED [ 66%]
+quote-fix/tests/test_market_application.py::ApplicationTest::test_relayed_public_quote_request_survives_transient_queue_error PASSED [100%]
+
+======================= 3 passed, 16 deselected in 0.86s =======================

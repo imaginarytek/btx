@@ -1,0 +1,43 @@
+2026-12-17T12:24:50Z
+============================= test session starts ==============================
+platform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- <fixture>/../swapnet-mode-transitions-1201/.venv/bin/python
+rootdir: <fixture>/stock
+configfile: pyproject.toml
+collecting ... collected 19 items / 16 deselected / 3 selected
+
+stock/tests/test_market_application.py::ApplicationTest::test_directed_public_quote_request_survives_transient_queue_error FAILED [ 33%]
+stock/tests/test_market_application.py::ApplicationTest::test_public_offer_becomes_one_requester_bound_quote PASSED [ 66%]
+stock/tests/test_market_application.py::ApplicationTest::test_relayed_public_quote_request_survives_transient_queue_error FAILED [100%]
+
+=================================== FAILURES ===================================
+_ ApplicationTest.test_directed_public_quote_request_survives_transient_queue_error _
+stock/tests/test_market_application.py:61: in test_directed_public_quote_request_survives_transient_queue_error
+    self._assert_public_quote_request_retry(directed=True)
+stock/tests/test_market_application.py:81: in _assert_public_quote_request_retry
+    request = taker.rpc(self.owner, 'requestpublicswapquote',
+stock/swapnet/market_application.py:96: in rpc
+    try:return getattr(self,'rpc_'+method)(ctx,**(params or {}))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stock/swapnet/market_application.py:957: in rpc_requestpublicswapquote
+    self._send_public_requests()
+stock/swapnet/market_application.py:978: in _send_public_requests
+    self.send(candidates[attempt%len(candidates)],'sworeq',dumps({'packet':packet,'hops':4}).decode())
+stock/tests/test_market_application.py:77: in flaky_send
+    raise RuntimeError('Transport rejected')
+E   RuntimeError: Transport rejected
+_ ApplicationTest.test_relayed_public_quote_request_survives_transient_queue_error _
+stock/tests/test_market_application.py:64: in test_relayed_public_quote_request_survives_transient_queue_error
+    self._assert_public_quote_request_retry(directed=False)
+stock/tests/test_market_application.py:81: in _assert_public_quote_request_retry
+    request = taker.rpc(self.owner, 'requestpublicswapquote',
+stock/swapnet/market_application.py:96: in rpc
+    try:return getattr(self,'rpc_'+method)(ctx,**(params or {}))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stock/swapnet/market_application.py:957: in rpc_requestpublicswapquote
+    self._send_public_requests()
+stock/swapnet/market_application.py:985: in _send_public_requests
+    self.send(peer,'sworeq',dumps({'packet':packet,'hops':4}).decode())
+stock/tests/test_market_application.py:77: in flaky_send
+    raise RuntimeError('Transport rejected')
+E   RuntimeError: Transport rejected
+================== 2 failed, 1 passed, 16 deselected in 0.66s ==================
