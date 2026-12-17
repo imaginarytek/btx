@@ -1,0 +1,145 @@
+✖ changing the picker does not route a question to the previous local model (59.730166ms)
+✖ an existing matching native session can be used after reopening (2.69075ms)
+✖ changing to a model during a delayed grant keeps Ask unavailable (2.345083ms)
+✖ a declined replacement keeps the prior session and its identity intact (1.548667ms)
+✖ revoking the current session leaves the prompt available for a future grant (1.700042ms)
+✖ a delayed answer identifies the model that received the question (1.80825ms)
+✖ a failed status read leaves session state unknown until a successful grant (1.013875ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 242.140959
+
+✖ failing tests:
+
+test at assistant/stock/gui/atlas/tests/model-assistant-selection.test.mjs:56:1
+✖ changing the picker does not route a question to the previous local model (59.730166ms)
+  AssertionError [ERR_ASSERTION]: The selected model was B. No question should go to A.
+  + actual - expected
+
+  + [
+  +   {
+  +     model: 'model-a',
+  +     question: 'Original question'
+  +   }
+  + ]
+  - []
+
+      at TestContext.<anonymous> (file://assistant/stock/gui/atlas/tests/model-assistant-selection.test.mjs:65:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { model: 'model-a', question: 'Original question' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at assistant/stock/gui/atlas/tests/model-assistant-selection.test.mjs:76:1
+✖ an existing matching native session can be used after reopening (2.69075ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Active model: Model B/. Input:
+
+  'Local assistantNo cloud×Runs the selected model through this node. No wallet or shell tools. Model recommendations are not native evidence.Choose a verified, complete local modelModel AModel BAuthorize local sessionRevokePrompt stays on this nodeAsk locally'
+
+      at TestContext.<anonymous> (file://assistant/stock/gui/atlas/tests/model-assistant-selection.test.mjs:79:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Local assistantNo cloud×Runs the selected model through this node. No wallet or shell tools. Model recommendations are not native evidence.Choose a verified, complete local modelModel AModel BAuthorize local sessionRevokePrompt stays on this nodeAsk locally',
+    expected: /Active model: Model B/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at assistant/stock/gui/atlas/tests/model-assistant-selection.test.mjs:87:1
+✖ changing to a model during a delayed grant keeps Ask unavailable (2.345083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  '' !== 'Wait for B'
+
+      at TestContext.<anonymous> (file://assistant/stock/gui/atlas/tests/model-assistant-selection.test.mjs:97:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'Wait for B',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at assistant/stock/gui/atlas/tests/model-assistant-selection.test.mjs:106:1
+✖ a declined replacement keeps the prior session and its identity intact (1.548667ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Active model: Model A/. Input:
+
+  'Local assistantNo cloud×Runs the selected model through this node. No wallet or shell tools. Model recommendations are not native evidence.Choose a verified, complete local modelModel AModel BAuthorize local sessionRevokeRequest declinedPrompt stays on this nodeAsk locally'
+
+      at TestContext.<anonymous> (file://assistant/stock/gui/atlas/tests/model-assistant-selection.test.mjs:113:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Local assistantNo cloud×Runs the selected model through this node. No wallet or shell tools. Model recommendations are not native evidence.Choose a verified, complete local modelModel AModel BAuthorize local sessionRevokeRequest declinedPrompt stays on this nodeAsk locally',
+    expected: /Active model: Model A/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at assistant/stock/gui/atlas/tests/model-assistant-selection.test.mjs:124:1
+✖ revoking the current session leaves the prompt available for a future grant (1.700042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + ''
+  - 'Keep this draft'
+
+      at TestContext.<anonymous> (file://assistant/stock/gui/atlas/tests/model-assistant-selection.test.mjs:133:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'Keep this draft',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at assistant/stock/gui/atlas/tests/model-assistant-selection.test.mjs:136:1
+✖ a delayed answer identifies the model that received the question (1.80825ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /LOCAL · Model A/. Input:
+
+  'Local assistantNo cloud×Runs the selected model through this node. No wallet or shell tools. Model recommendations are not native evidence.Choose a verified, complete local modelModel AModel BAuthorize local sessionRevokeQuestion for AGenerated exampleLOCAL ·  · 2 questions remainPrompt stays on this nodeAsk locally'
+
+      at TestContext.<anonymous> (file://assistant/stock/gui/atlas/tests/model-assistant-selection.test.mjs:147:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Local assistantNo cloud×Runs the selected model through this node. No wallet or shell tools. Model recommendations are not native evidence.Choose a verified, complete local modelModel AModel BAuthorize local sessionRevokeQuestion for AGenerated exampleLOCAL ·  · 2 questions remainPrompt stays on this nodeAsk locally',
+    expected: /LOCAL · Model A/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at assistant/stock/gui/atlas/tests/model-assistant-selection.test.mjs:150:1
+✖ a failed status read leaves session state unknown until a successful grant (1.013875ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Local session status unavailable/. Input:
+
+  'Local assistantNo cloud×Runs the selected model through this node. No wallet or shell tools. Model recommendations are not native evidence.Choose a verified, complete local modelModel AModel BAuthorize local sessionRevokePrompt stays on this nodeAsk locally'
+
+      at TestContext.<anonymous> (file://assistant/stock/gui/atlas/tests/model-assistant-selection.test.mjs:153:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Local assistantNo cloud×Runs the selected model through this node. No wallet or shell tools. Model recommendations are not native evidence.Choose a verified, complete local modelModel AModel BAuthorize local sessionRevokePrompt stays on this nodeAsk locally',
+    expected: /Local session status unavailable/,
+    operator: 'match',
+    diff: 'simple'
+  }
