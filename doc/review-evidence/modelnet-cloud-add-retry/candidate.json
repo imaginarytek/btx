@@ -1,0 +1,75 @@
+{
+  "cases": {
+    "native_without_key": {
+      "error": "idempotency_key required",
+      "configured": false
+    },
+    "documented_cli_setup": {
+      "exit": 0,
+      "ok": true,
+      "error": null,
+      "applied": true,
+      "prefix": "",
+      "fake": true,
+      "configured": true,
+      "config_created": true
+    },
+    "native_with_key": {
+      "applied": true,
+      "fake": true,
+      "probe_ok": true
+    },
+    "explicit_cli_setup": {
+      "exit": 0,
+      "ok": true,
+      "error": null,
+      "applied": true,
+      "prefix": "first",
+      "fake": true
+    },
+    "identical_retry": {
+      "exit": 0,
+      "ok": true,
+      "error": null,
+      "applied": true,
+      "prefix": "first",
+      "fake": true,
+      "same_reply": true,
+      "same_files": true
+    },
+    "changed_request_same_key": {
+      "exit": 1,
+      "ok": false,
+      "error": "setcloudstorage: IDEMPOTENCY_CONFLICT: idempotency conflict",
+      "applied": null,
+      "prefix": null,
+      "fake": null,
+      "same_files": true
+    },
+    "new_key_update": {
+      "exit": 0,
+      "ok": true,
+      "error": null,
+      "applied": true,
+      "prefix": "second",
+      "fake": true,
+      "active_prefix": "second",
+      "probe_ok": true
+    },
+    "new_default_invocation": {
+      "exit": 0,
+      "ok": true,
+      "error": null,
+      "applied": true,
+      "prefix": "default-again",
+      "fake": true,
+      "active_prefix": "default-again"
+    }
+  },
+  "cli_sha256": "5bba839bcf8af8673147dbe9709a41c5f19524f0168364de444ed35b88d431e0",
+  "helper_sha256": "e650a5186e5ba8caf7bd7f7ea88bed13eb6117af0168dd030dbc99026e41e65e",
+  "completed": true,
+  "clean_exit": true,
+  "runtime_removed": true,
+  "pass": true
+}

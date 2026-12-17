@@ -1,0 +1,39 @@
+test_blank_key_is_rejected_before_rpc (__main__.CloudAddTest) ... FAIL
+test_documented_command_generates_a_new_key_for_each_invocation (__main__.CloudAddTest) ... FAIL
+test_explicit_retry_forwards_the_same_key_and_request (__main__.CloudAddTest) ... FAIL
+
+======================================================================
+FAIL: test_blank_key_is_rejected_before_rpc (__main__.CloudAddTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "stock/test/util/modelnet_cli_cloud_add_test.py", line 70, in test_blank_key_is_rejected_before_rpc
+    self.assertIn("must be nonempty", reply["error"])
+AssertionError: 'must be nonempty' not found in "unknown argument '--idempotency-key'"
+
+======================================================================
+FAIL: test_documented_command_generates_a_new_key_for_each_invocation (__main__.CloudAddTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "stock/test/util/modelnet_cli_cloud_add_test.py", line 54, in test_documented_command_generates_a_new_key_for_each_invocation
+    self.assertEqual((first.get("idempotency_key"), second.get("idempotency_key")), ("first-key", "second-key"))
+AssertionError: Tuples differ: (None, None) != ('first-key', 'second-key')
+
+First differing element 0:
+None
+'first-key'
+
+- (None, None)
++ ('first-key', 'second-key')
+
+======================================================================
+FAIL: test_explicit_retry_forwards_the_same_key_and_request (__main__.CloudAddTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "stock/test/util/modelnet_cli_cloud_add_test.py", line 61, in test_explicit_retry_forwards_the_same_key_and_request
+    self.assertEqual(self.add("--idempotency-key", "setup-fixture")[0], 0)
+AssertionError: 2 != 0
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.054s
+
+FAILED (failures=3)

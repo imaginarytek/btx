@@ -1,0 +1,45 @@
+{
+  "cases": {
+    "native_without_key": {
+      "error": "idempotency_key required",
+      "configured": false
+    },
+    "documented_cli_setup": {
+      "exit": 1,
+      "ok": false,
+      "error": "setcloudstorage: INVALID_PARAMETER: idempotency_key required",
+      "applied": null,
+      "prefix": null,
+      "fake": null,
+      "configured": false,
+      "config_created": false
+    },
+    "native_with_key": {
+      "applied": true,
+      "fake": true,
+      "probe_ok": true
+    },
+    "explicit_cli_setup": {
+      "exit": 2,
+      "ok": false,
+      "error": "unknown argument '--idempotency-key'",
+      "applied": null,
+      "prefix": null,
+      "fake": null
+    },
+    "identical_retry": {
+      "exit": 2,
+      "ok": false,
+      "error": "unknown argument '--idempotency-key'",
+      "applied": null,
+      "prefix": null,
+      "fake": null
+    }
+  },
+  "cli_sha256": "c2fcc6b0847b5a5ecd0b729713da97178e795fe025e651053f52af1c15b010fb",
+  "helper_sha256": "e650a5186e5ba8caf7bd7f7ea88bed13eb6117af0168dd030dbc99026e41e65e",
+  "completed": true,
+  "clean_exit": true,
+  "runtime_removed": true,
+  "pass": false
+}

@@ -1,0 +1,8 @@
+test_blank_key_is_rejected_before_rpc (__main__.CloudAddTest) ... ok
+test_documented_command_generates_a_new_key_for_each_invocation (__main__.CloudAddTest) ... ok
+test_explicit_retry_forwards_the_same_key_and_request (__main__.CloudAddTest) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.053s
+
+OK
