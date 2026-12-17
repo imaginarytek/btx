@@ -1,0 +1,11 @@
+test_initially_stopped_node: exit=0
+test_initially_stopped_node: PASS
+
+
+test_rollback_stops_the_release_that_failed_its_probe: exit=0
+test_rollback_stops_the_release_that_failed_its_probe: PASS
+
+
+test_failed_cold_start_keeps_previous_installation: exit=0
+test_failed_cold_start_keeps_previous_installation: PASS
+

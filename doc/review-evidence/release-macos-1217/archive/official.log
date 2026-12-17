@@ -1,0 +1,4 @@
+Shipped Apple Silicon archive SHA-256: bb252e23f6036134d260c2a3df68c97294245803fb572213770de20354d8ecaa
+Quick-start links to the guide. Missing release files:
+doc/modelnet/generate.md
+contrib/modelnet/generate_local.py

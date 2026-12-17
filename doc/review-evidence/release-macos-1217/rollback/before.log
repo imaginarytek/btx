@@ -1,0 +1,15 @@
+test_initially_stopped_node: exit=0
+test_initially_stopped_node: PASS
+
+
+test_rollback_stops_the_release_that_failed_its_probe: exit=0
+test_rollback_stops_the_release_that_failed_its_probe: PASS
+
+
+test_failed_cold_start_keeps_previous_installation: exit=1
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "test/functional/feature_autoupdate_installer.py", line 610, in test_failed_cold_start_keeps_previous_installation
+    raise AssertionError(f"failed cold start left active release {current.resolve().name}, expected old")
+AssertionError: failed cold start left active release 99.0.0-0804a38, expected old
