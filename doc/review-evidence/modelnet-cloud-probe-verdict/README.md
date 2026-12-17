@@ -19,7 +19,7 @@ original store and retried.
 
 The nested response retained the original write diagnostic. Ordinary cloud
 status remained available. Both helpers stopped cleanly and the disposable
-roots were removed. No rebuild, live S3, or cloud-add wrapper qualification.
+roots were removed. All 55 current-main ModelNet CLI tests passed on macOS ARM64. No rebuild, live S3, or cloud-add wrapper qualification.
 
 - [Stock probe results](stock.json)
 - [Candidate probe results](candidate.json)
