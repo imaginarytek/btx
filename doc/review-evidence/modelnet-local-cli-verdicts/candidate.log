@@ -1,0 +1,13 @@
+test_init_after_creating_identity (__main__.ModelNetLocalStateTest.test_init_after_creating_identity) ... ok
+test_init_existing_identity (__main__.ModelNetLocalStateTest.test_init_existing_identity) ... ok
+test_init_reply_without_readiness (__main__.ModelNetLocalStateTest.test_init_reply_without_readiness) ... ok
+test_init_unavailable_legacy_method (__main__.ModelNetLocalStateTest.test_init_unavailable_legacy_method) ... ok
+test_pins_accepts_authoritative_empty_inventory (__main__.ModelNetLocalStateTest.test_pins_accepts_authoritative_empty_inventory) ... ok
+test_pins_preserves_filters (__main__.ModelNetLocalStateTest.test_pins_preserves_filters) ... ok
+test_pins_reports_helper_error (__main__.ModelNetLocalStateTest.test_pins_reports_helper_error) ... ok
+test_pins_requires_models_array (__main__.ModelNetLocalStateTest.test_pins_requires_models_array) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.347s
+
+OK

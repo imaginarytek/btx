@@ -1,0 +1,11 @@
+test_file_previews (__main__.ModelCliOpenTest.test_file_previews) ... ok
+test_missing_card_reports_missing_file (__main__.ModelCliOpenTest.test_missing_card_reports_missing_file) ... ok
+test_pasted_copy_text_previews (__main__.ModelCliOpenTest.test_pasted_copy_text_previews) ... ok
+test_pasted_uri_previews (__main__.ModelCliOpenTest.test_pasted_uri_previews) ... ok
+test_stdin_previews (__main__.ModelCliOpenTest.test_stdin_previews) ... ok
+test_tokenless_file_reports_missing_token (__main__.ModelCliOpenTest.test_tokenless_file_reports_missing_token) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.209s
+
+OK
