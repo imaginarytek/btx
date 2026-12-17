@@ -1,0 +1,11 @@
+test_command_failure_reports_failure (__main__.LiveVerdictTest) ... ok
+test_healthy_run_passes (__main__.LiveVerdictTest) ... ok
+test_low_count_reports_failure (__main__.LiveVerdictTest) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.001s
+
+OK
+{'COMMAND_FAIL': 'yes'}: (1, 'fail', {'binaries': 'pass', 'live_strict_mining': 'fail'}); process stopped and data removed
+healthy: (0, 'pass', {'binaries': 'pass', 'live_strict_mining': 'pass'}); process stopped and data removed
+{'COUNT': '9'}: (1, 'fail', {'binaries': 'pass', 'live_strict_mining': 'fail'}); process stopped and data removed

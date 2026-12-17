@@ -1,0 +1,66 @@
+test_absolute_output_keeps_its_path (__main__.ModelCliLinkTest) ... ok
+test_explicit_write_refusal_does_not_retry_as_stdout (__main__.ModelCliLinkTest) ... test_legacy_output_expands_tilde (__main__.ModelCliLinkTest) ... ok
+test_legacy_output_stays_local_and_requires_force_to_replace (__main__.ModelCliLinkTest) ... ok
+test_literal_tilde_in_native_operand_remains_literal (__main__.ModelCliLinkTest) ... FAIL
+test_no_output_operand_uses_native_stdout (__main__.ModelCliLinkTest) ... ok
+test_out_dash_requests_stdout (__main__.ModelCliLinkTest) ... ok
+test_out_equals_dash_requests_stdout (__main__.ModelCliLinkTest) ... ok
+test_out_equals_path_writes_in_caller_directory (__main__.ModelCliLinkTest) ... FAIL
+test_out_path_writes_in_caller_directory (__main__.ModelCliLinkTest) ... FAIL
+test_positional_dash_requests_stdout (__main__.ModelCliLinkTest) ... ok
+test_positional_path_writes_in_caller_directory (__main__.ModelCliLinkTest) ... FAIL
+test_stdout_flag_is_unchanged (__main__.ModelCliLinkTest) ... ok
+test_stdout_flag_overrides_explicit_file (__main__.ModelCliLinkTest) ... ok
+
+======================================================================
+FAIL: test_explicit_write_refusal_does_not_retry_as_stdout (__main__.ModelCliLinkTest) (code='INVALID_PARAMETER')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "share-card/stock/test/util/modelnet_cli_link_test.py", line 142, in test_explicit_write_refusal_does_not_retry_as_stdout
+    self.invoke('--out', str(destination), write_error={'code': code, 'message': message})
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_literal_tilde_in_native_operand_remains_literal (__main__.ModelCliLinkTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "share-card/stock/test/util/modelnet_cli_link_test.py", line 127, in test_literal_tilde_in_native_operand_remains_literal
+    self.assert_export(path, path)
+  File "share-card/stock/test/util/modelnet_cli_link_test.py", line 86, in assert_export
+    self.assertTrue(expected.is_file(),
+AssertionError: False is not true : Caller card missing. Helper reported '~/fixture.btx'; card in helper directory: True.
+
+======================================================================
+FAIL: test_out_equals_path_writes_in_caller_directory (__main__.ModelCliLinkTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "share-card/stock/test/util/modelnet_cli_link_test.py", line 123, in test_out_equals_path_writes_in_caller_directory
+    self.assert_export(path, f'--out={path}')
+  File "share-card/stock/test/util/modelnet_cli_link_test.py", line 86, in assert_export
+    self.assertTrue(expected.is_file(),
+AssertionError: False is not true : Caller card missing. Helper reported 'cards/fixture.btx'; card in helper directory: True.
+
+======================================================================
+FAIL: test_out_path_writes_in_caller_directory (__main__.ModelCliLinkTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "share-card/stock/test/util/modelnet_cli_link_test.py", line 119, in test_out_path_writes_in_caller_directory
+    self.assert_export(path, '--out', path)
+  File "share-card/stock/test/util/modelnet_cli_link_test.py", line 86, in assert_export
+    self.assertTrue(expected.is_file(),
+AssertionError: False is not true : Caller card missing. Helper reported 'cards/fixture.btx'; card in helper directory: True.
+
+======================================================================
+FAIL: test_positional_path_writes_in_caller_directory (__main__.ModelCliLinkTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "share-card/stock/test/util/modelnet_cli_link_test.py", line 115, in test_positional_path_writes_in_caller_directory
+    self.assert_export(path, path)
+  File "share-card/stock/test/util/modelnet_cli_link_test.py", line 86, in assert_export
+    self.assertTrue(expected.is_file(),
+AssertionError: False is not true : Caller card missing. Helper reported './cards/fixture card.btx'; card in helper directory: True.
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.775s
+
+FAILED (failures=5)
