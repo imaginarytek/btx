@@ -1,0 +1,25 @@
+test_failed_probe_keeps_helper_diagnostic (__main__.CloudProbeVerdictTest) ... FAIL
+test_healthy_probe (__main__.CloudProbeVerdictTest) ... ok
+test_missing_probe_verdict_cannot_report_success (__main__.CloudProbeVerdictTest) ... FAIL
+test_status_remains_an_inspection (__main__.CloudProbeVerdictTest) ... ok
+
+======================================================================
+FAIL: test_failed_probe_keeps_helper_diagnostic (__main__.CloudProbeVerdictTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "stock/test/util/modelnet_cli_cloud_test.py", line 35, in test_failed_probe_keeps_helper_diagnostic
+    self.assertEqual(code, 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_missing_probe_verdict_cannot_report_success (__main__.CloudProbeVerdictTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "stock/test/util/modelnet_cli_cloud_test.py", line 42, in test_missing_probe_verdict_cannot_report_success
+    self.assertEqual(code, 1)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.099s
+
+FAILED (failures=2)

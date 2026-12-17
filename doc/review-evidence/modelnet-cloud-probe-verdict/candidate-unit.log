@@ -1,0 +1,9 @@
+test_failed_probe_keeps_helper_diagnostic (__main__.CloudProbeVerdictTest) ... ok
+test_healthy_probe (__main__.CloudProbeVerdictTest) ... ok
+test_missing_probe_verdict_cannot_report_success (__main__.CloudProbeVerdictTest) ... ok
+test_status_remains_an_inspection (__main__.CloudProbeVerdictTest) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.098s
+
+OK

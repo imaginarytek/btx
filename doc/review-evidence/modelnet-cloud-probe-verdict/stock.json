@@ -1,0 +1,59 @@
+{
+  "cases": {
+    "unconfigured": {
+      "native_probe_ok": false,
+      "native_configured": false,
+      "native_probe_error": null,
+      "cli_code": 0,
+      "cli_ok": true,
+      "cli_available": true,
+      "cli_configured": false,
+      "cli_probe_ok": false,
+      "cli_probe_error": null,
+      "verdict_matches": false
+    },
+    "healthy": {
+      "native_probe_ok": true,
+      "native_configured": true,
+      "native_probe_error": null,
+      "cli_code": 0,
+      "cli_ok": true,
+      "cli_available": true,
+      "cli_configured": true,
+      "cli_probe_ok": true,
+      "cli_probe_error": null,
+      "verdict_matches": true
+    },
+    "configured_write_failure": {
+      "native_probe_ok": false,
+      "native_configured": true,
+      "native_probe_error": "fake s3 store write failed",
+      "cli_code": 0,
+      "cli_ok": true,
+      "cli_available": true,
+      "cli_configured": true,
+      "cli_probe_ok": false,
+      "cli_probe_error": "fake s3 store write failed",
+      "verdict_matches": false
+    },
+    "recovered_retry": {
+      "native_probe_ok": true,
+      "native_configured": true,
+      "native_probe_error": null,
+      "cli_code": 0,
+      "cli_ok": true,
+      "cli_available": true,
+      "cli_configured": true,
+      "cli_probe_ok": true,
+      "cli_probe_error": null,
+      "verdict_matches": true
+    }
+  },
+  "cli_sha256": "c2fcc6b0847b5a5ecd0b729713da97178e795fe025e651053f52af1c15b010fb",
+  "helper_sha256": "e650a5186e5ba8caf7bd7f7ea88bed13eb6117af0168dd030dbc99026e41e65e",
+  "healthy_status": true,
+  "fixture_complete": true,
+  "clean_exit": true,
+  "runtime_removed": true,
+  "pass": false
+}
