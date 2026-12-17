@@ -1,0 +1,37 @@
+test_explicit_branch_recovers_a_single_custom_checkout (__main__.ModelNetGitCloneTest.test_explicit_branch_recovers_a_single_custom_checkout) ... ok
+test_main_remains_the_preferred_branch (__main__.ModelNetGitCloneTest.test_main_remains_the_preferred_branch) ... ok
+test_master_without_main_remains_preferred (__main__.ModelNetGitCloneTest.test_master_without_main_remains_preferred) ... ok
+test_multiple_custom_branches_keep_explicit_checkout (__main__.ModelNetGitCloneTest.test_multiple_custom_branches_keep_explicit_checkout) ... ok
+test_plain_clone_checks_out_only_custom_branch (__main__.ModelNetGitCloneTest.test_plain_clone_checks_out_only_custom_branch) ... FAIL
+test_single_custom_branch_still_defaults_when_a_tag_exists (__main__.ModelNetGitCloneTest.test_single_custom_branch_still_defaults_when_a_tag_exists) ... FAIL
+
+======================================================================
+FAIL: test_plain_clone_checks_out_only_custom_branch (__main__.ModelNetGitCloneTest.test_plain_clone_checks_out_only_custom_branch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "clone/stock/contrib/modelnet/test_git_remote_btx_clone.py", line 51, in test_plain_clone_checks_out_only_custom_branch
+    self.assert_checkout("models", self.clone())
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "clone/stock/contrib/modelnet/test_git_remote_btx_clone.py", line 44, in assert_checkout
+    self.assertTrue((checkout / "README").is_file(), clone.stderr.strip())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Cloning into '<scratch>'...
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+
+======================================================================
+FAIL: test_single_custom_branch_still_defaults_when_a_tag_exists (__main__.ModelNetGitCloneTest.test_single_custom_branch_still_defaults_when_a_tag_exists)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "clone/stock/contrib/modelnet/test_git_remote_btx_clone.py", line 56, in test_single_custom_branch_still_defaults_when_a_tag_exists
+    self.assert_checkout("models", self.clone())
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "clone/stock/contrib/modelnet/test_git_remote_btx_clone.py", line 44, in assert_checkout
+    self.assertTrue((checkout / "README").is_file(), clone.stderr.strip())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Cloning into '<scratch>'...
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+
+----------------------------------------------------------------------
+Ran 6 tests in 8.677s
+
+FAILED (failures=2)
