@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<fixture>/check-updater.py", line 7, in <module>
+    tests[case]()
+  File "updater/stock/test/functional/feature_autoupdate_installer.py", line 786, in test_restart_disabled_keeps_the_current_serving_release
+    _check_running_release(restart=False, serving_current=True)
+  File "updater/stock/test/functional/feature_autoupdate_installer.py", line 730, in _check_running_release
+    assert ("stop-node", "begin") not in events and scenario.target.poll() is None, (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: restart-disabled updater stopped the running daemon: pid_alive=False
