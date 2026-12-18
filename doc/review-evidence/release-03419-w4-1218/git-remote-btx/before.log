@@ -1,0 +1,45 @@
+test_explicit_branch_recovers_a_single_custom_checkout (test_git_remote_btx_clone.ModelNetGitCloneTest.test_explicit_branch_recovers_a_single_custom_checkout) ... ok
+test_force_push_rewrites_non_fast_forward_branch (test_git_remote_btx_clone.ModelNetGitCloneTest.test_force_push_rewrites_non_fast_forward_branch) ... FAIL
+test_main_remains_the_preferred_branch (test_git_remote_btx_clone.ModelNetGitCloneTest.test_main_remains_the_preferred_branch) ... ok
+test_master_without_main_remains_preferred (test_git_remote_btx_clone.ModelNetGitCloneTest.test_master_without_main_remains_preferred) ... ok
+test_multiple_custom_branches_keep_explicit_checkout (test_git_remote_btx_clone.ModelNetGitCloneTest.test_multiple_custom_branches_keep_explicit_checkout) ... ok
+test_plain_clone_checks_out_only_custom_branch (test_git_remote_btx_clone.ModelNetGitCloneTest.test_plain_clone_checks_out_only_custom_branch) ... ok
+test_push_enforces_permitted_namespaces_without_receive_pack (test_git_remote_btx_clone.ModelNetGitCloneTest.test_push_enforces_permitted_namespaces_without_receive_pack) ... 
+  test_push_enforces_permitted_namespaces_without_receive_pack (test_git_remote_btx_clone.ModelNetGitCloneTest.test_push_enforces_permitted_namespaces_without_receive_pack) (prefix='no-connect') ... FAIL
+  test_push_enforces_permitted_namespaces_without_receive_pack (test_git_remote_btx_clone.ModelNetGitCloneTest.test_push_enforces_permitted_namespaces_without_receive_pack) (prefix='connect git-upload-pack\n') ... FAIL
+test_single_custom_branch_still_defaults_when_a_tag_exists (test_git_remote_btx_clone.ModelNetGitCloneTest.test_single_custom_branch_still_defaults_when_a_tag_exists) ... ok
+
+======================================================================
+FAIL: test_force_push_rewrites_non_fast_forward_branch (test_git_remote_btx_clone.ModelNetGitCloneTest.test_force_push_rewrites_non_fast_forward_branch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w4-slot2-git-remote-btx/contrib/modelnet/test_git_remote_btx_clone.py", line 102, in test_force_push_rewrites_non_fast_forward_branch
+    self.git("-C", str(self.source), "push", "--force", self.url, "HEAD:refs/heads/main")
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w4-slot2-git-remote-btx/contrib/modelnet/test_git_remote_btx_clone.py", line 33, in git
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 1 != 0 : To btx://local//tmp/modelnet-clone-6yqtkl4m/remote
+ ! [remote rejected] HEAD -> main (BTX035_STATE)
+error: failed to push some refs to 'btx://local//tmp/modelnet-clone-6yqtkl4m/remote'
+
+
+======================================================================
+FAIL: test_push_enforces_permitted_namespaces_without_receive_pack (test_git_remote_btx_clone.ModelNetGitCloneTest.test_push_enforces_permitted_namespaces_without_receive_pack) (prefix='no-connect')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w4-slot2-git-remote-btx/contrib/modelnet/test_git_remote_btx_clone.py", line 95, in test_push_enforces_permitted_namespaces_without_receive_pack
+    self.assertIn("error refs/internal/evil BTX035_CONNECT\n", proc.stdout)
+AssertionError: 'error refs/internal/evil BTX035_CONNECT\n' not found in 'ok refs/internal/evil\n\n'
+
+======================================================================
+FAIL: test_push_enforces_permitted_namespaces_without_receive_pack (test_git_remote_btx_clone.ModelNetGitCloneTest.test_push_enforces_permitted_namespaces_without_receive_pack) (prefix='connect git-upload-pack\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w4-slot2-git-remote-btx/contrib/modelnet/test_git_remote_btx_clone.py", line 95, in test_push_enforces_permitted_namespaces_without_receive_pack
+    self.assertIn("error refs/internal/evil BTX035_CONNECT\n", proc.stdout)
+AssertionError: 'error refs/internal/evil BTX035_CONNECT\n' not found in 'fallback\nok refs/internal/evil\n\n'
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.876s
+
+FAILED (failures=3)
+EXIT_CODE=1

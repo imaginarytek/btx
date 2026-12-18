@@ -1,0 +1,29 @@
+=== git diff src/net_processing.cpp ===
+diff --git a/src/net_processing.cpp b/src/net_processing.cpp
+index da6f51e4..e6e8a079 100644
+--- a/src/net_processing.cpp
++++ b/src/net_processing.cpp
+@@ -18214,7 +18214,7 @@ void PeerManagerImpl::ProcessMessage(CNode& pfrom, const std::string& msg_type,
+ {
+ #ifdef BTX_WITH_COMPUTENET
+     if (computenet::KnownCommand(msg_type)) {
+-        if (pfrom.fSuccessfullyConnected && vRecv.size() <= 65536) {
++        if (pfrom.fSuccessfullyConnected && SwapNetAllowed(pfrom) && vRecv.size() <= 65536) {
+             computenet::PeerReady(pfrom.GetId(), pfrom.addr.ToStringAddr());
+             const auto* data = reinterpret_cast<const std::uint8_t*>(vRecv.data());
+             computenet::Receive(pfrom.GetId(), msg_type, std::vector<std::uint8_t>(data, data + vRecv.size()));
+@@ -24423,7 +24423,7 @@ bool PeerManagerImpl::SendMessages(CNode* pto)
+     }
+ 
+ #ifdef BTX_WITH_COMPUTENET
+-    if (pto->fSuccessfullyConnected) {
++    if (pto->fSuccessfullyConnected && SwapNetAllowed(*pto)) {
+         computenet::PeerReady(pto->GetId(), pto->addr.ToStringAddr());
+         for (auto& frame : computenet::Drain(pto->GetId())) {
+             CSerializedNetMsg message;
+=== SwapNetAllowed call sites in src/net_processing.cpp ===
+src/net_processing.cpp:18206:static bool SwapNetAllowed(const CNode& node)
+src/net_processing.cpp:18217:        if (pfrom.fSuccessfullyConnected && SwapNetAllowed(pfrom) && vRecv.size() <= 65536) {
+src/net_processing.cpp:18229:        if (pfrom.fSuccessfullyConnected && SwapNetAllowed(pfrom) &&
+src/net_processing.cpp:24415:    if (pto->fSuccessfullyConnected && SwapNetAllowed(*pto)) {
+src/net_processing.cpp:24426:    if (pto->fSuccessfullyConnected && SwapNetAllowed(*pto)) {

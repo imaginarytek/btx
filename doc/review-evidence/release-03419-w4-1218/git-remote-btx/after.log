@@ -1,0 +1,13 @@
+test_explicit_branch_recovers_a_single_custom_checkout (test_git_remote_btx_clone.ModelNetGitCloneTest.test_explicit_branch_recovers_a_single_custom_checkout) ... ok
+test_force_push_rewrites_non_fast_forward_branch (test_git_remote_btx_clone.ModelNetGitCloneTest.test_force_push_rewrites_non_fast_forward_branch) ... ok
+test_main_remains_the_preferred_branch (test_git_remote_btx_clone.ModelNetGitCloneTest.test_main_remains_the_preferred_branch) ... ok
+test_master_without_main_remains_preferred (test_git_remote_btx_clone.ModelNetGitCloneTest.test_master_without_main_remains_preferred) ... ok
+test_multiple_custom_branches_keep_explicit_checkout (test_git_remote_btx_clone.ModelNetGitCloneTest.test_multiple_custom_branches_keep_explicit_checkout) ... ok
+test_plain_clone_checks_out_only_custom_branch (test_git_remote_btx_clone.ModelNetGitCloneTest.test_plain_clone_checks_out_only_custom_branch) ... ok
+test_push_enforces_permitted_namespaces_without_receive_pack (test_git_remote_btx_clone.ModelNetGitCloneTest.test_push_enforces_permitted_namespaces_without_receive_pack) ... ok
+test_single_custom_branch_still_defaults_when_a_tag_exists (test_git_remote_btx_clone.ModelNetGitCloneTest.test_single_custom_branch_still_defaults_when_a_tag_exists) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.503s
+
+OK

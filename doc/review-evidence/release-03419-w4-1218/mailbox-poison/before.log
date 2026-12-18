@@ -1,0 +1,14 @@
+PASS exact_direction_recipient_and_signature
+PASS out_of_order_receipts_replay_conflicts
+PASS durable_mailbox_sequence_network_identity
+PASS bounded_pages_and_clock_rollback
+PASS corruption_and_torn_tail_preserved
+PASS exclusive_lock_symlink_permissions
+PASS ephemeral_challenge_proof_never_stored
+PASS missing_intermediate_usage_receipt
+PASS history_page_gap_refused
+PASS history_page_overlap_refused
+PASS bounded_private_history_page
+FAIL cross_provider_usage_isolation: missing refusal: CONFLICT
+{"suite":"computenet_requester_mailbox","tests":12,"passed":11,"failed":1,"evidence_only":true,"payment_qualified":false,"cryptocore_mode":"public_test"}
+EXIT_CODE=1
