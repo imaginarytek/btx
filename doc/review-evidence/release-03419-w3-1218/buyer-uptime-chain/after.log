@@ -1,0 +1,8 @@
+test_usage_accepts_monotonic_timestamps_beyond_24_days_uptime (test_buyer.BuyerFlowTests.test_usage_accepts_monotonic_timestamps_beyond_24_days_uptime) ... ok
+test_usage_chain_rejects_rollback_overlap_and_foreign_intermediate_receipt (test_buyer.BuyerFlowTests.test_usage_chain_rejects_rollback_overlap_and_foreign_intermediate_receipt) ... ok
+test_zero_atom_local_acceptance_succeeds_without_obligation (test_buyer.BuyerFlowTests.test_zero_atom_local_acceptance_succeeds_without_obligation) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.120s
+
+OK

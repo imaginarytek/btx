@@ -1,0 +1,78 @@
+test_usage_accepts_monotonic_timestamps_beyond_24_days_uptime (test_buyer.BuyerFlowTests.test_usage_accepts_monotonic_timestamps_beyond_24_days_uptime) ... ERROR
+test_usage_chain_rejects_rollback_overlap_and_foreign_intermediate_receipt (test_buyer.BuyerFlowTests.test_usage_chain_rejects_rollback_overlap_and_foreign_intermediate_receipt) ... 
+  test_usage_chain_rejects_rollback_overlap_and_foreign_intermediate_receipt (test_buyer.BuyerFlowTests.test_usage_chain_rejects_rollback_overlap_and_foreign_intermediate_receipt) (case='foreign_intermediate_signer') ... FAIL
+  test_usage_chain_rejects_rollback_overlap_and_foreign_intermediate_receipt (test_buyer.BuyerFlowTests.test_usage_chain_rejects_rollback_overlap_and_foreign_intermediate_receipt) (case='active_ms_rollback') ... FAIL
+  test_usage_chain_rejects_rollback_overlap_and_foreign_intermediate_receipt (test_buyer.BuyerFlowTests.test_usage_chain_rejects_rollback_overlap_and_foreign_intermediate_receipt) (case='overlapping_window') ... FAIL
+test_zero_atom_local_acceptance_succeeds_without_obligation (test_buyer.BuyerFlowTests.test_zero_atom_local_acceptance_succeeds_without_obligation) ... ERROR
+
+======================================================================
+ERROR: test_usage_accepts_monotonic_timestamps_beyond_24_days_uptime (test_buyer.BuyerFlowTests.test_usage_accepts_monotonic_timestamps_beyond_24_days_uptime)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w3-slot3-buyer-uptime-chain/contrib/computenet/tests/test_buyer.py", line 644, in test_usage_accepts_monotonic_timestamps_beyond_24_days_uptime
+    summary = self._purchase_until_result()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w3-slot3-buyer-uptime-chain/contrib/computenet/tests/test_buyer.py", line 740, in _purchase_until_result
+    return self.world.buyer.read_result()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w3-slot3-buyer-uptime-chain/contrib/computenet/sdk/buyer.py", line 535, in read_result
+    head = _usage_head(usages, self._operation_ids(), self._ready_fields(), self._quote_fields())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w3-slot3-buyer-uptime-chain/contrib/computenet/sdk/buyer.py", line 1321, in _usage_head
+    fields = _check_usage_binding(view, identifiers, ready, quote)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w3-slot3-buyer-uptime-chain/contrib/computenet/sdk/buyer.py", line 1357, in _check_usage_binding
+    if _decimal(fields["window_end_ns"], "window_end_ns") < _decimal(fields["window_start_ns"], "window_start_ns"):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w3-slot3-buyer-uptime-chain/contrib/computenet/sdk/buyer.py", line 152, in _decimal
+    raise TermsRejected(f"{name} is outside the pinned bound")
+buyer.TermsRejected: window_end_ns is outside the pinned bound
+
+======================================================================
+ERROR: test_zero_atom_local_acceptance_succeeds_without_obligation (test_buyer.BuyerFlowTests.test_zero_atom_local_acceptance_succeeds_without_obligation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w3-slot3-buyer-uptime-chain/contrib/computenet/tests/test_buyer.py", line 729, in test_zero_atom_local_acceptance_succeeds_without_obligation
+    accepted = world.buyer.accept(OUTPUT)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w3-slot3-buyer-uptime-chain/contrib/computenet/sdk/buyer.py", line 591, in accept
+    return self._acceptance_summary(dispatched, usage_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w3-slot3-buyer-uptime-chain/contrib/computenet/sdk/buyer.py", line 620, in _acceptance_summary
+    _require_unpaid(settlement, usage_fields["cumulative_charge_atoms"])
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w3-slot3-buyer-uptime-chain/contrib/computenet/sdk/buyer.py", line 1303, in _require_unpaid
+    raise NotObserved("accepted obligation")
+buyer.NotObserved: accepted obligation
+
+======================================================================
+FAIL: test_usage_chain_rejects_rollback_overlap_and_foreign_intermediate_receipt (test_buyer.BuyerFlowTests.test_usage_chain_rejects_rollback_overlap_and_foreign_intermediate_receipt) (case='foreign_intermediate_signer')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w3-slot3-buyer-uptime-chain/contrib/computenet/tests/test_buyer.py", line 702, in test_usage_chain_rejects_rollback_overlap_and_foreign_intermediate_receipt
+    with self.assertRaises(TermsRejected):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: TermsRejected not raised
+
+======================================================================
+FAIL: test_usage_chain_rejects_rollback_overlap_and_foreign_intermediate_receipt (test_buyer.BuyerFlowTests.test_usage_chain_rejects_rollback_overlap_and_foreign_intermediate_receipt) (case='active_ms_rollback')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w3-slot3-buyer-uptime-chain/contrib/computenet/tests/test_buyer.py", line 702, in test_usage_chain_rejects_rollback_overlap_and_foreign_intermediate_receipt
+    with self.assertRaises(TermsRejected):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: TermsRejected not raised
+
+======================================================================
+FAIL: test_usage_chain_rejects_rollback_overlap_and_foreign_intermediate_receipt (test_buyer.BuyerFlowTests.test_usage_chain_rejects_rollback_overlap_and_foreign_intermediate_receipt) (case='overlapping_window')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w3-slot3-buyer-uptime-chain/contrib/computenet/tests/test_buyer.py", line 702, in test_usage_chain_rejects_rollback_overlap_and_foreign_intermediate_receipt
+    with self.assertRaises(TermsRejected):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: TermsRejected not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.104s
+
+FAILED (failures=3, errors=2)
+EXIT_CODE=1

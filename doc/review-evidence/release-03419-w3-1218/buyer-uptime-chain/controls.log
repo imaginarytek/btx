@@ -1,0 +1,88 @@
+test_bad_or_rolled_back_customer_amount_refused (test_adapter.ApplicationAllocationTests.test_bad_or_rolled_back_customer_amount_refused) ... ok
+test_cumulative_rounding_and_residual (test_adapter.ApplicationAllocationTests.test_cumulative_rounding_and_residual) ... ok
+test_accept_refuses_a_different_output_or_a_usage_gap (test_buyer.BuyerFlowTests.test_accept_refuses_a_different_output_or_a_usage_gap) ... ok
+test_cancel_uses_the_original_operation (test_buyer.BuyerFlowTests.test_cancel_uses_the_original_operation) ... ok
+test_cli_digest_does_not_use_a_daemon (test_buyer.BuyerFlowTests.test_cli_digest_does_not_use_a_daemon) ... ok
+test_cpu_input_digest_matches_the_published_layout (test_buyer.BuyerFlowTests.test_cpu_input_digest_matches_the_published_layout) ... ok
+test_discover_does_not_spend_or_create_a_journal (test_buyer.BuyerFlowTests.test_discover_does_not_spend_or_create_a_journal) ... ok
+test_discover_rejects_spend_authority_and_a_complete_page (test_buyer.BuyerFlowTests.test_discover_rejects_spend_authority_and_a_complete_page) ... ok
+test_journal_refuses_a_symlink_and_a_public_file (test_buyer.BuyerFlowTests.test_journal_refuses_a_symlink_and_a_public_file) ... ok
+test_local_purchase_accepts_one_exact_receipt (test_buyer.BuyerFlowTests.test_local_purchase_accepts_one_exact_receipt) ... ok
+test_lost_local_quote_is_not_requested_again (test_buyer.BuyerFlowTests.test_lost_local_quote_is_not_requested_again) ... ok
+test_mandate_is_required_and_not_signed_by_the_buyer (test_buyer.BuyerFlowTests.test_mandate_is_required_and_not_signed_by_the_buyer) ... ok
+test_method_list_stays_the_native_registry (test_buyer.BuyerFlowTests.test_method_list_stays_the_native_registry) ... ok
+test_offer_checks_stop_before_a_quote (test_buyer.BuyerFlowTests.test_offer_checks_stop_before_a_quote) ... ok
+test_original_reservation_is_retried_after_a_lost_response (test_buyer.BuyerFlowTests.test_original_reservation_is_retried_after_a_lost_response) ... ok
+test_quote_bindings_are_refused (test_buyer.BuyerFlowTests.test_quote_bindings_are_refused) ... ok
+test_ready_must_be_unbilled_before_start (test_buyer.BuyerFlowTests.test_ready_must_be_unbilled_before_start) ... ok
+test_remote_mailbox_flow_does_not_claim_delivery_or_payment (test_buyer.BuyerFlowTests.test_remote_mailbox_flow_does_not_claim_delivery_or_payment) ... ok
+test_terms_cannot_switch_provider_or_grow (test_buyer.BuyerFlowTests.test_terms_cannot_switch_provider_or_grow) ... ok
+test_usage_accepts_monotonic_timestamps_beyond_24_days_uptime (test_buyer.BuyerFlowTests.test_usage_accepts_monotonic_timestamps_beyond_24_days_uptime) ... ok
+test_usage_chain_rejects_rollback_overlap_and_foreign_intermediate_receipt (test_buyer.BuyerFlowTests.test_usage_chain_rejects_rollback_overlap_and_foreign_intermediate_receipt) ... ok
+test_zero_atom_local_acceptance_succeeds_without_obligation (test_buyer.BuyerFlowTests.test_zero_atom_local_acceptance_succeeds_without_obligation) ... ok
+test_error_catalog_is_native_enum (test_contracts.ContractDriftTests.test_error_catalog_is_native_enum) ... ok
+test_native_kinds_fields_and_examples_match (test_contracts.ContractDriftTests.test_native_kinds_fields_and_examples_match) ... ok
+test_sdk_and_contract_rpc_methods_are_registered_native_methods (test_contracts.ContractDriftTests.test_sdk_and_contract_rpc_methods_are_registered_native_methods) ... ok
+test_ambiguous_mutation_is_never_automatically_retried (test_sdk.SDKBoundaryTests.test_ambiguous_mutation_is_never_automatically_retried) ... ok
+test_cookie_directory_refused (test_sdk.SDKBoundaryTests.test_cookie_directory_refused) ... ok
+test_cookie_fifo_refused_without_blocking (test_sdk.SDKBoundaryTests.test_cookie_fifo_refused_without_blocking) ... ok
+test_cookie_must_remain_private (test_sdk.SDKBoundaryTests.test_cookie_must_remain_private) ... ok
+test_cookie_oversize_refused (test_sdk.SDKBoundaryTests.test_cookie_oversize_refused) ... ok
+test_cookie_symlink_refused (test_sdk.SDKBoundaryTests.test_cookie_symlink_refused) ... ok
+test_duplicate_response_key_rejected (test_sdk.SDKBoundaryTests.test_duplicate_response_key_rejected) ... ok
+test_exact_quote_and_policy_request_shapes (test_sdk.SDKBoundaryTests.test_exact_quote_and_policy_request_shapes) ... ok
+test_explicit_method_and_one_object (test_sdk.SDKBoundaryTests.test_explicit_method_and_one_object) ... ok
+test_import_requires_opaque_bounded_envelope (test_sdk.SDKBoundaryTests.test_import_requires_opaque_bounded_envelope) ... ok
+test_ipv6_numeric_loopback_is_supported (test_sdk.SDKBoundaryTests.test_ipv6_numeric_loopback_is_supported) ... ok
+test_malformed_fractional_and_nonfinite_responses_rejected (test_sdk.SDKBoundaryTests.test_malformed_fractional_and_nonfinite_responses_rejected) ... ok
+test_maximum_envelope_page_fits_response_budget (test_sdk.SDKBoundaryTests.test_maximum_envelope_page_fits_response_budget) ... ok
+test_nonnumeric_nonloopback_and_wallet_endpoints_rejected (test_sdk.SDKBoundaryTests.test_nonnumeric_nonloopback_and_wallet_endpoints_rejected) ... ok
+test_nonobject_request_and_float_amounts_rejected_before_dispatch (test_sdk.SDKBoundaryTests.test_nonobject_request_and_float_amounts_rejected_before_dispatch) ... ok
+test_overdeep_response_rejected (test_sdk.SDKBoundaryTests.test_overdeep_response_rejected) ... ok
+test_overlarge_response_rejected (test_sdk.SDKBoundaryTests.test_overlarge_response_rejected) ... ok
+test_page_limits_and_decimal_math (test_sdk.SDKBoundaryTests.test_page_limits_and_decimal_math) ... ok
+test_private_delivery_uses_explicit_peer_and_separate_evidence_mailbox (test_sdk.SDKBoundaryTests.test_private_delivery_uses_explicit_peer_and_separate_evidence_mailbox) ... ok
+test_remote_error_message_not_automatically_rendered (test_sdk.SDKBoundaryTests.test_remote_error_message_not_automatically_rendered) ... ok
+test_request_ids_are_unique (test_sdk.SDKBoundaryTests.test_request_ids_are_unique) ... ok
+test_result_bytes_require_native_signature_and_digest_verification (test_sdk.SDKBoundaryTests.test_result_bytes_require_native_signature_and_digest_verification) ... ok
+test_scoped_lookup_and_pagination_shapes (test_sdk.SDKBoundaryTests.test_scoped_lookup_and_pagination_shapes) ... ok
+test_unknown_native_protocol_and_boolean_version_rejected (test_sdk.SDKBoundaryTests.test_unknown_native_protocol_and_boolean_version_rejected) ... ok
+test_wallet_method_cannot_be_submitted (test_sdk.SDKBoundaryTests.test_wallet_method_cannot_be_submitted) ... ok
+test_wrong_response_id_rejected (test_sdk.SDKBoundaryTests.test_wrong_response_id_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 5.034s
+
+OK
+usage: python3 -m unittest [-h]
+                           {input-digest,discover,quote,mandate-request,reserve,job,ready,start,result,accept,cancel,show}
+                           ...
+
+Drive one pinned public ComputeNet purchase through the native RPC API. The
+buyer lists signed offers, requests one exact quote, and stops until an owner-
+signed mandate is supplied. It then reserves with the original operation id,
+submits one ``btx-cpu-matmul-v1`` job, requires READY, signs Start, reads the
+result and usage, and accepts that one cumulative receipt. Cancel uses the
+same lease and attempt. Discovery does not spend. A lost local quote is not
+requested again. Signed bytes are journaled before submission. This program
+does not start btxd. Point it at a numeric loopback endpoint only when an
+operator has already started the node.
+
+positional arguments:
+  {input-digest,discover,quote,mandate-request,reserve,job,ready,start,result,accept,cancel,show}
+    input-digest        print the pinned public CPU input digest and make no
+                        RPC call
+    discover            list one page of signed offers
+    quote               request one exact quote for one selected offer
+    mandate-request     print the owner mandate fields without signing
+    reserve             reserve with an explicit owner mandate
+    job                 submit one pinned public job
+    ready               verify one READY record
+    start               sign Start for the verified READY record
+    result              read one result and its cumulative usage
+    accept              accept one exact cumulative usage receipt
+    cancel              cancel the original lease and attempt
+    show                print journal ids without an RPC call
+
+options:
+  -h, --help            show this help message and exit

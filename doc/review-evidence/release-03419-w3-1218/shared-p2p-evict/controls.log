@@ -1,0 +1,17 @@
+=== contrib/shared_p2p CTest ===
+Internal ctest changing into directory: /home/antigravity/btx-daily-run/build-r03419/w3-slot2
+Test project /home/antigravity/btx-daily-run/build-r03419/w3-slot2
+    Start 1: shared_p2p_core
+1/4 Test #1: shared_p2p_core ..................   Passed    1.44 sec
+    Start 2: shared_p2p_broker
+2/4 Test #2: shared_p2p_broker ................   Passed    0.11 sec
+    Start 3: shared_p2p_catalog
+3/4 Test #3: shared_p2p_catalog ...............   Passed    0.06 sec
+    Start 4: shared_p2p_socket
+4/4 Test #4: shared_p2p_socket ................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   1.63 sec
+=== src/computenet transport test (checks expired high-water preservation) ===
+PASS native public/private transport checks=54 delivery=in-process CryptoCore=PublicTest physical_hosts=1 deployment_qualified=false
