@@ -1,0 +1,6 @@
+test_platform_aliases_match_collector_and_reject_alias_duplicates (__main__.CutLocalReleaseTest.test_platform_aliases_match_collector_and_reject_alias_duplicates) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.016s
+
+OK

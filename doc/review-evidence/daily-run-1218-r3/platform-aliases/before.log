@@ -1,0 +1,17 @@
+test_platform_aliases_match_collector_and_reject_alias_duplicates (__main__.CutLocalReleaseTest.test_platform_aliases_match_collector_and_reject_alias_duplicates) ... ERROR
+
+======================================================================
+ERROR: test_platform_aliases_match_collector_and_reject_alias_duplicates (__main__.CutLocalReleaseTest.test_platform_aliases_match_collector_and_reject_alias_duplicates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r3-slot3-platform-aliases/test/util/cut_local_release_test.py", line 386, in test_platform_aliases_match_collector_and_reject_alias_duplicates
+    collector.validate_required_platforms(classified, required)
+  File "/home/antigravity/btx-daily-run/worktrees/r3-slot3-platform-aliases/scripts/release/collect_release_assets.py", line 514, in validate_required_platforms
+    raise ValueError(
+ValueError: Missing required platform assets: linux-x86_64-cpu, linux-x86_64-cuda, macos-arm64-metal
+
+----------------------------------------------------------------------
+Ran 1 test in 0.021s
+
+FAILED (errors=1)
+EXIT_CODE=1

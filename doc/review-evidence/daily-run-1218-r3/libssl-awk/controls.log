@@ -1,0 +1,717 @@
+test_install_library_accepts_identical_and_refuses_other_existing_copy (__main__.BundlePythonRuntimeTest.test_install_library_accepts_identical_and_refuses_other_existing_copy) ... ok
+test_linked_libpython_reads_dt_needed (__main__.BundlePythonRuntimeTest.test_linked_libpython_reads_dt_needed) ... ok
+test_linux_wrapper_openssl_preflight_reports_old_host_libssl (__main__.BundlePythonRuntimeTest.test_linux_wrapper_openssl_preflight_reports_old_host_libssl) ... ok
+test_native_bundle_ships_a_runtime_the_staged_tree_can_import_from (__main__.BundlePythonRuntimeTest.test_native_bundle_ships_a_runtime_the_staged_tree_can_import_from) ... skipped 'native Linux ELF tools, python3-dev and cryptography required'
+test_only_the_swapnet_binaries_get_the_switch (__main__.BundlePythonRuntimeTest.test_only_the_swapnet_binaries_get_the_switch) ... ok
+test_origin_rpath_is_relative_to_each_module (__main__.BundlePythonRuntimeTest.test_origin_rpath_is_relative_to_each_module) ... ok
+test_refuses_a_lib64_layout (__main__.BundlePythonRuntimeTest.test_refuses_a_lib64_layout) ... ok
+test_refuses_a_swapnet_btxd_without_a_shared_libpython (__main__.BundlePythonRuntimeTest.test_refuses_a_swapnet_btxd_without_a_shared_libpython) ... ok
+test_refuses_a_third_party_module_outside_the_prefix (__main__.BundlePythonRuntimeTest.test_refuses_a_third_party_module_outside_the_prefix) ... ok
+test_refuses_an_interpreter_of_another_version (__main__.BundlePythonRuntimeTest.test_refuses_an_interpreter_of_another_version) ... ok
+test_refuses_an_interpreter_that_does_not_own_the_linked_library (__main__.BundlePythonRuntimeTest.test_refuses_an_interpreter_that_does_not_own_the_linked_library) ... ok
+test_refuses_when_a_swapnet_import_fails_on_the_host (__main__.BundlePythonRuntimeTest.test_refuses_when_a_swapnet_import_fails_on_the_host) ... ok
+test_repository_swapnet_sources_import_cryptography_and_sqlite3 (__main__.BundlePythonRuntimeTest.test_repository_swapnet_sources_import_cryptography_and_sqlite3) ... ok
+test_runtime_problems_names_a_soname_its_runpath_cannot_reach (__main__.BundlePythonRuntimeTest.test_runtime_problems_names_a_soname_its_runpath_cannot_reach) ... ok
+test_stage_release_tree_bundles_python_on_linux_only (__main__.BundlePythonRuntimeTest.test_stage_release_tree_bundles_python_on_linux_only) ... package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+package_release_archive: bundled the Python runtime btxd links (lib/libpython3.12.so.1.0, lib/python3.12)
+package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+ok
+test_startup_sonames_leave_out_what_only_libpython_pulls_in (__main__.BundlePythonRuntimeTest.test_startup_sonames_leave_out_what_only_libpython_pulls_in) ... ok
+test_stdlib_copy_leaves_out_tests_gui_bytecode_and_outside_links (__main__.BundlePythonRuntimeTest.test_stdlib_copy_leaves_out_tests_gui_bytecode_and_outside_links) ... ok
+test_swapnet_imports_include_function_level_and_skip_own_package (__main__.BundlePythonRuntimeTest.test_swapnet_imports_include_function_level_and_skip_own_package) ... ok
+test_swapnet_wrapper_keeps_an_operator_setting (__main__.BundlePythonRuntimeTest.test_swapnet_wrapper_keeps_an_operator_setting) ... ok
+test_swapnet_wrapper_leaves_the_switch_alone_without_the_runtime (__main__.BundlePythonRuntimeTest.test_swapnet_wrapper_leaves_the_switch_alone_without_the_runtime) ... ok
+test_swapnet_wrapper_skips_the_legacy_provider_with_the_bundled_runtime (__main__.BundlePythonRuntimeTest.test_swapnet_wrapper_skips_the_legacy_provider_with_the_bundled_runtime) ... ok
+test_swapnet_wrapper_switch_reaches_the_private_glibc_loader (__main__.BundlePythonRuntimeTest.test_swapnet_wrapper_switch_reaches_the_private_glibc_loader) ... ok
+test_third_party_roots_are_top_level_packages_and_modules (__main__.BundlePythonRuntimeTest.test_third_party_roots_are_top_level_packages_and_modules) ... ok
+test_third_party_roots_include_packages_nested_below_stdlib (__main__.BundlePythonRuntimeTest.test_third_party_roots_include_packages_nested_below_stdlib) ... ok
+test_direct_private_dependency_survives_host_branch_cut (__main__.BundleQtGuiTest.test_direct_private_dependency_survives_host_branch_cut) ... ok
+test_host_desktop_services_are_not_copied (__main__.BundleQtGuiTest.test_host_desktop_services_are_not_copied) ... ok
+test_macos_deployer_may_remove_temporary_rpath (__main__.BundleQtGuiTest.test_macos_deployer_may_remove_temporary_rpath) ... ok
+test_macos_deployment_allows_ordinary_diagnostics (__main__.BundleQtGuiTest.test_macos_deployment_allows_ordinary_diagnostics) ... ok
+test_macos_deployment_rejects_reported_errors_with_zero_exit (__main__.BundleQtGuiTest.test_macos_deployment_rejects_reported_errors_with_zero_exit) ... ok
+test_macos_deployment_removes_builder_rpath_before_signing (__main__.BundleQtGuiTest.test_macos_deployment_removes_builder_rpath_before_signing) ... ok
+test_macos_deployment_searches_install_prefix_lib (__main__.BundleQtGuiTest.test_macos_deployment_searches_install_prefix_lib) ... ok
+test_macos_plugin_only_frameworks_are_additional_roots (__main__.BundleQtGuiTest.test_macos_plugin_only_frameworks_are_additional_roots) ... ok
+test_missing_private_dependency_is_still_fatal (__main__.BundleQtGuiTest.test_missing_private_dependency_is_still_fatal) ... ok
+test_private_qt_paths_are_consistent (__main__.BundleQtGuiTest.test_private_qt_paths_are_consistent) ... ok
+test_shared_query_does_not_acquire_unrelated_dependencies (__main__.BundleQtGuiTest.test_shared_query_does_not_acquire_unrelated_dependencies) ... ok
+test_static_root_does_not_require_dynamic_libraries (__main__.BundleQtGuiTest.test_static_root_does_not_require_dynamic_libraries) ... ok
+test_cuda_archive_names_match_release_platform_ids (__main__.PackageReleaseArchiveTest.test_cuda_archive_names_match_release_platform_ids) ... ok
+test_direct_guard_and_qt_keep_shared_and_private_dependencies (__main__.PackageReleaseArchiveTest.test_direct_guard_and_qt_keep_shared_and_private_dependencies) ... skipped 'native Linux ELF tools required'
+test_guard_remains_a_regular_daemon_sibling_after_extraction (__main__.PackageReleaseArchiveTest.test_guard_remains_a_regular_daemon_sibling_after_extraction) ... package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+ok
+test_linux_archive_includes_binaries_and_helpers (__main__.PackageReleaseArchiveTest.test_linux_archive_includes_binaries_and_helpers) ... package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+ok
+test_linux_qt_bundle_refuses_plugin_from_other_qt_major (__main__.PackageReleaseArchiveTest.test_linux_qt_bundle_refuses_plugin_from_other_qt_major) ... ok
+test_linux_qt_bundle_refuses_qt5_gui (__main__.PackageReleaseArchiveTest.test_linux_qt_bundle_refuses_qt5_gui) ... ok
+test_linux_qt_bundle_ships_matching_qt6_plugin (__main__.PackageReleaseArchiveTest.test_linux_qt_bundle_ships_matching_qt6_plugin) ... ok
+test_linux_wrapper_honors_btx_glibc_prefix (__main__.PackageReleaseArchiveTest.test_linux_wrapper_honors_btx_glibc_prefix) ... ok
+test_linux_wrapper_payload_checks_version_symbols (__main__.PackageReleaseArchiveTest.test_linux_wrapper_payload_checks_version_symbols) ... ok
+test_linux_wrapper_reports_glibc_version_mismatch (__main__.PackageReleaseArchiveTest.test_linux_wrapper_reports_glibc_version_mismatch) ... ok
+test_macos_checks_finished_images_after_runtime_bundling (__main__.PackageReleaseArchiveTest.test_macos_checks_finished_images_after_runtime_bundling) ... package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+ok
+test_macos_metal_archive_includes_modelnet_helpers_and_metallibs (__main__.PackageReleaseArchiveTest.test_macos_metal_archive_includes_modelnet_helpers_and_metallibs) ... package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: copied Metal libraries to libexec/metal; btxd was not rewritten
+ok
+test_packaging_refuses_a_host_glibcxx_need_above_the_floor (__main__.PackageReleaseArchiveTest.test_packaging_refuses_a_host_glibcxx_need_above_the_floor) ... package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+ok
+test_packaging_refuses_any_elf_above_the_glibc_floor (__main__.PackageReleaseArchiveTest.test_packaging_refuses_any_elf_above_the_glibc_floor) ... package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+package_release_archive: read the version needs of 7 packaged ELF files; none is above the documented floor
+ok
+test_packaging_refuses_btxd_built_without_zmq (__main__.PackageReleaseArchiveTest.test_packaging_refuses_btxd_built_without_zmq) ... package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+ok
+test_packaging_refuses_text_stub_btxd (__main__.PackageReleaseArchiveTest.test_packaging_refuses_text_stub_btxd) ... package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+ok
+test_qt_only_wrapper_uses_private_libraries (__main__.PackageReleaseArchiveTest.test_qt_only_wrapper_uses_private_libraries) ... ok
+test_require_gui_rejects_archive_without_btx_qt (__main__.PackageReleaseArchiveTest.test_require_gui_rejects_archive_without_btx_qt) ... package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+ok
+test_require_model_helpers_rejects_archive_without_them (__main__.PackageReleaseArchiveTest.test_require_model_helpers_rejects_archive_without_them) ... package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+ok
+test_ship_target_aliases_share_canonical_triples (__main__.PackageReleaseArchiveTest.test_ship_target_aliases_share_canonical_triples) ... ok
+test_stage_release_tree_rejects_missing_support_file (__main__.PackageReleaseArchiveTest.test_stage_release_tree_rejects_missing_support_file) ... package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+ok
+test_tarball_is_reproducible_with_source_date_epoch (__main__.PackageReleaseArchiveTest.test_tarball_is_reproducible_with_source_date_epoch) ... package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+{
+  "archive_path": "/tmp/tmpxoq58crz/out/btx-29.2-x86_64-linux-gnu.tar.gz",
+  "archive_name": "btx-29.2-x86_64-linux-gnu.tar.gz",
+  "platform_id": "linux-x86_64",
+  "archive_format": "tar.gz",
+  "included_paths": [
+    "bin/btx-cli",
+    "bin/btx-util",
+    "bin/btxd",
+    "contrib/faststart/README.md",
+    "contrib/faststart/btx-agent-setup.py",
+    "contrib/faststart/btx-faststart.py",
+    "contrib/faststart/miner-faststart.sh",
+    "contrib/faststart/service-faststart.sh",
+    "contrib/faststart/snapshot-manifest.example.json",
+    "contrib/mining/README.md",
+    "contrib/mining/backup-wallet.sh",
+    "contrib/mining/live-mining-loop.sh",
+    "contrib/mining/start-live-mining.sh",
+    "contrib/mining/stop-live-mining.sh",
+    "contrib/modelnet/btx-model",
+    "contrib/modelnet/recipes/registry-live-wan-hf-config.json",
+    "doc/btx-download-and-go.md",
+    "doc/modelnet/registry-independence.md",
+    "doc/release-notes-0.34.16.md",
+    "doc/release-notes-0.34.17.md",
+    "doc/release-notes/release-notes-0.34.10.md",
+    "doc/release-notes/release-notes-0.34.11.md",
+    "doc/release-notes/release-notes-0.34.9-dev.md",
+    "doc/release-notes/release-notes-0.34.9.md",
+    "libexec/btx-cli.real",
+    "libexec/btx-util.real",
+    "libexec/btxd.real"
+  ],
+  "skipped_binaries": [
+    "btx-modeld",
+    "btx-hcpd",
+    "btx-hosted",
+    "btx-open",
+    "btx-capability",
+    "btx-capabilityd",
+    "btx-modelcheck",
+    "btx-matmul-backend-info"
+  ]
+}
+{
+  "archive_path": "/tmp/tmpy2x8kvzd/out/btx-test-arm64-apple-darwin.tar.gz",
+  "archive_name": "btx-test-arm64-apple-darwin.tar.gz",
+  "platform_id": "macos-arm64",
+  "archive_format": "tar.gz",
+  "included_paths": [
+    "bin/btx-cli",
+    "bin/btx-modeld",
+    "bin/btx-util",
+    "bin/btxd",
+    "contrib/faststart/README.md",
+    "contrib/faststart/btx-agent-setup.py",
+    "contrib/faststart/btx-faststart.py",
+    "contrib/faststart/miner-faststart.sh",
+    "contrib/faststart/service-faststart.sh",
+    "contrib/faststart/snapshot-manifest.example.json",
+    "contrib/mining/README.md",
+    "contrib/mining/backup-wallet.sh",
+    "contrib/mining/live-mining-loop.sh",
+    "contrib/mining/start-live-mining.sh",
+    "contrib/mining/stop-live-mining.sh",
+    "contrib/modelnet/btx-model",
+    "contrib/modelnet/recipes/registry-live-wan-hf-config.json",
+    "doc/btx-download-and-go.md",
+    "doc/modelnet/registry-independence.md",
+    "doc/release-notes-0.34.16.md",
+    "doc/release-notes-0.34.17.md",
+    "doc/release-notes/release-notes-0.34.10.md",
+    "doc/release-notes/release-notes-0.34.11.md",
+    "doc/release-notes/release-notes-0.34.9-dev.md",
+    "doc/release-notes/release-notes-0.34.9.md",
+    "libexec/btx-cli.real",
+    "libexec/btx-modeld.real",
+    "libexec/btx-util.real",
+    "libexec/btxd.real"
+  ],
+  "skipped_binaries": [
+    "btx-hcpd",
+    "btx-hosted",
+    "btx-open",
+    "btx-capability",
+    "btx-capabilityd",
+    "btx-modelcheck",
+    "btx-matmul-backend-info"
+  ]
+}
+{
+  "archive_path": "/tmp/tmpy31x96wm/out/btx-0.34.7-arm64-apple-darwin.tar.gz",
+  "archive_name": "btx-0.34.7-arm64-apple-darwin.tar.gz",
+  "platform_id": "macos-arm64-metal",
+  "archive_format": "tar.gz",
+  "included_paths": [
+    "bin/btx-cli",
+    "bin/btx-matmul-backend-info",
+    "bin/btx-modelcheck",
+    "bin/btx-modeld",
+    "bin/btx-open",
+    "bin/btx-util",
+    "bin/btxd",
+    "contrib/faststart/README.md",
+    "contrib/faststart/btx-agent-setup.py",
+    "contrib/faststart/btx-faststart.py",
+    "contrib/faststart/miner-faststart.sh",
+    "contrib/faststart/service-faststart.sh",
+    "contrib/faststart/snapshot-manifest.example.json",
+    "contrib/mining/README.md",
+    "contrib/mining/backup-wallet.sh",
+    "contrib/mining/live-mining-loop.sh",
+    "contrib/mining/start-live-mining.sh",
+    "contrib/mining/stop-live-mining.sh",
+    "contrib/modelnet/btx-model",
+    "contrib/modelnet/recipes/registry-live-wan-hf-config.json",
+    "doc/btx-download-and-go.md",
+    "doc/modelnet/registry-independence.md",
+    "doc/release-notes-0.34.16.md",
+    "doc/release-notes-0.34.17.md",
+    "doc/release-notes/release-notes-0.34.10.md",
+    "doc/release-notes/release-notes-0.34.11.md",
+    "doc/release-notes/release-notes-0.34.9-dev.md",
+    "doc/release-notes/release-notes-0.34.9.md",
+    "libexec/btx-cli.real",
+    "libexec/btx-matmul-backend-info.real",
+    "libexec/btx-modelcheck.real",
+    "libexec/btx-modeld.real",
+    "libexec/btx-open.real",
+    "libexec/btx-util.real",
+    "libexec/btxd.real",
+    "libexec/metal/matmul_accel_kernels.metallib",
+    "libexec/metal/matmul_v4_rc_rowleaf_gpu_kernels.metallib"
+  ],
+  "skipped_binaries": [
+    "btx-hcpd",
+    "btx-hosted",
+    "btx-capability",
+    "btx-capabilityd"
+  ]
+}
+{
+  "archive_path": "/tmp/tmpw7ybm98h/out/btx-0.34.16-x86_64-linux-gnu.tar.gz",
+  "archive_name": "btx-0.34.16-x86_64-linux-gnu.tar.gz",
+  "platform_id": "linux-x86_64",
+  "archive_format": "tar.gz",
+  "included_paths": [
+    "bin/btx-cli",
+    "bin/btx-qt",
+    "bin/btx-util",
+    "bin/btxd",
+    "contrib/faststart/README.md",
+    "contrib/faststart/btx-agent-setup.py",
+    "contrib/faststart/btx-faststart.py",
+    "contrib/faststart/miner-faststart.sh",
+    "contrib/faststart/service-faststart.sh",
+    "contrib/faststart/snapshot-manifest.example.json",
+    "contrib/mining/README.md",
+    "contrib/mining/backup-wallet.sh",
+    "contrib/mining/live-mining-loop.sh",
+    "contrib/mining/start-live-mining.sh",
+    "contrib/mining/stop-live-mining.sh",
+    "contrib/modelnet/btx-model",
+    "contrib/modelnet/recipes/registry-live-wan-hf-config.json",
+    "doc/btx-download-and-go.md",
+    "doc/modelnet/registry-independence.md",
+    "doc/release-notes-0.34.16.md",
+    "doc/release-notes-0.34.17.md",
+    "doc/release-notes/release-notes-0.34.10.md",
+    "doc/release-notes/release-notes-0.34.11.md",
+    "doc/release-notes/release-notes-0.34.9-dev.md",
+    "doc/release-notes/release-notes-0.34.9.md",
+    "libexec/btx-cli.real",
+    "libexec/btx-qt.real",
+    "libexec/btx-util.real",
+    "libexec/btxd.real"
+  ],
+  "skipped_binaries": [
+    "btx-modeld",
+    "btx-hcpd",
+    "btx-hosted",
+    "btx-open",
+    "btx-capability",
+    "btx-capabilityd",
+    "btx-modelcheck",
+    "btx-matmul-backend-info"
+  ]
+}
+{
+  "archive_path": "/tmp/tmpmd9jkqwd/out/btx-29.2-x86_64-linux-gnu.tar.gz",
+  "archive_name": "btx-29.2-x86_64-linux-gnu.tar.gz",
+  "platform_id": "linux-x86_64",
+  "archive_format": "tar.gz",
+  "included_paths": [
+    "bin/btx-capability",
+    "bin/btx-capabilityd",
+    "bin/btx-cli",
+    "bin/btx-hcpd",
+    "bin/btx-hosted",
+    "bin/btx-matmul-backend-info",
+    "bin/btx-modelcheck",
+    "bin/btx-modeld",
+    "bin/btx-open",
+    "bin/btx-util",
+    "bin/btxd",
+    "contrib/faststart/README.md",
+    "contrib/faststart/btx-agent-setup.py",
+    "contrib/faststart/btx-faststart.py",
+    "contrib/faststart/miner-faststart.sh",
+    "contrib/faststart/service-faststart.sh",
+    "contrib/faststart/snapshot-manifest.example.json",
+    "contrib/mining/README.md",
+    "contrib/mining/backup-wallet.sh",
+    "contrib/mining/live-mining-loop.sh",
+    "contrib/mining/start-live-mining.sh",
+    "contrib/mining/stop-live-mining.sh",
+    "contrib/modelnet/btx-model",
+    "contrib/modelnet/recipes/registry-live-wan-hf-config.json",
+    "doc/btx-download-and-go.md",
+    "doc/modelnet/registry-independence.md",
+    "doc/release-notes-0.34.16.md",
+    "doc/release-notes-0.34.17.md",
+    "doc/release-notes/release-notes-0.34.10.md",
+    "doc/release-notes/release-notes-0.34.11.md",
+    "doc/release-notes/release-notes-0.34.9-dev.md",
+    "doc/release-notes/release-notes-0.34.9.md",
+    "libexec/btx-capability.real",
+    "libexec/btx-capabilityd.real",
+    "libexec/btx-cli.real",
+    "libexec/btx-hcpd.real",
+    "libexec/btx-hosted.real",
+    "libexec/btx-matmul-backend-info.real",
+    "libexec/btx-modelcheck.real",
+    "libexec/btx-modeld.real",
+    "libexec/btx-open.real",
+    "libexec/btx-util.real",
+    "libexec/btxd.real"
+  ],
+  "skipped_binaries": []
+}
+{
+  "archive_path": "/tmp/tmpzgrhj6uf/out-a/btx-29.2-x86_64-linux-gnu.tar.gz",
+  "archive_name": "btx-29.2-x86_64-linux-gnu.tar.gz",
+  "platform_id": "linux-x86_64",
+  "archive_format"package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+ok
+test_verify_shipped_btxd_refuses_unrecognized_file (__main__.PackageReleaseArchiveTest.test_verify_shipped_btxd_refuses_unrecognized_file) ... ok
+test_verify_shipped_cli_refuses_unrecognized_file (__main__.PackageReleaseArchiveTest.test_verify_shipped_cli_refuses_unrecognized_file) ... ok
+test_windows_archive_uses_zip_and_exe_names (__main__.PackageReleaseArchiveTest.test_windows_archive_uses_zip_and_exe_names) ... package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+ok
+test_windows_wrong_machine_tool_preserves_existing_zip (__main__.PackageReleaseArchiveTest.test_windows_wrong_machine_tool_preserves_existing_zip) ... package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+package_release_archive: skip btx-modeld (absent from the build directory; not shipped)
+package_release_archive: skip btx-hcpd (absent from the build directory; not shipped)
+package_release_archive: skip btx-hosted (absent from the build directory; not shipped)
+package_release_archive: skip btx-open (absent from the build directory; not shipped)
+package_release_archive: skip btx-capability (absent from the build directory; not shipped)
+package_release_archive: skip btx-capabilityd (absent from the build directory; not shipped)
+package_release_archive: skip btx-modelcheck (absent from the build directory; not shipped)
+package_release_archive: skip btx-matmul-backend-info (absent from the build directory; not shipped)
+ok
+
+----------------------------------------------------------------------
+Ran 62 tests in 3.249s
+
+OK (skipped=2)
+: "tar.gz",
+  "included_paths": [
+    "bin/btx-cli",
+    "bin/btx-util",
+    "bin/btxd",
+    "contrib/faststart/README.md",
+    "contrib/faststart/btx-agent-setup.py",
+    "contrib/faststart/btx-faststart.py",
+    "contrib/faststart/miner-faststart.sh",
+    "contrib/faststart/service-faststart.sh",
+    "contrib/faststart/snapshot-manifest.example.json",
+    "contrib/mining/README.md",
+    "contrib/mining/backup-wallet.sh",
+    "contrib/mining/live-mining-loop.sh",
+    "contrib/mining/start-live-mining.sh",
+    "contrib/mining/stop-live-mining.sh",
+    "contrib/modelnet/btx-model",
+    "contrib/modelnet/recipes/registry-live-wan-hf-config.json",
+    "doc/btx-download-and-go.md",
+    "doc/modelnet/registry-independence.md",
+    "doc/release-notes-0.34.16.md",
+    "doc/release-notes-0.34.17.md",
+    "doc/release-notes/release-notes-0.34.10.md",
+    "doc/release-notes/release-notes-0.34.11.md",
+    "doc/release-notes/release-notes-0.34.9-dev.md",
+    "doc/release-notes/release-notes-0.34.9.md",
+    "libexec/btx-cli.real",
+    "libexec/btx-util.real",
+    "libexec/btxd.real"
+  ],
+  "skipped_binaries": [
+    "btx-modeld",
+    "btx-hcpd",
+    "btx-hosted",
+    "btx-open",
+    "btx-capability",
+    "btx-capabilityd",
+    "btx-modelcheck",
+    "btx-matmul-backend-info"
+  ]
+}
+{
+  "archive_path": "/tmp/tmpzgrhj6uf/out-b/btx-29.2-x86_64-linux-gnu.tar.gz",
+  "archive_name": "btx-29.2-x86_64-linux-gnu.tar.gz",
+  "platform_id": "linux-x86_64",
+  "archive_format": "tar.gz",
+  "included_paths": [
+    "bin/btx-cli",
+    "bin/btx-util",
+    "bin/btxd",
+    "contrib/faststart/README.md",
+    "contrib/faststart/btx-agent-setup.py",
+    "contrib/faststart/btx-faststart.py",
+    "contrib/faststart/miner-faststart.sh",
+    "contrib/faststart/service-faststart.sh",
+    "contrib/faststart/snapshot-manifest.example.json",
+    "contrib/mining/README.md",
+    "contrib/mining/backup-wallet.sh",
+    "contrib/mining/live-mining-loop.sh",
+    "contrib/mining/start-live-mining.sh",
+    "contrib/mining/stop-live-mining.sh",
+    "contrib/modelnet/btx-model",
+    "contrib/modelnet/recipes/registry-live-wan-hf-config.json",
+    "doc/btx-download-and-go.md",
+    "doc/modelnet/registry-independence.md",
+    "doc/release-notes-0.34.16.md",
+    "doc/release-notes-0.34.17.md",
+    "doc/release-notes/release-notes-0.34.10.md",
+    "doc/release-notes/release-notes-0.34.11.md",
+    "doc/release-notes/release-notes-0.34.9-dev.md",
+    "doc/release-notes/release-notes-0.34.9.md",
+    "libexec/btx-cli.real",
+    "libexec/btx-util.real",
+    "libexec/btxd.real"
+  ],
+  "skipped_binaries": [
+    "btx-modeld",
+    "btx-hcpd",
+    "btx-hosted",
+    "btx-open",
+    "btx-capability",
+    "btx-capabilityd",
+    "btx-modelcheck",
+    "btx-matmul-backend-info"
+  ]
+}
+{
+  "archive_path": "/tmp/tmpwc483qdk/out/btx-29.2-x86_64-w64-mingw32.zip",
+  "archive_name": "btx-29.2-x86_64-w64-mingw32.zip",
+  "platform_id": "windows-x86_64",
+  "archive_format": "zip",
+  "included_paths": [
+    "bin/btx-cli.exe",
+    "bin/btx-util.exe",
+    "bin/btxd.exe",
+    "contrib/faststart/README.md",
+    "contrib/faststart/btx-agent-setup.py",
+    "contrib/faststart/btx-faststart.py",
+    "contrib/faststart/miner-faststart.sh",
+    "contrib/faststart/service-faststart.sh",
+    "contrib/faststart/snapshot-manifest.example.json",
+    "contrib/mining/README.md",
+    "contrib/mining/backup-wallet.sh",
+    "contrib/mining/live-mining-loop.sh",
+    "contrib/mining/start-live-mining.sh",
+    "contrib/mining/stop-live-mining.sh",
+    "contrib/modelnet/btx-model",
+    "contrib/modelnet/recipes/registry-live-wan-hf-config.json",
+    "doc/btx-download-and-go.md",
+    "doc/modelnet/registry-independence.md",
+    "doc/release-notes-0.34.16.md",
+    "doc/release-notes-0.34.17.md",
+    "doc/release-notes/release-notes-0.34.10.md",
+    "doc/release-notes/release-notes-0.34.11.md",
+    "doc/release-notes/release-notes-0.34.9-dev.md",
+    "doc/release-notes/release-notes-0.34.9.md"
+  ],
+  "skipped_binaries": [
+    "btx-modeld",
+    "btx-hcpd",
+    "btx-hosted",
+    "btx-open",
+    "btx-capability",
+    "btx-capabilityd",
+    "btx-modelcheck",
+    "btx-matmul-backend-info"
+  ]
+}
+{
+  "archive_path": "/tmp/tmp0rkwlsz3/out/btx-29.2-x86_64-w64-mingw32.zip",
+  "archive_name": "btx-29.2-x86_64-w64-mingw32.zip",
+  "platform_id": "windows-x86_64",
+  "archive_format": "zip",
+  "included_paths": [
+    "bin/btx-cli.exe",
+    "bin/btx-util.exe",
+    "bin/btxd.exe",
+    "contrib/faststart/README.md",
+    "contrib/faststart/btx-agent-setup.py",
+    "contrib/faststart/btx-faststart.py",
+    "contrib/faststart/miner-faststart.sh",
+    "contrib/faststart/service-faststart.sh",
+    "contrib/faststart/snapshot-manifest.example.json",
+    "contrib/mining/README.md",
+    "contrib/mining/backup-wallet.sh",
+    "contrib/mining/live-mining-loop.sh",
+    "contrib/mining/start-live-mining.sh",
+    "contrib/mining/stop-live-mining.sh",
+    "contrib/modelnet/btx-model",
+    "contrib/modelnet/recipes/registry-live-wan-hf-config.json",
+    "doc/btx-download-and-go.md",
+    "doc/modelnet/registry-independence.md",
+    "doc/release-notes-0.34.16.md",
+    "doc/release-notes-0.34.17.md",
+    "doc/release-notes/release-notes-0.34.10.md",
+    "doc/release-notes/release-notes-0.34.11.md",
+    "doc/release-notes/release-notes-0.34.9-dev.md",
+    "doc/release-notes/release-notes-0.34.9.md"
+  ],
+  "skipped_binaries": [
+    "btx-modeld",
+    "btx-hcpd",
+    "btx-hosted",
+    "btx-open",
+    "btx-capability",
+    "btx-capabilityd",
+    "btx-modelcheck",
+    "btx-matmul-backend-info"
+  ]
+}

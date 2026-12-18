@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/r3-slot1-adopted-receipt/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 25 items / 24 deselected / 1 selected
+
+contrib/swapnet/tests/test_restored_history.py::test_adopted_funding_without_fund_op_reemits_lost_receipt_across_restart PASSED [100%]
+
+======================= 1 passed, 24 deselected in 1.11s =======================

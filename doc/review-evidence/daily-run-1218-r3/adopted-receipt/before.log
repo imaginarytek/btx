@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/r3-slot1-adopted-receipt/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 25 items / 24 deselected / 1 selected
+
+contrib/swapnet/tests/test_restored_history.py::test_adopted_funding_without_fund_op_reemits_lost_receipt_across_restart FAILED [100%]
+
+=================================== FAILURES ===================================
+___ test_adopted_funding_without_fund_op_reemits_lost_receipt_across_restart ___
+
+pair = <test_execution_v2.Pair object at 0x7fa7eed24ef0>
+
+    def test_adopted_funding_without_fund_op_reemits_lost_receipt_across_restart(pair):
+     c,d,h=setup(pair,'unique');h.add(TXID,0)
+     leg=pair.state('alice')['agreement']['long_leg']
+     pair.a.records[TXID]={'terms':leg,'state':'locked','confirmations':3,'preimage':None}
+     c.tick_one(pair.sid)
+     s=pair.state('alice')
+     assert s['funding_broadcast'] is True and s['refs']['a']=={'txid':TXID,'vout':0}
+     assert not s.get('fund_op')
+     # Simulate outbox expiry while Bob was offline, followed by Alice restarting.
+     pair.queue.clear()
+     pair.restart('alice')
+     c=pair.nodes['alice'][3]
+     pair.time.n+=31
+     c.tick_one(pair.sid)
+     receipts=[m for m in pair.queue if m[2]=='funded' and m[3]==pair.sid]
+>    assert len(receipts)==1 and receipts[0][4]['reference']=={'txid':TXID,'vout':0}
+E    assert (0 == 1)
+E     +  where 0 = len([])
+
+contrib/swapnet/tests/test_restored_history.py:174: AssertionError
+======================= 1 failed, 24 deselected in 1.68s =======================

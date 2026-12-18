@@ -1,0 +1,15 @@
+test_linux_wrapper_openssl_preflight_reports_old_host_libssl (__main__.BundlePythonRuntimeTest.test_linux_wrapper_openssl_preflight_reports_old_host_libssl) ... FAIL
+
+======================================================================
+FAIL: test_linux_wrapper_openssl_preflight_reports_old_host_libssl (__main__.BundlePythonRuntimeTest.test_linux_wrapper_openssl_preflight_reports_old_host_libssl)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r3-slot2-libssl-awk/test/util/package_release_archive_test.py", line 1410, in test_linux_wrapper_openssl_preflight_reports_old_host_libssl
+    self.assertEqual(old.returncode, 127, (old.stdout, old.stderr))
+AssertionError: 0 != 127 : ('EXEC_OK\n', '')
+
+----------------------------------------------------------------------
+Ran 1 test in 0.080s
+
+FAILED (failures=1)
+EXIT_CODE=1
