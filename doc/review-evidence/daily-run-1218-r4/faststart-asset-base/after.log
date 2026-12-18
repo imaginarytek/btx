@@ -1,0 +1,8 @@
+test_local_snapshot_asset_base_resolves_to_downloadable_file_uri (btx_faststart_test.BTXFaststartTest.test_local_snapshot_asset_base_resolves_to_downloadable_file_uri) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.069s
+
+OK
+downloading snapshot: file:///tmp/tmp3hkfq1l0/bundle/snapshot.dat
+snapshot saved to: /tmp/tmp3hkfq1l0/download/snapshot.dat

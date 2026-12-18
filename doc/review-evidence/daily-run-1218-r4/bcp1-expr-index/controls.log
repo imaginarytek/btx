@@ -1,0 +1,7 @@
+test_getp2mrpubkeys_matches_getdescriptors_expr_index_and_algo (contrib.bcp1.test_mock_signer.MockSignerP2MRPubkeysTest.test_getp2mrpubkeys_matches_getdescriptors_expr_index_and_algo) ... ok
+test_final_verdict (contrib.bcp1.test_run_certification.CertificationReportTest.test_final_verdict) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.605s
+
+OK

@@ -1,0 +1,6 @@
+test_getp2mrpubkeys_matches_getdescriptors_expr_index_and_algo (contrib.bcp1.test_mock_signer.MockSignerP2MRPubkeysTest.test_getp2mrpubkeys_matches_getdescriptors_expr_index_and_algo) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.040s
+
+OK

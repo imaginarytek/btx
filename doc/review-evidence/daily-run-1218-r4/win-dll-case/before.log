@@ -1,0 +1,36 @@
+test_case_insensitive_dll_imports_deduplicate_and_detect_conflicts (bundle_windows_python_runtime_test.RuntimeTest.test_case_insensitive_dll_imports_deduplicate_and_detect_conflicts) ... FAIL
+test_case_insensitive_conflicting_nested_dll_refused (bundle_windows_python_runtime_test.RuntimeTest.test_case_insensitive_conflicting_nested_dll_refused) ... FAIL
+
+======================================================================
+FAIL: test_case_insensitive_dll_imports_deduplicate_and_detect_conflicts (bundle_windows_python_runtime_test.RuntimeTest.test_case_insensitive_dll_imports_deduplicate_and_detect_conflicts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r4-slot2-win-dll-case/test/util/bundle_windows_python_runtime_test.py", line 42, in test_case_insensitive_dll_imports_deduplicate_and_detect_conflicts
+    self.assertEqual([n for n in bin_names if n.lower()=='python312.dll'],['python312.dll'])
+AssertionError: Lists differ: ['PYTHON312.DLL', 'python312.dll'] != ['python312.dll']
+
+First differing element 0:
+'PYTHON312.DLL'
+'python312.dll'
+
+First list contains 1 additional elements.
+First extra element 1:
+'python312.dll'
+
+- ['PYTHON312.DLL', 'python312.dll']
++ ['python312.dll']
+
+======================================================================
+FAIL: test_case_insensitive_conflicting_nested_dll_refused (bundle_windows_python_runtime_test.RuntimeTest.test_case_insensitive_conflicting_nested_dll_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r4-slot2-win-dll-case/test/util/bundle_windows_python_runtime_test.py", line 53, in test_case_insensitive_conflicting_nested_dll_refused
+    with self.assertRaisesRegex(RuntimeError,'Conflicting runtime dependency'):m.bundle_windows_python(self.release,self.source)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.027s
+
+FAILED (failures=2)
+EXIT_CODE=1

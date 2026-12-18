@@ -1,0 +1,22 @@
+test_getp2mrpubkeys_matches_getdescriptors_expr_index_and_algo (contrib.bcp1.test_mock_signer.MockSignerP2MRPubkeysTest.test_getp2mrpubkeys_matches_getdescriptors_expr_index_and_algo) ... FAIL
+
+======================================================================
+FAIL: test_getp2mrpubkeys_matches_getdescriptors_expr_index_and_algo (contrib.bcp1.test_mock_signer.MockSignerP2MRPubkeysTest.test_getp2mrpubkeys_matches_getdescriptors_expr_index_and_algo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r4-slot1-bcp1-expr-index/contrib/bcp1/test_mock_signer.py", line 48, in test_getp2mrpubkeys_matches_getdescriptors_expr_index_and_algo
+    self.assertEqual(
+AssertionError: Lists differ: [(0, 'slh_dsa_128s', 32), (1, 'ml_dsa_44', 1312)] != [(0, 'ml_dsa_44', 1312), (1, 'slh_dsa_128s', 32)]
+
+First differing element 0:
+(0, 'slh_dsa_128s', 32)
+(0, 'ml_dsa_44', 1312)
+
+- [(0, 'slh_dsa_128s', 32), (1, 'ml_dsa_44', 1312)]
++ [(0, 'ml_dsa_44', 1312), (1, 'slh_dsa_128s', 32)]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.041s
+
+FAILED (failures=1)
+EXIT_CODE=1

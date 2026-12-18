@@ -1,0 +1,7 @@
+test_case_insensitive_dll_imports_deduplicate_and_detect_conflicts (bundle_windows_python_runtime_test.RuntimeTest.test_case_insensitive_dll_imports_deduplicate_and_detect_conflicts) ... ok
+test_case_insensitive_conflicting_nested_dll_refused (bundle_windows_python_runtime_test.RuntimeTest.test_case_insensitive_conflicting_nested_dll_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.025s
+
+OK

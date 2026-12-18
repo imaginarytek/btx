@@ -1,0 +1,35 @@
+test_local_snapshot_asset_base_resolves_to_downloadable_file_uri (btx_faststart_test.BTXFaststartTest.test_local_snapshot_asset_base_resolves_to_downloadable_file_uri) ... ERROR
+
+======================================================================
+ERROR: test_local_snapshot_asset_base_resolves_to_downloadable_file_uri (btx_faststart_test.BTXFaststartTest.test_local_snapshot_asset_base_resolves_to_downloadable_file_uri)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r4-slot3-faststart-base/test/util/btx_faststart_test.py", line 979, in test_local_snapshot_asset_base_resolves_to_downloadable_file_uri
+    self.module.download_snapshot(snapshot_url, dest, resolved_sha)
+  File "/home/antigravity/btx-daily-run/worktrees/r4-slot3-faststart-base/contrib/faststart/btx-faststart.py", line 458, in download_snapshot
+    with open_url(resolved_url, headers=headers) as response, tmp_path.open("wb") as handle:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/r4-slot3-faststart-base/contrib/faststart/btx-faststart.py", line 120, in open_url
+    return urllib.request.urlopen(source)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyenv/versions/3.12.16/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyenv/versions/3.12.16/lib/python3.12/urllib/request.py", line 499, in open
+    req = Request(fullurl, data)
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyenv/versions/3.12.16/lib/python3.12/urllib/request.py", line 318, in __init__
+    self.full_url = url
+    ^^^^^^^^^^^^^
+  File "/opt/pyenv/versions/3.12.16/lib/python3.12/urllib/request.py", line 344, in full_url
+    self._parse()
+  File "/opt/pyenv/versions/3.12.16/lib/python3.12/urllib/request.py", line 373, in _parse
+    raise ValueError("unknown url type: %r" % self.full_url)
+ValueError: unknown url type: '/tmp/tmph4b7ssik/bundle/snapshot.dat'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.047s
+
+FAILED (errors=1)
+downloading snapshot: /tmp/tmph4b7ssik/bundle/snapshot.dat
+EXIT_CODE=1
