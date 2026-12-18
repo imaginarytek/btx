@@ -1,0 +1,2 @@
+{"suite":"computenet_service_native","status":"PASS","active_ms":135,"usage_receipts":1,"lost_ack_retry_verified":true,"physical_stop_confirmed":true,"restart_verified":true,"recovery_prefix_model_verified":true,"obligations":1,"funded_payment":false,"cryptocore_mode":"public_test"}
+FAIL computenet_service_native: OWNER_DRAIN must physically cancel running worker

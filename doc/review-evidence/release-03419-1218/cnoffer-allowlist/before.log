@@ -1,0 +1,2 @@
+FAIL transport: un-allowlisted cnoffer must not persist in shared_p2p catalog
+EXIT_CODE=1

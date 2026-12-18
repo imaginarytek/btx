@@ -1,0 +1,3 @@
+PASS commercial_allowlist_and_reputation
+FAIL commercial_allowlist_and_reputation: clearing SwapNet allowlist while non-BTX price is active must be refused
+EXIT_CODE=1

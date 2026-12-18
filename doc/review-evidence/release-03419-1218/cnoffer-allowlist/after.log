@@ -1,0 +1,1 @@
+PASS native public/private transport checks=57 delivery=in-process CryptoCore=PublicTest physical_hosts=1 deployment_qualified=false
