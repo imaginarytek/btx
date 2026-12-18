@@ -1,0 +1,8 @@
+$ git diff --check
+EXIT=0
+
+$ git diff --stat
+EXIT=0
+ contrib/faststart/btx-faststart.py |  8 +++--
+ test/util/btx_faststart_test.py    | 72 ++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 74 insertions(+), 6 deletions(-)

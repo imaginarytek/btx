@@ -1,0 +1,8 @@
+$ python3 test/util/mining_start_wallet_test.py -v
+EXIT=0
+test_wallet_address_file_is_passed_to_supervisor (__main__.MiningStartWalletTest.test_wallet_address_file_is_passed_to_supervisor) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.158s
+
+OK

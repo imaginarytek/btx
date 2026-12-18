@@ -1,0 +1,36 @@
+$ python3 test/util/mining_backup_wallet_test.py -v (unpatched contrib/mining/backup-wallet.sh on e59c722714)
+EXIT=1
+test_custom_node_options_are_forwarded_to_every_rpc (__main__.BackupWalletTest.test_custom_node_options_are_forwarded_to_every_rpc) ... ok
+test_default_format_still_creates_a_bundle (__main__.BackupWalletTest.test_default_format_still_creates_a_bundle) ... ok
+test_legacy_checksum_follows_moved_wallet_bytes (__main__.BackupWalletTest.test_legacy_checksum_follows_moved_wallet_bytes) ... changed copy while original exists: checksum exit 0
+
+  test_legacy_checksum_follows_moved_wallet_bytes (__main__.BackupWalletTest.test_legacy_checksum_follows_moved_wallet_bytes) [changed copy while original exists] ... FAIL
+healthy copy after original moves: checksum exit 1
+  test_legacy_checksum_follows_moved_wallet_bytes (__main__.BackupWalletTest.test_legacy_checksum_follows_moved_wallet_bytes) [healthy copy after original moves] ... FAIL
+test_nested_wallet_names_keep_the_exact_rpc_wallet (__main__.BackupWalletTest.test_nested_wallet_names_keep_the_exact_rpc_wallet) ... ok
+test_preexisting_sidecar_and_concurrent_invocations (__main__.BackupWalletTest.test_preexisting_sidecar_and_concurrent_invocations) ... ok
+test_relative_backup_dir_is_resolved_before_wallet_rpc (__main__.BackupWalletTest.test_relative_backup_dir_is_resolved_before_wallet_rpc) ... ok
+test_repeated_backups (__main__.BackupWalletTest.test_repeated_backups) ... ok
+
+======================================================================
+FAIL: test_legacy_checksum_follows_moved_wallet_bytes (__main__.BackupWalletTest.test_legacy_checksum_follows_moved_wallet_bytes) [changed copy while original exists]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w7-slot5-mining-legacy-backup/test/util/mining_backup_wallet_test.py", line 239, in test_legacy_checksum_follows_moved_wallet_bytes
+    self.assertNotEqual(check.returncode, 0, "checksum accepted changed bytes in the copied backup")
+AssertionError: 0 == 0 : checksum accepted changed bytes in the copied backup
+
+======================================================================
+FAIL: test_legacy_checksum_follows_moved_wallet_bytes (__main__.BackupWalletTest.test_legacy_checksum_follows_moved_wallet_bytes) [healthy copy after original moves]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w7-slot5-mining-legacy-backup/test/util/mining_backup_wallet_test.py", line 246, in test_legacy_checksum_follows_moved_wallet_bytes
+    self.assertEqual(check.returncode, 0, check.stderr.replace(str(work), "<fixture>"))
+AssertionError: 1 != 0 : shasum: <fixture>/original backups/miner one-20261218-232009.sqlite.bak: No such file or directory
+shasum: WARNING: 1 listed file could not be read
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 6.155s
+
+FAILED (failures=2)

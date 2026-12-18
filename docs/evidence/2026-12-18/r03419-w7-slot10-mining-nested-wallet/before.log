@@ -1,0 +1,28 @@
+$ python3 test/util/mining_start_wallet_test.py -v (unpatched contrib/mining/start-live-mining.sh on e59c722714)
+EXIT=1
+test_wallet_address_file_is_passed_to_supervisor (__main__.MiningStartWalletTest.test_wallet_address_file_is_passed_to_supervisor) ... 
+  test_wallet_address_file_is_passed_to_supervisor (__main__.MiningStartWalletTest.test_wallet_address_file_is_passed_to_supervisor) (wallet='team A/miner') ... FAIL
+  test_wallet_address_file_is_passed_to_supervisor (__main__.MiningStartWalletTest.test_wallet_address_file_is_passed_to_supervisor) (wallet='team B/miner') ... FAIL
+
+======================================================================
+FAIL: test_wallet_address_file_is_passed_to_supervisor (__main__.MiningStartWalletTest.test_wallet_address_file_is_passed_to_supervisor) (wallet='team A/miner')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w7-slot10-mining-nested-wallet/test/util/mining_start_wallet_test.py", line 53, in test_wallet_address_file_is_passed_to_supervisor
+    self.assertEqual(run.returncode, 0, run.stderr)
+AssertionError: 1 != 0 : /tmp/tmps8hnmlds/start-live-mining.sh: line 376: /tmp/tmps8hnmlds/results/team A/miner-mining-address.txt: No such file or directory
+
+
+======================================================================
+FAIL: test_wallet_address_file_is_passed_to_supervisor (__main__.MiningStartWalletTest.test_wallet_address_file_is_passed_to_supervisor) (wallet='team B/miner')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w7-slot10-mining-nested-wallet/test/util/mining_start_wallet_test.py", line 53, in test_wallet_address_file_is_passed_to_supervisor
+    self.assertEqual(run.returncode, 0, run.stderr)
+AssertionError: 1 != 0 : /tmp/tmps8hnmlds/start-live-mining.sh: line 376: /tmp/tmps8hnmlds/results/team B/miner-mining-address.txt: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.139s
+
+FAILED (failures=2)

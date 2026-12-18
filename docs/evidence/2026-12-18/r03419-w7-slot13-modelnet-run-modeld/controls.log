@@ -1,0 +1,9 @@
+$ git diff --check
+EXIT=0
+
+$ git diff --stat
+EXIT=0
+ contrib/modelnet/run-modeld.sh | 33 +++++++++++++++++++++++++++++----
+ doc/build-unix.md              | 16 +++++++++++++---
+ doc/modelnet/howto.md          | 10 +++++++---
+ 3 files changed, 49 insertions(+), 10 deletions(-)

@@ -1,0 +1,8 @@
+$ git diff --check
+EXIT=0
+
+$ git diff --stat
+EXIT=0
+ contrib/mining/live-mining-loop.py          |  3 ++
+ test/util/mining_rpc_cookie_restart_test.py | 83 +++++++++++++++++++++++++++++
+ 2 files changed, 86 insertions(+)

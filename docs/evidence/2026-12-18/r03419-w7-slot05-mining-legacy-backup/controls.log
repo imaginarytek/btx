@@ -1,0 +1,8 @@
+$ git diff --check
+EXIT=0
+
+$ git diff --stat
+EXIT=0
+ contrib/mining/backup-wallet.sh        |  3 +-
+ test/util/mining_backup_wallet_test.py | 57 ++++++++++++++++++++++++++++++++--
+ 2 files changed, 57 insertions(+), 3 deletions(-)

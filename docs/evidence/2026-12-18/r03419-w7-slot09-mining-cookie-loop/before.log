@@ -1,0 +1,68 @@
+$ python3 test/util/mining_rpc_cookie_restart_test.py -v (unpatched contrib/mining/live-mining-loop.py on e59c722714)
+EXIT=1
+test_default_cookie_refresh_retries_and_keeps_startup_and_backend_guards (__main__.MiningRpcCookieRestartTest.test_default_cookie_refresh_retries_and_keeps_startup_and_backend_guards) ... {"default_cookie_case": "unguarded", "exit": 1, "responses": [["generatetoaddress", 200], ["generatetoaddress", 401]], "stdout": ["fixture-generation-1"]}
+
+  test_default_cookie_refresh_retries_and_keeps_startup_and_backend_guards (__main__.MiningRpcCookieRestartTest.test_default_cookie_refresh_retries_and_keeps_startup_and_backend_guards) (case='unguarded') ... FAIL
+{"default_cookie_case": "strict", "exit": 1, "responses": [["getmininginfo", 200], ["generatetoaddress", 200], ["getmininginfo", 401]], "stdout": ["fixture-generation-1"]}
+  test_default_cookie_refresh_retries_and_keeps_startup_and_backend_guards (__main__.MiningRpcCookieRestartTest.test_default_cookie_refresh_retries_and_keeps_startup_and_backend_guards) (case='strict') ... FAIL
+{"default_cookie_case": "backend mismatch", "exit": 1, "responses": [["getmininginfo", 200]], "stdout": []}
+{"default_cookie_case": "missing at startup", "exit": 1, "responses": [], "stdout": []}
+test_explicit_cookie_restarts_with_config_credentials_present (__main__.MiningRpcCookieRestartTest.test_explicit_cookie_restarts_with_config_credentials_present) ... {"cookie_temporarily_absent": true, "config_fallback": true, "exit": 0, "responses": ["accepted", "disconnect", "unauthorized", "accepted"], "stdout": ["fixture-reply-1", "fixture-reply-4"]}
+ok
+test_preserves_explicit_password_pair_and_config_only (__main__.MiningRpcCookieRestartTest.test_preserves_explicit_password_pair_and_config_only) ... ok
+test_recovers_from_cookie_gap (__main__.MiningRpcCookieRestartTest.test_recovers_from_cookie_gap) ... {"cookie_temporarily_absent": true, "config_fallback": false, "exit": 0, "responses": ["accepted", "disconnect", "unauthorized", "accepted"], "stdout": ["fixture-reply-1", "fixture-reply-4"]}
+ok
+test_recovers_from_immediate_cookie_rotation (__main__.MiningRpcCookieRestartTest.test_recovers_from_immediate_cookie_rotation) ... {"cookie_temporarily_absent": false, "config_fallback": false, "exit": 0, "responses": ["accepted", "disconnect", "accepted", "accepted"], "stdout": ["fixture-reply-1", "fixture-reply-3", "fixture-reply-4"]}
+ok
+test_required_backend_still_refuses_other_failures (__main__.MiningRpcCookieRestartTest.test_required_backend_still_refuses_other_failures) ... {"case": "backend-mismatch", "exit": 1, "methods": ["getmininginfo"]}
+{"case": "fallback-limit", "exit": 1, "methods": ["getmininginfo"]}
+{"case": "other-http-error", "exit": 1, "methods": ["getmininginfo"]}
+ok
+test_required_backend_waits_for_daemon_warmup (__main__.MiningRpcCookieRestartTest.test_required_backend_waits_for_daemon_warmup) ... {"already_mining": false, "exit": 0, "methods": ["getmininginfo", "getmininginfo", "generatetoaddress"], "stdout": ["fixture-after-warmup"]}
+{"already_mining": true, "exit": 0, "methods": ["getmininginfo", "generatetoaddress", "getmininginfo", "getmininginfo", "generatetoaddress"], "stdout": ["fixture-before-restart", "fixture-after-warmup"]}
+ok
+
+======================================================================
+FAIL: test_default_cookie_refresh_retries_and_keeps_startup_and_backend_guards (__main__.MiningRpcCookieRestartTest.test_default_cookie_refresh_retries_and_keeps_startup_and_backend_guards) (case='unguarded')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w7-slot9-mining-cookie-loop/test/util/mining_rpc_cookie_restart_test.py", line 248, in test_default_cookie_refresh_retries_and_keeps_startup_and_backend_guards
+    self.assertEqual(proc.returncode, 0, proc.stderr.replace(work, "<temporary>"))
+AssertionError: 1 != 0 : [2026-12-18T23:20:20+0000] started pid=253011 addr=fixture-only rpc=127.0.0.1:43571 interval=0.0s auth=cookie require_backend=none
+[2026-12-18T23:20:20+0000] auth failed (401), reloading rpc credentials
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w7-slot9-mining-cookie-loop/contrib/mining/live-mining-loop.py", line 503, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w7-slot9-mining-cookie-loop/contrib/mining/live-mining-loop.py", line 461, in main
+    rpc = resolve_rpc_config(args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w7-slot9-mining-cookie-loop/contrib/mining/live-mining-loop.py", line 182, in resolve_rpc_config
+    raise RpcAuthError(
+RpcAuthError: no rpcuser/rpcpassword in flags or btx.conf, and no .cookie file in datadir; cannot authenticate to JSON-RPC
+
+
+======================================================================
+FAIL: test_default_cookie_refresh_retries_and_keeps_startup_and_backend_guards (__main__.MiningRpcCookieRestartTest.test_default_cookie_refresh_retries_and_keeps_startup_and_backend_guards) (case='strict')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w7-slot9-mining-cookie-loop/test/util/mining_rpc_cookie_restart_test.py", line 248, in test_default_cookie_refresh_retries_and_keeps_startup_and_backend_guards
+    self.assertEqual(proc.returncode, 0, proc.stderr.replace(work, "<temporary>"))
+AssertionError: 1 != 0 : [2026-12-18T23:20:20+0000] started pid=253017 addr=fixture-only rpc=127.0.0.1:46851 interval=0.0s auth=cookie require_backend=metal
+[2026-12-18T23:20:20+0000] backend check auth failed (401), reloading rpc credentials
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w7-slot9-mining-cookie-loop/contrib/mining/live-mining-loop.py", line 503, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w7-slot9-mining-cookie-loop/contrib/mining/live-mining-loop.py", line 436, in main
+    rpc = resolve_rpc_config(args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w7-slot9-mining-cookie-loop/contrib/mining/live-mining-loop.py", line 182, in resolve_rpc_config
+    raise RpcAuthError(
+RpcAuthError: no rpcuser/rpcpassword in flags or btx.conf, and no .cookie file in datadir; cannot authenticate to JSON-RPC
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.999s
+
+FAILED (failures=2)

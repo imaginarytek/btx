@@ -1,0 +1,15 @@
+$ python3 -m unittest contrib/linearize/test_linearize_data.py -v
+EXIT=0
+test_complete_and_incomplete_exports (contrib.linearize.test_linearize_data.LinearizeDataTest.test_complete_and_incomplete_exports) ... ok
+test_directory_export_refuses_to_mix_generations (contrib.linearize.test_linearize_data.LinearizeDataTest.test_directory_export_refuses_to_mix_generations) ... Shorter export: exit=1, prior files preserved=True, old tail remains=True
+ok
+test_monthly_split_preserves_single_file (contrib.linearize.test_linearize_data.LinearizeDataTest.test_monthly_split_preserves_single_file) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.642s
+
+OK
+plain single file: exit=0; Done (2 blocks written); bytes=[190]; january_present=True; february_present=True
+monthly option with single file: exit=0; Done (2 blocks written); bytes=[190]; january_present=True; february_present=True
+monthly directory: exit=0; Done (2 blocks written); bytes=[95, 95]; january_present=True; february_present=True
+size-limited directory: exit=0; Done (2 blocks written); bytes=[95, 95]; january_present=True; february_present=True

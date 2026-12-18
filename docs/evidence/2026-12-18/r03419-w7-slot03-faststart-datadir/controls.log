@@ -1,0 +1,8 @@
+$ git diff --check
+EXIT=0
+
+$ git diff --stat
+EXIT=0
+ contrib/faststart/btx-agent-setup.py | 23 ++++++++++-
+ test/util/btx_agent_setup_test.py    | 77 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 99 insertions(+), 1 deletion(-)

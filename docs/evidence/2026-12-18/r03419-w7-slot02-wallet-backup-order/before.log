@@ -1,0 +1,44 @@
+$ python3 test/util/wallet_secure_backup_test.py -v (unpatched scripts/wallet_secure_backup.py on e59c722714)
+EXIT=1
+test_all_wallet_destinations_include_unnamed_wallet (__main__.WalletSecureBackupTest.test_all_wallet_destinations_include_unnamed_wallet) ... ok
+test_archive_export_passes_placeholder_wallet_passphrase_and_bool (__main__.WalletSecureBackupTest.test_archive_export_passes_placeholder_wallet_passphrase_and_bool) ... ok
+test_archive_export_records_integrity_warnings (__main__.WalletSecureBackupTest.test_archive_export_records_integrity_warnings) ... ok
+test_archive_export_uses_rpc_default_viewing_key_policy (__main__.WalletSecureBackupTest.test_archive_export_uses_rpc_default_viewing_key_policy) ... ok
+test_cli_reads_utf8_under_ascii_locale (__main__.WalletSecureBackupTest.test_cli_reads_utf8_under_ascii_locale) ... ok
+test_directory_export_handles_child_selected_before_parent (__main__.WalletSecureBackupTest.test_directory_export_handles_child_selected_before_parent) ... ERROR
+test_plaintext_export_surfaces_generic_integrity_failure (__main__.WalletSecureBackupTest.test_plaintext_export_surfaces_generic_integrity_failure) ... ok
+test_plaintext_export_writes_wallet_balances_snapshot (__main__.WalletSecureBackupTest.test_plaintext_export_writes_wallet_balances_snapshot) ... ok
+test_wallet_option_distinguishes_node_and_unnamed_wallet (__main__.WalletSecureBackupTest.test_wallet_option_distinguishes_node_and_unnamed_wallet) ... ok
+test_wallet_unlock_uses_stdinwalletpassphrase (__main__.WalletSecureBackupTest.test_wallet_unlock_uses_stdinwalletpassphrase) ... ok
+
+======================================================================
+ERROR: test_directory_export_handles_child_selected_before_parent (__main__.WalletSecureBackupTest.test_directory_export_handles_child_selected_before_parent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w7-slot2-wallet-backup-order/test/util/wallet_secure_backup_test.py", line 135, in test_directory_export_handles_child_selected_before_parent
+    self.assertEqual(wallet_secure_backup.main(), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w7-slot2-wallet-backup-order/scripts/wallet_secure_backup.py", line 415, in main
+    exported = export_wallet(
+               ^^^^^^^^^^^^^^
+  File "/opt/pyenv/versions/3.12.16/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyenv/versions/3.12.16/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyenv/versions/3.12.16/lib/python3.12/unittest/mock.py", line 1204, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w7-slot2-wallet-backup-order/test/util/wallet_secure_backup_test.py", line 129, in write_export
+    wallet_secure_backup.ensure_dir(wallet_dir)
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w7-slot2-wallet-backup-order/scripts/wallet_secure_backup.py", line 134, in ensure_dir
+    path.mkdir(parents=True, exist_ok=False)
+  File "/opt/pyenv/versions/3.12.16/lib/python3.12/pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: '/tmp/tmpwqbjx22p/tmpwqbjx22p-20261218T231943Z/team'
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.218s
+
+FAILED (errors=1)

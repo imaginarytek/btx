@@ -1,0 +1,16 @@
+$ python3 test/util/mining_backup_wallet_test.py -v
+EXIT=0
+test_custom_node_options_are_forwarded_to_every_rpc (__main__.BackupWalletTest.test_custom_node_options_are_forwarded_to_every_rpc) ... ok
+test_default_format_still_creates_a_bundle (__main__.BackupWalletTest.test_default_format_still_creates_a_bundle) ... ok
+test_legacy_checksum_follows_moved_wallet_bytes (__main__.BackupWalletTest.test_legacy_checksum_follows_moved_wallet_bytes) ... changed copy while original exists: checksum exit 1
+healthy copy after original moves: checksum exit 0
+ok
+test_nested_wallet_names_keep_the_exact_rpc_wallet (__main__.BackupWalletTest.test_nested_wallet_names_keep_the_exact_rpc_wallet) ... ok
+test_preexisting_sidecar_and_concurrent_invocations (__main__.BackupWalletTest.test_preexisting_sidecar_and_concurrent_invocations) ... ok
+test_relative_backup_dir_is_resolved_before_wallet_rpc (__main__.BackupWalletTest.test_relative_backup_dir_is_resolved_before_wallet_rpc) ... ok
+test_repeated_backups (__main__.BackupWalletTest.test_repeated_backups) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.955s
+
+OK

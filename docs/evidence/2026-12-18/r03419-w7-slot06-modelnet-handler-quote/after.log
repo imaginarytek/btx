@@ -1,0 +1,13 @@
+$ python3 -m unittest contrib/modelnet/test_os_handler_exec.py -v
+EXIT=0
+test_apostrophe_in_path (contrib.modelnet.test_os_handler_exec.ModelNetHandlerExecTest.test_apostrophe_in_path) ... ok
+test_backslash_in_path (contrib.modelnet.test_os_handler_exec.ModelNetHandlerExecTest.test_backslash_in_path) ... ok
+test_default_exec (contrib.modelnet.test_os_handler_exec.ModelNetHandlerExecTest.test_default_exec) ... ok
+test_literal_percent_in_path (contrib.modelnet.test_os_handler_exec.ModelNetHandlerExecTest.test_literal_percent_in_path) ... ok
+test_normal_explicit_path (contrib.modelnet.test_os_handler_exec.ModelNetHandlerExecTest.test_normal_explicit_path) ... ok
+test_space_in_path (contrib.modelnet.test_os_handler_exec.ModelNetHandlerExecTest.test_space_in_path) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.275s
+
+OK

@@ -1,0 +1,17 @@
+$ python3 test/util/wallet_secure_backup_test.py -v
+EXIT=0
+test_all_wallet_destinations_include_unnamed_wallet (__main__.WalletSecureBackupTest.test_all_wallet_destinations_include_unnamed_wallet) ... ok
+test_archive_export_passes_placeholder_wallet_passphrase_and_bool (__main__.WalletSecureBackupTest.test_archive_export_passes_placeholder_wallet_passphrase_and_bool) ... ok
+test_archive_export_records_integrity_warnings (__main__.WalletSecureBackupTest.test_archive_export_records_integrity_warnings) ... ok
+test_archive_export_uses_rpc_default_viewing_key_policy (__main__.WalletSecureBackupTest.test_archive_export_uses_rpc_default_viewing_key_policy) ... ok
+test_cli_reads_utf8_under_ascii_locale (__main__.WalletSecureBackupTest.test_cli_reads_utf8_under_ascii_locale) ... ok
+test_directory_export_handles_child_selected_before_parent (__main__.WalletSecureBackupTest.test_directory_export_handles_child_selected_before_parent) ... ok
+test_plaintext_export_surfaces_generic_integrity_failure (__main__.WalletSecureBackupTest.test_plaintext_export_surfaces_generic_integrity_failure) ... ok
+test_plaintext_export_writes_wallet_balances_snapshot (__main__.WalletSecureBackupTest.test_plaintext_export_writes_wallet_balances_snapshot) ... ok
+test_wallet_option_distinguishes_node_and_unnamed_wallet (__main__.WalletSecureBackupTest.test_wallet_option_distinguishes_node_and_unnamed_wallet) ... ok
+test_wallet_unlock_uses_stdinwalletpassphrase (__main__.WalletSecureBackupTest.test_wallet_unlock_uses_stdinwalletpassphrase) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.215s
+
+OK

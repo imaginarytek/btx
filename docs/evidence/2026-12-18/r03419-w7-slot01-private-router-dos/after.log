@@ -1,0 +1,2 @@
+PASS SwapNet private native router checks=36 profile=PUBLIC deployment_qualification=false
+PASS SwapNet private manifest/restart checks=14 profile=PUBLIC_TEST deployment_qualification=false

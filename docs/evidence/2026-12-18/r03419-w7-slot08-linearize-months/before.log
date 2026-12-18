@@ -1,0 +1,30 @@
+$ python3 -m unittest contrib/linearize/test_linearize_data.py -v (unpatched code on e59c722714)
+EXIT=1
+test_complete_and_incomplete_exports (contrib.linearize.test_linearize_data.LinearizeDataTest.test_complete_and_incomplete_exports) ... ok
+test_directory_export_refuses_to_mix_generations (contrib.linearize.test_linearize_data.LinearizeDataTest.test_directory_export_refuses_to_mix_generations) ... Shorter export: exit=1, prior files preserved=True, old tail remains=True
+ok
+test_monthly_split_preserves_single_file (contrib.linearize.test_linearize_data.LinearizeDataTest.test_monthly_split_preserves_single_file) ... 
+  test_monthly_split_preserves_single_file (contrib.linearize.test_linearize_data.LinearizeDataTest.test_monthly_split_preserves_single_file) (name='monthly option with single file') ... FAIL
+
+======================================================================
+FAIL: test_monthly_split_preserves_single_file (contrib.linearize.test_linearize_data.LinearizeDataTest.test_monthly_split_preserves_single_file) (name='monthly option with single file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w7-slot8-linearize-months/contrib/linearize/test_linearize_data.py", line 141, in test_monthly_split_preserves_single_file
+    self.assertEqual(actual, expected)
+AssertionError: Lists differ: [b'\x[294 chars]0\x00@\xb5\x91i\x00\x00\x00\x00\x02\x00\x00\x00payload'] != [b'\x[294 chars]0\x00\xc0\xd6hi\x00\x00\x00\x00\x01\x00\x00\x0[355 chars]oad']
+
+First differing element 0:
+b'\xf[293 chars]0\x00@\xb5\x91i\x00\x00\x00\x00\x02\x00\x00\x00payload'
+b'\xf[293 chars]0\x00\xc0\xd6hi\x00\x00\x00\x00\x01\x00\x00\x0[354 chars]load'
+
+Diff is 1037 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.646s
+
+FAILED (failures=1)
+plain single file: exit=0; Done (2 blocks written); bytes=[190]; january_present=True; february_present=True
+monthly option with single file: exit=0; Done (2 blocks written); bytes=[95]; january_present=False; february_present=True
+monthly directory: exit=0; Done (2 blocks written); bytes=[95, 95]; january_present=True; february_present=True
+size-limited directory: exit=0; Done (2 blocks written); bytes=[95, 95]; january_present=True; february_present=True

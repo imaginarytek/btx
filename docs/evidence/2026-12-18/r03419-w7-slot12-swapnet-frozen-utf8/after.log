@@ -1,0 +1,8 @@
+$ python3 -m unittest contrib/swapnet/tests/test_generate_embedded.py -v
+EXIT=0
+test_source_bundle_is_independent_of_python_utf8_mode (contrib.swapnet.tests.test_generate_embedded.GenerateEmbeddedTest.test_source_bundle_is_independent_of_python_utf8_mode) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.284s
+
+OK
