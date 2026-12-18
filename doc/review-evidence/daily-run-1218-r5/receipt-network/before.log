@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/r5-slot1-receipt-network/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 4 items / 3 deselected / 1 selected
+
+tests/test_market_receipt_reobservation.py::test_verify_receipt_rejects_cross_network_quote_and_agreement FAILED [100%]
+
+=================================== FAILURES ===================================
+________ test_verify_receipt_rejects_cross_network_quote_and_agreement _________
+
+pair = <test_execution_v2.Pair object at 0x7f365945ab40>
+completed_receipt_app = (<swapnet.market_application.Application object at 0x7f365968b740>, <swapnet.coordinator.Coordinator object at 0x7f3659460170>)
+
+    def test_verify_receipt_rejects_cross_network_quote_and_agreement(pair, completed_receipt_app):
+        from swapnet import market_receipts
+        app, coordinator = completed_receipt_app
+        owner = Principal('alice', True)
+        receipt = app.rpc(owner, 'exportswapreceipt', {'swap_id': pair.sid})
+    
+        # Re-wrap the legitimately signed quote + bilateral agreement from NETWORK
+        # inside a receipt claiming a different target chain, re-signed by exporter.
+        other_network = 'ee' * 32
+        assert other_network != NETWORK
+        forged_body = dict(receipt['body'], network=other_network)
+        forged = dict(
+            receipt,
+            body=forged_body,
+            signature=coordinator.identity.sign(market_receipts.message(forged_body)),
+        )
+        other_app = Application(
+            app.store, other_network, coordinator.identity, coordinator.vault,
+            coordinator.drivers, lambda *args: True, clock=pair.time, policy=coordinator.policy,
+        )
+>       with pytest.raises(SwapError) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE SwapError
+
+tests/test_market_receipt_reobservation.py:171: Failed
+======================= 1 failed, 3 deselected in 1.93s ========================
+EXIT_CODE=1

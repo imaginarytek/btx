@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/r5-slot1-receipt-network/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 4 items / 3 deselected / 1 selected
+
+tests/test_market_receipt_reobservation.py::test_verify_receipt_rejects_cross_network_quote_and_agreement PASSED [100%]
+
+======================= 1 passed, 3 deselected in 1.38s ========================

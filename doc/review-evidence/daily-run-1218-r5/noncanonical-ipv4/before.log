@@ -1,0 +1,634 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/r5-slot3-noncanonical-ipv4/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 32 items / 30 deselected / 2 selected
+
+tests/test_public_market.py::MarketTest::test_invitation_rejects_noncanonical_ipv4_literals 
+tests/test_public_market.py::MarketTest::test_invitation_rejects_noncanonical_ipv4_literals PASSED [ 50%]
+tests/test_directory_reference.py::DirectoryPolicyTest::test_directory_rejects_hex_and_numeric_tld_hosts 
+tests/test_directory_reference.py::DirectoryPolicyTest::test_directory_rejects_hex_and_numeric_tld_hosts PASSED [100%]
+
+=================================== FAILURES ===================================
+_ MarketTest.test_invitation_rejects_noncanonical_ipv4_literals (endpoint='127.1:8332', allow_private=False) _
+
+self = <test_public_market.MarketTest testMethod=test_invitation_rejects_noncanonical_ipv4_literals>
+
+    def test_invitation_rejects_noncanonical_ipv4_literals(self):
+        for ep in [
+            '127.1:8332',
+            '0177.0.0.1:8332',
+            '0x7f.0.0.1:8332',
+            '0x7f.0x00.0x00.0x01:8332',
+            '169.254.43518:80',
+            '0.0:1',
+            '192.168.258:8333',
+            '10.1:8333',
+            '224.1:8333',
+            'node.123:8333',
+        ]:
+            for allow_private in (False, True):
+                with self.subTest(endpoint=ep, allow_private=allow_private):
+>                   with self.assertRaisesRegex(SwapError, 'INVITE_ENDPOINT'):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   AssertionError: SwapError not raised
+
+tests/test_public_market.py:195: AssertionError
+_ MarketTest.test_invitation_rejects_noncanonical_ipv4_literals (endpoint='127.1:8332', allow_private=True) _
+
+self = <test_public_market.MarketTest testMethod=test_invitation_rejects_noncanonical_ipv4_literals>
+
+    def test_invitation_rejects_noncanonical_ipv4_literals(self):
+        for ep in [
+            '127.1:8332',
+            '0177.0.0.1:8332',
+            '0x7f.0.0.1:8332',
+            '0x7f.0x00.0x00.0x01:8332',
+            '169.254.43518:80',
+            '0.0:1',
+            '192.168.258:8333',
+            '10.1:8333',
+            '224.1:8333',
+            'node.123:8333',
+        ]:
+            for allow_private in (False, True):
+                with self.subTest(endpoint=ep, allow_private=allow_private):
+>                   with self.assertRaisesRegex(SwapError, 'INVITE_ENDPOINT'):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   AssertionError: SwapError not raised
+
+tests/test_public_market.py:195: AssertionError
+_ MarketTest.test_invitation_rejects_noncanonical_ipv4_literals (endpoint='0177.0.0.1:8332', allow_private=False) _
+
+self = <test_public_market.MarketTest testMethod=test_invitation_rejects_noncanonical_ipv4_literals>
+
+    def test_invitation_rejects_noncanonical_ipv4_literals(self):
+        for ep in [
+            '127.1:8332',
+            '0177.0.0.1:8332',
+            '0x7f.0.0.1:8332',
+            '0x7f.0x00.0x00.0x01:8332',
+            '169.254.43518:80',
+            '0.0:1',
+            '192.168.258:8333',
+            '10.1:8333',
+            '224.1:8333',
+            'node.123:8333',
+        ]:
+            for allow_private in (False, True):
+                with self.subTest(endpoint=ep, allow_private=allow_private):
+>                   with self.assertRaisesRegex(SwapError, 'INVITE_ENDPOINT'):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   AssertionError: SwapError not raised
+
+tests/test_public_market.py:195: AssertionError
+_ MarketTest.test_invitation_rejects_noncanonical_ipv4_literals (endpoint='0177.0.0.1:8332', allow_private=True) _
+
+self = <test_public_market.MarketTest testMethod=test_invitation_rejects_noncanonical_ipv4_literals>
+
+    def test_invitation_rejects_noncanonical_ipv4_literals(self):
+        for ep in [
+            '127.1:8332',
+            '0177.0.0.1:8332',
+            '0x7f.0.0.1:8332',
+            '0x7f.0x00.0x00.0x01:8332',
+            '169.254.43518:80',
+            '0.0:1',
+            '192.168.258:8333',
+            '10.1:8333',
+            '224.1:8333',
+            'node.123:8333',
+        ]:
+            for allow_private in (False, True):
+                with self.subTest(endpoint=ep, allow_private=allow_private):
+>                   with self.assertRaisesRegex(SwapError, 'INVITE_ENDPOINT'):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   AssertionError: SwapError not raised
+
+tests/test_public_market.py:195: AssertionError
+_ MarketTest.test_invitation_rejects_noncanonical_ipv4_literals (endpoint='0x7f.0.0.1:8332', allow_private=False) _
+
+self = <test_public_market.MarketTest testMethod=test_invitation_rejects_noncanonical_ipv4_literals>
+
+    def test_invitation_rejects_noncanonical_ipv4_literals(self):
+        for ep in [
+            '127.1:8332',
+            '0177.0.0.1:8332',
+            '0x7f.0.0.1:8332',
+            '0x7f.0x00.0x00.0x01:8332',
+            '169.254.43518:80',
+            '0.0:1',
+            '192.168.258:8333',
+            '10.1:8333',
+            '224.1:8333',
+            'node.123:8333',
+        ]:
+            for allow_private in (False, True):
+                with self.subTest(endpoint=ep, allow_private=allow_private):
+>                   with self.assertRaisesRegex(SwapError, 'INVITE_ENDPOINT'):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   AssertionError: SwapError not raised
+
+tests/test_public_market.py:195: AssertionError
+_ MarketTest.test_invitation_rejects_noncanonical_ipv4_literals (endpoint='0x7f.0.0.1:8332', allow_private=True) _
+
+self = <test_public_market.MarketTest testMethod=test_invitation_rejects_noncanonical_ipv4_literals>
+
+    def test_invitation_rejects_noncanonical_ipv4_literals(self):
+        for ep in [
+            '127.1:8332',
+            '0177.0.0.1:8332',
+            '0x7f.0.0.1:8332',
+            '0x7f.0x00.0x00.0x01:8332',
+            '169.254.43518:80',
+            '0.0:1',
+            '192.168.258:8333',
+            '10.1:8333',
+            '224.1:8333',
+            'node.123:8333',
+        ]:
+            for allow_private in (False, True):
+                with self.subTest(endpoint=ep, allow_private=allow_private):
+>                   with self.assertRaisesRegex(SwapError, 'INVITE_ENDPOINT'):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   AssertionError: SwapError not raised
+
+tests/test_public_market.py:195: AssertionError
+_ MarketTest.test_invitation_rejects_noncanonical_ipv4_literals (endpoint='0x7f.0x00.0x00.0x01:8332', allow_private=False) _
+
+self = <test_public_market.MarketTest testMethod=test_invitation_rejects_noncanonical_ipv4_literals>
+
+    def test_invitation_rejects_noncanonical_ipv4_literals(self):
+        for ep in [
+            '127.1:8332',
+            '0177.0.0.1:8332',
+            '0x7f.0.0.1:8332',
+            '0x7f.0x00.0x00.0x01:8332',
+            '169.254.43518:80',
+            '0.0:1',
+            '192.168.258:8333',
+            '10.1:8333',
+            '224.1:8333',
+            'node.123:8333',
+        ]:
+            for allow_private in (False, True):
+                with self.subTest(endpoint=ep, allow_private=allow_private):
+>                   with self.assertRaisesRegex(SwapError, 'INVITE_ENDPOINT'):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   AssertionError: SwapError not raised
+
+tests/test_public_market.py:195: AssertionError
+_ MarketTest.test_invitation_rejects_noncanonical_ipv4_literals (endpoint='0x7f.0x00.0x00.0x01:8332', allow_private=True) _
+
+self = <test_public_market.MarketTest testMethod=test_invitation_rejects_noncanonical_ipv4_literals>
+
+    def test_invitation_rejects_noncanonical_ipv4_literals(self):
+        for ep in [
+            '127.1:8332',
+            '0177.0.0.1:8332',
+            '0x7f.0.0.1:8332',
+            '0x7f.0x00.0x00.0x01:8332',
+            '169.254.43518:80',
+            '0.0:1',
+            '192.168.258:8333',
+            '10.1:8333',
+            '224.1:8333',
+            'node.123:8333',
+        ]:
+            for allow_private in (False, True):
+                with self.subTest(endpoint=ep, allow_private=allow_private):
+>                   with self.assertRaisesRegex(SwapError, 'INVITE_ENDPOINT'):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   AssertionError: SwapError not raised
+
+tests/test_public_market.py:195: AssertionError
+_ MarketTest.test_invitation_rejects_noncanonical_ipv4_literals (endpoint='169.254.43518:80', allow_private=False) _
+
+self = <test_public_market.MarketTest testMethod=test_invitation_rejects_noncanonical_ipv4_literals>
+
+    def test_invitation_rejects_noncanonical_ipv4_literals(self):
+        for ep in [
+            '127.1:8332',
+            '0177.0.0.1:8332',
+            '0x7f.0.0.1:8332',
+            '0x7f.0x00.0x00.0x01:8332',
+            '169.254.43518:80',
+            '0.0:1',
+            '192.168.258:8333',
+            '10.1:8333',
+            '224.1:8333',
+            'node.123:8333',
+        ]:
+            for allow_private in (False, True):
+                with self.subTest(endpoint=ep, allow_private=allow_private):
+>                   with self.assertRaisesRegex(SwapError, 'INVITE_ENDPOINT'):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   AssertionError: SwapError not raised
+
+tests/test_public_market.py:195: AssertionError
+_ MarketTest.test_invitation_rejects_noncanonical_ipv4_literals (endpoint='169.254.43518:80', allow_private=True) _
+
+self = <test_public_market.MarketTest testMethod=test_invitation_rejects_noncanonical_ipv4_literals>
+
+    def test_invitation_rejects_noncanonical_ipv4_literals(self):
+        for ep in [
+            '127.1:8332',
+            '0177.0.0.1:8332',
+            '0x7f.0.0.1:8332',
+            '0x7f.0x00.0x00.0x01:8332',
+            '169.254.43518:80',
+            '0.0:1',
+            '192.168.258:8333',
+            '10.1:8333',
+            '224.1:8333',
+            'node.123:8333',
+        ]:
+            for allow_private in (False, True):
+                with self.subTest(endpoint=ep, allow_private=allow_private):
+>                   with self.assertRaisesRegex(SwapError, 'INVITE_ENDPOINT'):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   AssertionError: SwapError not raised
+
+tests/test_public_market.py:195: AssertionError
+_ MarketTest.test_invitation_rejects_noncanonical_ipv4_literals (endpoint='0.0:1', allow_private=False) _
+
+self = <test_public_market.MarketTest testMethod=test_invitation_rejects_noncanonical_ipv4_literals>
+
+    def test_invitation_rejects_noncanonical_ipv4_literals(self):
+        for ep in [
+            '127.1:8332',
+            '0177.0.0.1:8332',
+            '0x7f.0.0.1:8332',
+            '0x7f.0x00.0x00.0x01:8332',
+            '169.254.43518:80',
+            '0.0:1',
+            '192.168.258:8333',
+            '10.1:8333',
+            '224.1:8333',
+            'node.123:8333',
+        ]:
+            for allow_private in (False, True):
+                with self.subTest(endpoint=ep, allow_private=allow_private):
+>                   with self.assertRaisesRegex(SwapError, 'INVITE_ENDPOINT'):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   AssertionError: SwapError not raised
+
+tests/test_public_market.py:195: AssertionError
+_ MarketTest.test_invitation_rejects_noncanonical_ipv4_literals (endpoint='0.0:1', allow_private=True) _
+
+self = <test_public_market.MarketTest testMethod=test_invitation_rejects_noncanonical_ipv4_literals>
+
+    def test_invitation_rejects_noncanonical_ipv4_literals(self):
+        for ep in [
+            '127.1:8332',
+            '0177.0.0.1:8332',
+            '0x7f.0.0.1:8332',
+            '0x7f.0x00.0x00.0x01:8332',
+            '169.254.43518:80',
+            '0.0:1',
+            '192.168.258:8333',
+            '10.1:8333',
+            '224.1:8333',
+            'node.123:8333',
+        ]:
+            for allow_private in (False, True):
+                with self.subTest(endpoint=ep, allow_private=allow_private):
+>                   with self.assertRaisesRegex(SwapError, 'INVITE_ENDPOINT'):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   AssertionError: SwapError not raised
+
+tests/test_public_market.py:195: AssertionError
+_ MarketTest.test_invitation_rejects_noncanonical_ipv4_literals (endpoint='192.168.258:8333', allow_private=False) _
+
+self = <test_public_market.MarketTest testMethod=test_invitation_rejects_noncanonical_ipv4_literals>
+
+    def test_invitation_rejects_noncanonical_ipv4_literals(self):
+        for ep in [
+            '127.1:8332',
+            '0177.0.0.1:8332',
+            '0x7f.0.0.1:8332',
+            '0x7f.0x00.0x00.0x01:8332',
+            '169.254.43518:80',
+            '0.0:1',
+            '192.168.258:8333',
+            '10.1:8333',
+            '224.1:8333',
+            'node.123:8333',
+        ]:
+            for allow_private in (False, True):
+                with self.subTest(endpoint=ep, allow_private=allow_private):
+>                   with self.assertRaisesRegex(SwapError, 'INVITE_ENDPOINT'):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   AssertionError: SwapError not raised
+
+tests/test_public_market.py:195: AssertionError
+_ MarketTest.test_invitation_rejects_noncanonical_ipv4_literals (endpoint='192.168.258:8333', allow_private=True) _
+
+self = <test_public_market.MarketTest testMethod=test_invitation_rejects_noncanonical_ipv4_literals>
+
+    def test_invitation_rejects_noncanonical_ipv4_literals(self):
+        for ep in [
+            '127.1:8332',
+            '0177.0.0.1:8332',
+            '0x7f.0.0.1:8332',
+            '0x7f.0x00.0x00.0x01:8332',
+            '169.254.43518:80',
+            '0.0:1',
+            '192.168.258:8333',
+            '10.1:8333',
+            '224.1:8333',
+            'node.123:8333',
+        ]:
+            for allow_private in (False, True):
+                with self.subTest(endpoint=ep, allow_private=allow_private):
+>                   with self.assertRaisesRegex(SwapError, 'INVITE_ENDPOINT'):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   AssertionError: SwapError not raised
+
+tests/test_public_market.py:195: AssertionError
+_ MarketTest.test_invitation_rejects_noncanonical_ipv4_literals (endpoint='10.1:8333', allow_private=False) _
+
+self = <test_public_market.MarketTest testMethod=test_invitation_rejects_noncanonical_ipv4_literals>
+
+    def test_invitation_rejects_noncanonical_ipv4_literals(self):
+        for ep in [
+            '127.1:8332',
+            '0177.0.0.1:8332',
+            '0x7f.0.0.1:8332',
+            '0x7f.0x00.0x00.0x01:8332',
+            '169.254.43518:80',
+            '0.0:1',
+            '192.168.258:8333',
+            '10.1:8333',
+            '224.1:8333',
+            'node.123:8333',
+        ]:
+            for allow_private in (False, True):
+                with self.subTest(endpoint=ep, allow_private=allow_private):
+>                   with self.assertRaisesRegex(SwapError, 'INVITE_ENDPOINT'):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   AssertionError: SwapError not raised
+
+tests/test_public_market.py:195: AssertionError
+_ MarketTest.test_invitation_rejects_noncanonical_ipv4_literals (endpoint='10.1:8333', allow_private=True) _
+
+self = <test_public_market.MarketTest testMethod=test_invitation_rejects_noncanonical_ipv4_literals>
+
+    def test_invitation_rejects_noncanonical_ipv4_literals(self):
+        for ep in [
+            '127.1:8332',
+            '0177.0.0.1:8332',
+            '0x7f.0.0.1:8332',
+            '0x7f.0x00.0x00.0x01:8332',
+            '169.254.43518:80',
+            '0.0:1',
+            '192.168.258:8333',
+            '10.1:8333',
+            '224.1:8333',
+            'node.123:8333',
+        ]:
+            for allow_private in (False, True):
+                with self.subTest(endpoint=ep, allow_private=allow_private):
+>                   with self.assertRaisesRegex(SwapError, 'INVITE_ENDPOINT'):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   AssertionError: SwapError not raised
+
+tests/test_public_market.py:195: AssertionError
+_ MarketTest.test_invitation_rejects_noncanonical_ipv4_literals (endpoint='224.1:8333', allow_private=False) _
+
+self = <test_public_market.MarketTest testMethod=test_invitation_rejects_noncanonical_ipv4_literals>
+
+    def test_invitation_rejects_noncanonical_ipv4_literals(self):
+        for ep in [
+            '127.1:8332',
+            '0177.0.0.1:8332',
+            '0x7f.0.0.1:8332',
+            '0x7f.0x00.0x00.0x01:8332',
+            '169.254.43518:80',
+            '0.0:1',
+            '192.168.258:8333',
+            '10.1:8333',
+            '224.1:8333',
+            'node.123:8333',
+        ]:
+            for allow_private in (False, True):
+                with self.subTest(endpoint=ep, allow_private=allow_private):
+>                   with self.assertRaisesRegex(SwapError, 'INVITE_ENDPOINT'):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   AssertionError: SwapError not raised
+
+tests/test_public_market.py:195: AssertionError
+_ MarketTest.test_invitation_rejects_noncanonical_ipv4_literals (endpoint='224.1:8333', allow_private=True) _
+
+self = <test_public_market.MarketTest testMethod=test_invitation_rejects_noncanonical_ipv4_literals>
+
+    def test_invitation_rejects_noncanonical_ipv4_literals(self):
+        for ep in [
+            '127.1:8332',
+            '0177.0.0.1:8332',
+            '0x7f.0.0.1:8332',
+            '0x7f.0x00.0x00.0x01:8332',
+            '169.254.43518:80',
+            '0.0:1',
+            '192.168.258:8333',
+            '10.1:8333',
+            '224.1:8333',
+            'node.123:8333',
+        ]:
+            for allow_private in (False, True):
+                with self.subTest(endpoint=ep, allow_private=allow_private):
+>                   with self.assertRaisesRegex(SwapError, 'INVITE_ENDPOINT'):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   AssertionError: SwapError not raised
+
+tests/test_public_market.py:195: AssertionError
+_ MarketTest.test_invitation_rejects_noncanonical_ipv4_literals (endpoint='node.123:8333', allow_private=False) _
+
+self = <test_public_market.MarketTest testMethod=test_invitation_rejects_noncanonical_ipv4_literals>
+
+    def test_invitation_rejects_noncanonical_ipv4_literals(self):
+        for ep in [
+            '127.1:8332',
+            '0177.0.0.1:8332',
+            '0x7f.0.0.1:8332',
+            '0x7f.0x00.0x00.0x01:8332',
+            '169.254.43518:80',
+            '0.0:1',
+            '192.168.258:8333',
+            '10.1:8333',
+            '224.1:8333',
+            'node.123:8333',
+        ]:
+            for allow_private in (False, True):
+                with self.subTest(endpoint=ep, allow_private=allow_private):
+>                   with self.assertRaisesRegex(SwapError, 'INVITE_ENDPOINT'):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   AssertionError: SwapError not raised
+
+tests/test_public_market.py:195: AssertionError
+_ MarketTest.test_invitation_rejects_noncanonical_ipv4_literals (endpoint='node.123:8333', allow_private=True) _
+
+self = <test_public_market.MarketTest testMethod=test_invitation_rejects_noncanonical_ipv4_literals>
+
+    def test_invitation_rejects_noncanonical_ipv4_literals(self):
+        for ep in [
+            '127.1:8332',
+            '0177.0.0.1:8332',
+            '0x7f.0.0.1:8332',
+            '0x7f.0x00.0x00.0x01:8332',
+            '169.254.43518:80',
+            '0.0:1',
+            '192.168.258:8333',
+            '10.1:8333',
+            '224.1:8333',
+            'node.123:8333',
+        ]:
+            for allow_private in (False, True):
+                with self.subTest(endpoint=ep, allow_private=allow_private):
+>                   with self.assertRaisesRegex(SwapError, 'INVITE_ENDPOINT'):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   AssertionError: SwapError not raised
+
+tests/test_public_market.py:195: AssertionError
+_ DirectoryPolicyTest.test_directory_rejects_hex_and_numeric_tld_hosts (endpoint='0x7f.0.0.1:8333') _
+
+self = <test_directory_reference.DirectoryPolicyTest testMethod=test_directory_rejects_hex_and_numeric_tld_hosts>
+
+    def test_directory_rejects_hex_and_numeric_tld_hosts(self):
+        for ep in [
+            '0x7f.0.0.1:8333',
+            '0x7f.0x00.0x00.0x01:8333',
+            '127.1:8333',
+            '0177.0.0.1:8333',
+            '169.254.43518:80',
+            'node.123:8333',
+        ]:
+            with self.subTest(endpoint=ep):
+>               with self.assertRaises(SwapError):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError: SwapError not raised
+
+tests/test_directory_reference.py:237: AssertionError
+_ DirectoryPolicyTest.test_directory_rejects_hex_and_numeric_tld_hosts (endpoint='0x7f.0x00.0x00.0x01:8333') _
+
+self = <test_directory_reference.DirectoryPolicyTest testMethod=test_directory_rejects_hex_and_numeric_tld_hosts>
+
+    def test_directory_rejects_hex_and_numeric_tld_hosts(self):
+        for ep in [
+            '0x7f.0.0.1:8333',
+            '0x7f.0x00.0x00.0x01:8333',
+            '127.1:8333',
+            '0177.0.0.1:8333',
+            '169.254.43518:80',
+            'node.123:8333',
+        ]:
+            with self.subTest(endpoint=ep):
+>               with self.assertRaises(SwapError):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError: SwapError not raised
+
+tests/test_directory_reference.py:237: AssertionError
+_ DirectoryPolicyTest.test_directory_rejects_hex_and_numeric_tld_hosts (endpoint='node.123:8333') _
+
+self = <test_directory_reference.DirectoryPolicyTest testMethod=test_directory_rejects_hex_and_numeric_tld_hosts>
+
+    def test_directory_rejects_hex_and_numeric_tld_hosts(self):
+        for ep in [
+            '0x7f.0.0.1:8333',
+            '0x7f.0x00.0x00.0x01:8333',
+            '127.1:8333',
+            '0177.0.0.1:8333',
+            '169.254.43518:80',
+            'node.123:8333',
+        ]:
+            with self.subTest(endpoint=ep):
+>               with self.assertRaises(SwapError):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError: SwapError not raised
+
+tests/test_directory_reference.py:237: AssertionError
+_ DirectoryPolicyTest.test_directory_rejects_hex_and_numeric_tld_hosts (url='https://0x7f.0.0.1/contact') _
+
+self = <test_directory_reference.DirectoryPolicyTest testMethod=test_directory_rejects_hex_and_numeric_tld_hosts>
+
+    def test_directory_rejects_hex_and_numeric_tld_hosts(self):
+        for ep in [
+            '0x7f.0.0.1:8333',
+            '0x7f.0x00.0x00.0x01:8333',
+            '127.1:8333',
+            '0177.0.0.1:8333',
+            '169.254.43518:80',
+            'node.123:8333',
+        ]:
+            with self.subTest(endpoint=ep):
+                with self.assertRaises(SwapError):
+                    dial_endpoint(ep)
+        for url in [
+            'https://0x7f.0.0.1/contact',
+            'https://0x7f.0x00.0x00.0x01/contact',
+            'https://node.123/contact',
+        ]:
+            with self.subTest(url=url):
+>               with self.assertRaises(SwapError):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError: SwapError not raised
+
+tests/test_directory_reference.py:245: AssertionError
+_ DirectoryPolicyTest.test_directory_rejects_hex_and_numeric_tld_hosts (url='https://0x7f.0x00.0x00.0x01/contact') _
+
+self = <test_directory_reference.DirectoryPolicyTest testMethod=test_directory_rejects_hex_and_numeric_tld_hosts>
+
+    def test_directory_rejects_hex_and_numeric_tld_hosts(self):
+        for ep in [
+            '0x7f.0.0.1:8333',
+            '0x7f.0x00.0x00.0x01:8333',
+            '127.1:8333',
+            '0177.0.0.1:8333',
+            '169.254.43518:80',
+            'node.123:8333',
+        ]:
+            with self.subTest(endpoint=ep):
+                with self.assertRaises(SwapError):
+                    dial_endpoint(ep)
+        for url in [
+            'https://0x7f.0.0.1/contact',
+            'https://0x7f.0x00.0x00.0x01/contact',
+            'https://node.123/contact',
+        ]:
+            with self.subTest(url=url):
+>               with self.assertRaises(SwapError):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError: SwapError not raised
+
+tests/test_directory_reference.py:245: AssertionError
+_ DirectoryPolicyTest.test_directory_rejects_hex_and_numeric_tld_hosts (url='https://node.123/contact') _
+
+self = <test_directory_reference.DirectoryPolicyTest testMethod=test_directory_rejects_hex_and_numeric_tld_hosts>
+
+    def test_directory_rejects_hex_and_numeric_tld_hosts(self):
+        for ep in [
+            '0x7f.0.0.1:8333',
+            '0x7f.0x00.0x00.0x01:8333',
+            '127.1:8333',
+            '0177.0.0.1:8333',
+            '169.254.43518:80',
+            'node.123:8333',
+        ]:
+            with self.subTest(endpoint=ep):
+                with self.assertRaises(SwapError):
+                    dial_endpoint(ep)
+        for url in [
+            'https://0x7f.0.0.1/contact',
+            'https://0x7f.0x00.0x00.0x01/contact',
+            'https://node.123/contact',
+        ]:
+            with self.subTest(url=url):
+>               with self.assertRaises(SwapError):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError: SwapError not raised
+
+tests/test_directory_reference.py:245: AssertionError
+======== 26 failed, 2 passed, 30 deselected, 3 subtests passed in 0.93s ========
+EXIT_CODE=1

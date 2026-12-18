@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/r5-slot2-inbox-eviction/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 22 items / 21 deselected / 1 selected
+
+tests/test_inbox_commit_recovery.py::test_directed_rows_are_not_evicted_by_broadcasts PASSED [100%]
+
+======================= 1 passed, 21 deselected in 0.73s =======================

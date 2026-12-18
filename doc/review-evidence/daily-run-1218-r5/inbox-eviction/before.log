@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/r5-slot2-inbox-eviction/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 22 items / 21 deselected / 1 selected
+
+tests/test_inbox_commit_recovery.py::test_directed_rows_are_not_evicted_by_broadcasts FAILED [100%]
+
+=================================== FAILURES ===================================
+_______________ test_directed_rows_are_not_evicted_by_broadcasts _______________
+
+apps = ({'alice': <swapnet.application.Application object at 0x7f68b96d3a70>, 'bob': <swapnet.application.Application object ..."","limit":32}')], <function apps.<locals>.deliver at 0x7f68b9938680>, <function apps.<locals>.step at 0x7f68b99385e0>)
+
+    def test_directed_rows_are_not_evicted_by_broadcasts(apps):
+     alice=apps[0]['alice'];j=alice.journal;now=alice.now()
+     with alice.store.transaction() as db:
+      db.executemany('INSERT INTO sn_inbox VALUES(?,?)',[(format(i,'064x'),now+600) for i in range(8192)])
+      db.executemany('INSERT INTO sn_inbox_directed VALUES(?,?,?)',[(format(i,'064x'),'peer-%d'%(i//32),now+600) for i in range(8192)])
+     # Directed rows must never be dropped to admit broadcasts when the inbox is full.
+>    with pytest.raises(SwapError,match='INBOX_LIMIT'):
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E    Failed: DID NOT RAISE SwapError
+
+tests/test_inbox_commit_recovery.py:236: Failed
+======================= 1 failed, 21 deselected in 1.14s =======================
+EXIT_CODE=1
