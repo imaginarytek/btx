@@ -1,0 +1,10 @@
+# Slot 3: Controls — diff stat & CMake build check
+commit e7085639b55e5bf62d979fa0607d90473ec3934b
+Author: imaginarytek <255313950+imaginarytek@users.noreply.github.com>
+Date:   Fri Dec 18 14:02:52 2026 +0000
+
+    cryptocore: enforce authority verification and anti-rollback/equivocation in Windows EnrollmentCheckpoint::accept
+
+ src/cryptocore/src/enrollment_state.cpp | 157 ++++++++++++++++++++++----------
+ 1 file changed, 110 insertions(+), 47 deletions(-)
+ninja: no work to do.

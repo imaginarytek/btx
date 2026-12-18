@@ -1,0 +1,27 @@
+# Slot 5: Base release-0.34.19 (0282a0be) prepare_claim_template
+        dec=self.rpc('decoderawtransaction',raw)
+        self._check_spend(dec,terms,ref,terms.refund_payout,fee,refund=True)
+        return Prepared(dec['txid'],raw,ref,str(fee),{})
+    def prepare_claim_template(self,sid,terms,ref,key,fee_atoms=None,*,replacing=False):
+        c=self.watch_terms(terms,key);fee=atoms(fee_atoms) if fee_atoms is not None else self.initial_spend_fee(terms.max_claim_fee_atoms)
+        require(fee<=atoms(terms.max_claim_fee_atoms),'FEE_CAP','Claim exceeds signed fee cap')
+        require(fee>0,'FEE_CAP','A positive UTXO claim fee is required')
+        report=self.observe(terms,ref)
+        # A replacement is built while our own claim is still unconfirmed, so
+        # the spend's confirmation count is not the funding depth.
+        if replacing:
+            require(report.observation.present and report.observation.exact_terms and not report.observation.refunded and not report.observation.conflicting,
+                    'FUNDING_UNVERIFIED','Claim funding is not available to replace')
+        else:
+            require(report.observation.settled(self.family,self._policy(),self.now()) and not report.observation.refunded,
+                    'FUNDING_UNVERIFIED','Claim funding is not sufficiently confirmed')
+        if self.family=='btx':
+            psbt=self._single_psbt(terms,ref,terms.payout,fee)
+            signed=self.wallet('walletprocesspsbt',psbt,{'htlc_presign':True,'p2mr_leaf':{f"{ref['txid']}:{ref['vout']}":0},
+                                                     'min_confirmations':self.confirmations,'finalize':False})
+            require(not signed.get('complete'),'CLAIM_TEMPLATE','Unexpected finalized claim without secret')
+            return {'family':'btx','psbt':signed['psbt'],'fee_atoms':str(fee)}
+        priv=self.vault.key(key['handle'],family=self.family,genesis=self.asset.genesis,role='claim')
+        script=bytes.fromhex(c['script']);tx=Transaction([TxInput(ref['txid'],ref['vout'])],
+              [TxOutput(atoms(terms.amount_atoms)-fee,bytes.fromhex(self._dest_script(terms.payout)))])
+        signature=sign_digest(priv,tx.sighash_all(0,script,atoms(terms.amount_atoms)))+b'\x01'

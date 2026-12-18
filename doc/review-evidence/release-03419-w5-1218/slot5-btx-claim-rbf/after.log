@@ -1,0 +1,12 @@
+# Slot 5: After fix (commit 7b6ca93f) — targeted BTX claim RBF presign tests + C++ syntax check
+test_initial_presign_does_not_bypass_guards_unless_late_allowed (test_btx_claim_rbf_presign.BtxClaimRbfPresignTests.test_initial_presign_does_not_bypass_guards_unless_late_allowed) ... ok
+test_replacing_passes_mempool_spent_and_late_claim_flags (test_btx_claim_rbf_presign.BtxClaimRbfPresignTests.test_replacing_passes_mempool_spent_and_late_claim_flags) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+py_compile wallet_htlc_presign.py: OK
+g++ -fsyntax-only src/node/coin.cpp: OK
+g++ -fsyntax-only src/node/interfaces.cpp: OK
+g++ -fsyntax-only src/wallet/rpc/spend.cpp: OK

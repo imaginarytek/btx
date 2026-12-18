@@ -1,0 +1,18 @@
+# Slot 8: After fix (commit 11b3ec1a) — targeted large-block spending & watch tests + C++ syntax check
+test_rpc_response_limit_falls_back_to_bounded_verbosity1_scan (test_spending_block_read.SpendingBlockReadTests.test_rpc_response_limit_falls_back_to_bounded_verbosity1_scan) ... ok
+test_swaperror_from_getblock_does_not_advance_the_cursor (test_spending_block_read.SpendingBlockReadTests.test_swaperror_from_getblock_does_not_advance_the_cursor) ... ok
+test_conflicted_wallet_row_does_not_hide_the_claim (test_spending_listsinceblock.SpendingHistoryTests.test_conflicted_wallet_row_does_not_hide_the_claim) ... ok
+test_listsinceblock_hit_skips_getblock (test_spending_listsinceblock.SpendingHistoryTests.test_listsinceblock_hit_skips_getblock) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.113s
+
+OK
+test_a_wallet_miss_still_reaches_the_block_walk (test_watch_spend_lookup.WatchSpendLookupTests.test_a_wallet_miss_still_reaches_the_block_walk) ... ok
+test_listsinceblock_returns_the_claim_without_getblock (test_watch_spend_lookup.WatchSpendLookupTests.test_listsinceblock_returns_the_claim_without_getblock) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+g++ -fsyntax-only src/swapnet/node.cpp: OK

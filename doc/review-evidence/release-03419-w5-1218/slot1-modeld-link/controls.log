@@ -1,0 +1,9 @@
+# Slot 1: Controls — standalone ComputeNet commercial book CTest
+Internal ctest changing into directory: /home/antigravity/btx-daily-run/build-w5-slot1-computenet
+Test project /home/antigravity/btx-daily-run/build-w5-slot1-computenet
+    Start 2: computenet_commercial_book
+1/1 Test #2: computenet_commercial_book .......   Passed    0.07 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.07 sec

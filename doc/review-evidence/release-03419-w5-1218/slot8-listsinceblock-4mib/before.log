@@ -1,0 +1,42 @@
+# Slot 8: Base release-0.34.19 (0282a0be) drivers.py _wallet_spend
+    def broadcast(self,raw):
+        # sendrawtransaction has its own fee-rate sanity check. Never bypass it.
+        return self.rpc('sendrawtransaction',raw)
+    def _wallet_spend(self,ref,funding_height):
+        try:since=self.rpc('getblockhash',funding_height)
+        except SwapError:return None
+        for caller in (getattr(self,'watch',None),self.wallet):
+            if not caller:continue
+            try:page=caller('listsinceblock',since,1,True)
+            except SwapError:continue
+            rows=page.get('transactions') if isinstance(page,dict) else None
+            if not isinstance(rows,list):continue
+            for row in rows:
+                txid=row.get('txid') if isinstance(row,dict) else None
+                if not isinstance(txid,str):continue
+                # A conflicted wallet row stays listed after a claim replaces it.
+                # Skipping it lets the block walk see the claim.
+                confirmations=row.get('confirmations')
+                if type(confirmations) is int and confirmations < 0:continue
+                try:tx=self._read_tx(txid)
+                except SwapError:continue
+                if any(i.get('txid')==ref['txid'] and i.get('vout')==ref['vout'] for i in tx.get('vin',[])):
+                    return tx
+        return None
+    def _spending(self,ref,terms,funding_height):
+        key='spend:'+self.asset.id+':'+ref['txid']+':'+str(ref['vout'])
+        cached=self.journal.setting(key,{})
+        if cached.get('txid'):
+            try:
+                tx=self._read_tx(cached['txid'])
+                if tx.get('blockhash'):
+                    h=self.rpc('getblockheader',tx['blockhash'])
+                    if h.get('confirmations',0)>0:return tx
+                elif self.rpc('getmempoolentry',cached['txid']):return tx
+            except SwapError:pass
+            cached={}
+        try:
+            rows=self.rpc('gettxspendingprevout',[{'txid':ref['txid'],'vout':ref['vout']}])
+            if rows and rows[0].get('spendingtxid'):
+                tx=self.rpc('getrawtransaction',rows[0]['spendingtxid'],True)
+                self.journal.set_setting(key,{'txid':tx['txid']});return tx

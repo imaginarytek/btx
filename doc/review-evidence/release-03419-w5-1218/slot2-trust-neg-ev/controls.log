@@ -1,0 +1,18 @@
+# Slot 2: Controls — full model_security CTest suite (5/5 passed)
+--- FULL CTEST ---
+Internal ctest changing into directory: /home/antigravity/btx-daily-run/build-w5-slot2-modelsec
+Test project /home/antigravity/btx-daily-run/build-w5-slot2-modelsec
+    Start 1: security-core
+1/5 Test #1: security-core ....................   Passed  223.66 sec
+    Start 2: security-native-ipc
+2/5 Test #2: security-native-ipc ..............   Passed    0.85 sec
+    Start 3: security-native-busy-store
+3/5 Test #3: security-native-busy-store .......   Passed    1.21 sec
+    Start 4: security-channel-recovery
+4/5 Test #4: security-channel-recovery ........   Passed   53.56 sec
+    Start 5: security-full-store-recovery
+5/5 Test #5: security-full-store-recovery .....   Passed   16.31 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) = 295.60 sec

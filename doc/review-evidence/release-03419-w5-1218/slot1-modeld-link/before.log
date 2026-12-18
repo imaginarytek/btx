@@ -1,0 +1,9 @@
+# Slot 1: Base release-0.34.19 (0282a0be) symbol check
+$ git show 0282a0be:src/CMakeLists.txt | grep -n 'commercial/book.cpp'
+2135:  target_sources(bitcoin_node PRIVATE commercial/book.cpp)
+$ nm -u -C build-w5-slot1-modeld/src/modelnet/CMakeFiles/bitcoin_modelnet.dir/upload_admission.cpp.o | grep 'btx::commercial'
+                 U btx::commercial::Book::Instance()
+                 U btx::commercial::ParseId(std::basic_string_view<char, std::char_traits<char> >)
+                 U btx::commercial::Book::AdmitsName(btx::p2p::Service, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+                 U btx::commercial::Book::Admits(btx::p2p::Service, std::array<unsigned char, 32ul> const&) const
+                 U btx::commercial::Book::Allowlist(btx::p2p::Service) const

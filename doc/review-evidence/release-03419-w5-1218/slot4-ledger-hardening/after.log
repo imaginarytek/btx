@@ -1,0 +1,65 @@
+# Slot 4: After fix (commit 72c8edd3) — computenet_core verbose
+Internal ctest changing into directory: /home/antigravity/btx-daily-run/build-w5-slot4-computenet
+UpdateCTestConfiguration  from :/home/antigravity/btx-daily-run/build-w5-slot4-computenet/DartConfiguration.tcl
+Parse Config file:/home/antigravity/btx-daily-run/build-w5-slot4-computenet/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/home/antigravity/btx-daily-run/build-w5-slot4-computenet/DartConfiguration.tcl
+Parse Config file:/home/antigravity/btx-daily-run/build-w5-slot4-computenet/DartConfiguration.tcl
+Test project /home/antigravity/btx-daily-run/build-w5-slot4-computenet
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: computenet_core
+
+1: Test command: /home/antigravity/btx-daily-run/build-w5-slot4-computenet/computenet_core_tests
+1: Working Directory: /home/antigravity/btx-daily-run/build-w5-slot4-computenet
+1: Test timeout computed to be: 1500
+1: PASS canonical_codec_and_real_cryptocore
+1: PASS signature_domain_and_sender_binding
+1: PASS cumulative_rounding_vectors
+1: PASS default_zero_spend_owner_authority
+1: PASS immutable_quote_policy_revision
+1: PASS reservation_idempotency
+1: PASS concurrent_capacity_reservation
+1: PASS usage_acceptance_obligation_separation
+1: PASS meter_bound_epoch_overlap
+1: PASS cancel_attestation_physical_observation
+1: PASS provider_fault_no_charge
+1: PASS mandate_revocation_drain
+1: PASS replay_clock_expiry
+1: PASS durable_restart_fence
+1: PASS corrupt_journal_fail_closed
+1: PASS torn_journal_exclusive_lock
+1: PASS journal_genesis_symlink_protection
+1: PASS bounded_catalog_pagination
+1: PASS quota_failure_atomicity
+1: PASS held_cancel_without_worker
+1: PASS unstarted_expiry_durable_idempotent
+1: PASS running_not_released_by_clock
+1: PASS quote_request_exact_response_restart
+1: PASS quote_request_budget_recipient
+1: PASS public_result_bytes_digest_binding
+1: PASS ready_deadline_no_false_never_created
+1: PASS no_execution_observation_durable
+1: PASS revocation_immediate_billing_cutoff
+1: PASS revoked_unstarted_tombstone_safe_release
+1: PASS pause_does_not_bill_the_gap
+1: PASS resume_continues_the_same_hold
+1: PASS checkpoint_retains_accepted_liability
+1: PASS payout_request_does_not_invent_a_transaction
+1: PASS commercial_terms_stay_off_the_meter
+1: PASS epoch_rolls_unstarted_interruption
+1: PASS advisory_quota_and_owner_safety_headroom
+1: PASS backdated_usage_cannot_bypass_mandate_expiry
+1: {"suite":"computenet_core_native","cryptocore_mode":"public_test","tests":37,"passed":37,"failed":0,"synthetic_meter_vectors":true,"physical_worker_qualified_by_this_suite":false}
+1/1 Test #1: computenet_core ..................   Passed    3.49 sec
+
+The following tests passed:
+	computenet_core
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   3.49 sec

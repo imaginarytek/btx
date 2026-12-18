@@ -1,0 +1,8 @@
+# Slot 6: Base release-0.34.19 (0282a0be) fee_bump.py & evm_driver.py withdraw
+9-from .errors import require
+10-from .terms import Agreement
+11-
+12:def bump(coordinator,ctx,swap_id,kind,new_fee_atoms):
+13-    require(kind in {'claim','refund'},'REPLACEMENT_KIND','Only claim/refund replacements are supported')
+14-    rev,s=coordinator._owned(ctx,swap_id)
+15-    coordinator._require_effect(swap_id,s)

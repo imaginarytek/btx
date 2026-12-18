@@ -1,0 +1,9 @@
+# Slot 6: After fix (commit 7a7fa27a) — targeted EVM withdraw RBF tests
+test_withdraw_rbf_rejects_exceeding_withdrawal_gas_reserve (test_evm_withdraw_rbf.EvmWithdrawRbfTests.test_withdraw_rbf_rejects_exceeding_withdrawal_gas_reserve) ... ok
+test_withdraw_rbf_rejects_non_withdrawing_stage (test_evm_withdraw_rbf.EvmWithdrawRbfTests.test_withdraw_rbf_rejects_non_withdrawing_stage) ... ok
+test_withdraw_rbf_replaces_same_nonce_within_half_cap (test_evm_withdraw_rbf.EvmWithdrawRbfTests.test_withdraw_rbf_replaces_same_nonce_within_half_cap) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

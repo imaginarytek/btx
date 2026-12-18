@@ -1,0 +1,28 @@
+# Slot 6: Controls — full SwapNet Python unittest suite
+.................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 193 tests in 96.564s
+
+OK
+alias launch: result='PASS', events=['closed', 'canonical launcher', 'launch-0', 'closed', 'canonical launcher', 'launch-1']
+replacement during shutdown: result='Candidate binary hash mismatch', events=['closed']
+replaced candidate: result='Candidate binary hash mismatch', shutdown and launch events=[]
+stale restart a: 0 RPC calls, error='Restart executable for a must match candidate btxd'
+stale restart b: 0 RPC calls, error='Restart executable for b must match candidate btxd'
+Wrapper locale: ANSI_X3.4-1968
+fixture refused export
+refusal: exit=9, dispatches=1, saved=False
+Wrapper locale: ANSI_X3.4-1968
+Native operation succeeded, but its result could not be saved at the requested path: fixture disk full. Check the node state before retrying.
+disk-full: exit=1, dispatches=1, saved=False
+Wrapper locale: ANSI_X3.4-1968
+ascii: exit=0, dispatches=1, saved=True
+Wrapper locale: ANSI_X3.4-1968
+unicode: exit=0, dispatches=1, saved=True
+Python default text encoding: ANSI_X3.4-1968
+wrapper_exit=0 fixture_dispatches=1
+Python default text encoding: ANSI_X3.4-1968
+'utf-8' codec can't decode byte 0xff in position 26: invalid start byte
+wrapper_exit=1 fixture_dispatches=0
+Python default text encoding: ANSI_X3.4-1968
+wrapper_exit=0 fixture_dispatches=1

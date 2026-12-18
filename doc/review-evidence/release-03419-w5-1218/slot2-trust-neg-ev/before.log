@@ -1,0 +1,26 @@
+# Slot 2: Base release-0.34.19 (0282a0be) AdmitCapsule negative-evidence check
+        // just the favorable references chosen by the capsule's publisher.
+        for(const auto& r:db.Query("SELECT envelope FROM objects WHERE kind='evaluation'")) {
+            auto e=Parse(r[0]);
+            const auto& report=e["body"];
+            if(report["composition"].isStr()&&report["composition"].get_str()==out.composition_id&&report["outcome"].isStr()&&report["outcome"].get_str()=="FAIL") {
+                // A signature valid under this policy is negative evidence even when
+                // the report's positive freshness window has elapsed. The report
+                // counts while any evaluator signature on it is not revoked: a revoked
+                // key's signature is no evidence, as for positive reports, but a
+                // current co-signer keeps the report. A key no longer in the policy
+                // still blocks, as before.
+                VerifyEach(e);
+                for(const auto& s:e["signatures"].getValues()) {
+                    const auto key_id=KeyId(Unhex(Text(s,"public_key",PK_BYTES*2),PK_BYTES));
+                    if(db.Revoked(key_id,now))continue;
+                    const auto principal=p.principals.find(key_id);
+                    if(principal!=p.principals.end()&&!principal->second.roles.contains("evaluator"))continue;
+                    throw Error("SEC_NEGATIVE_EVIDENCE");
+                }
+            }
+        }
+        struct Coverage {
+            std::set<std::string> keys,domains,hosts;
+            std::string suite,sample,campaign;
+        };

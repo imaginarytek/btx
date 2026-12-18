@@ -1,0 +1,56 @@
+# Slot 4: Base release-0.34.19 (0282a0be) ledger.cpp gaps
+139-Ledger::Ledger(std::shared_ptr<CryptoContext> crypto,LedgerConfig config):m_crypto(std::move(crypto)),m_config(std::move(config)),m_state(std::make_unique<State>())
+140-{
+141-    Require(m_crypto&&!IsZero(m_config.genesis)&&!IsZero(m_config.provider_identity)&&!IsZero(m_config.owner_identity),ErrorCode::InvalidArgument,"ledger requires exact network/provider/owner anchors");
+142:    Require(m_config.max_records>0&&m_config.max_records<=100000&&m_config.max_page_size>0&&m_config.max_page_size<=1000&&m_config.max_journal_bytes>=1024&&m_config.max_journal_bytes<=1024ULL*1024*1024,ErrorCode::InvalidArgument,"invalid ledger bounds");
+143-    try{OpenAndReplay();}catch(...){
+144-#ifndef _WIN32
+145-        if(m_fd>=0)close(m_fd);
+--
+167-    Require(flock(m_fd,LOCK_EX|LOCK_NB)==0,ErrorCode::Conflict,"ComputeNet journal already held by another process");
+168-    Bytes header{'B','T','X','C','N','J','0','1'};AddId(header,m_config.genesis);AddId(header,m_config.provider_identity);AddId(header,m_config.owner_identity);
+169-    if(st.st_size==0){WriteAll(m_fd,header);Sync(m_fd);Sync(m_directory_fd);m_journal_size=header.size();m_journal_hash=m_crypto->Hash(header);return;}
+170:    Require(st.st_size>=static_cast<off_t>(header.size())&&static_cast<std::uint64_t>(st.st_size)<=m_config.max_journal_bytes,ErrorCode::RecoveryRequired,"journal size or header is invalid");
+171-    Bytes bytes(st.st_size);std::size_t done=0;while(done<bytes.size()){auto n=pread(m_fd,bytes.data()+done,bytes.size()-done,done);if(n<0&&errno==EINTR)continue;Require(n>0,ErrorCode::PersistenceFailure,"journal read failed");done+=n;}
+172-    Require(std::equal(header.begin(),header.end(),bytes.begin()),ErrorCode::WrongGenesis,"journal network/provider/owner anchors mismatch");
+173-    m_journal_hash=m_crypto->Hash(header);std::size_t pos=header.size();
+--
+194-void Ledger::Append(std::uint8_t type,std::span<const std::uint8_t> payload)
+195-{
+196-    Check();Require(payload.size()<=MAX_FRAME_BYTES+8,ErrorCode::FrameTooLarge,"journal payload too large");Bytes record;U32(record,payload.size()+1);U64(record,m_journal_sequence+1);AddId(record,m_journal_hash);record.push_back(type);record.insert(record.end(),payload.begin(),payload.end());auto hash=m_crypto->Hash(record);AddId(record,hash);
+197:    Require(record.size()<=m_config.max_journal_bytes-m_journal_size,ErrorCode::ResourceExhausted,"journal quota reached; drain and archive with retained highwaters");
+198-#ifdef _WIN32
+199-    Refuse(ErrorCode::SandboxUnavailable,"journal platform unsupported");
+200-#else
+--
+234-    const auto id=m_crypto->RecordId(e);auto existing=s.records.find(id);const bool known=existing!=s.records.end()||s.suppressed.contains(id);
+235-    m_crypto->Verify(e,m_config.genesis,now_ms,replay||known);
+236-    if(known){ApplyResult r{id,{},true};if(e.fields.contains("lease_id"))r.lease_id=IdField(e.fields,"lease_id");return r;}
+237:    Require(s.records.size()<m_config.max_records,ErrorCode::ResourceExhausted,"record quota reached");Require(now_ms>=s.last_now_ms,ErrorCode::ClockRollback,"local clock moved behind committed journal time");
+238-    const auto sequence_key=std::make_pair(e.sender,e.kind);auto high=s.sequences.find(sequence_key);Require(high==s.sequences.end()||e.sequence>high->second,ErrorCode::Replay,"record sequence did not advance");
+239-    const auto& f=e.fields;ApplyResult result{id,{},false};
+240-    auto record=[&](const Id& ref,Kind kind)->const Envelope&{auto it=s.records.find(ref);Require(it!=s.records.end(),ErrorCode::NotFound,"referenced record not found");Require(it->second.kind==kind,ErrorCode::Conflict,"reference has wrong record kind");return it->second;};
+--
+298-        const auto slots=Number(q.fields,"slots");Require(slots<=s.policy.capacity_slots&&occupied<=s.policy.capacity_slots-slots&&slots<=s.policy.per_requester_slots&&buyer<=s.policy.per_requester_slots-slots,ErrorCode::ResourceExhausted,"atomic provider/requester capacity exhausted");
+299-        Lease l;l.id=lid;l.quote_id=qid;l.mandate_id=mid;l.requester=e.sender;l.provider=m_config.provider_identity;l.attempt_id=attempt;l.artifact_digest=IdField(q.fields,"artifact_digest");l.policy_digest=IdField(q.fields,"policy_digest");l.profile=Field(q.fields,"profile_id");l.slots=slots;l.max_active_ms=Number(q.fields,"max_active_ms");l.max_atoms=Number(q.fields,"max_atoms");l.price_atoms_per_hour=Number(q.fields,"price_atoms_per_hour");l.deadline_ms=Number(q.fields,"ready_deadline_ms");l.mandate_expires_ms=mandate.expires_ms;
+300-        s.leases.emplace(lid,l);s.reservations.emplace(idem,id);s.quote_leases.emplace(qid,lid);s.mandate_leases.emplace(mid,lid);
+301:    }else if(e.kind==Kind::CommercialTerms){
+302-        Require(Field(f,"native_asset")=="BTX",ErrorCode::InvalidArgument,"native asset must be BTX");
+303-        const auto native_price=Number(f,"native_price_atoms_per_hour",MAX_ATOMS);
+304-        const auto price=Number(f,"price_per_hour",MAX_ATOMS);
+--
+331-            Require(l.state==LeaseState::JobAdmitted&&now_ms<l.deadline_ms,ErrorCode::InvalidState,"readiness requires admitted job before deadline");active_mandate(l);Require(IdField(f,"artifact_digest")==l.artifact_digest&&IdField(f,"policy_digest")==l.policy_digest&&Field(f,"profile_id")==l.profile,ErrorCode::Conflict,"readiness changed pinned resources");const auto& q=record(l.quote_id,Kind::Quote);const auto& offer=record(IdField(q.fields,"offer_id"),Kind::Offer);Require(Field(f,"sandbox_profile")==Field(offer.fields,"isolation_profile"),ErrorCode::SandboxUnavailable,"readiness sandbox differs from advertised isolation");l.meter_epoch=IdField(f,"meter_epoch");l.ready_ms=now_ms;l.state=LeaseState::Ready;s.ready_records[lid]=id;
+332-        }else if(e.kind==Kind::Start){
+333-            Require(l.state==LeaseState::Ready,ErrorCode::InvalidState,"billing start requires readiness");active_mandate(l);Require(now_ms<l.deadline_ms,ErrorCode::Expired,"execution start missed the immutable readiness deadline");Require(IdField(f,"meter_epoch")==l.meter_epoch&&IdField(f,"ready_id")==s.ready_records.at(lid),ErrorCode::Conflict,"start must acknowledge exact ready receipt");l.ready_ms=now_ms;l.execution_started=true;l.state=LeaseState::Running;
+334:        }else if(e.kind==Kind::Usage){
+335-            Require(l.state==LeaseState::Running,ErrorCode::InvalidState,"usage after pause/cancel/fault is not billable");Require(IdField(f,"meter_epoch")==l.meter_epoch&&Field(f,"profile_id")==l.profile,ErrorCode::RecoveryRequired,"meter epoch/profile substitution rejected");
+336-            const auto sequence=Number(f,"receipt_sequence"),active=Number(f,"cumulative_active_ms",MAX_ACTIVE_MS),charge=Number(f,"cumulative_charge_atoms",MAX_ATOMS),begin=Number(f,"window_start_ns"),end=Number(f,"window_end_ns");
+337-            Require(sequence==l.receipt_sequence+1&&IdField(f,"prev_receipt_id",true)==l.last_receipt_id,ErrorCode::ReceiptGap,"missing or out-of-order usage receipt");
+--
+340-            Require(now_ms>=l.ready_ms&&l.paused_wall_ms<=now_ms-l.ready_ms&&active<=now_ms-l.ready_ms-l.paused_wall_ms+60000&&e.created_ms<=l.mandate_expires_ms,ErrorCode::SpendNotAuthorized,"usage is outside authorized ready/expiry interval");
+341-            l.active_ms=active;l.charged_atoms=charge;l.receipt_sequence=sequence;l.last_window_end_ns=end;l.last_receipt_id=id;
+342-        }else if(e.kind==Kind::Acceptance){
+343:            const auto rid=IdField(f,"receipt_id");const auto& receipt=record(rid,Kind::Usage);Require(IdField(receipt.fields,"lease_id")==lid&&IdField(receipt.fields,"attempt_id")==l.attempt_id&&receipt.sender==l.provider,ErrorCode::Conflict,"acceptance receipt belongs to another lease/attempt");const auto amount=Number(f,"accepted_charge_atoms"),active=Number(f,"accepted_active_ms");
+344-            Require(amount==Number(receipt.fields,"cumulative_charge_atoms")&&active==Number(receipt.fields,"cumulative_active_ms")&&amount>=l.accepted_atoms&&active>=l.accepted_ms&&amount<=l.charged_atoms,ErrorCode::MeterReplay,"acceptance must match exact nondecreasing usage");
+345-            const auto delta=amount-l.accepted_atoms;if(delta){std::uint64_t total=delta;for(const auto& [key,existing_obligation]:s.obligations){Require(existing_obligation.amount_atoms<=UINT64_MAX-total,ErrorCode::ResourceExhausted,"aggregate liability exceeds accounting width");total+=existing_obligation.amount_atoms;}Bytes binding{'B','T','X','/','C','N','/','O','b','l','i','g','a','t','i','o','n','/','v','1'};AddId(binding,id);Obligation ob;ob.id=m_crypto->Hash(binding);ob.lease_id=lid;ob.quote_id=l.quote_id;ob.acceptance_id=id;ob.receipt_id=rid;ob.payer=record(l.mandate_id,Kind::Mandate).sender;ob.beneficiary=l.provider;ob.amount_atoms=delta;s.obligations.emplace(ob.id,ob);}l.accepted_ms=active;l.accepted_atoms=amount;
+346-        }else if(e.kind==Kind::Cancel){
