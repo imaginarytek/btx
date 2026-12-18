@@ -1,0 +1,2 @@
+shared-core service isolation, replay, budgets, expiry and stale-temp recovery passed
+real child-process broker authority, credential and service checks passed

@@ -1,0 +1,6 @@
+stale_after_start=0
+swapnet_pub1=1
+swapnet_pub2=1
+modelnet_pub=1
+shared-core service isolation, replay, budgets, expiry and stale-temp recovery passed
+real child-process broker authority, credential and service checks passed

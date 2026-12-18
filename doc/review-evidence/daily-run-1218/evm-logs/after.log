@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /opt/pipx/venvs/pytest/bin/python
+cachedir: .pytest_cache
+rootdir: /home/antigravity/worktrees/slot2-evm-logs/contrib/swapnet
+configfile: pyproject.toml
+collecting ... collected 11 items
+
+contrib/swapnet/tests/test_evm_claim_log_paging.py::test_recent_claim_needs_one_read PASSED [  9%]
+contrib/swapnet/tests/test_evm_claim_log_paging.py::test_claim_older_than_the_window_is_found_by_paging PASSED [ 18%]
+contrib/swapnet/tests/test_evm_claim_log_paging.py::test_paging_moves_one_window_per_observation PASSED [ 27%]
+contrib/swapnet/tests/test_evm_claim_log_paging.py::test_no_paging_while_storage_does_not_say_claimed PASSED [ 36%]
+contrib/swapnet/tests/test_evm_claim_log_paging.py::test_recent_window_has_exactly_the_range PASSED [ 45%]
+contrib/swapnet/tests/test_evm_claim_log_paging.py::test_a_window_answered_empty_once_is_read_again PASSED [ 54%]
+contrib/swapnet/tests/test_evm_claim_log_paging.py::test_paging_never_stops_for_good PASSED [ 63%]
+contrib/swapnet/tests/test_evm_claim_log_paging.py::test_adopted_unknown_tx_finds_recent_claim_preimage PASSED [ 72%]
+contrib/swapnet/tests/test_evm_claim_log_paging.py::test_adopted_unknown_tx_pages_backward_from_tip_for_older_claim PASSED [ 81%]
+contrib/swapnet/tests/test_evm_claim_log_paging.py::test_adopted_unknown_tx_backward_paging_wraps_at_genesis PASSED [ 90%]
+contrib/swapnet/tests/test_evm_claim_log_paging.py::test_adopted_unknown_tx_controls_and_non_canonical_receipt PASSED [100%]
+
+============================== 11 passed in 0.18s ==============================

@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /opt/pipx/venvs/pytest/bin/python
+cachedir: .pytest_cache
+rootdir: /home/antigravity/worktrees/slot1-feebump/contrib/swapnet
+configfile: pyproject.toml
+collecting ... collected 4 items
+
+contrib/swapnet/tests/test_fee_bump_broadcast_retry.py::test_refund_bump_broadcast_failure_retry_and_restart PASSED [ 25%]
+contrib/swapnet/tests/test_fee_bump_broadcast_retry.py::test_refund_bump_ambiguous_timeout_reconciles_without_rebroadcast PASSED [ 50%]
+contrib/swapnet/tests/test_fee_bump_broadcast_retry.py::test_claim_bump_broadcast_failure_retry_and_restart PASSED [ 75%]
+contrib/swapnet/tests/test_fee_bump_broadcast_retry.py::test_controls_initial_prepared_and_higher_fee_and_policy_gates PASSED [100%]
+
+============================== 4 passed in 3.60s ===============================

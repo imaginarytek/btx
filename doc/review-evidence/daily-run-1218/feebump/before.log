@@ -1,0 +1,182 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /opt/pipx/venvs/pytest/bin/python
+cachedir: .pytest_cache
+rootdir: /home/antigravity/worktrees/slot1-feebump/contrib/swapnet
+configfile: pyproject.toml
+collecting ... collected 4 items
+
+contrib/swapnet/tests/test_fee_bump_broadcast_retry.py::test_refund_bump_broadcast_failure_retry_and_restart FAILED [ 25%]
+contrib/swapnet/tests/test_fee_bump_broadcast_retry.py::test_refund_bump_ambiguous_timeout_reconciles_without_rebroadcast FAILED [ 50%]
+contrib/swapnet/tests/test_fee_bump_broadcast_retry.py::test_claim_bump_broadcast_failure_retry_and_restart FAILED [ 75%]
+contrib/swapnet/tests/test_fee_bump_broadcast_retry.py::test_controls_initial_prepared_and_higher_fee_and_policy_gates FAILED [100%]
+
+=================================== FAILURES ===================================
+_____________ test_refund_bump_broadcast_failure_retry_and_restart _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-antigravity/pytest-3/test_refund_bump_broadcast_fai0')
+
+    def test_refund_bump_broadcast_failure_retry_and_restart(tmp_path):
+        pair = Pair(tmp_path)
+        c = advance_to_unconfirmed_refund(pair)
+        j = pair.nodes['alice'][1]
+        orig_op = j.operation(pair.state('alice')['refund_op'])
+        cap = pair.state('alice')['agreement']['long_leg']['max_refund_fee_atoms']
+        assert cap == '100'
+    
+        c.drivers[A].rbf['fail_next'] = ('before_accept', RPCTransportTimeout())
+        with pytest.raises(RPCTransportTimeout):
+            bump(c, Principal('alice'), pair.sid, 'refund', cap)
+    
+        pending_id = pair.state('alice')['refund_op']
+        pending_op = j.operation(pending_id)
+        assert pending_id != orig_op['id']
+        assert pending_op['state'] == 'prepared'
+        assert pending_op['metadata']['fee_atoms'] == cap
+        assert pending_op['metadata']['replacement_of'] == orig_op['txid']
+        assert pending_op['txid'] not in pair.a.transactions
+    
+        # Coordinator tick does not broadcast while original refund sits unconfirmed in mempool.
+        c.tick()
+        assert j.operation(pending_id)['state'] == 'prepared'
+    
+        # Restart Alice and retry bumpswapfee at the same fee cap.
+        pair.restart('alice')
+        c = attach_rbf(pair, 'alice')
+        j = pair.nodes['alice'][1]
+>       result = bump(c, Principal('alice'), pair.sid, 'refund', cap)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+contrib/swapnet/tests/test_fee_bump_broadcast_retry.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contrib/swapnet/swapnet/fee_bump.py:37: in bump
+    require(atoms(old['metadata']['fee_atoms'])<new<=cap,'FEE_CAP','Replacement must increase fee within the signed cap')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'FEE_CAP'
+message = 'Replacement must increase fee within the signed cap'
+
+    def require(condition, code, message):
+        if not condition:
+>           raise SwapError(code, message)
+E           swapnet.errors.SwapError: FEE_CAP: Replacement must increase fee within the signed cap
+
+contrib/swapnet/swapnet/errors.py:11: SwapError
+______ test_refund_bump_ambiguous_timeout_reconciles_without_rebroadcast _______
+
+tmp_path = PosixPath('/tmp/pytest-of-antigravity/pytest-3/test_refund_bump_ambiguous_tim0')
+
+    def test_refund_bump_ambiguous_timeout_reconciles_without_rebroadcast(tmp_path):
+        pair = Pair(tmp_path)
+        c = advance_to_unconfirmed_refund(pair)
+        j = pair.nodes['alice'][1]
+        cap = pair.state('alice')['agreement']['long_leg']['max_refund_fee_atoms']
+    
+        c.drivers[A].rbf['fail_next'] = ('after_accept', RPCTransportTimeout())
+        with pytest.raises(RPCTransportTimeout):
+            bump(c, Principal('alice'), pair.sid, 'refund', cap)
+    
+        pending_id = pair.state('alice')['refund_op']
+        pending_op = j.operation(pending_id)
+        assert pending_op['state'] == 'prepared'
+        assert pending_op['txid'] in pair.a.transactions
+    
+        calls_before = c.drivers[A].rbf['broadcast_calls']
+>       result = bump(c, Principal('alice'), pair.sid, 'refund', cap)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+contrib/swapnet/tests/test_fee_bump_broadcast_retry.py:171: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contrib/swapnet/swapnet/fee_bump.py:37: in bump
+    require(atoms(old['metadata']['fee_atoms'])<new<=cap,'FEE_CAP','Replacement must increase fee within the signed cap')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'FEE_CAP'
+message = 'Replacement must increase fee within the signed cap'
+
+    def require(condition, code, message):
+        if not condition:
+>           raise SwapError(code, message)
+E           swapnet.errors.SwapError: FEE_CAP: Replacement must increase fee within the signed cap
+
+contrib/swapnet/swapnet/errors.py:11: SwapError
+_____________ test_claim_bump_broadcast_failure_retry_and_restart ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-antigravity/pytest-3/test_claim_bump_broadcast_fail0')
+
+    def test_claim_bump_broadcast_failure_retry_and_restart(tmp_path):
+        pair = Pair(tmp_path)
+        c = advance_to_unconfirmed_claim(pair)
+        j = pair.nodes['alice'][1]
+        orig_op = j.operation(pair.state('alice')['claim_op'])
+        cap = pair.state('alice')['agreement']['short_leg']['max_claim_fee_atoms']
+        assert cap == '100'
+    
+        c.drivers[B].rbf['fail_next'] = ('before_accept', RPCTransportTimeout())
+        with pytest.raises(RPCTransportTimeout):
+            bump(c, Principal('alice'), pair.sid, 'claim', cap)
+    
+        pending_id = pair.state('alice')['claim_op']
+        pending_op = j.operation(pending_id)
+        assert pending_op['state'] == 'prepared'
+        assert pending_op['metadata']['replacement_of'] == orig_op['txid']
+    
+        pair.restart('alice')
+        c = attach_rbf(pair, 'alice')
+        j = pair.nodes['alice'][1]
+>       result = bump(c, Principal('alice'), pair.sid, 'claim', cap)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+contrib/swapnet/tests/test_fee_bump_broadcast_retry.py:197: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contrib/swapnet/swapnet/fee_bump.py:37: in bump
+    require(atoms(old['metadata']['fee_atoms'])<new<=cap,'FEE_CAP','Replacement must increase fee within the signed cap')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'FEE_CAP'
+message = 'Replacement must increase fee within the signed cap'
+
+    def require(condition, code, message):
+        if not condition:
+>           raise SwapError(code, message)
+E           swapnet.errors.SwapError: FEE_CAP: Replacement must increase fee within the signed cap
+
+contrib/swapnet/swapnet/errors.py:11: SwapError
+________ test_controls_initial_prepared_and_higher_fee_and_policy_gates ________
+
+tmp_path = PosixPath('/tmp/pytest-of-antigravity/pytest-3/test_controls_initial_prepared0')
+
+    def test_controls_initial_prepared_and_higher_fee_and_policy_gates(tmp_path):
+        pair = Pair(tmp_path)
+        c = attach_rbf(pair, 'alice')
+        pair.start()
+        pair.deliver()
+        c.tick()
+        c.tick()
+        pair.a.mine(3)
+        pair.a.height = pair.state('alice')['agreement']['long_leg']['lock_value']
+        # Initial refund_op is still 'prepared' (never broadcast, no replacement_of):
+        # same-fee bump must still be refused.
+        j = pair.nodes['alice'][1]
+        init_op = j.operation(pair.state('alice')['refund_op'])
+        assert init_op['state'] == 'prepared' and 'replacement_of' not in init_op['metadata']
+        with pytest.raises(SwapError, match='FEE_CAP'):
+            bump(c, Principal('alice'), pair.sid, 'refund', init_op['metadata']['fee_atoms'])
+    
+        # Broadcast initial refund, then fail broadcast of a 50-atom replacement.
+        c.tick()
+        c.drivers[A].rbf['fail_next'] = ('before_accept', RPCTransportTimeout())
+        with pytest.raises(RPCTransportTimeout):
+            bump(c, Principal('alice'), pair.sid, 'refund', '50')
+    
+        # Policy gates still apply to retrying the pending 50-atom replacement.
+        with pytest.raises(SwapError, match='FORBIDDEN'):
+            bump(c, Principal('other'), pair.sid, 'refund', '50')
+        saved_height = pair.a.height
+        pair.a.height = 100
+>       with pytest.raises(SwapError, match='REFUND_EARLY'):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'REFUND_EARLY'
+E         Actual message: 'FEE_CAP: Replacement must increase fee within the signed cap'
+
+contrib/swapnet/tests/test_fee_bump_broadcast_retry.py:234: AssertionError
+============================== 4 failed in 3.59s ===============================
