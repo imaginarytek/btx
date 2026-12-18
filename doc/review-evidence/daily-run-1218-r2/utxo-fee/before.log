@@ -1,0 +1,63 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/r2-slot1-utxo-fee/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 3 items
+
+contrib/swapnet/tests/test_utxo_funding_fee_reserve.py::test_combined_fee_over_cap_leaves_no_locks_and_allows_cancel FAILED [ 33%]
+contrib/swapnet/tests/test_utxo_funding_fee_reserve.py::test_combined_fee_over_cap_allows_grant_expiry_closeout FAILED [ 66%]
+contrib/swapnet/tests/test_utxo_funding_fee_reserve.py::test_combined_fee_at_exact_cap_succeeds_control PASSED [100%]
+
+=================================== FAILURES ===================================
+_________ test_combined_fee_over_cap_leaves_no_locks_and_allows_cancel _________
+
+tmp_path = PosixPath('/tmp/pytest-of-antigravity/pytest-17/test_combined_fee_over_cap_lea0')
+
+    def test_combined_fee_over_cap_leaves_no_locks_and_allows_cancel(tmp_path):
+        # Funding fee 5500 <= max_local_fee 10000, but 5500 + refund_fee 5000 = 10500 > 10000.
+        store_a, store_b, journal_a, coord_a, sid, locked, lock_calls, time = setup_committed_swap(
+            tmp_path, funding_fee_atoms=5500, max_local_fee='10000', refund_fee='5000'
+        )
+        try:
+            with pytest.raises(SwapError, match='FEE_CAP'):
+                coord_a.tick_one(sid)
+>           assert locked == set()
+E           AssertionError: assert {('aaaaaaaaaa...aaaaaaaa', 0)} == set()
+E             
+E             Extra items in the left set:
+E             ('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 0)
+E             
+E             Full diff: (-: missing in left side, +: extra in left side)
+E             - set()
+E             + {...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+contrib/swapnet/tests/test_utxo_funding_fee_reserve.py:217: AssertionError
+___________ test_combined_fee_over_cap_allows_grant_expiry_closeout ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-antigravity/pytest-17/test_combined_fee_over_cap_all0')
+
+    def test_combined_fee_over_cap_allows_grant_expiry_closeout(tmp_path):
+        store_a, store_b, journal_a, coord_a, sid, locked, lock_calls, time = setup_committed_swap(
+            tmp_path, funding_fee_atoms=5500, max_local_fee='10000', refund_fee='5000'
+        )
+        try:
+            with pytest.raises(SwapError, match='FEE_CAP'):
+                coord_a.tick_one(sid)
+>           assert locked == set() and not lock_calls
+E           AssertionError: assert ({('aaaaaaaaaa...aaaaaaaa', 0)} == set()
+E             
+E             Extra items in the left set:
+E             ('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 0)
+E             
+E             Full diff: (-: missing in left side, +: extra in left side)
+E             - set()
+E             + {...
+E             
+E             ...Full output truncated, use '-vv' to show)
+
+contrib/swapnet/tests/test_utxo_funding_fee_reserve.py:238: AssertionError
+========================= 2 failed, 1 passed in 2.10s ==========================

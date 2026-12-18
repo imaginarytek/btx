@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/r2-slot1-utxo-fee/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 3 items
+
+contrib/swapnet/tests/test_utxo_funding_fee_reserve.py::test_combined_fee_over_cap_leaves_no_locks_and_allows_cancel PASSED [ 33%]
+contrib/swapnet/tests/test_utxo_funding_fee_reserve.py::test_combined_fee_over_cap_allows_grant_expiry_closeout PASSED [ 66%]
+contrib/swapnet/tests/test_utxo_funding_fee_reserve.py::test_combined_fee_at_exact_cap_succeeds_control PASSED [100%]
+
+============================== 3 passed in 2.01s ===============================

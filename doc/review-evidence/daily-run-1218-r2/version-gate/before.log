@@ -1,0 +1,50 @@
+test_final_archive_rejects_hyphenated_rc_and_patch_suffix_builds (__main__.ReleaseVersionGateTest.test_final_archive_rejects_hyphenated_rc_and_patch_suffix_builds) ... FAIL
+test_four_part_patch_and_hyphenated_rc_archive_dirs_are_enforced (__main__.ReleaseVersionGateTest.test_four_part_patch_and_hyphenated_rc_archive_dirs_are_enforced) ... FAIL
+test_macos_app_bundle_binary_is_checked (__main__.ReleaseVersionGateTest.test_macos_app_bundle_binary_is_checked) ... FAIL
+test_third_party_prefixed_or_url_versions_do_not_false_fail_helpers (__main__.ReleaseVersionGateTest.test_third_party_prefixed_or_url_versions_do_not_false_fail_helpers) ... FAIL
+
+======================================================================
+FAIL: test_final_archive_rejects_hyphenated_rc_and_patch_suffix_builds (__main__.ReleaseVersionGateTest.test_final_archive_rejects_hyphenated_rc_and_patch_suffix_builds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r2-slot3-version-gate/test/util/verify_release_btxd_test.py", line 1156, in test_final_archive_rejects_hyphenated_rc_and_patch_suffix_builds
+    self.assertEqual(len(problems), 2, problems)
+AssertionError: 0 != 2 : []
+
+======================================================================
+FAIL: test_four_part_patch_and_hyphenated_rc_archive_dirs_are_enforced (__main__.ReleaseVersionGateTest.test_four_part_patch_and_hyphenated_rc_archive_dirs_are_enforced)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r2-slot3-version-gate/test/util/verify_release_btxd_test.py", line 1172, in test_four_part_patch_and_hyphenated_rc_archive_dirs_are_enforced
+    self.assertEqual(len(problems), 1, problems)
+AssertionError: 0 != 1 : []
+
+======================================================================
+FAIL: test_macos_app_bundle_binary_is_checked (__main__.ReleaseVersionGateTest.test_macos_app_bundle_binary_is_checked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r2-slot3-version-gate/test/util/verify_release_btxd_test.py", line 1164, in test_macos_app_bundle_binary_is_checked
+    self.assertEqual(len(problems), 1, problems)
+AssertionError: 0 != 1 : []
+
+======================================================================
+FAIL: test_third_party_prefixed_or_url_versions_do_not_false_fail_helpers (__main__.ReleaseVersionGateTest.test_third_party_prefixed_or_url_versions_do_not_false_fail_helpers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r2-slot3-version-gate/test/util/verify_release_btxd_test.py", line 1194, in test_third_party_prefixed_or_url_versions_do_not_false_fail_helpers
+    self.assertEqual(self.mod.release_version_problems(self.root, [atlas, btxd]), [])
+AssertionError: Lists differ: ['btx-0.34.18/libexec/btx-atlas.real: buil[73 chars]ive'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'btx-0.34.18/libexec/btx-atlas.real: built as v3.0.1, not v0.34.18: an older build packaged into the v0.34.18 archive'
+
++ []
+- ['btx-0.34.18/libexec/btx-atlas.real: built as v3.0.1, not v0.34.18: an older '
+-  'build packaged into the v0.34.18 archive']
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.059s
+
+FAILED (failures=4)
+EXIT_CODE=1

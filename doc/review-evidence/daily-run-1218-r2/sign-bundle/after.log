@@ -1,0 +1,8 @@
+test_refuses_already_signed_bundle (__main__.SignReleaseBundleTest.test_refuses_already_signed_bundle) ... ok
+test_signer_mismatch_restores_unsigned_bundle (__main__.SignReleaseBundleTest.test_signer_mismatch_restores_unsigned_bundle) ... ok
+test_signs_rechecks_and_pins_fingerprint (__main__.SignReleaseBundleTest.test_signs_rechecks_and_pins_fingerprint) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.040s
+
+OK

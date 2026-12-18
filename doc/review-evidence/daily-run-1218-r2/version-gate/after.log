@@ -1,0 +1,9 @@
+test_final_archive_rejects_hyphenated_rc_and_patch_suffix_builds (__main__.ReleaseVersionGateTest.test_final_archive_rejects_hyphenated_rc_and_patch_suffix_builds) ... ok
+test_four_part_patch_and_hyphenated_rc_archive_dirs_are_enforced (__main__.ReleaseVersionGateTest.test_four_part_patch_and_hyphenated_rc_archive_dirs_are_enforced) ... ok
+test_macos_app_bundle_binary_is_checked (__main__.ReleaseVersionGateTest.test_macos_app_bundle_binary_is_checked) ... ok
+test_third_party_prefixed_or_url_versions_do_not_false_fail_helpers (__main__.ReleaseVersionGateTest.test_third_party_prefixed_or_url_versions_do_not_false_fail_helpers) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.062s
+
+OK
