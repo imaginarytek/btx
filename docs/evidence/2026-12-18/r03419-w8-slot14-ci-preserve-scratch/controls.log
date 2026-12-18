@@ -1,0 +1,7 @@
+$ git diff --check
+EXIT=0
+
+$ git diff --stat
+EXIT=0
+ scripts/ci/run_ci_target.sh | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)

@@ -1,0 +1,8 @@
+$ git diff --check
+EXIT=0
+
+$ git diff --stat
+EXIT=0
+ .../tests/swapnet-discovery-observation.test.mjs   | 19 ++++++++++++++++
+ gui/atlas/web/views/swapnet-workspace.js           | 25 +++++++++++-----------
+ 2 files changed, 31 insertions(+), 13 deletions(-)

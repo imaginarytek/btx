@@ -1,0 +1,247 @@
+$ python3 -m pytest contrib/swapnet/tests/test_qualification_lab.py -v (unpatched prod files on e59c722714)
+EXIT=1
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/r03419-w8-slot13-swapnet-lab-non-htlc/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 46 items
+
+contrib/swapnet/tests/test_qualification_lab.py::test_btc_lab_distinguishes_btx_alias_before_startup[btc-path-alias] PASSED [  2%]
+contrib/swapnet/tests/test_qualification_lab.py::test_btc_lab_distinguishes_btx_alias_before_startup[btc-explicit-core] PASSED [  4%]
+contrib/swapnet/tests/test_qualification_lab.py::test_btc_lab_distinguishes_btx_alias_before_startup[btc-missing-core] PASSED [  6%]
+contrib/swapnet/tests/test_qualification_lab.py::test_btc_lab_distinguishes_btx_alias_before_startup[ltc-path-alias] PASSED [  8%]
+contrib/swapnet/tests/test_qualification_lab.py::test_btc_lab_distinguishes_btx_alias_before_startup[eth-path-alias] PASSED [ 10%]
+contrib/swapnet/tests/test_qualification_lab.py::test_btc_lab_distinguishes_btx_alias_before_startup[bsc-path-alias] PASSED [ 13%]
+contrib/swapnet/tests/test_qualification_lab.py::test_lab_uses_modelnet_flag_only_when_supported[  -modelnet\n    Enable the Native Model Network\n-True] PASSED [ 15%]
+contrib/swapnet/tests/test_qualification_lab.py::test_lab_uses_modelnet_flag_only_when_supported[  -modelnetdir=<dir>\n  -swapnet\n-False] PASSED [ 17%]
+contrib/swapnet/tests/test_qualification_lab.py::test_down_reports_an_unconfirmed_node PASSED [ 19%]
+contrib/swapnet/tests/test_qualification_lab.py::test_down_reports_completed_shutdown PASSED [ 21%]
+contrib/swapnet/tests/test_qualification_lab.py::test_quiet_cleanup_preserves_setup_error[True] PASSED [ 23%]
+contrib/swapnet/tests/test_qualification_lab.py::test_quiet_cleanup_preserves_setup_error[False] PASSED [ 26%]
+contrib/swapnet/tests/test_qualification_lab.py::test_runner_accepts_the_lab_for_every_pair[btc] PASSED [ 28%]
+contrib/swapnet/tests/test_qualification_lab.py::test_runner_accepts_the_lab_for_every_pair[ltc] PASSED [ 30%]
+contrib/swapnet/tests/test_qualification_lab.py::test_runner_accepts_the_lab_for_every_pair[bsc] PASSED [ 32%]
+contrib/swapnet/tests/test_qualification_lab.py::test_runner_accepts_the_lab_for_every_pair[eth] PASSED [ 34%]
+contrib/swapnet/tests/test_qualification_lab.py::test_both_directions_trade_half_a_coin_for_five_btx[btc] PASSED [ 36%]
+contrib/swapnet/tests/test_qualification_lab.py::test_both_directions_trade_half_a_coin_for_five_btx[ltc] PASSED [ 39%]
+contrib/swapnet/tests/test_qualification_lab.py::test_both_directions_trade_half_a_coin_for_five_btx[bsc] PASSED [ 41%]
+contrib/swapnet/tests/test_qualification_lab.py::test_both_directions_trade_half_a_coin_for_five_btx[eth] PASSED [ 43%]
+contrib/swapnet/tests/test_qualification_lab.py::test_an_evm_funder_budget_exceeds_its_refund_cap[bsc] PASSED [ 45%]
+contrib/swapnet/tests/test_qualification_lab.py::test_an_evm_funder_budget_exceeds_its_refund_cap[eth] PASSED [ 47%]
+contrib/swapnet/tests/test_qualification_lab.py::test_ports_are_distinct_and_follow_the_base PASSED [ 50%]
+contrib/swapnet/tests/test_qualification_lab.py::test_refund_refuses_wrong_restart_executable_before_funding PASSED [ 52%]
+contrib/swapnet/tests/test_qualification_lab.py::test_refund_waits_for_initiator_rpc_listener_to_close PASSED [ 54%]
+contrib/swapnet/tests/test_qualification_lab.py::test_refund_reports_failed_restart_launcher_before_waiting_on_rpc PASSED [ 56%]
+contrib/swapnet/tests/test_qualification_lab.py::test_refund_refuses_previous_result_before_contacting_the_lab PASSED [ 58%]
+contrib/swapnet/tests/test_qualification_lab.py::test_refund_writes_fresh_explicit_output PASSED [ 60%]
+contrib/swapnet/tests/test_qualification_lab.py::test_lab_up_checks_only_ports_it_will_bind[eth-30-x_rpc] PASSED [ 63%]
+contrib/swapnet/tests/test_qualification_lab.py::test_lab_up_checks_only_ports_it_will_bind[btc-21-b_p2p] PASSED [ 65%]
+contrib/swapnet/tests/test_qualification_lab.py::test_lab_up_checks_only_ports_it_will_bind[bsc-31-None] PASSED [ 67%]
+contrib/swapnet/tests/test_qualification_lab.py::test_lab_up_checks_only_ports_it_will_bind[ltc-31-None] PASSED [ 69%]
+contrib/swapnet/tests/test_qualification_lab.py::test_up_finds_a_bare_btxd_name_on_path PASSED [ 71%]
+contrib/swapnet/tests/test_qualification_lab.py::test_balance_report_accounts_for_receipt_status[success-eth] PASSED [ 73%]
+contrib/swapnet/tests/test_qualification_lab.py::test_balance_report_accounts_for_receipt_status[success-bsc] PASSED [ 76%]
+contrib/swapnet/tests/test_qualification_lab.py::test_balance_report_accounts_for_receipt_status[reverted-eth] PASSED [ 78%]
+contrib/swapnet/tests/test_qualification_lab.py::test_balance_report_accounts_for_receipt_status[reverted-bsc] PASSED [ 80%]
+contrib/swapnet/tests/test_qualification_lab.py::test_balance_report_accounts_for_receipt_status[missing-status-eth] PASSED [ 82%]
+contrib/swapnet/tests/test_qualification_lab.py::test_balance_report_accounts_for_receipt_status[missing-status-bsc] PASSED [ 84%]
+contrib/swapnet/tests/test_qualification_lab.py::test_balance_report_accounts_for_receipt_status[advanced-tip-eth] PASSED [ 86%]
+contrib/swapnet/tests/test_qualification_lab.py::test_balance_report_accounts_for_receipt_status[advanced-tip-bsc] PASSED [ 89%]
+contrib/swapnet/tests/test_qualification_lab.py::test_balance_report_accounts_for_receipt_status[unbalanced-eth] PASSED [ 91%]
+contrib/swapnet/tests/test_qualification_lab.py::test_balance_report_accounts_for_receipt_status[unbalanced-bsc] PASSED [ 93%]
+contrib/swapnet/tests/test_qualification_lab.py::test_balance_report_accounts_for_receipt_status[direct-transfer-eth] FAILED [ 95%]
+contrib/swapnet/tests/test_qualification_lab.py::test_balance_report_accounts_for_receipt_status[direct-transfer-bsc] FAILED [ 97%]
+contrib/swapnet/tests/test_qualification_lab.py::test_stop_waits_until_the_datadir_lock_is_free PASSED [100%]
+
+=================================== FAILURES ===================================
+_____ test_balance_report_accounts_for_receipt_status[direct-transfer-eth] _____
+
+pair = 'eth', outcome = 'direct-transfer'
+tmp_path = PosixPath('/tmp/pytest-of-antigravity/pytest-35/test_balance_report_accounts_f10')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f350c7e5b80>
+
+    @pytest.mark.parametrize('pair', ['eth', 'bsc'])
+    @pytest.mark.parametrize('outcome', ['success', 'reverted', 'missing-status', 'advanced-tip', 'unbalanced',
+                                        'direct-transfer'])
+    def test_balance_report_accounts_for_receipt_status(pair, outcome, tmp_path, capsys):
+        cfg = config(pair, tmp_path)
+        (tmp_path / 'lab.json').write_text(json.dumps(cfg))
+        a, b = '0x' + '11' * 20, '0x' + '22' * 20
+        initial = 100 * LAB['PAIRS'][pair]['coin']
+        amount = 50_000
+        # RPC addresses may use mixed case. A genuine funding or withdrawal targets the HTLC.
+        contract = LAB['CONTRACT']
+        locked = {'hash': 'lock', 'from': a, 'to': '0x' + contract[2:].upper(), 'value': hex(amount)}
+        withdrawal = {'hash': 'withdrawal', 'from': b, 'to': contract, 'value': '0x0'}
+        receipts = {
+            'lock': {'status': '0x1', 'gasUsed': '0x1', 'effectiveGasPrice': '0x2'},
+            'withdrawal': {'status': '0x1', 'gasUsed': '0x1', 'effectiveGasPrice': '0x3'},
+        }
+        transactions = [locked, withdrawal]
+        gas_a = 2
+        if outcome in ('reverted', 'missing-status'):
+            transactions.append({'hash': 'reverted-lock', 'from': a, 'to': b, 'value': hex(70_000)})
+            receipts['reverted-lock'] = {'gasUsed': '0x1', 'effectiveGasPrice': '0x5'}
+            if outcome == 'reverted':
+                receipts['reverted-lock']['status'] = '0x0'
+            gas_a += 5
+        balances = {a: initial - amount - gas_a, b: initial + amount - 3,
+                    LAB['CONTRACT']: 0}
+        if outcome == 'unbalanced':
+            balances[b] -= 1
+        if outcome == 'direct-transfer':
+            transactions = [{**locked, 'hash': 'direct-transfer', 'to': b}]
+            receipts = {'direct-transfer': receipts['lock']}
+            balances[b] = initial + amount
+        balance_blocks = []
+    
+        class ReceiptRPC:
+            def __init__(self, node):
+                self.node = node
+    
+            def call(self, method, params=None, wallet=None):
+                if method == 'getswapwalletinfo':
+                    assert wallet == 'w'
+                    assert self.node in (cfg['a'], cfg['b'])
+                    address = a if self.node == cfg['a'] else b
+                    return {'foreign_accounts': [{'address': address, 'asset': cfg['cases'][0]['sell_asset']}]}
+                assert self.node == cfg['miners']['evm']
+                if method == 'eth_blockNumber':
+                    return '0x1'
+                if method == 'eth_getBlockByNumber':
+                    return {'transactions': transactions if params[0] == '0x1' else []}
+                if method == 'eth_getTransactionReceipt':
+                    return receipts[params[0]]
+                if method == 'eth_getBalance':
+                    account, block = params
+                    balance_blocks.append(block)
+                    # A later block contains an unrelated incoming transfer. It is outside the receipt scan.
+                    later_transfer = 100 if outcome == 'advanced-tip' and block == 'latest' and account == b else 0
+                    return hex(balances[account] + later_transfer)
+                pytest.fail(f'Unexpected lab RPC {method}')
+    
+        with patch.object(LAB['live_market'], 'RPC', ReceiptRPC):
+            if outcome == 'missing-status':
+                with pytest.raises(RuntimeError, match='receipt status'):
+                    LAB['main'](['balances', '--dir', str(tmp_path)])
+                assert capsys.readouterr().out == ''
+                return
+            if outcome == 'direct-transfer':
+>               with pytest.raises(RuntimeError, match='Non-HTLC value transfer.*direct-transfer'):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               Failed: DID NOT RAISE RuntimeError
+
+contrib/swapnet/tests/test_qualification_lab.py:541: Failed
+----------------------------- Captured stdout call -----------------------------
+{
+ "block_height": 1,
+ "contract_balance": 0,
+ "a": {
+  "locked": 50000,
+  "gas": 2,
+  "received": 0
+ },
+ "b": {
+  "locked": 0,
+  "gas": 0,
+  "received": 50000
+ },
+ "value_conserved": true
+}
+_____ test_balance_report_accounts_for_receipt_status[direct-transfer-bsc] _____
+
+pair = 'bsc', outcome = 'direct-transfer'
+tmp_path = PosixPath('/tmp/pytest-of-antigravity/pytest-35/test_balance_report_accounts_f11')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f350c804140>
+
+    @pytest.mark.parametrize('pair', ['eth', 'bsc'])
+    @pytest.mark.parametrize('outcome', ['success', 'reverted', 'missing-status', 'advanced-tip', 'unbalanced',
+                                        'direct-transfer'])
+    def test_balance_report_accounts_for_receipt_status(pair, outcome, tmp_path, capsys):
+        cfg = config(pair, tmp_path)
+        (tmp_path / 'lab.json').write_text(json.dumps(cfg))
+        a, b = '0x' + '11' * 20, '0x' + '22' * 20
+        initial = 100 * LAB['PAIRS'][pair]['coin']
+        amount = 50_000
+        # RPC addresses may use mixed case. A genuine funding or withdrawal targets the HTLC.
+        contract = LAB['CONTRACT']
+        locked = {'hash': 'lock', 'from': a, 'to': '0x' + contract[2:].upper(), 'value': hex(amount)}
+        withdrawal = {'hash': 'withdrawal', 'from': b, 'to': contract, 'value': '0x0'}
+        receipts = {
+            'lock': {'status': '0x1', 'gasUsed': '0x1', 'effectiveGasPrice': '0x2'},
+            'withdrawal': {'status': '0x1', 'gasUsed': '0x1', 'effectiveGasPrice': '0x3'},
+        }
+        transactions = [locked, withdrawal]
+        gas_a = 2
+        if outcome in ('reverted', 'missing-status'):
+            transactions.append({'hash': 'reverted-lock', 'from': a, 'to': b, 'value': hex(70_000)})
+            receipts['reverted-lock'] = {'gasUsed': '0x1', 'effectiveGasPrice': '0x5'}
+            if outcome == 'reverted':
+                receipts['reverted-lock']['status'] = '0x0'
+            gas_a += 5
+        balances = {a: initial - amount - gas_a, b: initial + amount - 3,
+                    LAB['CONTRACT']: 0}
+        if outcome == 'unbalanced':
+            balances[b] -= 1
+        if outcome == 'direct-transfer':
+            transactions = [{**locked, 'hash': 'direct-transfer', 'to': b}]
+            receipts = {'direct-transfer': receipts['lock']}
+            balances[b] = initial + amount
+        balance_blocks = []
+    
+        class ReceiptRPC:
+            def __init__(self, node):
+                self.node = node
+    
+            def call(self, method, params=None, wallet=None):
+                if method == 'getswapwalletinfo':
+                    assert wallet == 'w'
+                    assert self.node in (cfg['a'], cfg['b'])
+                    address = a if self.node == cfg['a'] else b
+                    return {'foreign_accounts': [{'address': address, 'asset': cfg['cases'][0]['sell_asset']}]}
+                assert self.node == cfg['miners']['evm']
+                if method == 'eth_blockNumber':
+                    return '0x1'
+                if method == 'eth_getBlockByNumber':
+                    return {'transactions': transactions if params[0] == '0x1' else []}
+                if method == 'eth_getTransactionReceipt':
+                    return receipts[params[0]]
+                if method == 'eth_getBalance':
+                    account, block = params
+                    balance_blocks.append(block)
+                    # A later block contains an unrelated incoming transfer. It is outside the receipt scan.
+                    later_transfer = 100 if outcome == 'advanced-tip' and block == 'latest' and account == b else 0
+                    return hex(balances[account] + later_transfer)
+                pytest.fail(f'Unexpected lab RPC {method}')
+    
+        with patch.object(LAB['live_market'], 'RPC', ReceiptRPC):
+            if outcome == 'missing-status':
+                with pytest.raises(RuntimeError, match='receipt status'):
+                    LAB['main'](['balances', '--dir', str(tmp_path)])
+                assert capsys.readouterr().out == ''
+                return
+            if outcome == 'direct-transfer':
+>               with pytest.raises(RuntimeError, match='Non-HTLC value transfer.*direct-transfer'):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               Failed: DID NOT RAISE RuntimeError
+
+contrib/swapnet/tests/test_qualification_lab.py:541: Failed
+----------------------------- Captured stdout call -----------------------------
+{
+ "block_height": 1,
+ "contract_balance": 0,
+ "a": {
+  "locked": 50000,
+  "gas": 2,
+  "received": 0
+ },
+ "b": {
+  "locked": 0,
+  "gas": 0,
+  "received": 50000
+ },
+ "value_conserved": true
+}
+========================= 2 failed, 44 passed in 1.16s =========================

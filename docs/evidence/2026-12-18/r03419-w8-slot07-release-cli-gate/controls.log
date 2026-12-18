@@ -1,0 +1,8 @@
+$ git diff --check
+EXIT=0
+
+$ git diff --stat
+EXIT=0
+ scripts/release/verify_release_btxd.py | 18 +++++-------
+ test/util/verify_release_btxd_test.py  | 53 +++++++++++++++++++++++++++-------
+ 2 files changed, 50 insertions(+), 21 deletions(-)

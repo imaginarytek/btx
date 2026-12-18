@@ -1,0 +1,30 @@
+$ node --test gui/atlas/tests/wallet-receive-request.test.mjs
+EXIT=0
+TAP version 13
+# Subtest: a receiving request keeps its clicked fields after edits during the pending reply
+ok 1 - a receiving request keeps its clicked fields after edits during the pending reply
+  ---
+  duration_ms: 52.452873
+  type: 'test'
+  ...
+# Subtest: ordinary consecutive requests capture each click independently
+ok 2 - ordinary consecutive requests capture each click independently
+  ---
+  duration_ms: 5.275528
+  type: 'test'
+  ...
+# Subtest: a declined native review leaves no request and allows another attempt
+ok 3 - a declined native review leaves no request and allows another attempt
+  ---
+  duration_ms: 3.094579
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 191.302069

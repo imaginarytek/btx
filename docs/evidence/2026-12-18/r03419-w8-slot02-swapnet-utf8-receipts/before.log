@@ -1,0 +1,615 @@
+$ python3 -m pytest contrib/swapnet/tests/test_daily_market_cli.py contrib/swapnet/tests/test_market_cli_output.py contrib/swapnet/tests/test_market_cli_reply_encoding.py contrib/swapnet/tests/test_market_cli_request_encoding.py -v (unpatched prod files on e59c722714)
+EXIT=1
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/r03419-w8-slot02-swapnet-utf8-receipts/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 25 items
+
+contrib/swapnet/tests/test_daily_market_cli.py::MarketCLICompletionTest::test_invalid_rpc_port_is_refused_before_any_cli_launch 
+contrib/swapnet/tests/test_daily_market_cli.py::MarketCLICompletionTest::test_invalid_rpc_port_is_refused_before_any_cli_launch PASSED [  4%]
+contrib/swapnet/tests/test_daily_market_cli.py::MarketCLICompletionTest::test_refusal_and_success_remain_distinct PASSED [  8%]
+contrib/swapnet/tests/test_daily_market_cli.py::MarketCLICompletionTest::test_status_uses_explicit_native_rpc_port 
+contrib/swapnet/tests/test_daily_market_cli.py::MarketCLICompletionTest::test_status_uses_explicit_native_rpc_port PASSED [ 12%]
+contrib/swapnet/tests/test_daily_market_cli.py::MarketCLICompletionTest::test_timeout_after_dispatch_is_an_unknown_outcome PASSED [ 16%]
+contrib/swapnet/tests/test_market_cli_output.py::MarketOutputTest::test_existing_receipt PASSED [ 20%]
+contrib/swapnet/tests/test_market_cli_output.py::MarketOutputTest::test_missing_directory PASSED [ 24%]
+contrib/swapnet/tests/test_market_cli_output.py::MarketOutputTest::test_moved_receipt_during_request PASSED [ 28%]
+contrib/swapnet/tests/test_market_cli_output.py::MarketOutputTest::test_native_refusal PASSED [ 32%]
+contrib/swapnet/tests/test_market_cli_output.py::MarketOutputTest::test_replaced_receipt_after_write FAILED [ 36%]
+contrib/swapnet/tests/test_market_cli_output.py::MarketOutputTest::test_save_failure_after_success FAILED [ 40%]
+contrib/swapnet/tests/test_market_cli_output.py::MarketOutputTest::test_saved_result_succeeds_when_console_cannot_encode_path FAILED [ 44%]
+contrib/swapnet/tests/test_market_cli_output.py::MarketOutputTest::test_stdout_only FAILED [ 48%]
+contrib/swapnet/tests/test_market_cli_output.py::MarketOutputTest::test_success FAILED [ 52%]
+contrib/swapnet/tests/test_market_cli_output.py::MarketOutputTest::test_timeout PASSED [ 56%]
+contrib/swapnet/tests/test_market_cli_reply_encoding.py::MarketReplyEncodingTest::test_legacy_diagnostic_preserves_native_exit_code FAILED [ 60%]
+contrib/swapnet/tests/test_market_cli_reply_encoding.py::MarketReplyEncodingTest::test_native_refusal_removes_incomplete_receipt PASSED [ 64%]
+contrib/swapnet/tests/test_market_cli_reply_encoding.py::MarketReplyEncodingTest::test_prints_ascii_reply_in_documented_stdout_mode PASSED [ 68%]
+contrib/swapnet/tests/test_market_cli_reply_encoding.py::MarketReplyEncodingTest::test_prints_unicode_reply_in_documented_stdout_mode FAILED [ 72%]
+contrib/swapnet/tests/test_market_cli_reply_encoding.py::MarketReplyEncodingTest::test_saved_receipt_write_failure_removes_incomplete_receipt PASSED [ 76%]
+contrib/swapnet/tests/test_market_cli_reply_encoding.py::MarketReplyEncodingTest::test_saves_ascii_reply PASSED [ 80%]
+contrib/swapnet/tests/test_market_cli_reply_encoding.py::MarketReplyEncodingTest::test_saves_unicode_reply_exactly PASSED [ 84%]
+contrib/swapnet/tests/test_market_cli_reply_encoding.py::MarketReplyEncodingTest::test_stdout_native_refusal_has_no_receipt PASSED [ 88%]
+contrib/swapnet/tests/test_market_cli_request_encoding.py::MarketRequestEncodingTest::test_ascii_request_remains_supported FAILED [ 92%]
+contrib/swapnet/tests/test_market_cli_request_encoding.py::MarketRequestEncodingTest::test_malformed_utf8_is_rejected_before_dispatch PASSED [ 96%]
+contrib/swapnet/tests/test_market_cli_request_encoding.py::MarketRequestEncodingTest::test_unicode_cookie_path_survives_legacy_locale FAILED [100%]
+
+=================================== FAILURES ===================================
+_ MarketCLICompletionTest.test_status_uses_explicit_native_rpc_port (port='1') _
+
+self = <test_daily_market_cli.MarketCLICompletionTest testMethod=test_status_uses_explicit_native_rpc_port>
+
+    def test_status_uses_explicit_native_rpc_port(self):
+        for port in ("1", "18477", "65535"):
+            with self.subTest(port=port):
+                argv = [str(WRAPPER), "--cli", "test-cli", "--regtest", "--rpcport", port, "status"]
+                result = subprocess.CompletedProcess([], 0, b'{"wallet_loaded":false}\n', b"")
+                out, err = StringIO(), StringIO()
+                with patch.object(sys, "argv", argv), patch.object(subprocess, "run", return_value=result) as call:
+                    with redirect_stdout(out), redirect_stderr(err), self.assertRaises(SystemExit) as exit_status:
+                        runpy.run_path(str(WRAPPER), run_name="__main__")
+                self.assertEqual((exit_status.exception.code, err.getvalue()), (0, ""))
+>               self.assertEqual(json.loads(out.getvalue()), {"wallet_loaded": False})
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+contrib/swapnet/tests/test_daily_market_cli.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/pyenv/versions/3.12.16/lib/python3.12/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyenv/versions/3.12.16/lib/python3.12/json/decoder.py:338: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7f33a9804b90>
+s = 'b\'{"wallet_loaded":false}\\n\'', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/opt/pyenv/versions/3.12.16/lib/python3.12/json/decoder.py:356: JSONDecodeError
+_ MarketCLICompletionTest.test_status_uses_explicit_native_rpc_port (port='18477') _
+
+self = <test_daily_market_cli.MarketCLICompletionTest testMethod=test_status_uses_explicit_native_rpc_port>
+
+    def test_status_uses_explicit_native_rpc_port(self):
+        for port in ("1", "18477", "65535"):
+            with self.subTest(port=port):
+                argv = [str(WRAPPER), "--cli", "test-cli", "--regtest", "--rpcport", port, "status"]
+                result = subprocess.CompletedProcess([], 0, b'{"wallet_loaded":false}\n', b"")
+                out, err = StringIO(), StringIO()
+                with patch.object(sys, "argv", argv), patch.object(subprocess, "run", return_value=result) as call:
+                    with redirect_stdout(out), redirect_stderr(err), self.assertRaises(SystemExit) as exit_status:
+                        runpy.run_path(str(WRAPPER), run_name="__main__")
+                self.assertEqual((exit_status.exception.code, err.getvalue()), (0, ""))
+>               self.assertEqual(json.loads(out.getvalue()), {"wallet_loaded": False})
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+contrib/swapnet/tests/test_daily_market_cli.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/pyenv/versions/3.12.16/lib/python3.12/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyenv/versions/3.12.16/lib/python3.12/json/decoder.py:338: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7f33a9804b90>
+s = 'b\'{"wallet_loaded":false}\\n\'', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/opt/pyenv/versions/3.12.16/lib/python3.12/json/decoder.py:356: JSONDecodeError
+_ MarketCLICompletionTest.test_status_uses_explicit_native_rpc_port (port='65535') _
+
+self = <test_daily_market_cli.MarketCLICompletionTest testMethod=test_status_uses_explicit_native_rpc_port>
+
+    def test_status_uses_explicit_native_rpc_port(self):
+        for port in ("1", "18477", "65535"):
+            with self.subTest(port=port):
+                argv = [str(WRAPPER), "--cli", "test-cli", "--regtest", "--rpcport", port, "status"]
+                result = subprocess.CompletedProcess([], 0, b'{"wallet_loaded":false}\n', b"")
+                out, err = StringIO(), StringIO()
+                with patch.object(sys, "argv", argv), patch.object(subprocess, "run", return_value=result) as call:
+                    with redirect_stdout(out), redirect_stderr(err), self.assertRaises(SystemExit) as exit_status:
+                        runpy.run_path(str(WRAPPER), run_name="__main__")
+                self.assertEqual((exit_status.exception.code, err.getvalue()), (0, ""))
+>               self.assertEqual(json.loads(out.getvalue()), {"wallet_loaded": False})
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+contrib/swapnet/tests/test_daily_market_cli.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/pyenv/versions/3.12.16/lib/python3.12/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyenv/versions/3.12.16/lib/python3.12/json/decoder.py:338: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7f33a9804b90>
+s = 'b\'{"wallet_loaded":false}\\n\'', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/opt/pyenv/versions/3.12.16/lib/python3.12/json/decoder.py:356: JSONDecodeError
+______________ MarketOutputTest.test_replaced_receipt_after_write ______________
+
+self = <test_market_cli_output.MarketOutputTest testMethod=test_replaced_receipt_after_write>
+
+    def test_replaced_receipt_after_write(self):
+        replacement = self.path.with_name('other')
+        replacement.write_text('keep this receipt')
+        other_stat = replacement.stat()
+        # Model a replacement immediately after the result has been written.
+        def replace_during_flush(fd):
+            self.enter_patch(patch.object(Path, 'lstat', return_value=other_stat))
+    
+        with patch.object(market.os, 'fsync', side_effect=replace_during_flush):
+>           self.assertNotEqual(self.invoke('--output', str(self.path)), 0)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+contrib/swapnet/tests/test_market_cli_output.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contrib/swapnet/tests/test_market_cli_output.py:38: in invoke
+    return market.main(['mode', *extra])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['mode', '--output', '/tmp/tmpwetkirze/receipt']
+
+    def main(argv=None):
+     p=argparse.ArgumentParser(description=__doc__)
+     p.add_argument('command',choices=COMMANDS);p.add_argument('--cli',default='btx-cli')
+     p.add_argument('--datadir',type=Path);p.add_argument('--wallet');p.add_argument('--regtest',action='store_true')
+     p.add_argument('--rpcport',type=int,help='RPC port of the selected local node (default: native CLI configuration)')
+     inputs=p.add_mutually_exclusive_group()
+     inputs.add_argument('--request',type=Path,help='JSON file containing exactly one request object')
+     inputs.add_argument('--receipt-file',type=Path,help='Unchanged JSON from receipt-export (receipt-verify only)')
+     p.add_argument('--output',type=Path,help='Write the result to a new owner-private file')
+     args=p.parse_args(argv)
+     if args.rpcport is not None and not 1<=args.rpcport<=65535:p.error('--rpcport must be between 1 and 65535')
+     if args.receipt_file and args.command!='receipt-verify':p.error('--receipt-file requires receipt-verify')
+     request={}
+     input_path=args.receipt_file or args.request
+     if input_path:
+      if input_path.stat().st_size>65536:p.error('request exceeds 64 KiB')
+      request=json.loads(input_path.read_text(encoding='utf-8'))
+      if not isinstance(request,dict):p.error('request must contain one JSON object')
+      if args.receipt_file:request={'receipt':request}
+     if args.command=='recovery-export':
+      if request:p.error('recovery passphrases are entered interactively, never read from a JSON file')
+      first=getpass.getpass('Independent recovery passphrase: ');second=getpass.getpass('Confirm passphrase: ')
+      if first!=second or len(first)<20:p.error('passphrases must match and have at least 20 characters')
+      request={'passphrase':first};second=''
+     command=[args.cli]
+     if args.datadir:command.append('-datadir='+str(args.datadir.resolve()))
+     if args.wallet:command.append('-rpcwallet='+args.wallet)
+     if args.regtest:command.append('-regtest=1')
+     if args.rpcport is not None:command.append(f'-rpcport={args.rpcport}')
+     command.extend(['-stdin',COMMANDS[args.command]])
+     output = None
+     saved = False
+     if args.output:
+      fd = os.open(args.output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+      output = os.fdopen(fd, 'w', encoding='utf-8')
+      reserved = os.fstat(fd)
+     try:
+      # A saved JSON receipt uses UTF-8 irrespective of the console's text encoding.
+      completed = subprocess.run(command, input=json.dumps(request, separators=(',', ':')) + '\n',
+                                 text=True, encoding='utf-8' if output is not None else None,
+                                 capture_output=True, timeout=180, check=False)
+      if completed.returncode:
+       print(completed.stderr.strip() or 'Native operation failed', file=sys.stderr)
+       return completed.returncode
+      if output is None:
+       print(completed.stdout, end='')
+      else:
+       try:
+        verify_output_path(args.output, reserved)
+>       output.write(completed.stdout)
+E       TypeError: write() argument must be str, not bytes
+
+contrib/swapnet/tools/btx_market.py:77: TypeError
+_______________ MarketOutputTest.test_save_failure_after_success _______________
+
+self = <test_market_cli_output.MarketOutputTest testMethod=test_save_failure_after_success>
+
+    def test_save_failure_after_success(self):
+        with patch.object(market.os, 'fsync', side_effect=OSError('disk full')):
+>           self.assertNotEqual(self.invoke('--output', str(self.path)), 0)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+contrib/swapnet/tests/test_market_cli_output.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contrib/swapnet/tests/test_market_cli_output.py:38: in invoke
+    return market.main(['mode', *extra])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['mode', '--output', '/tmp/tmpoql3ipto/receipt']
+
+    def main(argv=None):
+     p=argparse.ArgumentParser(description=__doc__)
+     p.add_argument('command',choices=COMMANDS);p.add_argument('--cli',default='btx-cli')
+     p.add_argument('--datadir',type=Path);p.add_argument('--wallet');p.add_argument('--regtest',action='store_true')
+     p.add_argument('--rpcport',type=int,help='RPC port of the selected local node (default: native CLI configuration)')
+     inputs=p.add_mutually_exclusive_group()
+     inputs.add_argument('--request',type=Path,help='JSON file containing exactly one request object')
+     inputs.add_argument('--receipt-file',type=Path,help='Unchanged JSON from receipt-export (receipt-verify only)')
+     p.add_argument('--output',type=Path,help='Write the result to a new owner-private file')
+     args=p.parse_args(argv)
+     if args.rpcport is not None and not 1<=args.rpcport<=65535:p.error('--rpcport must be between 1 and 65535')
+     if args.receipt_file and args.command!='receipt-verify':p.error('--receipt-file requires receipt-verify')
+     request={}
+     input_path=args.receipt_file or args.request
+     if input_path:
+      if input_path.stat().st_size>65536:p.error('request exceeds 64 KiB')
+      request=json.loads(input_path.read_text(encoding='utf-8'))
+      if not isinstance(request,dict):p.error('request must contain one JSON object')
+      if args.receipt_file:request={'receipt':request}
+     if args.command=='recovery-export':
+      if request:p.error('recovery passphrases are entered interactively, never read from a JSON file')
+      first=getpass.getpass('Independent recovery passphrase: ');second=getpass.getpass('Confirm passphrase: ')
+      if first!=second or len(first)<20:p.error('passphrases must match and have at least 20 characters')
+      request={'passphrase':first};second=''
+     command=[args.cli]
+     if args.datadir:command.append('-datadir='+str(args.datadir.resolve()))
+     if args.wallet:command.append('-rpcwallet='+args.wallet)
+     if args.regtest:command.append('-regtest=1')
+     if args.rpcport is not None:command.append(f'-rpcport={args.rpcport}')
+     command.extend(['-stdin',COMMANDS[args.command]])
+     output = None
+     saved = False
+     if args.output:
+      fd = os.open(args.output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+      output = os.fdopen(fd, 'w', encoding='utf-8')
+      reserved = os.fstat(fd)
+     try:
+      # A saved JSON receipt uses UTF-8 irrespective of the console's text encoding.
+      completed = subprocess.run(command, input=json.dumps(request, separators=(',', ':')) + '\n',
+                                 text=True, encoding='utf-8' if output is not None else None,
+                                 capture_output=True, timeout=180, check=False)
+      if completed.returncode:
+       print(completed.stderr.strip() or 'Native operation failed', file=sys.stderr)
+       return completed.returncode
+      if output is None:
+       print(completed.stdout, end='')
+      else:
+       try:
+        verify_output_path(args.output, reserved)
+>       output.write(completed.stdout)
+E       TypeError: write() argument must be str, not bytes
+
+contrib/swapnet/tools/btx_market.py:77: TypeError
+_ MarketOutputTest.test_saved_result_succeeds_when_console_cannot_encode_path __
+
+self = <test_market_cli_output.MarketOutputTest testMethod=test_saved_result_succeeds_when_console_cannot_encode_path>
+
+    def test_saved_result_succeeds_when_console_cannot_encode_path(self):
+        folder = self.path.with_name('operator-₿')
+        folder.mkdir()
+        path = folder / 'receipt'
+        argv = [str(MODULE), 'status', '--output', str(path)]
+        capture = io.BytesIO()
+        with io.TextIOWrapper(capture, encoding='cp1252') as stdout:
+            with patch.object(sys, 'argv', argv), contextlib.redirect_stdout(stdout), \
+                 contextlib.redirect_stderr(self.stderr), self.assertRaises(SystemExit) as error:
+>               runpy.run_path(str(MODULE), run_name='__main__')
+
+contrib/swapnet/tests/test_market_cli_output.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen runpy>:287: in run_path
+    ???
+<frozen runpy>:98: in _run_module_code
+    ???
+<frozen runpy>:88: in _run_code
+    ???
+contrib/swapnet/tools/btx_market.py:107: in <module>
+    try:raise SystemExit(main())
+                         ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def main(argv=None):
+     p=argparse.ArgumentParser(description=__doc__)
+     p.add_argument('command',choices=COMMANDS);p.add_argument('--cli',default='btx-cli')
+     p.add_argument('--datadir',type=Path);p.add_argument('--wallet');p.add_argument('--regtest',action='store_true')
+     p.add_argument('--rpcport',type=int,help='RPC port of the selected local node (default: native CLI configuration)')
+     inputs=p.add_mutually_exclusive_group()
+     inputs.add_argument('--request',type=Path,help='JSON file containing exactly one request object')
+     inputs.add_argument('--receipt-file',type=Path,help='Unchanged JSON from receipt-export (receipt-verify only)')
+     p.add_argument('--output',type=Path,help='Write the result to a new owner-private file')
+     args=p.parse_args(argv)
+     if args.rpcport is not None and not 1<=args.rpcport<=65535:p.error('--rpcport must be between 1 and 65535')
+     if args.receipt_file and args.command!='receipt-verify':p.error('--receipt-file requires receipt-verify')
+     request={}
+     input_path=args.receipt_file or args.request
+     if input_path:
+      if input_path.stat().st_size>65536:p.error('request exceeds 64 KiB')
+      request=json.loads(input_path.read_text(encoding='utf-8'))
+      if not isinstance(request,dict):p.error('request must contain one JSON object')
+      if args.receipt_file:request={'receipt':request}
+     if args.command=='recovery-export':
+      if request:p.error('recovery passphrases are entered interactively, never read from a JSON file')
+      first=getpass.getpass('Independent recovery passphrase: ');second=getpass.getpass('Confirm passphrase: ')
+      if first!=second or len(first)<20:p.error('passphrases must match and have at least 20 characters')
+      request={'passphrase':first};second=''
+     command=[args.cli]
+     if args.datadir:command.append('-datadir='+str(args.datadir.resolve()))
+     if args.wallet:command.append('-rpcwallet='+args.wallet)
+     if args.regtest:command.append('-regtest=1')
+     if args.rpcport is not None:command.append(f'-rpcport={args.rpcport}')
+     command.extend(['-stdin',COMMANDS[args.command]])
+     output = None
+     saved = False
+     if args.output:
+      fd = os.open(args.output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+      output = os.fdopen(fd, 'w', encoding='utf-8')
+      reserved = os.fstat(fd)
+     try:
+      # A saved JSON receipt uses UTF-8 irrespective of the console's text encoding.
+      completed = subprocess.run(command, input=json.dumps(request, separators=(',', ':')) + '\n',
+                                 text=True, encoding='utf-8' if output is not None else None,
+                                 capture_output=True, timeout=180, check=False)
+      if completed.returncode:
+       print(completed.stderr.strip() or 'Native operation failed', file=sys.stderr)
+       return completed.returncode
+      if output is None:
+       print(completed.stdout, end='')
+      else:
+       try:
+        verify_output_path(args.output, reserved)
+>       output.write(completed.stdout)
+E       TypeError: write() argument must be str, not bytes
+
+contrib/swapnet/tools/btx_market.py:77: TypeError
+______________________ MarketOutputTest.test_stdout_only _______________________
+
+self = <test_market_cli_output.MarketOutputTest testMethod=test_stdout_only>
+
+    def test_stdout_only(self):
+        self.assertEqual(self.invoke(), 0)
+>       self.assertEqual(self.stdout.getvalue(), self.reply.stdout.decode('utf-8'))
+E       AssertionError: "b'private result\\n'" != 'private result\n'
+E       - b'private result\n'
+E       ? --              ---
+E       + private result
+E       +
+
+contrib/swapnet/tests/test_market_cli_output.py:132: AssertionError
+________________________ MarketOutputTest.test_success _________________________
+
+self = <test_market_cli_output.MarketOutputTest testMethod=test_success>
+
+    def test_success(self):
+>       self.assertEqual(self.invoke('--output', str(self.path)), 0)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+contrib/swapnet/tests/test_market_cli_output.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contrib/swapnet/tests/test_market_cli_output.py:38: in invoke
+    return market.main(['mode', *extra])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['mode', '--output', '/tmp/tmpy8iqt6s5/receipt']
+
+    def main(argv=None):
+     p=argparse.ArgumentParser(description=__doc__)
+     p.add_argument('command',choices=COMMANDS);p.add_argument('--cli',default='btx-cli')
+     p.add_argument('--datadir',type=Path);p.add_argument('--wallet');p.add_argument('--regtest',action='store_true')
+     p.add_argument('--rpcport',type=int,help='RPC port of the selected local node (default: native CLI configuration)')
+     inputs=p.add_mutually_exclusive_group()
+     inputs.add_argument('--request',type=Path,help='JSON file containing exactly one request object')
+     inputs.add_argument('--receipt-file',type=Path,help='Unchanged JSON from receipt-export (receipt-verify only)')
+     p.add_argument('--output',type=Path,help='Write the result to a new owner-private file')
+     args=p.parse_args(argv)
+     if args.rpcport is not None and not 1<=args.rpcport<=65535:p.error('--rpcport must be between 1 and 65535')
+     if args.receipt_file and args.command!='receipt-verify':p.error('--receipt-file requires receipt-verify')
+     request={}
+     input_path=args.receipt_file or args.request
+     if input_path:
+      if input_path.stat().st_size>65536:p.error('request exceeds 64 KiB')
+      request=json.loads(input_path.read_text(encoding='utf-8'))
+      if not isinstance(request,dict):p.error('request must contain one JSON object')
+      if args.receipt_file:request={'receipt':request}
+     if args.command=='recovery-export':
+      if request:p.error('recovery passphrases are entered interactively, never read from a JSON file')
+      first=getpass.getpass('Independent recovery passphrase: ');second=getpass.getpass('Confirm passphrase: ')
+      if first!=second or len(first)<20:p.error('passphrases must match and have at least 20 characters')
+      request={'passphrase':first};second=''
+     command=[args.cli]
+     if args.datadir:command.append('-datadir='+str(args.datadir.resolve()))
+     if args.wallet:command.append('-rpcwallet='+args.wallet)
+     if args.regtest:command.append('-regtest=1')
+     if args.rpcport is not None:command.append(f'-rpcport={args.rpcport}')
+     command.extend(['-stdin',COMMANDS[args.command]])
+     output = None
+     saved = False
+     if args.output:
+      fd = os.open(args.output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+      output = os.fdopen(fd, 'w', encoding='utf-8')
+      reserved = os.fstat(fd)
+     try:
+      # A saved JSON receipt uses UTF-8 irrespective of the console's text encoding.
+      completed = subprocess.run(command, input=json.dumps(request, separators=(',', ':')) + '\n',
+                                 text=True, encoding='utf-8' if output is not None else None,
+                                 capture_output=True, timeout=180, check=False)
+      if completed.returncode:
+       print(completed.stderr.strip() or 'Native operation failed', file=sys.stderr)
+       return completed.returncode
+      if output is None:
+       print(completed.stdout, end='')
+      else:
+       try:
+        verify_output_path(args.output, reserved)
+>       output.write(completed.stdout)
+E       TypeError: write() argument must be str, not bytes
+
+contrib/swapnet/tools/btx_market.py:77: TypeError
+__ MarketReplyEncodingTest.test_legacy_diagnostic_preserves_native_exit_code ___
+
+self = <test_market_cli_reply_encoding.MarketReplyEncodingTest testMethod=test_legacy_diagnostic_preserves_native_exit_code>
+
+    def test_legacy_diagnostic_preserves_native_exit_code(self):
+        result, saved = self.invoke("legacy-refusal", save_output=False)
+>       self.assertEqual((result.returncode, result.stdout, saved), (9, "", None))
+E       AssertionError: Tuples differ: (1, '', None) != (9, '', None)
+E       
+E       First differing element 0:
+E       1
+E       9
+E       
+E       - (1, '', None)
+E       ?  ^
+E       
+E       + (9, '', None)
+E       ?  ^
+
+contrib/swapnet/tests/test_market_cli_reply_encoding.py:115: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Wrapper locale: ANSI_X3.4-1968
+'ascii' codec can't decode byte 0xe9 in position 29: ordinal not in range(128)
+legacy-refusal: exit=1, dispatches=1, saved=False
+_ MarketReplyEncodingTest.test_prints_unicode_reply_in_documented_stdout_mode __
+
+self = <test_market_cli_reply_encoding.MarketReplyEncodingTest testMethod=test_prints_unicode_reply_in_documented_stdout_mode>
+
+    def test_prints_unicode_reply_in_documented_stdout_mode(self):
+        result, saved = self.invoke("unicode", save_output=False)
+>       self.assertEqual(result.returncode, 0, result.stderr)
+E       AssertionError: 1 != 0 : Wrapper locale: ANSI_X3.4-1968
+E       'ascii' codec can't decode byte 0xc3 in position 22: ordinal not in range(128)
+
+contrib/swapnet/tests/test_market_cli_reply_encoding.py:94: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Wrapper locale: ANSI_X3.4-1968
+'ascii' codec can't decode byte 0xc3 in position 22: ordinal not in range(128)
+unicode: exit=1, dispatches=1, saved=False
+________ MarketRequestEncodingTest.test_ascii_request_remains_supported ________
+
+self = <test_market_cli_request_encoding.MarketRequestEncodingTest testMethod=test_ascii_request_remains_supported>
+
+    def test_ascii_request_remains_supported(self):
+>       self.assert_request_is_forwarded("/example/bitcoin.cookie")
+
+contrib/swapnet/tests/test_market_cli_request_encoding.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contrib/swapnet/tests/test_market_cli_request_encoding.py:66: in assert_request_is_forwarded
+    self.assertEqual(json.loads(result.stdout), {"ready": True})
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyenv/versions/3.12.16/lib/python3.12/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyenv/versions/3.12.16/lib/python3.12/json/decoder.py:338: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7f33a9804b90>
+s = 'b\'{"ready":true}\\n\'', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/opt/pyenv/versions/3.12.16/lib/python3.12/json/decoder.py:356: JSONDecodeError
+----------------------------- Captured stdout call -----------------------------
+Python default text encoding: ANSI_X3.4-1968
+wrapper_exit=0 fixture_dispatches=1
+__ MarketRequestEncodingTest.test_unicode_cookie_path_survives_legacy_locale ___
+
+self = <test_market_cli_request_encoding.MarketRequestEncodingTest testMethod=test_unicode_cookie_path_survives_legacy_locale>
+
+    def test_unicode_cookie_path_survives_legacy_locale(self):
+>       self.assert_request_is_forwarded("/example/café/bitcoin.cookie")
+
+contrib/swapnet/tests/test_market_cli_request_encoding.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contrib/swapnet/tests/test_market_cli_request_encoding.py:66: in assert_request_is_forwarded
+    self.assertEqual(json.loads(result.stdout), {"ready": True})
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyenv/versions/3.12.16/lib/python3.12/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyenv/versions/3.12.16/lib/python3.12/json/decoder.py:338: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7f33a9804b90>
+s = 'b\'{"ready":true}\\n\'', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/opt/pyenv/versions/3.12.16/lib/python3.12/json/decoder.py:356: JSONDecodeError
+----------------------------- Captured stdout call -----------------------------
+Python default text encoding: ANSI_X3.4-1968
+wrapper_exit=0 fixture_dispatches=1
+=============== 12 failed, 16 passed, 4 subtests passed in 5.07s ===============

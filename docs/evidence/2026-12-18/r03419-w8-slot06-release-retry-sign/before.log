@@ -1,0 +1,79 @@
+$ python3 test/util/release_bundle_manifest_test.py -v (unpatched prod files on e59c722714)
+EXIT=1
+test_build_manifest_includes_platform_assets (__main__.ReleaseBundleManifestTest.test_build_manifest_includes_platform_assets) ... ok
+test_classify_primary_platform_asset_detects_supported_archives (__main__.ReleaseBundleManifestTest.test_classify_primary_platform_asset_detects_supported_archives) ... ok
+test_collect_platform_assets_rejects_duplicate_platform_archives (__main__.ReleaseBundleManifestTest.test_collect_platform_assets_rejects_duplicate_platform_archives) ... ok
+test_default_required_platforms_match_stable_production_matrix (__main__.ReleaseBundleManifestTest.test_default_required_platforms_match_stable_production_matrix) ... ok
+test_ensure_empty_dir_rejects_non_empty_directory (__main__.ReleaseBundleManifestTest.test_ensure_empty_dir_rejects_non_empty_directory) ... ok
+test_find_source_assets_rejects_duplicate_flattened_names (__main__.ReleaseBundleManifestTest.test_find_source_assets_rejects_duplicate_flattened_names) ... ok
+test_find_source_assets_skips_checksum_artifacts (__main__.ReleaseBundleManifestTest.test_find_source_assets_skips_checksum_artifacts) ... ok
+test_main_accepts_stable_matrix_and_includes_optional_platforms (__main__.ReleaseBundleManifestTest.test_main_accepts_stable_matrix_and_includes_optional_platforms) ... ok
+test_main_refuses_dummy_primary_archives (__main__.ReleaseBundleManifestTest.test_main_refuses_dummy_primary_archives) ... ok
+test_main_rejects_empty_attestations_dir (__main__.ReleaseBundleManifestTest.test_main_rejects_empty_attestations_dir) ... ok
+test_main_rejects_mutually_exclusive_signature_modes (__main__.ReleaseBundleManifestTest.test_main_rejects_mutually_exclusive_signature_modes) ... ok
+test_main_rejects_snapshot_name_collision (__main__.ReleaseBundleManifestTest.test_main_rejects_snapshot_name_collision) ... ok
+test_main_requires_stable_production_platform_matrix_by_default (__main__.ReleaseBundleManifestTest.test_main_requires_stable_production_platform_matrix_by_default) ... ok
+test_main_sign_with_invokes_signer (__main__.ReleaseBundleManifestTest.test_main_sign_with_invokes_signer) ... ok
+test_main_stages_guix_attestations_with_signer_metadata (__main__.ReleaseBundleManifestTest.test_main_stages_guix_attestations_with_signer_metadata) ... ok
+test_main_stages_snapshot_and_signature_artifacts (__main__.ReleaseBundleManifestTest.test_main_stages_snapshot_and_signature_artifacts) ... ok
+test_retry_collection_after_archive_gate_failure (__main__.ReleaseBundleManifestTest.test_retry_collection_after_archive_gate_failure) ... ERROR
+test_retry_collection_after_missing_platform (__main__.ReleaseBundleManifestTest.test_retry_collection_after_missing_platform) ... ok
+test_retry_collection_after_signer_failure (__main__.ReleaseBundleManifestTest.test_retry_collection_after_signer_failure) ... 
+  test_retry_collection_after_signer_failure (__main__.ReleaseBundleManifestTest.test_retry_collection_after_signer_failure) [failed signing leaves the output directory empty] ... FAIL
+test_retry_collection_after_signer_failure (__main__.ReleaseBundleManifestTest.test_retry_collection_after_signer_failure) ... ERROR
+test_retry_collection_after_snapshot_checksum_mismatch (__main__.ReleaseBundleManifestTest.test_retry_collection_after_snapshot_checksum_mismatch) ... ok
+test_sign_checksum_file_uses_loopback_passphrase_when_requested (__main__.ReleaseBundleManifestTest.test_sign_checksum_file_uses_loopback_passphrase_when_requested) ... ok
+test_validate_snapshot_inputs_rejects_checksum_mismatch (__main__.ReleaseBundleManifestTest.test_validate_snapshot_inputs_rejects_checksum_mismatch) ... ok
+test_validate_snapshot_inputs_rejects_conflicting_manifest_digests (__main__.ReleaseBundleManifestTest.test_validate_snapshot_inputs_rejects_conflicting_manifest_digests) ... ok
+
+======================================================================
+ERROR: test_retry_collection_after_archive_gate_failure (__main__.ReleaseBundleManifestTest.test_retry_collection_after_archive_gate_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot06-release-retry-sign/test/util/release_bundle_manifest_test.py", line 701, in test_retry_collection_after_archive_gate_failure
+    self.assertEqual(self.module.main(args), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot06-release-retry-sign/scripts/release/collect_release_assets.py", line 640, in main
+    verify_staged_primary_archives(staged_assets)
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot06-release-retry-sign/scripts/release/collect_release_assets.py", line 559, in verify_staged_primary_archives
+    module.verify_archive(archive)
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot06-release-retry-sign/scripts/release/verify_release_btxd.py", line 1474, in verify_archive
+    raise VerifyError(f"{archive.name}: {len(problems)} problem(s)\n  - " + "\n  - ".join(problems))
+verify_release_btxd.VerifyError: btx-29.2-x86_64-linux-gnu.tar.gz: 1 problem(s)
+  - ldd failed on btx-29.2/bin/btxd: ldd: exited with unknown exit code (139)
+
+======================================================================
+ERROR: test_retry_collection_after_signer_failure (__main__.ReleaseBundleManifestTest.test_retry_collection_after_signer_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot06-release-retry-sign/test/util/release_bundle_manifest_test.py", line 571, in test_retry_collection_after_signer_failure
+    self.assertEqual(self.module.main(args), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot06-release-retry-sign/scripts/release/collect_release_assets.py", line 613, in main
+    ensure_empty_dir(bundle_dir)
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot06-release-retry-sign/scripts/release/collect_release_assets.py", line 353, in ensure_empty_dir
+    raise FileExistsError(f"Output directory is not empty: {path}")
+FileExistsError: Output directory is not empty: /tmp/tmp7um28l0e/bundle
+
+======================================================================
+FAIL: test_retry_collection_after_signer_failure (__main__.ReleaseBundleManifestTest.test_retry_collection_after_signer_failure) [failed signing leaves the output directory empty]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot06-release-retry-sign/test/util/release_bundle_manifest_test.py", line 569, in test_retry_collection_after_signer_failure
+    self.assertEqual(sorted(path.name for path in bundle.iterdir()), [])
+AssertionError: Lists differ: ['SHA256SUMS', 'SHA256SUMS.asc', 'btx-29.2[50 chars]son'] != []
+
+First list contains 4 additional elements.
+First extra element 0:
+'SHA256SUMS'
+
++ []
+- ['SHA256SUMS',
+-  'SHA256SUMS.asc',
+-  'btx-29.2-x86_64-linux-gnu.tar.gz',
+-  'btx-release-manifest.json']
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.182s
+
+FAILED (failures=1, errors=2)

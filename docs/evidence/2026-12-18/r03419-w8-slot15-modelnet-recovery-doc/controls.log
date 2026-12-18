@@ -1,0 +1,7 @@
+$ git diff --check
+EXIT=0
+
+$ git diff --stat
+EXIT=0
+ doc/modelnet/recovery.md | 23 +++++++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)

@@ -1,0 +1,23 @@
+$ PYTHONPATH=contrib/modelnet python3 -m unittest contrib/modelnet/test_generate_local.py -v (unpatched generate_local.py on e59c722714)
+EXIT=1
+test_bare_configured_executable_runs_with_current_directory_off_path (contrib.modelnet.test_generate_local.GenerateGGUFTest.test_bare_configured_executable_runs_with_current_directory_off_path) ... FAIL
+test_explicit_completion_disables_conversation (contrib.modelnet.test_generate_local.GenerateGGUFTest.test_explicit_completion_disables_conversation) ... ok
+test_failed_backend_returns_json_failure (contrib.modelnet.test_generate_local.GenerateGGUFTest.test_failed_backend_returns_json_failure) ... ok
+test_missing_first_shard_does_not_select_another_model (contrib.modelnet.test_generate_local.GenerateGGUFTest.test_missing_first_shard_does_not_select_another_model) ... ok
+test_old_or_custom_cli_keeps_existing_arguments (contrib.modelnet.test_generate_local.GenerateGGUFTest.test_old_or_custom_cli_keeps_existing_arguments) ... ok
+test_prefers_companion_completion_without_console_output (contrib.modelnet.test_generate_local.GenerateGGUFTest.test_prefers_companion_completion_without_console_output) ... ok
+test_selects_first_shard_of_the_discovered_model (contrib.modelnet.test_generate_local.GenerateGGUFTest.test_selects_first_shard_of_the_discovered_model) ... ok
+
+======================================================================
+FAIL: test_bare_configured_executable_runs_with_current_directory_off_path (contrib.modelnet.test_generate_local.GenerateGGUFTest.test_bare_configured_executable_runs_with_current_directory_off_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot04-modelnet-gguf-exec/contrib/modelnet/test_generate_local.py", line 74, in test_bare_configured_executable_runs_with_current_directory_off_path
+    self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+AssertionError: 2 != 0 : {"ok": false, "error": "llama-cli: [Errno 2] No such file or directory: 'local-gguf-fixture'", "generated": false}
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.099s
+
+FAILED (failures=1)

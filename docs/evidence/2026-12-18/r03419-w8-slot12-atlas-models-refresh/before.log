@@ -1,0 +1,106 @@
+$ node --test gui/atlas/tests/model-host-profile-observation.test.mjs (unpatched prod files on e59c722714)
+EXIT=1
+TAP version 13
+# Subtest: Models follows helper readiness changes and clears unavailable observations
+not ok 1 - Models follows helper readiness changes and clears unavailable observations
+  ---
+  duration_ms: 38.808773
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot12-atlas-models-refresh/gui/atlas/tests/model-host-profile-observation.test.mjs:44:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Local generate: yes/. Input:
+    
+    'ModelsAcquire, preserve, inspect and run verified local models. Downloads are not execution grants.This node on the model networkThis page does not fetch a model or spend.Local generate: noautomatic_spend_atoms: unknownshowmodelgetmodelwatchstatusgetmodelpolicyCatalogueDownloadsSharedCollectionsPreservationPeersIdentityCapabilitiesLocal catalogueNetwork search — explicit disclosureSearchImport / hostOpen model linkDirectoryBrowseTrendingNewSimilarSearch indexLAN discoverySearch coverage is partial. Availability advertisements do not prove byte verification or runtime permission.ModelFormatSizeVerified bytesIncompletemodel_idNo observed records.0–0 of 0 shown within the loaded scopePreviousNext'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'ModelsAcquire, preserve, inspect and run verified local models. Downloads are not execution grants.This node on the model networkThis page does not fetch a model or spend.Local generate: noautomatic_spend_atoms: unknownshowmodelgetmodelwatchstatusgetmodelpolicyCatalogueDownloadsSharedCollectionsPreservationPeersIdentityCapabilitiesLocal catalogueNetwork search — explicit disclosureSearchImport / hostOpen model linkDirectoryBrowseTrendingNewSimilarSearch indexLAN discoverySearch coverage is partial. Availability advertisements do not prove byte verification or runtime permission.ModelFormatSizeVerified bytesIncompletemodel_idNo observed records.0–0 of 0 shown within the loaded scopePreviousNext'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/r03419-w8-slot12-atlas-models-refresh/gui/atlas/tests/model-host-profile-observation.test.mjs:49:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: an initially unavailable observation does not use a conflicting direct read
+not ok 2 - an initially unavailable observation does not use a conflicting direct read
+  ---
+  duration_ms: 4.941964
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot12-atlas-models-refresh/gui/atlas/tests/model-host-profile-observation.test.mjs:58:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input was expected to not match the regular expression /Local generate:/. Input:
+    
+    'ModelsAcquire, preserve, inspect and run verified local models. Downloads are not execution grants.This node on the model networkThis page does not fetch a model or spend.Local generate: yesautomatic_spend_atoms: unknownshowmodelgetmodelwatchstatusgetmodelpolicyCatalogueDownloadsSharedCollectionsPreservationPeersIdentityCapabilitiesLocal catalogueNetwork search — explicit disclosureSearchImport / hostOpen model linkDirectoryBrowseTrendingNewSimilarSearch indexLAN discoverySearch coverage is partial. Availability advertisements do not prove byte verification or runtime permission.ModelFormatSizeVerified bytesIncompletemodel_idNo observed records.0–0 of 0 shown within the loaded scopePreviousNext'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'ModelsAcquire, preserve, inspect and run verified local models. Downloads are not execution grants.This node on the model networkThis page does not fetch a model or spend.Local generate: yesautomatic_spend_atoms: unknownshowmodelgetmodelwatchstatusgetmodelpolicyCatalogueDownloadsSharedCollectionsPreservationPeersIdentityCapabilitiesLocal catalogueNetwork search — explicit disclosureSearchImport / hostOpen model linkDirectoryBrowseTrendingNewSimilarSearch indexLAN discoverySearch coverage is partial. Availability advertisements do not prove byte verification or runtime permission.ModelFormatSizeVerified bytesIncompletemodel_idNo observed records.0–0 of 0 shown within the loaded scopePreviousNext'
+  operator: 'doesNotMatch'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/r03419-w8-slot12-atlas-models-refresh/gui/atlas/tests/model-host-profile-observation.test.mjs:61:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Models can still read a profile before the first observation
+not ok 3 - Models can still read a profile before the first observation
+  ---
+  duration_ms: 7.362367
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot12-atlas-models-refresh/gui/atlas/tests/model-host-profile-observation.test.mjs:65:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input was expected to not match the regular expression /Local generate:/. Input:
+    
+    'ModelsAcquire, preserve, inspect and run verified local models. Downloads are not execution grants.This node on the model networkThis page does not fetch a model or spend.Local generate: yesautomatic_spend_atoms: unknownshowmodelgetmodelwatchstatusgetmodelpolicyCatalogueDownloadsSharedCollectionsPreservationPeersIdentityCapabilitiesLocal catalogueNetwork search — explicit disclosureSearchImport / hostOpen model linkDirectoryBrowseTrendingNewSimilarSearch indexLAN discoverySearch coverage is partial. Availability advertisements do not prove byte verification or runtime permission.ModelFormatSizeVerified bytesIncompletemodel_idNo observed records.0–0 of 0 shown within the loaded scopePreviousNext'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'ModelsAcquire, preserve, inspect and run verified local models. Downloads are not execution grants.This node on the model networkThis page does not fetch a model or spend.Local generate: yesautomatic_spend_atoms: unknownshowmodelgetmodelwatchstatusgetmodelpolicyCatalogueDownloadsSharedCollectionsPreservationPeersIdentityCapabilitiesLocal catalogueNetwork search — explicit disclosureSearchImport / hostOpen model linkDirectoryBrowseTrendingNewSimilarSearch indexLAN discoverySearch coverage is partial. Availability advertisements do not prove byte verification or runtime permission.ModelFormatSizeVerified bytesIncompletemodel_idNo observed records.0–0 of 0 shown within the loaded scopePreviousNext'
+  operator: 'doesNotMatch'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/r03419-w8-slot12-atlas-models-refresh/gui/atlas/tests/model-host-profile-observation.test.mjs:71:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a delayed direct profile cannot replace a newer observation
+not ok 4 - a delayed direct profile cannot replace a newer observation
+  ---
+  duration_ms: 2.684063
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot12-atlas-models-refresh/gui/atlas/tests/model-host-profile-observation.test.mjs:74:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Local generate: yes/. Input:
+    
+    'ModelsAcquire, preserve, inspect and run verified local models. Downloads are not execution grants.This node on the model networkThis page does not fetch a model or spend.Local generate: noautomatic_spend_atoms: unknownshowmodelgetmodelwatchstatusgetmodelpolicyCatalogueDownloadsSharedCollectionsPreservationPeersIdentityCapabilitiesLocal catalogueNetwork search — explicit disclosureSearchImport / hostOpen model linkDirectoryBrowseTrendingNewSimilarSearch indexLAN discoverySearch coverage is partial. Availability advertisements do not prove byte verification or runtime permission.ModelFormatSizeVerified bytesIncompletemodel_idNo observed records.0–0 of 0 shown within the loaded scopePreviousNext'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'ModelsAcquire, preserve, inspect and run verified local models. Downloads are not execution grants.This node on the model networkThis page does not fetch a model or spend.Local generate: noautomatic_spend_atoms: unknownshowmodelgetmodelwatchstatusgetmodelpolicyCatalogueDownloadsSharedCollectionsPreservationPeersIdentityCapabilitiesLocal catalogueNetwork search — explicit disclosureSearchImport / hostOpen model linkDirectoryBrowseTrendingNewSimilarSearch indexLAN discoverySearch coverage is partial. Availability advertisements do not prove byte verification or runtime permission.ModelFormatSizeVerified bytesIncompletemodel_idNo observed records.0–0 of 0 shown within the loaded scopePreviousNext'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/r03419-w8-slot12-atlas-models-refresh/gui/atlas/tests/model-host-profile-observation.test.mjs:81:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a disconnected view does not read or invent helper readiness
+ok 5 - a disconnected view does not read or invent helper readiness
+  ---
+  duration_ms: 2.372608
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 1
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 238.638884

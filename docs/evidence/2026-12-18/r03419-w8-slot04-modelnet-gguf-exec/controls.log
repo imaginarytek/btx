@@ -1,0 +1,8 @@
+$ git diff --check
+EXIT=0
+
+$ git diff --stat
+EXIT=0
+ contrib/modelnet/generate_local.py      |  9 +++++----
+ contrib/modelnet/test_generate_local.py | 21 +++++++++++++++++++++
+ 2 files changed, 26 insertions(+), 4 deletions(-)

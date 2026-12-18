@@ -1,0 +1,137 @@
+$ node --test gui/atlas/tests/network-tip-refresh.test.mjs
+EXIT=0
+TAP version 13
+# Subtest: Recent blocks updates after a same-height tip replacement
+ok 1 - Recent blocks updates after a same-height tip replacement
+  ---
+  duration_ms: 40.057566
+  type: 'test'
+  ...
+# Subtest: Recent blocks does not reread an unchanged tip
+ok 2 - Recent blocks does not reread an unchanged tip
+  ---
+  duration_ms: 2.942142
+  type: 'test'
+  ...
+# Subtest: Recent blocks still updates when the height advances
+ok 3 - Recent blocks still updates when the height advances
+  ---
+  duration_ms: 4.700889
+  type: 'test'
+  ...
+# Subtest: an available header without its body shows hash and time and keeps its count unknown
+ok 4 - an available header without its body shows hash and time and keeps its count unknown
+  ---
+  duration_ms: 2.689424
+  type: 'test'
+  ...
+# Subtest: Recent blocks recovers a temporary getblockhash failure on the next unchanged tip observation
+ok 5 - Recent blocks recovers a temporary getblockhash failure on the next unchanged tip observation
+  ---
+  duration_ms: 6.231037
+  type: 'test'
+  ...
+# Subtest: Recent blocks recovers a temporary getblockheader failure on the next unchanged tip observation
+ok 6 - Recent blocks recovers a temporary getblockheader failure on the next unchanged tip observation
+  ---
+  duration_ms: 5.463487
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 220.229843
+
+$ cargo test --offline --manifest-path gui/atlas/Cargo.toml -p btx-atlas-core
+EXIT=0
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.16s
+     Running unittests src/lib.rs (gui/atlas/target/debug/build/btx-atlas-core/84a1275b7e501009/out/atlas_core-84a1275b7e501009)
+
+running 45 tests
+test agent::tests::secrets_not_projected ... ok
+test agent::tests::wallet_denied ... ok
+test amount::tests::exact ... ok
+test amount::tests::roundtrip ... ok
+test files::tests::a_suggested_name_is_a_plain_file_name_with_an_extension ... ok
+test amount::tests::reject ... ok
+test links::tests::a_windows_drive_file_url_drops_one_leading_slash ... ok
+test journal::tests::corrupt ... ok
+test links::tests::a_file_url_from_finder_reads_the_same_file ... ok
+test links::tests::uri_is_kept_and_a_btx_file_must_hold_one_uri ... ok
+test money::tests::draft_summary_names_reviewed_change_address ... ok
+test money::tests::draft_rejects_float_and_duplicates ... ok
+test money::tests::funded_summary_zero_change_does_not_claim_restriction ... ok
+test money::tests::funded_summary_nonzero_change_names_address ... ok
+test money::tests::skeleton_excludes_witness_not_outputs ... ok
+test money::tests::unnamed_wallet_is_explicit_in_draft_summary ... ok
+test operations::tests::block_header_read_is_local_to_atlas ... ok
+test operations::tests::args_key_export_denied ... ok
+test operations::tests::directory_and_swap_reads ... ok
+test operations::tests::bundle_and_key_credentials_hidden_in_summary ... ok
+test operations::tests::epoch ... ok
+test operations::tests::importdescriptors_summary_hides_material ... ok
+test operations::tests::no_agent_writes ... ok
+test operations::tests::network_queries ... ok
+test operations::tests::key_export_denied ... ok
+test operations::tests::path_reads_need_approval ... ok
+test operations::tests::psbt_sign_summary_shows_options_and_warns ... ok
+test operations::tests::options_private_key_export_denied ... ok
+test operations::tests::seed_and_viewing_key_export_denied ... ok
+test operations::tests::state ... ok
+test operations::tests::read_is_not_prefix ... ok
+test operations::tests::single_use ... ok
+test operations::tests::walletpassphrase_args_summary_hides_passphrase ... ok
+test operations::tests::zero_spend ... ok
+test rpc::tests::chunked ... ok
+test rpc::tests::encode_wallet ... ok
+test rpc::tests::redirects ... ok
+test rpc::tests::response ... ok
+test strict_json::tests::duplicates ... ok
+test strict_json::tests::escaped ... ok
+test strict_json::tests::exact ... ok
+test settings::tests::retains_other_sections ... ok
+test strict_json::tests::structure ... ok
+test settings::tests::reject_injection ... ok
+test journal::tests::reload ... ok
+
+test result: ok. 45 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/rpc_contract.rs (gui/atlas/target/debug/build/btx-atlas-core/2abf7e871390e203/out/rpc_contract-2abf7e871390e203)
+
+running 7 tests
+test model_output_cannot_export_keys ... ok
+test framing_ambiguity_unknown ... ok
+test native_review_keeps_timeout_hides_passphrase ... ok
+test approval_is_not_portable_across_connection ... ok
+test request_and_response_exact_wire ... ok
+test unnamed_wallet_and_node_have_distinct_paths ... ok
+test refuses_non_loopback_and_hostnames ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/swapnet_review.rs (gui/atlas/target/debug/build/btx-atlas-core/1aa62ca44f32cfb2/out/swapnet_review-1aa62ca44f32cfb2)
+
+running 9 tests
+test lookup_timeouts_are_not_mutation_unknown ... ok
+test only_exact_request_shapes_select_the_preview ... ok
+test final_review_shows_exact_stored_terms_and_expiry_without_extending_it ... ok
+test immutable_comparison_detects_financial_changes_but_not_progress ... ok
+test orchestration_cancel_and_changed_terms_do_not_submit ... ok
+test orchestration_real_mutation_failure_keeps_its_outcome_and_no_retry ... ok
+test orchestration_uses_trusted_summary_rechecks_then_submits_original_once ... ok
+test wrong_identity_wallet_missing_or_malformed_amount_refuses_review ... ok
+test orchestration_preflight_timeouts_never_dispatch_or_claim_unknown ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests atlas_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

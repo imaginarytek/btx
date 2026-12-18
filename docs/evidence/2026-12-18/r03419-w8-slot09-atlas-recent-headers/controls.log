@@ -1,0 +1,9 @@
+$ git diff --check
+EXIT=0
+
+$ git diff --stat
+EXIT=0
+ gui/atlas/crates/atlas-core/src/operations.rs |  6 ++++++
+ gui/atlas/tests/network-tip-refresh.test.mjs  | 20 +++++++++++++++++---
+ gui/atlas/web/views/network.js                |  8 ++++----
+ 3 files changed, 27 insertions(+), 7 deletions(-)

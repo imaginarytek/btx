@@ -1,0 +1,54 @@
+$ node --test gui/atlas/tests/swapnet-discovery-observation.test.mjs
+EXIT=0
+TAP version 13
+# Subtest: an empty market reports paused discovery while the node is in recovery
+ok 1 - an empty market reports paused discovery while the node is in recovery
+  ---
+  duration_ms: 11.893759
+  type: 'test'
+  ...
+# Subtest: an empty market retains its active discovery guidance in observe mode
+ok 2 - an empty market retains its active discovery guidance in observe mode
+  ---
+  duration_ms: 1.924917
+  type: 'test'
+  ...
+# Subtest: a separate readiness failure preserves the current native mode
+ok 3 - a separate readiness failure preserves the current native mode
+  ---
+  duration_ms: 2.687983
+  type: 'test'
+  ...
+# Subtest: mode changes and unavailable observations update the already open Markets tab
+ok 4 - mode changes and unavailable observations update the already open Markets tab
+  ---
+  duration_ms: 3.660383
+  type: 'test'
+  ...
+# Subtest: a failed catalog read keeps the catalog error, even while discovery is paused
+ok 5 - a failed catalog read keeps the catalog error, even while discovery is paused
+  ---
+  duration_ms: 2.153232
+  type: 'test'
+  ...
+# Subtest: a node missing the discovery flag is shown as unknown in both places
+ok 6 - a node missing the discovery flag is shown as unknown in both places
+  ---
+  duration_ms: 1.941693
+  type: 'test'
+  ...
+# Subtest: a detached catalog reply cannot reclaim the visible caption during a failed refresh
+ok 7 - a detached catalog reply cannot reclaim the visible caption during a failed refresh
+  ---
+  duration_ms: 2.175387
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 133.95396

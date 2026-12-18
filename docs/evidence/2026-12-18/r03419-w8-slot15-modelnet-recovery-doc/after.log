@@ -1,0 +1,9 @@
+Anchor and symbol verification on patched doc/modelnet/recovery.md:
+{
+  "init_heading_anchor": true,
+  "rpc_getmodelnetworkinfo": true,
+  "field_helper_ready": true,
+  "arg_modelrpcsocket": true,
+  "cli_btx_model_exists": true
+}
+EXIT=0

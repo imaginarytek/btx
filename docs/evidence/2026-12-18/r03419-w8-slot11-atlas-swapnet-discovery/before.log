@@ -1,0 +1,70 @@
+$ node --test gui/atlas/tests/swapnet-discovery-observation.test.mjs (unpatched prod files on e59c722714)
+EXIT=1
+TAP version 13
+# Subtest: an empty market reports paused discovery while the node is in recovery
+ok 1 - an empty market reports paused discovery while the node is in recovery
+  ---
+  duration_ms: 13.457772
+  type: 'test'
+  ...
+# Subtest: an empty market retains its active discovery guidance in observe mode
+ok 2 - an empty market retains its active discovery guidance in observe mode
+  ---
+  duration_ms: 2.389248
+  type: 'test'
+  ...
+# Subtest: a separate readiness failure preserves the current native mode
+not ok 3 - a separate readiness failure preserves the current native mode
+  ---
+  duration_ms: 4.047573
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot11-atlas-swapnet-discovery/gui/atlas/tests/swapnet-discovery-observation.test.mjs:77:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Mode: observe\. Discovery: on/. Input:
+    
+    'SwapNetDirect BTX liquidity. Compare signed offers, approve exact trades, and retain independent recovery.Native wallet Use node bindingMarketsQuotesPrivate-size RFQProvide liquidityPeer invitationsVerifier setupSwaps & recoveryRefreshReadiness temporarily unavailablePublic maker offersSigned firm offers reserve capacity at the maker. They are not collateralized guarantees. Indicative offers may change when quoted.No live public offers are known. Discovery status is unavailable.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'SwapNetDirect BTX liquidity. Compare signed offers, approve exact trades, and retain independent recovery.Native wallet Use node bindingMarketsQuotesPrivate-size RFQProvide liquidityPeer invitationsVerifier setupSwaps & recoveryRefreshReadiness temporarily unavailablePublic maker offersSigned firm offers reserve capacity at the maker. They are not collateralized guarantees. Indicative offers may change when quoted.No live public offers are known. Discovery status is unavailable.'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/r03419-w8-slot11-atlas-swapnet-discovery/gui/atlas/tests/swapnet-discovery-observation.test.mjs:82:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: mode changes and unavailable observations update the already open Markets tab
+ok 4 - mode changes and unavailable observations update the already open Markets tab
+  ---
+  duration_ms: 6.782476
+  type: 'test'
+  ...
+# Subtest: a failed catalog read keeps the catalog error, even while discovery is paused
+ok 5 - a failed catalog read keeps the catalog error, even while discovery is paused
+  ---
+  duration_ms: 2.358768
+  type: 'test'
+  ...
+# Subtest: a node missing the discovery flag is shown as unknown in both places
+ok 6 - a node missing the discovery flag is shown as unknown in both places
+  ---
+  duration_ms: 4.833486
+  type: 'test'
+  ...
+# Subtest: a detached catalog reply cannot reclaim the visible caption during a failed refresh
+ok 7 - a detached catalog reply cannot reclaim the visible caption during a failed refresh
+  ---
+  duration_ms: 3.480841
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 154.564487

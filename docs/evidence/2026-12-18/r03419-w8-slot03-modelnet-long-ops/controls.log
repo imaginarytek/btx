@@ -1,0 +1,7 @@
+$ git diff --check
+EXIT=0
+
+$ git diff --stat
+EXIT=0
+ contrib/modelnet/btx-model | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)

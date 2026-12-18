@@ -1,0 +1,8 @@
+$ git diff --check
+EXIT=0
+
+$ git diff --stat
+EXIT=0
+ contrib/swapnet/qualification/lab.py            |  6 +++++-
+ contrib/swapnet/tests/test_qualification_lab.py | 20 ++++++++++++++++----
+ 2 files changed, 21 insertions(+), 5 deletions(-)

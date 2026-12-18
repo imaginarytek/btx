@@ -1,0 +1,31 @@
+Unpatched doc/modelnet/recovery.md (lines 1-30) on e59c722714:
+1: # Recovery walkthrough (B0 DOC-03)
+2: 
+3: This is an operator walkthrough for **this tree**. It is not a packaged
+4: `acceptance-matrix.csv` PASS and not a rewrite of B0.
+5: 
+6: Qt Models-first recovery copy is out of scope. Use `btx-modeld` + wallet
+7: HTLC RPCs.
+8: 
+9: ## 1. Helper process gone, monetary node still up
+10: 
+11: `btxd` and `btx-modeld` are separate processes. If the helper dies:
+12: 
+13: 1. Monetary RPC, mempool, and ExactReplay keep running.
+14: 2. Model RPCs on `btxd` fail closed until the helper unix socket is back.
+15: 3. Restart **only** `btx-modeld` with the same `-modeldir`. Do not replace a
+16:    live production `btxd.real`.
+17: 
+18: Catalog pieces that were committed under `modeldir/store/` survive. Leftover
+19: `tmp/` files are ignored (STORE-07).
+20: 
+21: ## 2. Campaign object without a spend
+22: 
+23: `createmodelrelease` stores SHA-256(`secret32`) only (`secret_retained=false`).
+24: After a helper restart, `getmodelrelease` reloads `campaigns.json`.
+25: 
+26: Claim and refund use 0.34.6 SHA-256 HTLC:
+27: 
+28: - `buildmodelhtlcclaim` / `buildmodelhtlcrefund` (unsigned helper templates)
+29: - `buildhtlcclaim` / `buildhtlcrefund` (wallet signs)
+30: - HASH160 `htlc_tx` is recovery-only for old outputs, never a new campaign

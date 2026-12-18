@@ -1,0 +1,201 @@
+$ python3 -m pytest contrib/swapnet/tests/test_rpc_directory_schemas.py -v (unpatched prod files on e59c722714)
+EXIT=1
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/r03419-w8-slot01-swapnet-dir-schemas/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 4 items
+
+contrib/swapnet/tests/test_rpc_directory_schemas.py::test_directory_request_schema[getswapdirectory-valid0-invalid0] FAILED [ 25%]
+contrib/swapnet/tests/test_rpc_directory_schemas.py::test_directory_request_schema[publishswapdirectory-valid1-invalid1] FAILED [ 50%]
+contrib/swapnet/tests/test_rpc_directory_schemas.py::test_directory_request_schema[getswappairreference-valid2-invalid2] FAILED [ 75%]
+contrib/swapnet/tests/test_rpc_directory_schemas.py::test_directory_request_schema[setswappairreference-valid3-invalid3] FAILED [100%]
+
+=================================== FAILURES ===================================
+_______ test_directory_request_schema[getswapdirectory-valid0-invalid0] ________
+
+method = 'getswapdirectory', valid = [{}], invalid = [{'extra': True}]
+
+    @pytest.mark.parametrize(('method', 'valid', 'invalid'), [
+        ('getswapdirectory', [{}], [{'extra': True}]),
+        ('publishswapdirectory', [{}], [{'extra': True}]),
+        ('getswappairreference',
+         [{}, {'sell_asset': SELL}, {'buy_asset': BUY}, PAIR, {'sell_asset': None}],
+         [{'sell_asset': 1}, {'buy_asset': []}, {'sell_asset': 'BTX'}, {**PAIR, 'extra': True}]),
+        ('setswappairreference',
+         [{**PAIR, 'buy_atoms': '100'},
+          {'sell_asset': ETH, 'buy_asset': SELL, 'buy_atoms': '100'}],
+         [PAIR, {'sell_asset': SELL, 'buy_atoms': '100'},
+          {'sell_asset': ETH, 'buy_asset': BUY, 'buy_atoms': '100'},
+          {**PAIR, 'buy_atoms': 100}, {**PAIR, 'buy_atoms': '0'},
+          {**PAIR, 'buy_atoms': '01'}, {**PAIR, 'buy_atoms': '100', 'extra': True}]),
+    ])
+    def test_directory_request_schema(method, valid, invalid):
+>       schema = json.loads((SCHEMAS / f'rpc-{method}.schema.json').read_text())
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+contrib/swapnet/tests/test_rpc_directory_schemas.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/pyenv/versions/3.12.16/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot01-swapnet-dir-schemas/contrib/swapnet/schemas/rpc-getswapdirectory.schema.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot01-swapnet-dir-schemas/contrib/swapnet/schemas/rpc-getswapdirectory.schema.json'
+
+/opt/pyenv/versions/3.12.16/lib/python3.12/pathlib.py:1013: FileNotFoundError
+_____ test_directory_request_schema[publishswapdirectory-valid1-invalid1] ______
+
+method = 'publishswapdirectory', valid = [{}], invalid = [{'extra': True}]
+
+    @pytest.mark.parametrize(('method', 'valid', 'invalid'), [
+        ('getswapdirectory', [{}], [{'extra': True}]),
+        ('publishswapdirectory', [{}], [{'extra': True}]),
+        ('getswappairreference',
+         [{}, {'sell_asset': SELL}, {'buy_asset': BUY}, PAIR, {'sell_asset': None}],
+         [{'sell_asset': 1}, {'buy_asset': []}, {'sell_asset': 'BTX'}, {**PAIR, 'extra': True}]),
+        ('setswappairreference',
+         [{**PAIR, 'buy_atoms': '100'},
+          {'sell_asset': ETH, 'buy_asset': SELL, 'buy_atoms': '100'}],
+         [PAIR, {'sell_asset': SELL, 'buy_atoms': '100'},
+          {'sell_asset': ETH, 'buy_asset': BUY, 'buy_atoms': '100'},
+          {**PAIR, 'buy_atoms': 100}, {**PAIR, 'buy_atoms': '0'},
+          {**PAIR, 'buy_atoms': '01'}, {**PAIR, 'buy_atoms': '100', 'extra': True}]),
+    ])
+    def test_directory_request_schema(method, valid, invalid):
+>       schema = json.loads((SCHEMAS / f'rpc-{method}.schema.json').read_text())
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+contrib/swapnet/tests/test_rpc_directory_schemas.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/pyenv/versions/3.12.16/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot01-swapnet-dir-schemas/contrib/swapnet/schemas/rpc-publishswapdirectory.schema.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot01-swapnet-dir-schemas/contrib/swapnet/schemas/rpc-publishswapdirectory.schema.json'
+
+/opt/pyenv/versions/3.12.16/lib/python3.12/pathlib.py:1013: FileNotFoundError
+_____ test_directory_request_schema[getswappairreference-valid2-invalid2] ______
+
+method = 'getswappairreference'
+valid = [{}, {'sell_asset': 'btx:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0:native'}, {'buy_asset': 'b...', 'buy_asset': 'btc:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:0:native'}, {'sell_asset': None}]
+invalid = [{'sell_asset': 1}, {'buy_asset': []}, {'sell_asset': 'BTX'}, {'sell_asset': 'btx:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...:native', 'buy_asset': 'btc:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:0:native', 'extra': True}]
+
+    @pytest.mark.parametrize(('method', 'valid', 'invalid'), [
+        ('getswapdirectory', [{}], [{'extra': True}]),
+        ('publishswapdirectory', [{}], [{'extra': True}]),
+        ('getswappairreference',
+         [{}, {'sell_asset': SELL}, {'buy_asset': BUY}, PAIR, {'sell_asset': None}],
+         [{'sell_asset': 1}, {'buy_asset': []}, {'sell_asset': 'BTX'}, {**PAIR, 'extra': True}]),
+        ('setswappairreference',
+         [{**PAIR, 'buy_atoms': '100'},
+          {'sell_asset': ETH, 'buy_asset': SELL, 'buy_atoms': '100'}],
+         [PAIR, {'sell_asset': SELL, 'buy_atoms': '100'},
+          {'sell_asset': ETH, 'buy_asset': BUY, 'buy_atoms': '100'},
+          {**PAIR, 'buy_atoms': 100}, {**PAIR, 'buy_atoms': '0'},
+          {**PAIR, 'buy_atoms': '01'}, {**PAIR, 'buy_atoms': '100', 'extra': True}]),
+    ])
+    def test_directory_request_schema(method, valid, invalid):
+>       schema = json.loads((SCHEMAS / f'rpc-{method}.schema.json').read_text())
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+contrib/swapnet/tests/test_rpc_directory_schemas.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/pyenv/versions/3.12.16/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot01-swapnet-dir-schemas/contrib/swapnet/schemas/rpc-getswappairreference.schema.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot01-swapnet-dir-schemas/contrib/swapnet/schemas/rpc-getswappairreference.schema.json'
+
+/opt/pyenv/versions/3.12.16/lib/python3.12/pathlib.py:1013: FileNotFoundError
+_____ test_directory_request_schema[setswappairreference-valid3-invalid3] ______
+
+method = 'setswappairreference'
+valid = [{'sell_asset': 'btx:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0:native', 'buy_asset': 'btc:bbb...ve', 'buy_asset': 'btx:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0:native', 'buy_atoms': '100'}]
+invalid = [{'sell_asset': 'btx:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0:native', 'buy_asset': 'btc:bbb... 'buy_asset': 'btc:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:0:native', 'buy_atoms': '01'}, ...]
+
+    @pytest.mark.parametrize(('method', 'valid', 'invalid'), [
+        ('getswapdirectory', [{}], [{'extra': True}]),
+        ('publishswapdirectory', [{}], [{'extra': True}]),
+        ('getswappairreference',
+         [{}, {'sell_asset': SELL}, {'buy_asset': BUY}, PAIR, {'sell_asset': None}],
+         [{'sell_asset': 1}, {'buy_asset': []}, {'sell_asset': 'BTX'}, {**PAIR, 'extra': True}]),
+        ('setswappairreference',
+         [{**PAIR, 'buy_atoms': '100'},
+          {'sell_asset': ETH, 'buy_asset': SELL, 'buy_atoms': '100'}],
+         [PAIR, {'sell_asset': SELL, 'buy_atoms': '100'},
+          {'sell_asset': ETH, 'buy_asset': BUY, 'buy_atoms': '100'},
+          {**PAIR, 'buy_atoms': 100}, {**PAIR, 'buy_atoms': '0'},
+          {**PAIR, 'buy_atoms': '01'}, {**PAIR, 'buy_atoms': '100', 'extra': True}]),
+    ])
+    def test_directory_request_schema(method, valid, invalid):
+>       schema = json.loads((SCHEMAS / f'rpc-{method}.schema.json').read_text())
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+contrib/swapnet/tests/test_rpc_directory_schemas.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/pyenv/versions/3.12.16/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot01-swapnet-dir-schemas/contrib/swapnet/schemas/rpc-setswappairreference.schema.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot01-swapnet-dir-schemas/contrib/swapnet/schemas/rpc-setswappairreference.schema.json'
+
+/opt/pyenv/versions/3.12.16/lib/python3.12/pathlib.py:1013: FileNotFoundError
+============================== 4 failed in 0.33s ===============================

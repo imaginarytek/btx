@@ -1,0 +1,11 @@
+$ git diff --check
+EXIT=0
+
+$ git diff --stat
+EXIT=0
+ contrib/swapnet/tests/test_daily_market_cli.py     |  4 +--
+ contrib/swapnet/tests/test_market_cli_output.py    | 10 +++---
+ .../tests/test_market_cli_reply_encoding.py        | 39 +++++++++++++++++++---
+ .../tests/test_market_cli_request_encoding.py      |  2 +-
+ contrib/swapnet/tools/btx_market.py                | 19 +++++++----
+ 5 files changed, 55 insertions(+), 19 deletions(-)

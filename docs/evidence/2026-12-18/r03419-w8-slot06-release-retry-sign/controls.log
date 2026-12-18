@@ -1,0 +1,8 @@
+$ git diff --check
+EXIT=0
+
+$ git diff --stat
+EXIT=0
+ scripts/release/collect_release_assets.py | 37 ++++++++++----------
+ test/util/release_bundle_manifest_test.py | 58 +++++++++++++++++++++++++++++--
+ 2 files changed, 73 insertions(+), 22 deletions(-)

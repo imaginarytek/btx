@@ -1,0 +1,39 @@
+$ python3 -m pytest contrib/swapnet/tests/test_daily_market_cli.py contrib/swapnet/tests/test_market_cli_output.py contrib/swapnet/tests/test_market_cli_reply_encoding.py contrib/swapnet/tests/test_market_cli_request_encoding.py -v
+EXIT=0
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/r03419-w8-slot02-swapnet-utf8-receipts/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 25 items
+
+contrib/swapnet/tests/test_daily_market_cli.py::MarketCLICompletionTest::test_invalid_rpc_port_is_refused_before_any_cli_launch 
+contrib/swapnet/tests/test_daily_market_cli.py::MarketCLICompletionTest::test_invalid_rpc_port_is_refused_before_any_cli_launch PASSED [  4%]
+contrib/swapnet/tests/test_daily_market_cli.py::MarketCLICompletionTest::test_refusal_and_success_remain_distinct PASSED [  8%]
+contrib/swapnet/tests/test_daily_market_cli.py::MarketCLICompletionTest::test_status_uses_explicit_native_rpc_port 
+contrib/swapnet/tests/test_daily_market_cli.py::MarketCLICompletionTest::test_status_uses_explicit_native_rpc_port PASSED [ 12%]
+contrib/swapnet/tests/test_daily_market_cli.py::MarketCLICompletionTest::test_timeout_after_dispatch_is_an_unknown_outcome PASSED [ 16%]
+contrib/swapnet/tests/test_market_cli_output.py::MarketOutputTest::test_existing_receipt PASSED [ 20%]
+contrib/swapnet/tests/test_market_cli_output.py::MarketOutputTest::test_missing_directory PASSED [ 24%]
+contrib/swapnet/tests/test_market_cli_output.py::MarketOutputTest::test_moved_receipt_during_request PASSED [ 28%]
+contrib/swapnet/tests/test_market_cli_output.py::MarketOutputTest::test_native_refusal PASSED [ 32%]
+contrib/swapnet/tests/test_market_cli_output.py::MarketOutputTest::test_replaced_receipt_after_write PASSED [ 36%]
+contrib/swapnet/tests/test_market_cli_output.py::MarketOutputTest::test_save_failure_after_success PASSED [ 40%]
+contrib/swapnet/tests/test_market_cli_output.py::MarketOutputTest::test_saved_result_succeeds_when_console_cannot_encode_path PASSED [ 44%]
+contrib/swapnet/tests/test_market_cli_output.py::MarketOutputTest::test_stdout_only PASSED [ 48%]
+contrib/swapnet/tests/test_market_cli_output.py::MarketOutputTest::test_success PASSED [ 52%]
+contrib/swapnet/tests/test_market_cli_output.py::MarketOutputTest::test_timeout PASSED [ 56%]
+contrib/swapnet/tests/test_market_cli_reply_encoding.py::MarketReplyEncodingTest::test_legacy_diagnostic_preserves_native_exit_code PASSED [ 60%]
+contrib/swapnet/tests/test_market_cli_reply_encoding.py::MarketReplyEncodingTest::test_native_refusal_removes_incomplete_receipt PASSED [ 64%]
+contrib/swapnet/tests/test_market_cli_reply_encoding.py::MarketReplyEncodingTest::test_prints_ascii_reply_in_documented_stdout_mode PASSED [ 68%]
+contrib/swapnet/tests/test_market_cli_reply_encoding.py::MarketReplyEncodingTest::test_prints_unicode_reply_in_documented_stdout_mode PASSED [ 72%]
+contrib/swapnet/tests/test_market_cli_reply_encoding.py::MarketReplyEncodingTest::test_saved_receipt_write_failure_removes_incomplete_receipt PASSED [ 76%]
+contrib/swapnet/tests/test_market_cli_reply_encoding.py::MarketReplyEncodingTest::test_saves_ascii_reply PASSED [ 80%]
+contrib/swapnet/tests/test_market_cli_reply_encoding.py::MarketReplyEncodingTest::test_saves_unicode_reply_exactly PASSED [ 84%]
+contrib/swapnet/tests/test_market_cli_reply_encoding.py::MarketReplyEncodingTest::test_stdout_native_refusal_has_no_receipt PASSED [ 88%]
+contrib/swapnet/tests/test_market_cli_request_encoding.py::MarketRequestEncodingTest::test_ascii_request_remains_supported PASSED [ 92%]
+contrib/swapnet/tests/test_market_cli_request_encoding.py::MarketRequestEncodingTest::test_malformed_utf8_is_rejected_before_dispatch PASSED [ 96%]
+contrib/swapnet/tests/test_market_cli_request_encoding.py::MarketRequestEncodingTest::test_unicode_cookie_path_survives_legacy_locale PASSED [100%]
+
+==================== 25 passed, 7 subtests passed in 5.10s =====================

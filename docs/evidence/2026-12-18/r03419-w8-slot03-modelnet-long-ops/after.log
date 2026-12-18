@@ -1,0 +1,10 @@
+$ python3 test/util/modelnet_cli_long_artifact_ops_test.py -v
+EXIT=0
+test_artifact_operations_use_long_reply_deadlines (__main__.ModelCliLongArtifactOpsTest.test_artifact_operations_use_long_reply_deadlines) ... ok
+test_default_read_and_card_route_keep_their_deadlines (__main__.ModelCliLongArtifactOpsTest.test_default_read_and_card_route_keep_their_deadlines) ... ok
+test_host_still_returns_a_helper_error (__main__.ModelCliLongArtifactOpsTest.test_host_still_returns_a_helper_error) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.332s
+
+OK

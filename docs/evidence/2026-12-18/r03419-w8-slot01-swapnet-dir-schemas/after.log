@@ -1,0 +1,16 @@
+$ python3 -m pytest contrib/swapnet/tests/test_rpc_directory_schemas.py -v
+EXIT=0
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/r03419-w8-slot01-swapnet-dir-schemas/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 4 items
+
+contrib/swapnet/tests/test_rpc_directory_schemas.py::test_directory_request_schema[getswapdirectory-valid0-invalid0] PASSED [ 25%]
+contrib/swapnet/tests/test_rpc_directory_schemas.py::test_directory_request_schema[publishswapdirectory-valid1-invalid1] PASSED [ 50%]
+contrib/swapnet/tests/test_rpc_directory_schemas.py::test_directory_request_schema[getswappairreference-valid2-invalid2] PASSED [ 75%]
+contrib/swapnet/tests/test_rpc_directory_schemas.py::test_directory_request_schema[setswappairreference-valid3-invalid3] PASSED [100%]
+
+============================== 4 passed in 0.21s ===============================

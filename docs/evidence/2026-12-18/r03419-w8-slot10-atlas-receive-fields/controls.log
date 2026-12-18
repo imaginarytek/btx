@@ -1,0 +1,7 @@
+$ git diff --check
+EXIT=0
+
+$ git diff --stat
+EXIT=0
+ gui/atlas/web/views/wallet.js | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)

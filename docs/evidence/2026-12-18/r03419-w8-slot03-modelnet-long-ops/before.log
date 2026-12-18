@@ -1,0 +1,70 @@
+$ python3 test/util/modelnet_cli_long_artifact_ops_test.py -v (unpatched prod files on e59c722714)
+EXIT=1
+test_artifact_operations_use_long_reply_deadlines (__main__.ModelCliLongArtifactOpsTest.test_artifact_operations_use_long_reply_deadlines) ... 
+  test_artifact_operations_use_long_reply_deadlines (__main__.ModelCliLongArtifactOpsTest.test_artifact_operations_use_long_reply_deadlines) (method='hostmodel') ... FAIL
+  test_artifact_operations_use_long_reply_deadlines (__main__.ModelCliLongArtifactOpsTest.test_artifact_operations_use_long_reply_deadlines) (method='exportmodelpath') ... FAIL
+  test_artifact_operations_use_long_reply_deadlines (__main__.ModelCliLongArtifactOpsTest.test_artifact_operations_use_long_reply_deadlines) (method='scanmodelwatch') ... FAIL
+test_default_read_and_card_route_keep_their_deadlines (__main__.ModelCliLongArtifactOpsTest.test_default_read_and_card_route_keep_their_deadlines) ... ok
+test_host_still_returns_a_helper_error (__main__.ModelCliLongArtifactOpsTest.test_host_still_returns_a_helper_error) ... ok
+
+======================================================================
+FAIL: test_artifact_operations_use_long_reply_deadlines (__main__.ModelCliLongArtifactOpsTest.test_artifact_operations_use_long_reply_deadlines) (method='hostmodel')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot03-modelnet-long-ops/test/util/modelnet_cli_long_artifact_ops_test.py", line 39, in test_artifact_operations_use_long_reply_deadlines
+    self.assertEqual([(call[0], call[2]) for call in self.calls], [(method, LONG_REPLY_S)])
+AssertionError: Lists differ: [('hostmodel', 60.0)] != [('hostmodel', 86400)]
+
+First differing element 0:
+('hostmodel', 60.0)
+('hostmodel', 86400)
+
+- [('hostmodel', 60.0)]
+?                  -
+
++ [('hostmodel', 86400)]
+?                + +
+
+
+======================================================================
+FAIL: test_artifact_operations_use_long_reply_deadlines (__main__.ModelCliLongArtifactOpsTest.test_artifact_operations_use_long_reply_deadlines) (method='exportmodelpath')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot03-modelnet-long-ops/test/util/modelnet_cli_long_artifact_ops_test.py", line 39, in test_artifact_operations_use_long_reply_deadlines
+    self.assertEqual([(call[0], call[2]) for call in self.calls], [(method, LONG_REPLY_S)])
+AssertionError: Lists differ: [('exportmodelpath', 60.0)] != [('exportmodelpath', 86400)]
+
+First differing element 0:
+('exportmodelpath', 60.0)
+('exportmodelpath', 86400)
+
+- [('exportmodelpath', 60.0)]
+?                        -
+
++ [('exportmodelpath', 86400)]
+?                      + +
+
+
+======================================================================
+FAIL: test_artifact_operations_use_long_reply_deadlines (__main__.ModelCliLongArtifactOpsTest.test_artifact_operations_use_long_reply_deadlines) (method='scanmodelwatch')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w8-slot03-modelnet-long-ops/test/util/modelnet_cli_long_artifact_ops_test.py", line 39, in test_artifact_operations_use_long_reply_deadlines
+    self.assertEqual([(call[0], call[2]) for call in self.calls], [(method, LONG_REPLY_S)])
+AssertionError: Lists differ: [('scanmodelwatch', 60.0)] != [('scanmodelwatch', 86400)]
+
+First differing element 0:
+('scanmodelwatch', 60.0)
+('scanmodelwatch', 86400)
+
+- [('scanmodelwatch', 60.0)]
+?                       -
+
++ [('scanmodelwatch', 86400)]
+?                     + +
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.317s
+
+FAILED (failures=3)
