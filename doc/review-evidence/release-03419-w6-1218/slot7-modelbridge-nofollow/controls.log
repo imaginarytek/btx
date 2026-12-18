@@ -1,0 +1,5 @@
+# Slot 7: Controls — diff stat & py_compile
+ contrib/modelbridge/modelbridge.py      | 24 +++++++++++++++++++-----
+ contrib/modelbridge/test_modelbridge.py | 11 +++++++++++
+ 2 files changed, 30 insertions(+), 5 deletions(-)
+py_compile modelbridge.py: OK

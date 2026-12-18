@@ -1,0 +1,16 @@
+# Slot 4: Controls — diff stat, test_adapters, and test_body_id
+ contrib/modelnet/hcp-sdk/python/btx_hcp.py | 64 ++++++++++++++++++++----------
+ 1 file changed, 42 insertions(+), 22 deletions(-)
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+OK
+PASS CapabilityHandoff.unsigned.json
+PASS CapabilityOffer.unsigned.json
+PASS FinanceIntent.unsigned.json
+PASS FinancialReceipt.unsigned.json
+PASS FundingQuote.unsigned.json
+PASS LocalReadinessReport.unsigned.json
+PASS ProviderProfile.unsigned.json
+7/7 matched

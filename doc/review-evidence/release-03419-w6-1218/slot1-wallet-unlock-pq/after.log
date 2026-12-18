@@ -1,0 +1,7 @@
+# slot1-wallet-unlock-pq: g++ -fsyntax-only src/wallet/wallet.cpp (exit=0)
+/home/antigravity/btx-daily-run/worktrees/r03419-w6-slot1-wallet-unlock-pq/src/wallet/wallet.cpp: In function ‘std::shared_ptr<wallet::CWallet> wallet::RestoreWallet(WalletContext&, const fs::path&, const std::string&, std::optional<bool>, DatabaseStatus&, bilingual_str&, std::vector<bilingual_str>&, bool)’:
+/home/antigravity/btx-daily-run/worktrees/r03419-w6-slot1-wallet-unlock-pq/src/wallet/wallet.cpp:1004:69: warning: ignoring attributes on template argument ‘int (*)(FILE*)’ [-Wignored-attributes]
+ 1004 |         using FilePtr = std::unique_ptr<FILE, decltype(&std::fclose)>;
+      |                                                                     ^
+
+g++ -fsyntax-only src/wallet/wallet.cpp: OK (0 errors)

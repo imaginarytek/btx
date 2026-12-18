@@ -1,0 +1,22 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/antigravity/btx-daily-run/build-w6-slot6-shared-p2p
+[1/8] Building CXX object CMakeFiles/shared_p2p_catalog_test.dir/tests/catalog_test.cpp.o
+[2/8] Linking CXX executable shared_p2p_catalog_test
+[3/8] Building CXX object CMakeFiles/shared_p2p_socket_test.dir/tests/socket_test.cpp.o
+[4/8] Linking CXX executable shared_p2p_socket_test
+[5/8] Building CXX object CMakeFiles/shared_p2p_core_test.dir/tests/core_test.cpp.o
+[6/8] Linking CXX executable shared_p2p_core_test
+[7/8] Building CXX object CMakeFiles/shared_p2p_broker_test.dir/tests/broker_test.cpp.o
+[8/8] Linking CXX executable shared_p2p_broker_test
+[1/2] Building CXX object CMakeFiles/shared_p2p_broker_test.dir/tests/broker_test.cpp.o
+[2/2] Linking CXX executable shared_p2p_broker_test

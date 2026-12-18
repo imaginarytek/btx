@@ -1,0 +1,28 @@
+# Slot 3: Base release-0.34.19 (e59c7227143d72744a8c97571c240b31baa92e0c) IsServerPathMethod
+inline bool IsServerPathMethod(std::string_view method)
+{
+    return method == "importmodel" ||
+           method == "hostmodel" ||
+           method == "previewmodelimport" ||
+           method == "exportmodellink" ||
+           method == "qualifymodel" ||
+           method == "scanmodelwatch" ||
+           method == "executemodelimport" ||
+           method == "resumemodelimport" ||
+           method == "createbtxpackage" ||
+           method == "exportbtxbundle" ||
+           method == "exportbtxpackage" ||
+           method == "inspectbtxpackage" ||
+           method == "verifybtxpackage" ||
+           method == "importbtxpackage" ||
+           method == "getbtxpackagedocument" ||
+           method == "planbtxacquisition" ||
+           method == "planbtxclientinstall" ||
+           method == "planbtxruntime" ||
+           method == "executebtxacquisition" ||
+           method == "setcloudstorage" ||
+           method == "addmodelstorage" ||
+           method == "preparebountyevaluation" ||
+           method == "runbountyevaluation" ||
+           method == "ensurebtxcapability";
+}

@@ -1,0 +1,21 @@
+# Slot 1: Base release-0.34.19 (e59c7227143d72744a8c97571c240b31baa92e0c) CWallet::Unlock
+bool CWallet::Unlock(const CKeyingMaterial& vMasterKeyIn)
+{
+    {
+        LOCK(cs_wallet);
+        for (const auto& spk_man_pair : m_spk_managers) {
+            if (!spk_man_pair.second->CheckDecryptionKey(vMasterKeyIn)) {
+                return false;
+            }
+        }
+        for (const auto& spk_man_pair : m_spk_managers) {
+            auto* desc_spkm = dynamic_cast<DescriptorScriptPubKeyMan*>(spk_man_pair.second.get());
+            if (desc_spkm != nullptr && !desc_spkm->UnlockPQSeeds(vMasterKeyIn)) {
+                return false;
+            }
+        }
+        vMasterKey = vMasterKeyIn;
+    }
+    NotifyStatusChanged(this);
+    return true;
+}

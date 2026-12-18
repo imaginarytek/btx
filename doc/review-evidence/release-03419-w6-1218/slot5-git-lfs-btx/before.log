@@ -1,0 +1,36 @@
+# Slot 5: Base release-0.34.19 (e59c7227143d72744a8c97571c240b31baa92e0c) git-lfs-btx handle_upload/handle_download
+    state.mkdir(parents=True, exist_ok=True)
+    temporary = state / f".{oid}.tmp"
+    temporary.write_bytes(raw)
+    os.replace(temporary, object_path(state, oid))
+    emit({"event": "complete", "oid": oid, "size": size, "sha384": digest384})
+
+
+def handle_download(state: Path, msg: dict) -> None:
+    oid = oid_name(msg.get("oid"))
+    claimed = msg.get("oid") if isinstance(msg.get("oid"), str) else None
+    if "path" in msg and bad_request_path(msg.get("path")):
+        emit_error(claimed, "BTX035_PATH", "absolute path or '..' rejected")
+        return
+    if oid is None:
+        emit_error(claimed, "BTX035_DIGEST", "oid is not a sha256")
+        return
+    path = object_path(state, oid)
+    if not path.is_file():
+        emit_error(oid, "BTX035_MISSING", "missing content")
+        return
+    raw = path.read_bytes()
+    size = msg.get("size")
+    if type(size) is int and size != len(raw):
+        emit_error(oid, "BTX035_SIZE", "size mismatch")
+        return
+    emit(
+        {
+            "event": "complete",
+            "oid": oid,
+            "size": len(raw),
+            "sha384": hashlib.sha384(raw).hexdigest(),
+            "bytes": base64.b64encode(raw).decode("ascii"),
+        }
+    )
+

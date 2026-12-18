@@ -1,0 +1,2 @@
+# slot9-swapnet-nul-frame: g++ -fsyntax-only src/swapnet/embed.cpp (exit=0)
+g++ -fsyntax-only src/swapnet/embed.cpp: OK (0 errors)

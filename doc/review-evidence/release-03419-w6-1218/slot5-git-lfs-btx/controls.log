@@ -1,0 +1,5 @@
+# Slot 5: Controls — diff stat & py_compile
+ contrib/modelnet/git-lfs-btx         | 53 ++++++++++++++++++++++++++++----
+ contrib/modelnet/test_git_lfs_btx.py | 59 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 106 insertions(+), 6 deletions(-)
+py_compile git-lfs-btx: OK

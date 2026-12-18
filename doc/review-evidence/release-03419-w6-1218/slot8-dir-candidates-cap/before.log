@@ -1,0 +1,20 @@
+# Slot 8: Base release-0.34.19 (e59c7227143d72744a8c97571c240b31baa92e0c) directory_candidates.h Admit
+    bool Admit(const std::string& endpoint, const std::string& dest_group, const std::string& source_group, std::int64_t now)
+    {
+        if (endpoint.empty() || dest_group.empty() || source_group.empty()) return false;
+        if (m_pending.count(endpoint)) {
+            auto& row = m_pending[endpoint];
+            row.dest_group = dest_group;
+            row.source_group = source_group;
+            return true;
+        }
+        if (m_pending.size() >= kMaxPending) return false;
+        if (Count(dest_group, true) >= kPerGroup) return false;
+        if (Count(source_group, false) >= kPerGroup) return false;
+        Row row;
+        row.dest_group = dest_group;
+        row.source_group = source_group;
+        row.next_attempt = now;
+        m_pending.emplace(endpoint, row);
+        return true;
+    }

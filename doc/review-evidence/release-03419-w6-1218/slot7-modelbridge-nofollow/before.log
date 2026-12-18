@@ -1,0 +1,10 @@
+# Slot 7: Base release-0.34.19 (e59c7227143d72744a8c97571c240b31baa92e0c) modelbridge.py open_span
+def open_span(path: Path, first: int, last: int) -> BinaryIO | None:
+    """Open path at first, or None if the file no longer reaches last."""
+    fh = path.open("rb")
+    if os.fstat(fh.fileno()).st_size <= last:
+        fh.close()
+        return None
+    fh.seek(first)
+    return fh
+

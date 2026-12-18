@@ -1,0 +1,21 @@
+# Slot 4: After fix — HCP SDK unittest + mcp_wrapper self-check
+test_all_ten_adapters_smoke (test_adapters.SdkLabSafetyTests.test_all_ten_adapters_smoke) ... ok
+test_automatic_spend_atoms_zero (test_adapters.SdkLabSafetyTests.test_automatic_spend_atoms_zero) ... ok
+test_broadcast_timeout_unknown (test_adapters.SdkLabSafetyTests.test_broadcast_timeout_unknown) ... ok
+test_disabled_production_signer (test_adapters.SdkLabSafetyTests.test_disabled_production_signer) ... ok
+test_evm_generic_unsupported (test_adapters.SdkLabSafetyTests.test_evm_generic_unsupported) ... ok
+test_fencing (test_adapters.SdkLabSafetyTests.test_fencing) ... ok
+test_idempotent_reserve (test_adapters.SdkLabSafetyTests.test_idempotent_reserve) ... ok
+test_rejects_live_credentials (test_adapters.SdkLabSafetyTests.test_rejects_live_credentials) ... ok
+test_sign_timeout_unknown_no_auto_submit (test_adapters.SdkLabSafetyTests.test_sign_timeout_unknown_no_auto_submit) ... ok
+test_webhook_ssrf (test_adapters.SdkLabSafetyTests.test_webhook_ssrf) ... ok
+test_disables_redirect_following_to_prevent_header_leak (test_hcp_client_security.HcpClientSecurityTests.test_disables_redirect_following_to_prevent_header_leak) ... ok
+test_rejects_traversal_and_special_path_segments (test_hcp_client_security.HcpClientSecurityTests.test_rejects_traversal_and_special_path_segments) ... ok
+test_valid_operation_id_succeeds (test_hcp_client_security.HcpClientSecurityTests.test_valid_operation_id_succeeds) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.515s
+
+OK
+mcp_wrapper self-check PASS
+mcp_wrapper.py self-check: OK

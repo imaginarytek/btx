@@ -1,0 +1,25 @@
+# Slot 6: Base release-0.34.19 (e59c7227143d72744a8c97571c240b31baa92e0c) shared_p2p/broker.h Transfer & Loop
+inline bool Transfer(int fd,unsigned char* data,std::size_t len,bool write) {
+    const auto deadline=NowMs()+750;
+    while(len) {
+        if(NowMs()>=deadline||!Wait(fd,write?POLLOUT:POLLIN,static_cast<int>(std::max<std::int64_t>(1,deadline-NowMs()))))return false;
+#ifdef MSG_NOSIGNAL
+        auto n = write ? ::send(fd,data,len,MSG_NOSIGNAL) : ::recv(fd,data,len,0);
+#else
+        auto n = write ? ::send(fd,data,len,0) : ::recv(fd,data,len,0);
+#endif
+        if(n<0&&(errno==EINTR||errno==EAGAIN))continue;if(n<=0)return false;data+=n;len-=n;
+    }return true;
+}
+    void Loop() {
+        while(!stop_) {
+            if(!Wait(listener_,POLLIN,100))continue;
+            int fd=::accept(listener_,nullptr,nullptr);if(fd<0)continue;
+            ::fcntl(fd,F_SETFD,FD_CLOEXEC);
+#ifdef SO_NOSIGPIPE
+            int one=1;::setsockopt(fd,SOL_SOCKET,SO_NOSIGPIPE,&one,sizeof(one));
+#endif
+            if(SameOwner(fd))try{auto f=ReadFrame(fd);WriteFrame(fd,Dispatch(f));}catch(...){try{WriteFrame(fd,{"ERROR","FRAME"});}catch(...) {}}
+            ::close(fd);
+        }
+    }

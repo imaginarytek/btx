@@ -1,0 +1,47 @@
+# Slot 6: After fix — shared_p2p CTest (4/4)
+Internal ctest changing into directory: /home/antigravity/btx-daily-run/build-w6-slot6-shared-p2p
+UpdateCTestConfiguration  from :/home/antigravity/btx-daily-run/build-w6-slot6-shared-p2p/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/home/antigravity/btx-daily-run/build-w6-slot6-shared-p2p/DartConfiguration.tcl
+Test project /home/antigravity/btx-daily-run/build-w6-slot6-shared-p2p
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: shared_p2p_core
+
+1: Test command: /home/antigravity/btx-daily-run/build-w6-slot6-shared-p2p/shared_p2p_core_test
+1: Working Directory: /home/antigravity/btx-daily-run/build-w6-slot6-shared-p2p
+1: Test timeout computed to be: 20
+1: shared-core service isolation, replay, budgets and expiry passed
+1/4 Test #1: shared_p2p_core ..................   Passed    1.41 sec
+test 2
+    Start 2: shared_p2p_broker
+
+2: Test command: /home/antigravity/btx-daily-run/build-w6-slot6-shared-p2p/shared_p2p_broker_test
+2: Working Directory: /home/antigravity/btx-daily-run/build-w6-slot6-shared-p2p
+2: Test timeout computed to be: 20
+2: real child-process broker authority, credential, stalled-peer and service checks passed
+2/4 Test #2: shared_p2p_broker ................   Passed    0.86 sec
+test 3
+    Start 3: shared_p2p_catalog
+
+3: Test command: /home/antigravity/btx-daily-run/build-w6-slot6-shared-p2p/shared_p2p_catalog_test
+3: Working Directory: /home/antigravity/btx-daily-run/build-w6-slot6-shared-p2p
+3: Test timeout computed to be: 20
+3: stale swapnet catalog temporary does not disable publishing
+3/4 Test #3: shared_p2p_catalog ...............   Passed    0.04 sec
+test 4
+    Start 4: shared_p2p_socket
+
+4: Test command: /home/antigravity/btx-daily-run/build-w6-slot6-shared-p2p/shared_p2p_socket_test
+4: Working Directory: /home/antigravity/btx-daily-run/build-w6-slot6-shared-p2p
+4: Test timeout computed to be: 20
+4: shared control socket shortens to sun_path or fails clearly
+4/4 Test #4: shared_p2p_socket ................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   2.32 sec

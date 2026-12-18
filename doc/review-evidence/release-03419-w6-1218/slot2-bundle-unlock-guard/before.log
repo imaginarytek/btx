@@ -1,0 +1,18 @@
+# Slot 2: Base release-0.34.19 (e59c7227143d72744a8c97571c240b31baa92e0c) WalletBundleUnlockSession
+
+        LOCK(m_wallet.m_unlock_mutex);
+        if (!m_wallet.Unlock(wallet_pass)) {
+            throw JSONRPCError(RPC_WALLET_PASSPHRASE_INCORRECT, "Error: The wallet passphrase entered was incorrect.");
+        }
+
+        m_wallet.TopUpKeyPool();
+        if (m_wallet.m_shielded_wallet) {
+            // cs_wallet before cs_shielded, as everywhere else: rehydration
+            // calls IsLocked() and GetMasterSeed(), which take cs_wallet.
+            LOCK2(m_wallet.cs_wallet, m_wallet.m_shielded_wallet->cs_shielded);
+            m_wallet.m_shielded_wallet->MaybeRehydrateSpendingKeys();
+        }
+        m_unlocked_by_rpc = true;
+    }
+
+    ~WalletBundleUnlockSession()

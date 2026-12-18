@@ -1,0 +1,16 @@
+# Slot 9: Base release-0.34.19 (e59c7227143d72744a8c97571c240b31baa92e0c) transport.cpp & embed.cpp
+bool Transport::Receive(PeerId id,const std::string& command,const std::string& payload,std::int64_t now) {
+    std::lock_guard<std::mutex> lock(m_mutex);
+    auto fail=[this](){++m_rejected;return false;};
+    auto it=m_peers.find(id);
+    if (!m_enabled||it==m_peers.end()||!KnownCommand(command)||payload.empty()||payload.size()>MAX_FRAME)return fail();
+    if (m_private_required && !PublicDiscoveryCommand(command)) return fail();
+    auto& p=it->second;
+bool Transport::Send(PeerId id,const std::string& command,const std::string& payload) {
+    std::lock_guard<std::mutex> lock(m_mutex);auto it=m_peers.find(id);
+    if (!m_enabled||it==m_peers.end()||!it->second.admitted||command=="swhello"||!KnownCommand(command)||payload.empty()||payload.size()>MAX_FRAME||m_out.size()>=MAX_QUEUE)return false;
+    if (m_private_required && !PublicDiscoveryCommand(command)) return false;
+    // The application relays only end-to-end authenticated bounded envelopes.
+void Engine::Peer(std::int64_t id,bool connected){PyRef r(PyObject_CallMethod(m->host,"on_peer","LO",static_cast<long long>(id),connected?Py_True:Py_False));if(!r.p)throw PythonError("peer lifecycle");}
+void Engine::Message(std::int64_t id,const std::string& command,const std::string& payload){PyRef r(PyObject_CallMethod(m->host,"on_message","Lss",static_cast<long long>(id),command.c_str(),payload.c_str()));if(!r.p)throw PythonError("peer message");}
+void Engine::Tick(){PyRef r(PyObject_CallMethod(m->host,"tick",nullptr));if(!r.p)throw PythonError("tick");}

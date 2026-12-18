@@ -1,0 +1,6 @@
+py_compile rpc_modelnet_wallet_restriction.py: OK
+helper.h check decoderesource: IsServerPathMethod=true, IsWalletObservationRead=false
+helper.h check decoderesourceuri: IsServerPathMethod=true, IsWalletObservationRead=false
+helper.h check openbtxuri: IsServerPathMethod=true, IsWalletObservationRead=false
+helper.h check openmodelshare: IsServerPathMethod=true, IsWalletObservationRead=false
+helper.h check getmodel: IsServerPathMethod=true, IsWalletObservationRead=false

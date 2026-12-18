@@ -1,0 +1,2 @@
+# slot3-modelnet-path-rpc: g++ -fsyntax-only src/rpc/modelnet.cpp (exit=0)
+g++ -fsyntax-only src/rpc/modelnet.cpp: OK (0 errors)
