@@ -1,0 +1,25 @@
+In file included from /usr/include/x86_64-linux-gnu/bits/types/struct_iovec.h:23,
+                 from /usr/include/x86_64-linux-gnu/bits/fcntl-linux.h:38,
+                 from /usr/include/x86_64-linux-gnu/bits/fcntl.h:61,
+                 from /usr/include/fcntl.h:35,
+                 from /home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/src/computenet/worker/sandbox.cpp:27:
+/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/src/computenet/worker/sandbox.cpp: In function ‘bool computenet::worker::detail::{anonymous}::InstallGpuSandboxLinux()’:
+/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/src/computenet/worker/sandbox.cpp:451:61: error: ‘struct landlock_ruleset_attr’ has no member named ‘scoped’
+  451 |     std::size_t attr_size = offsetof(landlock_ruleset_attr, scoped);
+      |                                                             ^~~~~~
+/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/src/computenet/worker/sandbox.cpp:453:14: error: ‘struct landlock_ruleset_attr’ has no member named ‘scoped’
+  453 |         attr.scoped = LANDLOCK_SCOPE_ABSTRACT_UNIX_SOCKET | LANDLOCK_SCOPE_SIGNAL;
+      |              ^~~~~~
+/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/src/computenet/worker/sandbox.cpp:453:23: error: ‘LANDLOCK_SCOPE_ABSTRACT_UNIX_SOCKET’ was not declared in this scope
+  453 |         attr.scoped = LANDLOCK_SCOPE_ABSTRACT_UNIX_SOCKET | LANDLOCK_SCOPE_SIGNAL;
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/src/computenet/worker/sandbox.cpp:453:61: error: ‘LANDLOCK_SCOPE_SIGNAL’ was not declared in this scope
+  453 |         attr.scoped = LANDLOCK_SCOPE_ABSTRACT_UNIX_SOCKET | LANDLOCK_SCOPE_SIGNAL;
+      |                                                             ^~~~~~~~~~~~~~~~~~~~~
+/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/src/computenet/worker/sandbox.cpp:458:14: error: ‘struct landlock_ruleset_attr’ has no member named ‘scoped’
+  458 |         attr.scoped = 0;
+      |              ^~~~~~
+/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/src/computenet/worker/sandbox.cpp:459:95: error: ‘struct landlock_ruleset_attr’ has no member named ‘scoped’
+  459 |         ruleset = syscall(SYS_landlock_create_ruleset, &attr, offsetof(landlock_ruleset_attr, scoped), 0);
+      |                                                                                               ^~~~~~
+EXIT_CODE=1

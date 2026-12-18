@@ -1,0 +1,4 @@
+=== Compile candidate sandbox.cpp under Linux 6.10-6.11 Landlock ABI v5 headers ===
+ABI5_COMPILE_OK: exit=0
+=== Compile candidate sandbox.cpp under host headers ===
+HOST_COMPILE_OK: exit=0

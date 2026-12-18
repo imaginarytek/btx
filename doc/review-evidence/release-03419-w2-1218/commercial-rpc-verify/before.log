@@ -1,0 +1,2 @@
+FAIL stock ImportEnvelope: DecodeEnvelope accepted forged zero-byte ReputationStatement sender=5baf3a375c9c... sig_bytes=4627
+EXIT_CODE=1

@@ -1,0 +1,13 @@
+=== [C++ source check: candidate src/swapnet/node.cpp:433] ===
+433:        if (wallet_sig.empty() || wallet_sig.size()>16384) return false;
+COMPILING modified src/swapnet/node.cpp...
+COMPILE_OK: /tmp/slot1_swapnet_node.o
+=== [Python unittest: test_pq_signature_bounds against candidate] ===
+test_oversized_signature_still_rejected (test_pq_signature_bounds.PqSignatureBoundsTest.test_oversized_signature_still_rejected) ... ok
+test_schemas_permit_slh_dsa_btxccpub1_signatures (test_pq_signature_bounds.PqSignatureBoundsTest.test_schemas_permit_slh_dsa_btxccpub1_signatures) ... ok
+test_slh_dsa_sized_btxccpub1_offer_quote_and_invite_succeed (test_pq_signature_bounds.PqSignatureBoundsTest.test_slh_dsa_sized_btxccpub1_offer_quote_and_invite_succeed) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.252s
+
+OK

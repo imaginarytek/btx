@@ -1,0 +1,102 @@
+=== [C++ source check: stock src/swapnet/node.cpp:431] ===
+431:        if (wallet_sig.empty() || wallet_sig.size()>512) return false;
+=== [Python unittest: test_pq_signature_bounds against stock release-0.34.19] ===
+test_oversized_signature_still_rejected (test_pq_signature_bounds.PqSignatureBoundsTest.test_oversized_signature_still_rejected) ... ERROR
+test_schemas_permit_slh_dsa_btxccpub1_signatures (test_pq_signature_bounds.PqSignatureBoundsTest.test_schemas_permit_slh_dsa_btxccpub1_signatures) ... ERROR
+test_slh_dsa_sized_btxccpub1_offer_quote_and_invite_succeed (test_pq_signature_bounds.PqSignatureBoundsTest.test_slh_dsa_sized_btxccpub1_offer_quote_and_invite_succeed) ... ERROR
+
+======================================================================
+ERROR: test_oversized_signature_still_rejected (test_pq_signature_bounds.PqSignatureBoundsTest.test_oversized_signature_still_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w2-slot1-swapnet-pq-sig/contrib/swapnet/tests/test_pq_signature_bounds.py", line 74, in setUp
+    maker.rpc(
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/market_application.py", line 93, in rpc
+    if method not in MARKET_METHODS:return super().rpc(ctx,method,params)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/application.py", line 350, in rpc
+    if function:return function(ctx,**p)
+                       ^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/market_application.py", line 1036, in rpc_setswapmarket
+    return super().rpc_setswapmarket(ctx,market,mandate_id,max_local_fee_atoms,refund_fee_atoms,claim_fee_atoms,enabled)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/application.py", line 470, in rpc_setswapmarket
+    return self.advertise() if enabled else {'enabled':False,'remote_expiry_seconds':600}
+           ^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/market_application.py", line 1004, in advertise
+    return super().advertise()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/application.py", line 323, in advertise
+    self.service.catalog.ingest(env,now,local=True);self.journal.set_setting('own_advertisement',env)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/discovery.py", line 89, in ingest
+    require(type(sig) is str and 1 <= len(sig) <= 16384,"SIGNATURE","Invalid provider signature")
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/errors.py", line 11, in require
+    raise SwapError(code, message)
+swapnet.errors.SwapError: SIGNATURE: Invalid provider signature
+
+======================================================================
+ERROR: test_schemas_permit_slh_dsa_btxccpub1_signatures (test_pq_signature_bounds.PqSignatureBoundsTest.test_schemas_permit_slh_dsa_btxccpub1_signatures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w2-slot1-swapnet-pq-sig/contrib/swapnet/tests/test_pq_signature_bounds.py", line 74, in setUp
+    maker.rpc(
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/market_application.py", line 93, in rpc
+    if method not in MARKET_METHODS:return super().rpc(ctx,method,params)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/application.py", line 350, in rpc
+    if function:return function(ctx,**p)
+                       ^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/market_application.py", line 1036, in rpc_setswapmarket
+    return super().rpc_setswapmarket(ctx,market,mandate_id,max_local_fee_atoms,refund_fee_atoms,claim_fee_atoms,enabled)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/application.py", line 470, in rpc_setswapmarket
+    return self.advertise() if enabled else {'enabled':False,'remote_expiry_seconds':600}
+           ^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/market_application.py", line 1004, in advertise
+    return super().advertise()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/application.py", line 323, in advertise
+    self.service.catalog.ingest(env,now,local=True);self.journal.set_setting('own_advertisement',env)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/discovery.py", line 89, in ingest
+    require(type(sig) is str and 1 <= len(sig) <= 16384,"SIGNATURE","Invalid provider signature")
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/errors.py", line 11, in require
+    raise SwapError(code, message)
+swapnet.errors.SwapError: SIGNATURE: Invalid provider signature
+
+======================================================================
+ERROR: test_slh_dsa_sized_btxccpub1_offer_quote_and_invite_succeed (test_pq_signature_bounds.PqSignatureBoundsTest.test_slh_dsa_sized_btxccpub1_offer_quote_and_invite_succeed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w2-slot1-swapnet-pq-sig/contrib/swapnet/tests/test_pq_signature_bounds.py", line 74, in setUp
+    maker.rpc(
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/market_application.py", line 93, in rpc
+    if method not in MARKET_METHODS:return super().rpc(ctx,method,params)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/application.py", line 350, in rpc
+    if function:return function(ctx,**p)
+                       ^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/market_application.py", line 1036, in rpc_setswapmarket
+    return super().rpc_setswapmarket(ctx,market,mandate_id,max_local_fee_atoms,refund_fee_atoms,claim_fee_atoms,enabled)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/application.py", line 470, in rpc_setswapmarket
+    return self.advertise() if enabled else {'enabled':False,'remote_expiry_seconds':600}
+           ^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/market_application.py", line 1004, in advertise
+    return super().advertise()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/application.py", line 323, in advertise
+    self.service.catalog.ingest(env,now,local=True);self.journal.set_setting('own_advertisement',env)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/discovery.py", line 89, in ingest
+    require(type(sig) is str and 1 <= len(sig) <= 16384,"SIGNATURE","Invalid provider signature")
+  File "/home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19/contrib/swapnet/swapnet/errors.py", line 11, in require
+    raise SwapError(code, message)
+swapnet.errors.SwapError: SIGNATURE: Invalid provider signature
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.342s
+
+FAILED (errors=3)
+EXIT_CODE=1
