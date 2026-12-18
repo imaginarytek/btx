@@ -1,0 +1,20 @@
+name: BTX daily verification
+on:
+  push:
+    branches: [codex/daily-s1-check-1218]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'imaginarytek/btx' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: btxchain/btx
+          ref: 92c2a3dee5506cc10908a860c32967eec6884a00
+          persist-credentials: false
+      - name: Verify BTX
+        shell: bash
+        run: "set -euo pipefail\ntest \"$GITHUB_ACTIONS\" = true\ntest \"$RUNNER_ENVIRONMENT\" = github-hosted\ntest \"$(git rev-parse HEAD)\" = 92c2a3dee5506cc10908a860c32967eec6884a00\ncd test/functional\npython3 -m unittest -v test_framework.script.TestFrameworkScript.test_bn2vch test_framework.script.TestFrameworkScript.test_cscriptnum_encoding"
