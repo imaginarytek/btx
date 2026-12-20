@@ -1,0 +1,44 @@
+=== WAVE 11 S01 CONTROLS ===
+TESTED_SHA=7b3a910008d0b147cade302f18f72ed39488bb30
+--- feature_bcp1.py ---
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/feature_bcp1.py tmpdir=/tmp/bt-XLWO84 cachedir=/tmp/btx-func-cache
+2026-12-20T23:06:02.425000Z TestFramework (INFO): PRNG seed is: 869217756366517120
+2026-12-20T23:06:02.426000Z TestFramework (INFO): Initializing test directory /tmp/bt-XLWO84
+2026-12-20T23:06:13.930000Z TestFramework (INFO): signer m/87h/1h/0h/0/0: single-leaf ml address btxrt1zul8udppwj9huadxzps2qmr9z2y4c29vhq5hchyzn6u2rd3pkkpssedutpp; two-leaf (ml+slh) address btxrt1zk8ah408gaxt5k3sdw27kg85er85e6fpl785l968a4l94qgh0nmms63rp73 (wallet leaf selection defect, see module docstring)
+2026-12-20T23:06:15.460000Z TestFramework (INFO): imported 4 single-leaf ML-DSA deposit descriptors; getaddressinfo pubkey exposed (public-only pq_keys): [True, True, True, True]
+2026-12-20T23:06:15.734000Z TestFramework (INFO): PASS address generation
+2026-12-20T23:06:16.220000Z TestFramework (INFO): PASS deposit detection
+2026-12-20T23:06:17.584000Z TestFramework (INFO): PASS 1→N confirmations
+2026-12-20T23:06:17.805000Z TestFramework (INFO): PASS reorg handling
+2026-12-20T23:06:17.815000Z TestFramework (INFO): PASS unsigned withdrawal
+2026-12-20T23:06:17.978000Z TestFramework (INFO): PASS external PQ signature
+2026-12-20T23:06:17.985000Z TestFramework (INFO): PASS signature import
+2026-12-20T23:06:18.417000Z TestFramework (INFO): corrupt signature rejected: CORRUPT_SIGNATURE (-8)
+2026-12-20T23:06:18.420000Z TestFramework (INFO): corrupt signature rejected: CORRUPT_SIGNATURE (-8)
+2026-12-20T23:06:18.422000Z TestFramework (INFO): corrupt signature rejected: CORRUPT_SIGNATURE (-8)
+2026-12-20T23:06:18.575000Z TestFramework (INFO): cross-key signature rejected locally: CORRUPT_SIGNATURE (-8)
+2026-12-20T23:06:18.575000Z TestFramework (INFO): PASS corrupt signature rejection
+2026-12-20T23:06:18.897000Z TestFramework (INFO): PASS broadcast
+2026-12-20T23:06:19.147000Z TestFramework (INFO): PASS batch withdrawal
+2026-12-20T23:06:20.002000Z TestFramework (INFO): PASS UTXO consolidation
+2026-12-20T23:06:20.942000Z TestFramework (INFO): PASS double-spend rejection
+2026-12-20T23:06:22.994000Z TestFramework (INFO): PASS node restart
+2026-12-20T23:06:22.998000Z TestFramework (INFO): PASS wallet recovery
+2026-12-20T23:06:22.998000Z TestFramework (INFO): BTX Exchange Integration Profile v1 (BCP/1)
+2026-12-20T23:06:22.998000Z TestFramework (INFO): 14/14 PASS
+2026-12-20T23:06:23.050000Z TestFramework (INFO): Stopping nodes
+2026-12-20T23:06:23.306000Z TestFramework (INFO): Cleaning up /tmp/bt-XLWO84 on exit
+2026-12-20T23:06:23.306000Z TestFramework (INFO): Tests successful
+--- wallet_bcp1_slh_height.py ---
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_bcp1_slh_height.py tmpdir=/tmp/bt-Z12mgr cachedir=/tmp/btx-func-cache
+2026-12-20T23:06:23.546000Z TestFramework (INFO): PRNG seed is: 7020570735514133352
+2026-12-20T23:06:23.547000Z TestFramework (INFO): Initializing test directory /tmp/bt-Z12mgr
+2026-12-20T23:06:37.086000Z TestFramework (INFO): At tip H-2, historical SLH is BCP-complete and valid for the next block
+2026-12-20T23:06:39.173000Z TestFramework (INFO): At tip H-1, historical BCP remains complete but mempool rejects its signature mode
+2026-12-20T23:06:39.192000Z TestFramework (INFO): The identical unsigned spend is signed in FIPS-205 mode and accepted at H
+2026-12-20T23:06:40.982000Z TestFramework (INFO): Corrupt signatures in either mode remain incomplete
+2026-12-20T23:06:40.997000Z TestFramework (INFO): Rolling back to H-2 restores historical validation without changing BCP completeness
+2026-12-20T23:06:41.785000Z TestFramework (INFO): Stopping nodes
+2026-12-20T23:06:41.940000Z TestFramework (INFO): Cleaning up /tmp/bt-Z12mgr on exit
+2026-12-20T23:06:41.940000Z TestFramework (INFO): Tests successful
+EXIT CODE: 0

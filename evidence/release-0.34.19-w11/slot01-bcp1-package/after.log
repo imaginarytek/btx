@@ -1,0 +1,15 @@
+=== WAVE 11 S01 AFTER ===
+BASE_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+TESTED_SHA=7b3a910008d0b147cade302f18f72ed39488bb30
+WORKTREE=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19
+BUILD_LIVE_SHA=7b3a910008d0b147cade302f18f72ed39488bb30
+Probe: BCP/1 ValidateStructure leaf_version check (0xc0 vs 0xc2) + mock_signer.py
+0xc2 control: digest=de25abe0ef00ebfa7644926d21568103adca307d6d1a40c4bfd6d059b263d4de complete=True mempool_allowed=True
+0xc0 mismatch: rc=8 stderr=error code: -8
+error message:
+INVALID_P2MR
+0xc0 finalize mutation: rc=8 stderr=error code: -8
+error message:
+INVALID_P2MR
+PROBE_RESULT=CONFIRMED_AFTER
+EXIT CODE: 0

@@ -1,0 +1,27 @@
+=== WAVE 11 S02 BEFORE ===
+BASE_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+TESTED_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+WORKTREE=/home/antigravity/btx-daily-run/worktrees/w11-s02-bcp1-watchonly
+BUILD_LIVE_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+Probe: BCP/1 watch-only single-leaf SLH-DSA address check + atomic importdepositpool
+raw slh_pk import: rc=4 out=error code: -4
+error message:
+Deposit pool pubkey(s) do not commit to the given P2MR address. Default wallet trees are two-leaf ML-DSA+SLH-DSA; pass pubkey and pubkey_slh.
+wrapped pk_slh import: rc=4 out=error code: -4
+error message:
+Deposit pool pubkey(s) do not commit to the given P2MR address. Default wallet trees are two-leaf ML-DSA+SLH-DSA; pass pubkey and pubkey_slh.
+bad batch rc=4 err=error code: -4
+error message:
+mr(): key must be an ML-DSA hex key or pqhd()
+labels_before=[] labels_after=['0/deposit/0']
+deriveexchangeaddress 0 rc=0 out={
+  "address": "btxrt1zr7mf0gs4avg9t0av0a0lffw462p228d5x6c4mq6tw05gkxtegg6q8eqmes",
+  "index": 0,
+  "branch": 0,
+  "account": 0,
+  "path": "m/87h/1h/0h/0/0",
+  "public_child_derivation": false,
+  "source": "pool"
+}
+PROBE_RESULT=CONFIRMED_BEFORE
+EXIT CODE: 0

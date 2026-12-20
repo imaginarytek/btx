@@ -1,0 +1,10 @@
+=== WAVE 11 S05 BEFORE ===
+BASE_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+TESTED_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+WORKTREE=/home/antigravity/btx-daily-run/worktrees/w11-s05-matmul-pq-rpc
+BUILD_LIVE_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+Probe: MatMul trusted RPCs collocated_signer_pin with ML-DSA-44 local signer
+status: local_signer=True local_pq_signer=True trusted_pq_signers=1 collocated_signer_pin=False
+info: collocated_signer_pin=False warnings=['no_spare_pin_member']
+PROBE_RESULT=CONFIRMED_BEFORE
+EXIT CODE: 0

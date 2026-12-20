@@ -1,0 +1,30 @@
+=== WAVE 11 S07 CONTROLS ===
+TESTED_SHA=a626882e2f8cebdd8dafe3666d9ee0f20b9279c2
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/w11-s07-transfer-builder/test/functional/wallet_shielded_transfer_builder.py tmpdir=/tmp/bt-2iS47C cachedir=/tmp/btx-func-cache
+2026-12-20T23:00:49.220000Z TestFramework (INFO): PRNG seed is: 720119718745645992
+2026-12-20T23:00:49.221000Z TestFramework (INFO): Initializing test directory /tmp/bt-2iS47C
+2026-12-20T23:00:51.243000Z TestFramework (INFO): Create miner and signer wallets
+2026-12-20T23:01:47.437000Z TestFramework (INFO): Fund signer wallets so they can export PQ keys
+2026-12-20T23:01:48.513000Z TestFramework (INFO): Create a watch-only coordinator for the shared 3-of-3 PQ multisig
+2026-12-20T23:01:49.750000Z TestFramework (INFO): Fund the multisig wallet with many 20 BTX outputs
+2026-12-20T23:01:50.090000Z TestFramework (INFO): Builder config parser should accept btx.conf alongside bitcoin.conf
+2026-12-20T23:01:50.092000Z TestFramework (INFO): No-lock planning should honor pre-existing locks and release temporary plan locks
+2026-12-20T23:01:51.383000Z TestFramework (INFO): Plan a deterministic two-destination transfer bundle
+2026-12-20T23:01:54.166000Z TestFramework (INFO): Simulate the exact bundle and confirm mempool acceptance
+2026-12-20T23:01:55.917000Z TestFramework (INFO): Execute the planned bundle and verify deterministic txids
+2026-12-20T23:01:56.890000Z TestFramework (INFO): Mine and confirm the executed transactions
+2026-12-20T23:01:57.591000Z TestFramework (INFO): Stopping nodes
+2026-12-20T23:01:57.847000Z TestFramework (INFO): Cleaning up /tmp/bt-2iS47C on exit
+2026-12-20T23:01:57.847000Z TestFramework (INFO): Tests successful
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/w11-s07-transfer-builder/test/functional/wallet_shielded_transfer_builder_locks.py tmpdir=/tmp/bt-C7gJOu cachedir=/tmp/btx-func-cache
+2026-12-20T23:01:58.098000Z TestFramework (INFO): PRNG seed is: 9205214014235648293
+2026-12-20T23:01:58.099000Z TestFramework (INFO): Initializing test directory /tmp/bt-C7gJOu
+2026-12-20T23:02:00.141000Z TestFramework (INFO): Create miner and signer wallets
+2026-12-20T23:02:57.021000Z TestFramework (INFO): Fund signer wallets so they can export PQ keys
+2026-12-20T23:02:58.139000Z TestFramework (INFO): Create a watch-only coordinator for the shared 3-of-3 PQ multisig
+2026-12-20T23:02:59.422000Z TestFramework (INFO): Fund the multisig wallet with multiple 20 BTX outputs
+2026-12-20T23:02:59.636000Z TestFramework (INFO): Pre-lock one UTXO and ensure no-lock planning excludes it
+2026-12-20T23:03:00.982000Z TestFramework (INFO): Stopping nodes
+2026-12-20T23:03:01.185000Z TestFramework (INFO): Cleaning up /tmp/bt-C7gJOu on exit
+2026-12-20T23:03:01.185000Z TestFramework (INFO): Tests successful
+EXIT CODE: 0

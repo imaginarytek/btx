@@ -1,0 +1,40 @@
+=== WAVE 11 S04 BEFORE ===
+BASE_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+TESTED_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+WORKTREE=/home/antigravity/btx-daily-run/worktrees/w11-s04-snapshot-safety
+BUILD_LIVE_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+Probe: dumptxoutsetattested path collisions + PQ-only signer precheck + dumptxoutset sanity
+case A (path==manifest_path): rc=0 size=335 out={
+  "coins_written": 2,
+  "base_hash": "60e34a1890ec02ccb597db74ae9e0ba77545146e1609ba82d9e6cedcc30d3325",
+  "base_height": 1,
+  "path": "/tmp/w11-s04-9kjpvuin/snap_collide.dat",
+  "manifest_path": "/tmp/w11-s04-9kjpvuin/snap_collide.dat",
+  "txoutset_hash": "f60fc4daf7bf757c7c4764db9bd854e4730aabd7c9ab537da1d4a84a2ec064f0",
+  "nchaintx": 2,
+  "shielded_state_pin": "e802781d9b88ba12d8c0f41777405bc015755603d6fcbaa9fc089eae53011d5e",
+  "signatures": 1,
+  "max_cs_main_hold_us": 16829,
+  "flush_cs_main_hold_us": 16829,
+  "shielded_cs_main_hold_us": 332
+}
+case B (path==manifest.tmp): rc=0 snap_exists=False manifest_exists=True out={
+  "coins_written": 2,
+  "base_hash": "60e34a1890ec02ccb597db74ae9e0ba77545146e1609ba82d9e6cedcc30d3325",
+  "base_height": 1,
+  "path": "/tmp/w11-s04-9kjpvuin/snap2.manifest.tmp",
+  "manifest_path": "/tmp/w11-s04-9kjpvuin/snap2.manifest",
+  "txoutset_hash": "f60fc4daf7bf757c7c4764db9bd854e4730aabd7c9ab537da1d4a84a2ec064f0",
+  "nchaintx": 2,
+  "shielded_state_pin": "e802781d9b88ba12d8c0f41777405bc015755603d6fcbaa9fc089eae53011d5e",
+  "signatures": 1,
+  "max_cs_main_hold_us": 12608,
+  "flush_cs_main_hold_us": 12608,
+  "shielded_cs_main_hold_us": 308
+}
+case C (distinct valid paths): rc=0 snap_size=369 man_size=335
+case D (PQ-only signer): rc=1 err=error code: -1
+error message:
+Failed to sign attested UTXO snapshot manifest with local signer
+PROBE_RESULT=CONFIRMED_BEFORE
+EXIT CODE: 0

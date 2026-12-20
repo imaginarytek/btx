@@ -1,0 +1,60 @@
+=== WAVE 11 S02 CONTROLS ===
+TESTED_SHA=2fb5beb3870b700859dfe061dfa50032556f0a50
+--- wallet_bcp1_pool_entry_fields.py ---
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_bcp1_pool_entry_fields.py tmpdir=/tmp/bt-XXIqlf cachedir=/tmp/btx-func-cache
+2026-12-20T23:07:33.178000Z TestFramework (INFO): PRNG seed is: 5828700639617781107
+2026-12-20T23:07:33.179000Z TestFramework (INFO): Initializing test directory /tmp/bt-XXIqlf
+2026-12-20T23:07:35.694000Z TestFramework (INFO): Entries deriveexchangeaddress would refuse are refused at import
+2026-12-20T23:07:35.706000Z TestFramework (INFO): A refused pool imports none of its entries
+2026-12-20T23:07:35.944000Z TestFramework (INFO): Valid entries land where deriveexchangeaddress looks for them
+2026-12-20T23:07:36.714000Z TestFramework (INFO): Stopping nodes
+2026-12-20T23:07:36.867000Z TestFramework (INFO): Cleaning up /tmp/bt-XXIqlf on exit
+2026-12-20T23:07:36.867000Z TestFramework (INFO): Tests successful
+--- wallet_bcp1_pool_slot_unique.py ---
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_bcp1_pool_slot_unique.py tmpdir=/tmp/bt-wODrgN cachedir=/tmp/btx-func-cache
+2026-12-20T23:07:37.101000Z TestFramework (INFO): PRNG seed is: 491581959956622131
+2026-12-20T23:07:37.102000Z TestFramework (INFO): Initializing test directory /tmp/bt-wODrgN
+2026-12-20T23:07:39.672000Z TestFramework (INFO): A second address for an imported slot is refused
+2026-12-20T23:07:39.946000Z TestFramework (INFO): Importing the same address again is fine, and other slots are independent
+2026-12-20T23:07:40.186000Z TestFramework (INFO): Two addresses for one slot in one pool are refused, and nothing is imported
+2026-12-20T23:07:40.663000Z TestFramework (INFO): A legacy label and an indexed entry name the same slot
+2026-12-20T23:07:41.143000Z TestFramework (INFO): deriveexchangeaddress refuses a slot two addresses already share
+2026-12-20T23:07:41.622000Z TestFramework (INFO): A slot label wins over the bcp1-deposit default label
+2026-12-20T23:07:42.876000Z TestFramework (INFO): Stopping nodes
+2026-12-20T23:07:43.079000Z TestFramework (INFO): Cleaning up /tmp/bt-wODrgN on exit
+2026-12-20T23:07:43.079000Z TestFramework (INFO): Tests successful
+--- wallet_bcp1_depositpool_rescan.py ---
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_bcp1_depositpool_rescan.py tmpdir=/tmp/bt-o2QwZB cachedir=/tmp/btx-func-cache
+2026-12-20T23:07:43.322000Z TestFramework (INFO): PRNG seed is: 951309112617077494
+2026-12-20T23:07:43.323000Z TestFramework (INFO): Initializing test directory /tmp/bt-o2QwZB
+2026-12-20T23:08:19.871000Z TestFramework (INFO): A rescan the pruned node cannot do is refused before the import
+2026-12-20T23:08:19.899000Z TestFramework (INFO): Without rescan the pool imports on the pruned node
+2026-12-20T23:08:19.901000Z TestFramework (INFO): With all blocks the rescan finds the deposit
+2026-12-20T23:08:19.990000Z TestFramework (INFO): Stopping nodes
+2026-12-20T23:08:20.195000Z TestFramework (INFO): Cleaning up /tmp/bt-o2QwZB on exit
+2026-12-20T23:08:20.195000Z TestFramework (INFO): Tests successful
+--- wallet_bcp1_object_form.py ---
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_bcp1_object_form.py tmpdir=/tmp/bt-GgiVro cachedir=/tmp/btx-func-cache
+2026-12-20T23:08:20.446000Z TestFramework (INFO): PRNG seed is: 7729495656773934515
+2026-12-20T23:08:20.447000Z TestFramework (INFO): Initializing test directory /tmp/bt-GgiVro
+2026-12-20T23:08:29.263000Z TestFramework (INFO): createexchangebatch with 1 output(s) in an object of keys ['recipients']
+2026-12-20T23:08:29.267000Z TestFramework (INFO): prepareexternalsign with 1 output(s) in an object of keys ['recipients']
+2026-12-20T23:08:29.270000Z TestFramework (INFO): createexchangebatch with 2 output(s) in an object of keys ['outputs']
+2026-12-20T23:08:29.273000Z TestFramework (INFO): prepareexternalsign with 2 output(s) in an object of keys ['outputs']
+2026-12-20T23:08:29.276000Z TestFramework (INFO): createexchangebatch with 2 output(s) in an object of keys ['recipients']
+2026-12-20T23:08:29.279000Z TestFramework (INFO): prepareexternalsign with 2 output(s) in an object of keys ['recipients']
+2026-12-20T23:08:29.282000Z TestFramework (INFO): createexchangebatch with 2 output(s) in an object of keys ['outputs', 'change_address']
+2026-12-20T23:08:29.286000Z TestFramework (INFO): prepareexternalsign with 2 output(s) in an object of keys ['outputs', 'change_address']
+2026-12-20T23:08:29.289000Z TestFramework (INFO): createexchangebatch with 2 output(s) in an object of keys ['change_address', 'recipients']
+2026-12-20T23:08:29.292000Z TestFramework (INFO): prepareexternalsign with 2 output(s) in an object of keys ['change_address', 'recipients']
+2026-12-20T23:08:29.295000Z TestFramework (INFO): createexchangebatch with 2 output(s) in an object of keys ['recipients', 'change_address']
+2026-12-20T23:08:29.298000Z TestFramework (INFO): prepareexternalsign with 2 output(s) in an object of keys ['recipients', 'change_address']
+2026-12-20T23:08:29.301000Z TestFramework (INFO): finalizeexternalsign with {package: ...}
+2026-12-20T23:08:29.305000Z TestFramework (INFO): amount_atoms outside MoneyRange is refused as amount is
+2026-12-20T23:08:29.318000Z TestFramework (INFO): lockUnspents is rejected and a fee ceiling locks nothing
+2026-12-20T23:08:29.331000Z TestFramework (INFO): two batches with lock_unspents false may share an input
+2026-12-20T23:08:29.346000Z TestFramework (INFO): two batches with lock_unspents true must not share an input
+2026-12-20T23:08:29.412000Z TestFramework (INFO): Stopping nodes
+2026-12-20T23:08:29.615000Z TestFramework (INFO): Cleaning up /tmp/bt-GgiVro on exit
+2026-12-20T23:08:29.615000Z TestFramework (INFO): Tests successful
+EXIT CODE: 0

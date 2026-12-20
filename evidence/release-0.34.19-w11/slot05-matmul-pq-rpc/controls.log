@@ -1,0 +1,48 @@
+=== WAVE 11 S05 CONTROLS ===
+BASE_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+TESTED_SHA=70641118d26c5ecbfb5b471fe6276a0b74110321
+=== CONTROL: rpc_getfinalityinfo_pq_pin_warnings.py ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/rpc_getfinalityinfo_pq_pin_warnings.py tmpdir=/tmp/bt-nVA8iP cachedir=/tmp/btx-func-cache
+2026-12-20T23:36:45.396000Z TestFramework (INFO): PRNG seed is: 2470002786829160326
+2026-12-20T23:36:45.397000Z TestFramework (INFO): Initializing test directory /tmp/bt-nVA8iP
+2026-12-20T23:36:46.941000Z TestFramework (INFO): Trusted mirror, 1 secp + 1 ML-DSA-44 at M=2: not single-key
+2026-12-20T23:36:48.160000Z TestFramework (INFO): Trusted mirror, 2 ML-DSA-44 at M=2: not single-key
+2026-12-20T23:36:49.379000Z TestFramework (INFO): Trusted mirror, 2 secp at M=2: not single-key
+2026-12-20T23:36:50.597000Z TestFramework (INFO): Trusted mirror, 1 secp + 1 ML-DSA-44 at M=1: single-key
+2026-12-20T23:36:52.068000Z TestFramework (INFO): Trusted mirror, 1 ML-DSA-44 at M=1: single-key
+2026-12-20T23:36:53.236000Z TestFramework (INFO): Consensus signer pinned beside 1 ML-DSA-44 at M=2: not collocated
+2026-12-20T23:36:54.454000Z TestFramework (INFO): Consensus signer pinned beside 1 ML-DSA-44 at M=1: collocated
+2026-12-20T23:36:56.936000Z TestFramework (INFO): Stopping nodes
+2026-12-20T23:36:57.140000Z TestFramework (INFO): Cleaning up /tmp/bt-nVA8iP on exit
+2026-12-20T23:36:57.140000Z TestFramework (INFO): Tests successful
+=== CONTROL: rpc_getfinalityinfo.py ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/rpc_getfinalityinfo.py tmpdir=/tmp/bt-HoDkVj cachedir=/tmp/btx-func-cache
+2026-12-20T23:36:57.386000Z TestFramework (INFO): PRNG seed is: 8080020203662200165
+2026-12-20T23:36:57.387000Z TestFramework (INFO): Initializing test directory /tmp/bt-HoDkVj
+2026-12-20T23:36:58.919000Z TestFramework (INFO): No pin: every returned key is documented
+2026-12-20T23:36:58.921000Z TestFramework (INFO): ML-DSA-44 pin member is listed
+2026-12-20T23:37:00.193000Z TestFramework (INFO): Stopping nodes
+2026-12-20T23:37:00.345000Z TestFramework (INFO): Cleaning up /tmp/bt-HoDkVj on exit
+2026-12-20T23:37:00.345000Z TestFramework (INFO): Tests successful
+=== CONTROL: feature_matmul_trusted_mirrors.py ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/feature_matmul_trusted_mirrors.py tmpdir=/tmp/bt-Qx2G7d cachedir=/tmp/btx-func-cache
+2026-12-20T23:37:00.600000Z TestFramework (INFO): PRNG seed is: 226831003029859683
+2026-12-20T23:37:00.601000Z TestFramework (INFO): Initializing test directory /tmp/bt-Qx2G7d
+2026-12-20T23:37:05.395000Z TestFramework (INFO): Trusted mirrors fail closed if configured to sign
+2026-12-20T23:37:08.021000Z TestFramework (INFO): Mine through the toy Profile-1 activation
+2026-12-20T23:37:08.983000Z TestFramework (INFO): Trusted mirrors request attestations for deferred Profile-1 blocks
+2026-12-20T23:37:08.997000Z TestFramework (INFO): Frontier follows two newly produced P2P-attested blocks
+2026-12-20T23:37:09.368000Z TestFramework (INFO): Consensus verifier without local signer syncs Profile-1 tip from the archive (PR 105 qualifier)
+2026-12-20T23:37:14.453000Z TestFramework (INFO): Archive export imports idempotently on both mirrors
+2026-12-20T23:37:14.458000Z TestFramework (INFO): Attestations are bound to the replay authority context
+2026-12-20T23:37:14.459000Z TestFramework (INFO): Insufficient quorum is retryable and non-punitive
+2026-12-20T23:37:15.959000Z TestFramework (INFO): Restoring a satisfiable quorum retries the same block
+2026-12-20T23:37:17.203000Z TestFramework (INFO): Malformed and source-amplified attestation relay fails closed
+2026-12-20T23:37:21.363000Z TestFramework (INFO): Stopping nodes
+2026-12-20T23:37:21.363000Z TestFramework (INFO): Cleaning up /tmp/bt-Qx2G7d on exit
+2026-12-20T23:37:21.363000Z TestFramework (INFO): Tests successful
+=== CHECK SIGN_AUTHORITATIVE LINE ===
+491:                    node::matmul_trusted::SignAuthoritative(
+1209:        "can SignAuthoritative / serve the hash it now follows.\n"
+1214:        "SignAuthoritative path. Inbound P2P MMATTEST cannot invoke this.\n"
+EXIT CODE: 0

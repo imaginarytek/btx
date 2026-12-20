@@ -1,0 +1,32 @@
+=== WAVE 11 S03 CONTROLS ===
+TESTED_SHA=0937deb5e3d1116390c8c8195a5818dfdf021c10
+--- wallet_shielded_restart_persistence.py ---
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_shielded_restart_persistence.py tmpdir=/tmp/bt-d11wyN cachedir=/tmp/btx-func-cache
+2026-12-20T23:16:02.793000Z TestFramework (INFO): PRNG seed is: 8526860183486042771
+2026-12-20T23:16:02.794000Z TestFramework (INFO): Initializing test directory /tmp/bt-d11wyN
+2026-12-20T23:16:06.216000Z TestFramework (INFO): Create confirmed shielded balance
+2026-12-20T23:17:10.631000Z TestFramework (INFO): Restart node and reload wallet; shielded balance and spendability must persist
+2026-12-20T23:17:27.196000Z TestFramework (INFO): Restart with full VerifyDB (-checklevel=4 -checkblocks=0)
+2026-12-20T23:17:53.040000Z TestFramework (INFO): Stopping nodes
+2026-12-20T23:17:53.344000Z TestFramework (INFO): Cleaning up /tmp/bt-d11wyN on exit
+2026-12-20T23:17:53.344000Z TestFramework (INFO): Tests successful
+--- wallet_shielded_mempool_note_reload.py ---
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_shielded_mempool_note_reload.py tmpdir=/tmp/bt-qbZDqg cachedir=/tmp/btx-func-cache
+2026-12-20T23:17:53.589000Z TestFramework (INFO): PRNG seed is: 1650054212442603479
+2026-12-20T23:17:53.591000Z TestFramework (INFO): Initializing test directory /tmp/bt-qbZDqg
+2026-12-20T23:18:04.334000Z TestFramework (INFO): A note of a shielding transaction still in the mempool
+2026-12-20T23:18:08.017000Z TestFramework (INFO): A note spent by a transaction still in the mempool
+2026-12-20T23:18:41.545000Z TestFramework (INFO): Stopping nodes
+2026-12-20T23:18:41.798000Z TestFramework (INFO): Cleaning up /tmp/bt-qbZDqg on exit
+2026-12-20T23:18:41.798000Z TestFramework (INFO): Tests successful
+--- wallet_shielded_birth_time_restart.py ---
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_shielded_birth_time_restart.py tmpdir=/tmp/bt-lTGfZF cachedir=/tmp/btx-func-cache
+2026-12-20T23:18:42.041000Z TestFramework (INFO): PRNG seed is: 4123521433828301556
+2026-12-20T23:18:42.042000Z TestFramework (INFO): Initializing test directory /tmp/bt-lTGfZF
+2026-12-20T23:18:53.963000Z TestFramework (INFO): Two blank encrypted wallets get only a shielded address; zonly also gets a note
+2026-12-20T23:18:55.111000Z TestFramework (INFO): Restart; a note arrives while zonly is still locked
+2026-12-20T23:18:58.264000Z TestFramework (INFO): Notes sent after the unlock are found in their block
+2026-12-20T23:18:59.684000Z TestFramework (INFO): Stopping nodes
+2026-12-20T23:18:59.888000Z TestFramework (INFO): Cleaning up /tmp/bt-lTGfZF on exit
+2026-12-20T23:18:59.888000Z TestFramework (INFO): Tests successful
+EXIT CODE: 0

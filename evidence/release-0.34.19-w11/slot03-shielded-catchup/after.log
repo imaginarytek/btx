@@ -1,0 +1,15 @@
+=== WAVE 11 S03 AFTER ===
+BASE_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+TESTED_SHA=0937deb5e3d1116390c8c8195a5818dfdf021c10
+WORKTREE=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19
+BUILD_LIVE_SHA=0937deb5e3d1116390c8c8195a5818dfdf021c10
+Probe: CShieldedWallet::CatchUpToChainTip after missing shieldedcommitments across empty block
+2026-12-20T23:14:48Z CShieldedWallet::CatchUpToChainTip begin: tip_height=103 last_height=102 tree_size=2 root=4db0493fb7d9513d6d27a9b0c82886c5ea050ac1ff89dfbb9ec90957f63c252d
+2026-12-20T23:14:48Z CShieldedWallet::CatchUpToChainTip rebuilding commitment index only (notes already loaded)
+2026-12-20T23:14:48Z CShieldedWallet::RebuildCommitmentIndex complete: tree_size=2 root=4db0493fb7d9513d6d27a9b0c82886c5ea050ac1ff89dfbb9ec90957f63c252d
+2026-12-20T23:14:48Z CShieldedWallet::CatchUpToChainTip rebuilding SMILE public-account and account-leaf indexes only
+2026-12-20T23:14:48Z CShieldedWallet::CatchUpToChainTip complete: last_height=103 tree_size=2 root=4db0493fb7d9513d6d27a9b0c82886c5ea050ac1ff89dfbb9ec90957f63c252d
+deleted_keys=1 h_before=102 h_after=103 bal_before={'balance': 19.9996, 'note_count': 2, 'total_balance': 19.9996, 'total_note_count': 2} bal_after={'balance': 19.9996, 'note_count': 2, 'total_balance': 19.9996, 'total_note_count': 2}
+hit_rebuild_only=True hit_rebuild_ok=True hit_smile=True hit_catchup_ok=True
+PROBE_RESULT=CONFIRMED_AFTER
+EXIT CODE: 0

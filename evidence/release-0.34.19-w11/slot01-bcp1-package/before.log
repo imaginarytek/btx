@@ -1,0 +1,10 @@
+=== WAVE 11 S01 BEFORE ===
+BASE_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+TESTED_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+WORKTREE=/home/antigravity/btx-daily-run/worktrees/w11-s01-bcp1-package
+BUILD_LIVE_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+Probe: BCP/1 ValidateStructure leaf_version check (0xc0 vs 0xc2) + mock_signer.py
+0xc2 control: digest=e940a9495b17bd9de6b2cd5dac6331a56978be45821667668ec457ebf3b84ae2 complete=True mempool_allowed=True
+0xc0 mismatch: digest=3de2f36bbacc5a2a9be0cb8720e89927795d477a111153c626b2d8301586d95d digests_differ=True complete=True mempool_allowed=False reason=mempool-script-verify-flag-failed (Invalid ML-DSA signature)
+PROBE_RESULT=CONFIRMED_BEFORE
+EXIT CODE: 0

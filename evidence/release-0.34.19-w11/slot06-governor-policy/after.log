@@ -1,0 +1,17 @@
+=== WAVE 11 S06 AFTER ===
+BASE_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+TESTED_SHA=b99666f4b59e34c00695f5e471246355386dc02e
+WORKTREE=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19
+BUILD_LIVE_SHA=b99666f4b59e34c00695f5e471246355386dc02e
+Probe: ResourceGovernor SetPolicy re-evaluation + clean -8 on float JSON inputs
+bw_before={"background_download": 5242880, "configured_maximum": 0, "current_download": 0, "current_upload": 0, "effective_governor_ceiling": 20971520, "foreground_download": false, "latency_pressure": false, "seed_upload": 20971520}
+bw_after={"background_download": 100000, "configured_maximum": 100000, "current_download": 0, "current_upload": 0, "effective_governor_ceiling": 100000, "foreground_download": false, "latency_pressure": false, "seed_upload": 100000}
+float policy err=error code: -8
+error message:
+mining_max_intensity must be an integer
+float pause err=error code: -8
+error message:
+duration must be an integer
+bw_reset={"background_download": 5242880, "configured_maximum": 0, "current_download": 0, "current_upload": 0, "effective_governor_ceiling": 20971520, "foreground_download": false, "latency_pressure": false, "seed_upload": 20971520}
+PROBE_RESULT=CONFIRMED_AFTER
+EXIT CODE: 0

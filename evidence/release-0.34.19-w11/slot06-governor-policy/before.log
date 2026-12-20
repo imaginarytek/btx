@@ -1,0 +1,16 @@
+=== WAVE 11 S06 BEFORE ===
+BASE_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+TESTED_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+WORKTREE=/home/antigravity/btx-daily-run/worktrees/w11-s06-governor-policy
+BUILD_LIVE_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+Probe: ResourceGovernor SetPolicy re-evaluation + clean -8 on float JSON inputs
+bw_before={"background_download": 5242880, "configured_maximum": 0, "current_download": 0, "current_upload": 0, "effective_governor_ceiling": 20971520, "foreground_download": false, "latency_pressure": false, "seed_upload": 20971520}
+bw_after={"background_download": 5242880, "configured_maximum": 100000, "current_download": 0, "current_upload": 0, "effective_governor_ceiling": 20971520, "foreground_download": false, "latency_pressure": false, "seed_upload": 20971520}
+float policy err=error code: -1
+error message:
+JSON integer out of range
+float pause err=error code: -1
+error message:
+JSON integer out of range
+PROBE_RESULT=CONFIRMED_BEFORE
+EXIT CODE: 0

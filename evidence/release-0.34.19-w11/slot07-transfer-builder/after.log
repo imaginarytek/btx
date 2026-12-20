@@ -1,0 +1,13 @@
+=== WAVE 11 S07 AFTER ===
+BASE_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+TESTED_SHA=a626882e2f8cebdd8dafe3666d9ee0f20b9279c2
+WORKTREE=/home/antigravity/btx-daily-run/worktrees/w11-s07-transfer-builder
+BUILD_LIVE_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+Probe: contrib/shielded_transfer_builder.py from /home/antigravity/btx-daily-run/worktrees/w11-s07-transfer-builder
+block_pack(estimated_vsize) -> [{'index': 0, 'transaction_indexes': [0, 1, 2, 3], 'total_weight': 4000, 'total_sigops': 40}]
+block_pack(estimated_weight) -> [{'index': 0, 'transaction_indexes': [0, 1], 'total_weight': 8000, 'total_sigops': 20}, {'index': 1, 'transaction_indexes': [2, 3], 'total_weight': 8000, 'total_sigops': 20}]
+cmd_release(0 locked of 2 planned) -> {'bundle': '/tmp/w11-s07-sjelqewf/bundle.json', 'released_inputs': 0}
+cmd_plan_uses_estimated_weight=True cmd_plan_uses_estimated_vsize=False
+simulate_bundle blocks=[{'index': 0, 'transaction_indexes': [0, 1], 'total_weight': 8000, 'total_sigops': 20}, {'index': 1, 'transaction_indexes': [2, 3], 'total_weight': 8000, 'total_sigops': 20}] tx_block_indexes=[0, 0, 1, 1]
+PROBE_RESULT=CONFIRMED_AFTER
+EXIT CODE: 0

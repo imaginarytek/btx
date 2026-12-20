@@ -1,0 +1,31 @@
+=== WAVE 11 S02 AFTER ===
+BASE_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+TESTED_SHA=2fb5beb3870b700859dfe061dfa50032556f0a50
+WORKTREE=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19
+BUILD_LIVE_SHA=2fb5beb3870b700859dfe061dfa50032556f0a50
+Probe: BCP/1 watch-only single-leaf SLH-DSA address check + atomic importdepositpool
+raw slh_pk import: rc=0 out={
+  "success": true,
+  "public_child_derivation": false,
+  "rescan": false,
+  "imported": 1,
+  "solvable": true,
+  "address_only": 0
+}
+wrapped pk_slh import: rc=0 out={
+  "success": true,
+  "public_child_derivation": false,
+  "rescan": false,
+  "imported": 1,
+  "solvable": true,
+  "address_only": 0
+}
+bad batch rc=4 err=error code: -4
+error message:
+mr(): key must be an ML-DSA hex key or pqhd()
+labels_before=[] labels_after=[]
+deriveexchangeaddress 0 rc=4 out=error code: -4
+error message:
+No imported pool entry for that index. Use importdepositpool or a signer GetPublicKey. ML-DSA-44 cannot derive public children.
+PROBE_RESULT=CONFIRMED_AFTER
+EXIT CODE: 0

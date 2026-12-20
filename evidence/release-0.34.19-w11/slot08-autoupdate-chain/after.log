@@ -1,0 +1,13 @@
+=== WAVE 11 S08 AFTER ===
+BASE_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+TESTED_SHA=a8b5d86a4737919e46f6f9215a32fdfc4f0aea3f
+WORKTREE=/home/antigravity/btx-daily-run/worktrees/w11-s08-autoupdate-chain
+BUILD_LIVE_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+Probe: contrib/autoupdate/install.sh extract_runtime_flags from /home/antigravity/btx-daily-run/worktrees/w11-s08-autoupdate-chain
+argv=['-chain=testnet4', '-datadir=/tmp/dd'] -> CHAIN_FLAG='-chain=testnet4' residuals=['-c', 'import time; time.sleep(10)']
+argv=['-chain', 'signet', '-datadir=/tmp/dd'] -> CHAIN_FLAG='-chain=signet' residuals=['-c', 'import time; time.sleep(10)']
+argv=['-shieldedv2dev', '-datadir=/tmp/dd'] -> CHAIN_FLAG='-shieldedv2dev' residuals=['-c', 'import time; time.sleep(10)']
+argv=['-regtest=1', '-datadir=/tmp/dd'] -> CHAIN_FLAG='-regtest' residuals=['-c', 'import time; time.sleep(10)']
+argv=['--regtest', '-datadir=/tmp/dd'] -> CHAIN_FLAG='-regtest' residuals=['-c', 'import time; time.sleep(10)']
+PROBE_RESULT=CONFIRMED_AFTER
+EXIT CODE: 0

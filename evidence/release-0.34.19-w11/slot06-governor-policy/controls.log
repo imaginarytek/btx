@@ -1,0 +1,18 @@
+=== WAVE 11 S06 CONTROLS ===
+BASE_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+TESTED_SHA=b99666f4b59e34c00695f5e471246355386dc02e
+NOTE: With -DWITH_MODELNET=OFF, baseline test_node.py passes -modellandiscovery=0 which btxd rejects (fixed separately in open PR #1585, commit 0fcc21670a06).
+NOTE: Running rpc_resource_governor_info.py using PR #1585 test_node.py against build-live-0.34.19 (TESTED_SHA=b99666f4b59e34c00695f5e471246355386dc02e).
+=== CONTROL (baseline test_node.py): rpc_resource_governor_info.py ===
+Failed at node start with: Error parsing command line arguments: Invalid parameter -modellandiscovery=0 (pre-existing -DWITH_MODELNET=OFF test_node.py issue, PR #1585)
+=== CONTROL (with PR #1585 test_node.py): rpc_resource_governor_info.py ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/r03419-w10-slot04-testnode-modelnet-flag/test/functional/rpc_resource_governor_info.py tmpdir=/tmp/bt-h25pZt cachedir=/tmp/btx-func-cache
+2026-12-20T23:41:40.817000Z TestFramework (INFO): PRNG seed is: 6706570376185755539
+2026-12-20T23:41:40.818000Z TestFramework (INFO): Initializing test directory /tmp/bt-h25pZt
+2026-12-20T23:41:42.344000Z TestFramework (INFO): getresourcegovernorinfo answers under -rpcdoccheck
+2026-12-20T23:41:42.345000Z TestFramework (INFO): The documented fields follow the mode
+2026-12-20T23:41:42.347000Z TestFramework (INFO): The startup option takes the documented modes and refuses anything else
+2026-12-20T23:41:45.062000Z TestFramework (INFO): Stopping nodes
+2026-12-20T23:41:45.215000Z TestFramework (INFO): Cleaning up /tmp/bt-h25pZt on exit
+2026-12-20T23:41:45.215000Z TestFramework (INFO): Tests successful
+EXIT CODE: 0

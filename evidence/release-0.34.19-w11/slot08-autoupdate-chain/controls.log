@@ -1,0 +1,5 @@
+=== WAVE 11 S08 CONTROLS ===
+TESTED_SHA=a8b5d86a4737919e46f6f9215a32fdfc4f0aea3f
+[btx-updater] Restarting BTX node with preserved data directory
+autoupdate_install_restart_test: PASS
+EXIT CODE: 0
