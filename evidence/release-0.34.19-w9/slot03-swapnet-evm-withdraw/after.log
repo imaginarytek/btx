@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/r03419-w9-slot03-swapnet-evm-withdraw/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 3 items
+
+btx-daily-run/worktrees/r03419-w9-slot03-swapnet-evm-withdraw/contrib/swapnet/tests/test_evm_withdraw_recovery_rbf.py::test_ensure_withdrawal_recognizes_succeeded_earlier_sibling_without_rebroadcasting_latest[0x20-0x18-True] PASSED [ 33%]
+btx-daily-run/worktrees/r03419-w9-slot03-swapnet-evm-withdraw/contrib/swapnet/tests/test_evm_withdraw_recovery_rbf.py::test_ensure_withdrawal_recognizes_succeeded_earlier_sibling_without_rebroadcasting_latest[0x10-0x18-False] PASSED [ 66%]
+btx-daily-run/worktrees/r03419-w9-slot03-swapnet-evm-withdraw/contrib/swapnet/tests/test_evm_withdraw_recovery_rbf.py::test_bump_withdraw_deducts_prior_reverted_gas_and_propagates_retry_metadata PASSED [100%]
+
+============================== 3 passed in 0.11s ===============================

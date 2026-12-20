@@ -1,0 +1,2 @@
+PASS commercial_allowlist_and_reputation
+FAIL commercial_allowlist_and_reputation: price exceeding kMaxAtoms is rejected by SetPrice

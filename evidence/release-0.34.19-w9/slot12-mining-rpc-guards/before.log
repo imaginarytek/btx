@@ -1,0 +1,8 @@
+FAIL ParseNumericServiceField rejects non-finite
+FAIL CheckedSecondsToMs bounds llround
+FAIL anchor_height < INT_MAX guard before + 1
+FAIL GenerateBlock null-checks ActiveChain().Tip()
+FAIL GenerateBlock uses RAII TipWatcherGuard
+FAIL getmininginfo uses IsMatMulV4Active
+FAIL TemplateToJSON uses nMatMulV4MinDimension
+Summary: 0/7 passed, 7 failed

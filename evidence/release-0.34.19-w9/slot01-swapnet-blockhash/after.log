@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/r03419-w9-slot01-swapnet-blockhash/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 3 items
+
+btx-daily-run/worktrees/r03419-w9-slot01-swapnet-blockhash/contrib/swapnet/tests/test_spending_block_read.py::SpendingBlockReadTests::test_oversized_block_fallback_succeeds_without_txindex PASSED [ 33%]
+btx-daily-run/worktrees/r03419-w9-slot01-swapnet-blockhash/contrib/swapnet/tests/test_spending_block_read.py::SpendingBlockReadTests::test_rpc_response_limit_falls_back_to_bounded_verbosity1_scan PASSED [ 66%]
+btx-daily-run/worktrees/r03419-w9-slot01-swapnet-blockhash/contrib/swapnet/tests/test_spending_block_read.py::SpendingBlockReadTests::test_swaperror_from_getblock_does_not_advance_the_cursor PASSED [100%]
+
+============================== 3 passed in 0.18s ===============================

@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/r03419-w9-slot01-swapnet-blockhash/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 5 items
+
+btx-daily-run/worktrees/r03419-w9-slot01-swapnet-blockhash/contrib/swapnet/tests/test_observe_without_history.py::ObserveWithoutHistoryTests::test_missing_coin_stays_absent PASSED [ 20%]
+btx-daily-run/worktrees/r03419-w9-slot01-swapnet-blockhash/contrib/swapnet/tests/test_observe_without_history.py::ObserveWithoutHistoryTests::test_settled_lock_lets_the_responder_claim PASSED [ 40%]
+btx-daily-run/worktrees/r03419-w9-slot01-swapnet-blockhash/contrib/swapnet/tests/test_observe_without_history.py::ObserveWithoutHistoryTests::test_unspent_lock_is_present_without_history PASSED [ 60%]
+btx-daily-run/worktrees/r03419-w9-slot01-swapnet-blockhash/contrib/swapnet/tests/test_observe_without_history.py::ObserveWithoutHistoryTests::test_utxo_read_failure_stays_absent PASSED [ 80%]
+btx-daily-run/worktrees/r03419-w9-slot01-swapnet-blockhash/contrib/swapnet/tests/test_observe_without_history.py::ObserveWithoutHistoryTests::test_wrong_output_is_present_but_not_exact PASSED [100%]
+
+============================== 5 passed in 0.10s ===============================

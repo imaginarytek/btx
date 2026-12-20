@@ -1,0 +1,40 @@
+   Compiling btx-atlas-core v0.1.0 (/home/antigravity/btx-daily-run/worktrees/r03419-w9-slot09-atlas-money-bech32/gui/atlas/crates/atlas-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.17s
+     Running unittests src/lib.rs (btx-daily-run/worktrees/r03419-w9-slot09-atlas-money-bech32/gui/atlas/target/debug/build/btx-atlas-core/84a1275b7e501009/out/atlas_core-84a1275b7e501009)
+
+running 8 tests
+test money::tests::draft_rejects_float_and_duplicates ... ok
+test money::tests::draft_summary_names_reviewed_change_address ... ok
+test money::tests::funded_summary_zero_change_does_not_claim_restriction ... ok
+test money::tests::funded_summary_nonzero_change_names_address ... ok
+test money::tests::skeleton_excludes_witness_not_outputs ... ok
+test money::tests::unnamed_wallet_is_explicit_in_draft_summary ... ok
+test money::tests::mixed_case_duplicate_recipient_and_change_collision_rejected ... FAILED
+test money::tests::uppercase_bech32_change_matches_by_canonical_script_pubkey ... FAILED
+
+failures:
+
+---- money::tests::mixed_case_duplicate_recipient_and_change_collision_rejected stdout ----
+
+thread '<unnamed>' (301290) panicked at crates/atlas-core/src/money.rs:803:18:
+unexpected rpc walletcreatefundedpsbt
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'money::tests::mixed_case_duplicate_recipient_and_change_collision_rejected' (301289) panicked at crates/atlas-core/src/money.rs:829:9:
+assertion `left == right` failed
+  left: "OUTCOME_UNKNOWN"
+ right: "RECIPIENT"
+
+---- money::tests::uppercase_bech32_change_matches_by_canonical_script_pubkey stdout ----
+
+thread 'money::tests::uppercase_bech32_change_matches_by_canonical_script_pubkey' (301293) panicked at crates/atlas-core/src/money.rs:797:9:
+uppercase bech32 change failed: Some(Error { code: "CHANGE", message: "Change address differs from the approved address", outcome_unknown: false })
+
+
+failures:
+    money::tests::mixed_case_duplicate_recipient_and_change_collision_rejected
+    money::tests::uppercase_bech32_change_matches_by_canonical_script_pubkey
+
+test result: FAILED. 6 passed; 2 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p btx-atlas-core --lib`

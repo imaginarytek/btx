@@ -1,0 +1,130 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/r03419-w9-slot01-swapnet-blockhash/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 3 items
+
+btx-daily-run/worktrees/r03419-w9-slot01-swapnet-blockhash/contrib/swapnet/tests/test_spending_block_read.py::SpendingBlockReadTests::test_oversized_block_fallback_succeeds_without_txindex FAILED [ 33%]
+btx-daily-run/worktrees/r03419-w9-slot01-swapnet-blockhash/contrib/swapnet/tests/test_spending_block_read.py::SpendingBlockReadTests::test_rpc_response_limit_falls_back_to_bounded_verbosity1_scan FAILED [ 66%]
+btx-daily-run/worktrees/r03419-w9-slot01-swapnet-blockhash/contrib/swapnet/tests/test_spending_block_read.py::SpendingBlockReadTests::test_swaperror_from_getblock_does_not_advance_the_cursor PASSED [100%]
+
+=================================== FAILURES ===================================
+_ SpendingBlockReadTests.test_oversized_block_fallback_succeeds_without_txindex _
+
+self = <test_spending_block_read.SpendingBlockReadTests testMethod=test_oversized_block_fallback_succeeds_without_txindex>
+
+    def test_oversized_block_fallback_succeeds_without_txindex(self):
+        driver=UTXODriver.__new__(UTXODriver)
+        driver.asset=SimpleNamespace(id='btx:'+'11'*32)
+        saved={}
+        class Journal:
+            def setting(self,key,default=None):
+                return saved.get(key,{} if default is None else default)
+            def set_setting(self,key,value):
+                saved[key]=value
+        driver.journal=Journal()
+        driver.wallet=driver.watch=lambda *a:{'transactions':[]}
+        def rpc(method,*args):
+            if method=='gettxspendingprevout':return []
+            if method=='getblockcount':return 120
+            if method=='getblockhash':return BLOCK if args[0]==100 else 'aa'*32
+            if method=='getblockheader':return {'confirmations':21}
+            if method=='getblock':
+                if args[1]==2:raise SwapError('RPC_RESPONSE_LIMIT','RPC response too large')
+                if args[1]==1:return {'tx':[SPEND]}
+            if method=='getrawtransaction':
+                if len(args)<3 or args[2]!=BLOCK:
+                    raise SwapError('CHAIN_RPC','No such mempool transaction. Use -txindex or provide a block hash')
+                return {'txid':SPEND,'vin':[{'txid':REF['txid'],'vout':REF['vout']}]}
+            self.fail(f'{method} {args}')
+        driver.rpc=rpc
+>       found=driver._spending(REF,None,100)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+btx-daily-run/worktrees/r03419-w9-slot01-swapnet-blockhash/contrib/swapnet/tests/test_spending_block_read.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+btx-daily-run/worktrees/r03419-w9-slot01-swapnet-blockhash/contrib/swapnet/swapnet/drivers.py:475: in _spending
+    tx=self.rpc('getrawtransaction',txid,True)
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+method = 'getrawtransaction'
+args = ('cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd', True)
+
+    def rpc(method,*args):
+        if method=='gettxspendingprevout':return []
+        if method=='getblockcount':return 120
+        if method=='getblockhash':return BLOCK if args[0]==100 else 'aa'*32
+        if method=='getblockheader':return {'confirmations':21}
+        if method=='getblock':
+            if args[1]==2:raise SwapError('RPC_RESPONSE_LIMIT','RPC response too large')
+            if args[1]==1:return {'tx':[SPEND]}
+        if method=='getrawtransaction':
+            if len(args)<3 or args[2]!=BLOCK:
+>               raise SwapError('CHAIN_RPC','No such mempool transaction. Use -txindex or provide a block hash')
+E               swapnet.errors.SwapError: CHAIN_RPC: No such mempool transaction. Use -txindex or provide a block hash
+
+btx-daily-run/worktrees/r03419-w9-slot01-swapnet-blockhash/contrib/swapnet/tests/test_spending_block_read.py:117: SwapError
+_ SpendingBlockReadTests.test_rpc_response_limit_falls_back_to_bounded_verbosity1_scan _
+
+self = <test_spending_block_read.SpendingBlockReadTests testMethod=test_rpc_response_limit_falls_back_to_bounded_verbosity1_scan>
+
+    def test_rpc_response_limit_falls_back_to_bounded_verbosity1_scan(self):
+        from swapnet.embedded import NATIVE_METHODS
+        self.assertIn('listsinceblock', NATIVE_METHODS)
+        driver=UTXODriver.__new__(UTXODriver)
+        driver.asset=SimpleNamespace(id='btx:'+'11'*32)
+        saved={}
+        class Journal:
+            def setting(self,key,default=None):
+                return saved.get(key,{} if default is None else default)
+            def set_setting(self,key,value):
+                saved[key]=value
+        driver.journal=Journal()
+        driver.wallet=driver.watch=lambda *a:{'transactions':[]}
+        # 70 txs in the oversized block, with the HTLC spend at index 66 (second bounded slice).
+        txids=[f'{i:064x}' for i in range(70)]
+        txids[66]=SPEND
+        key='spend:'+driver.asset.id+':'+REF['txid']+':'+str(REF['vout'])
+        def rpc(method,*args):
+            if method=='gettxspendingprevout':return []
+            if method=='getblockcount':return 120
+            if method=='getblockhash':return BLOCK if args[0]==100 else 'aa'*32
+            if method=='getblockheader':return {'confirmations':21}
+            if method=='getblock':
+                if args[1]==2:raise SwapError('RPC_RESPONSE_LIMIT','RPC response too large')
+                if args[1]==1:return {'tx':txids}
+            if method=='getrawtransaction':
+                txid=args[0]
+                self.assertEqual(args,(txid,True,BLOCK))
+                if txid==SPEND:
+                    return {'txid':SPEND,'vin':[{'txid':REF['txid'],'vout':REF['vout']}]}
+                return {'txid':txid,'vin':[{'txid':'00'*32,'vout':0}]}
+            self.fail(f'{method} {args}')
+        driver.rpc=rpc
+        # Tick 1 scans txids[0:64] and checkpoints tx_index=64 without skipping height 100.
+>       self.assertIsNone(driver._spending(REF,None,100))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+btx-daily-run/worktrees/r03419-w9-slot01-swapnet-blockhash/contrib/swapnet/tests/test_spending_block_read.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+btx-daily-run/worktrees/r03419-w9-slot01-swapnet-blockhash/contrib/swapnet/swapnet/drivers.py:475: in _spending
+    tx=self.rpc('getrawtransaction',txid,True)
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+btx-daily-run/worktrees/r03419-w9-slot01-swapnet-blockhash/contrib/swapnet/tests/test_spending_block_read.py:81: in rpc
+    self.assertEqual(args,(txid,True,BLOCK))
+E   AssertionError: Tuples differ: ('000[63 chars] True) != ('000[63 chars] True, 'efefefefefefefefefefefefefefefefefefef[23 chars]fef')
+E   
+E   Second tuple contains 1 additional elements.
+E   First extra element 2:
+E   'efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef'
+E   
+E   - ('0000000000000000000000000000000000000000000000000000000000000000', True)
+E   ?                                                                     ------
+E   
+E   + ('0000000000000000000000000000000000000000000000000000000000000000',
+E   +  True,
+E   +  'efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef')
+========================= 2 failed, 1 passed in 0.64s ==========================

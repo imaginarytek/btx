@@ -1,0 +1,3 @@
+PASS commercial_allowlist_and_reputation
+PASS commercial_book_persistence
+{"suite":"computenet_commercial_book","passed":2,"failed":0,"automatic_spend_atoms":"0"}

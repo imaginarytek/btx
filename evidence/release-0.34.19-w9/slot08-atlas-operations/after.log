@@ -1,0 +1,110 @@
+   Compiling btx-atlas-core v0.1.0 (/home/antigravity/btx-daily-run/worktrees/r03419-w9-slot08-atlas-operations/gui/atlas/crates/atlas-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.76s
+     Running unittests src/lib.rs (btx-daily-run/worktrees/r03419-w9-slot08-atlas-operations/gui/atlas/target/debug/build/btx-atlas-core/84a1275b7e501009/out/atlas_core-84a1275b7e501009)
+
+running 20 tests
+test operations::tests::args_key_export_denied ... ok
+test operations::tests::args_unwrap_and_feed_reads_require_local_scope ... ok
+test operations::tests::block_header_read_is_local_to_atlas ... ok
+test operations::tests::bundle_and_key_credentials_hidden_in_summary ... ok
+test operations::tests::import_and_viewing_key_methods_are_secret_and_redacted ... ok
+test operations::tests::importdescriptors_summary_hides_material ... ok
+test operations::tests::directory_and_swap_reads ... ok
+test operations::tests::epoch ... ok
+test operations::tests::key_export_denied ... ok
+test operations::tests::network_queries ... ok
+test operations::tests::path_reads_need_approval ... ok
+test operations::tests::psbt_sign_summary_shows_options_and_warns ... ok
+test operations::tests::read_is_not_prefix ... ok
+test operations::tests::seed_and_viewing_key_export_denied ... ok
+test operations::tests::single_use ... ok
+test operations::tests::state ... ok
+test operations::tests::walletpassphrase_args_summary_hides_passphrase ... ok
+test operations::tests::zero_spend ... ok
+test operations::tests::no_agent_writes ... ok
+test operations::tests::options_private_key_export_denied ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 27 filtered out; finished in 0.01s
+
+     Running tests/rpc_contract.rs (btx-daily-run/worktrees/r03419-w9-slot08-atlas-operations/gui/atlas/target/debug/build/btx-atlas-core/2abf7e871390e203/out/rpc_contract-2abf7e871390e203)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/swapnet_review.rs (btx-daily-run/worktrees/r03419-w9-slot08-atlas-operations/gui/atlas/target/debug/build/btx-atlas-core/1aa62ca44f32cfb2/out/swapnet_review-1aa62ca44f32cfb2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+TAP version 13
+# Subtest: mining automatically loads observations after mounting
+ok 1 - mining automatically loads observations after mounting
+  ---
+  duration_ms: 27.885003
+  type: 'test'
+  ...
+# Subtest: compute automatically loads observations after mounting
+ok 2 - compute automatically loads observations after mounting
+  ---
+  duration_ms: 4.389557
+  type: 'test'
+  ...
+# Subtest: economy automatically loads observations after mounting
+ok 3 - economy automatically loads observations after mounting
+  ---
+  duration_ms: 4.964573
+  type: 'test'
+  ...
+# Subtest: swarms automatically loads observations after mounting
+ok 4 - swarms automatically loads observations after mounting
+  ---
+  duration_ms: 69.300556
+  type: 'test'
+  ...
+# Subtest: economy observations explicitly pass LOCAL scope for feed reads
+ok 5 - economy observations explicitly pass LOCAL scope for feed reads
+  ---
+  duration_ms: 8.34043
+  type: 'test'
+  ...
+# Subtest: observationView does not read after the page has already been removed
+ok 6 - observationView does not read after the page has already been removed
+  ---
+  duration_ms: 1.515665
+  type: 'test'
+  ...
+# Subtest: a same-turn refresh supplies the first render without a duplicate read
+ok 7 - a same-turn refresh supplies the first render without a duplicate read
+  ---
+  duration_ms: 4.591935
+  type: 'test'
+  ...
+# Subtest: observationView discards superseded refreshes without duplicating panels or sync banners
+ok 8 - observationView discards superseded refreshes without duplicating panels or sync banners
+  ---
+  duration_ms: 3.389324
+  type: 'test'
+  ...
+# Subtest: activityView keeps the newest audit reply when an earlier refresh finishes late
+ok 9 - activityView keeps the newest audit reply when an earlier refresh finishes late
+  ---
+  duration_ms: 5.853093
+  type: 'test'
+  ...
+# Subtest: toolsView Help fails closed on missing or non-string result and ignores superseded replies
+ok 10 - toolsView Help fails closed on missing or non-string result and ignores superseded replies
+  ---
+  duration_ms: 6.930174
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 403.856085

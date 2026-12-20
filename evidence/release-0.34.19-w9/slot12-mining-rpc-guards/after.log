@@ -1,0 +1,26 @@
+Rewrote /home/antigravity/btx-daily-run/worktrees/audit-release-0.34.19 -> /home/antigravity/btx-daily-run/worktrees/r03419-w9-slot12-mining-rpc-guards
+Compiling src/rpc/mining.cpp -> /tmp/btx-w9-slot12/mining.o ...
+/home/antigravity/btx-daily-run/worktrees/r03419-w9-slot12-mining-rpc-guards/src/rpc/mining.cpp: In function ‘UniValue generateBlocks(ChainstateManager&, interfaces::Mining&, const CScript&, int, uint64_t)’:
+/home/antigravity/btx-daily-run/worktrees/r03419-w9-slot12-mining-rpc-guards/src/rpc/mining.cpp:6073:75: warning: missing initializer for member ‘node::BlockCreateOptions::exclude_txids’ [-Wmissing-field-initializers]
+ 6073 |         std::unique_ptr<BlockTemplate> block_template(miner.createNewBlock({ .coinbase_output_script = coinbase_output_script }));
+      |                                                       ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/antigravity/btx-daily-run/worktrees/r03419-w9-slot12-mining-rpc-guards/src/rpc/mining.cpp: In lambda function:
+/home/antigravity/btx-daily-run/worktrees/r03419-w9-slot12-mining-rpc-guards/src/rpc/mining.cpp:6286:79: warning: missing initializer for member ‘node::BlockCreateOptions::exclude_txids’ [-Wmissing-field-initializers]
+ 6286 |             std::unique_ptr<BlockTemplate> block_template{miner.createNewBlock({.use_mempool = false, .coinbase_output_script = coinbase_output_script})};
+      |                                                           ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+COMPILE_EXIT=0
+PASS rejects nan
+PASS rejects inf
+PASS rejects -inf
+PASS CheckedSecondsToMs nan
+PASS CheckedSecondsToMs overflow
+PASS CheckedSecondsToMs negative
+PASS CheckedSecondsToMs normal
+PASS TipWatcherGuard joins cleanly on exception unwind
+PASS ParseNumericServiceField rejects non-finite
+PASS CheckedSecondsToMs bounds llround
+FAIL anchor_height < INT_MAX guard before + 1
+Traceback (most recent call last):
+  File "<stdin>", line 14, in <module>
+AssertionError: anchor_height < INT_MAX guard before + 1

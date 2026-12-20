@@ -1,0 +1,92 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /tmp/btx-w9-before
+plugins: anyio-4.16.0
+collecting ... collected 4 items
+
+../../tmp/btx-w9-before/test_claim_exposure_safety.py::test_session_validates_claim_broadcast_flag FAILED [ 25%]
+../../tmp/btx-w9-before/test_claim_exposure_safety.py::test_unbroadcast_exposed_session_checks_margin_and_headers_behind FAILED [ 50%]
+../../tmp/btx-w9-before/test_claim_exposure_safety.py::test_coordinator_blocks_unsafe_first_reveal_after_pre_broadcast_crash FAILED [ 75%]
+../../tmp/btx-w9-before/test_claim_exposure_safety.py::test_coordinator_skips_doomed_rebroadcast_for_refunded_or_expired_evm_short_leg FAILED [100%]
+
+=================================== FAILURES ===================================
+_________________ test_session_validates_claim_broadcast_flag __________________
+
+    def test_session_validates_claim_broadcast_flag():
+        with pytest.raises(SwapError):
+>           Session('1' * 64, 'initiator', claim_broadcast='yes')  # type: ignore[arg-type]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: Session.__init__() got an unexpected keyword argument 'claim_broadcast'
+
+/tmp/btx-w9-before/test_claim_exposure_safety.py:35: TypeError
+______ test_unbroadcast_exposed_session_checks_margin_and_headers_behind _______
+
+    def test_unbroadcast_exposed_session_checks_margin_and_headers_behind():
+        # Violated deadline margin (short lock very close to long lock).
+>       unbroadcast = Session('1' * 64, 'initiator', recovery_ready=True, secret_exposed=True, claim_broadcast=False)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Session.__init__() got an unexpected keyword argument 'claim_broadcast'
+
+/tmp/btx-w9-before/test_claim_exposure_safety.py:40: TypeError
+____ test_coordinator_blocks_unsafe_first_reveal_after_pre_broadcast_crash _____
+
+    def test_coordinator_blocks_unsafe_first_reveal_after_pre_broadcast_crash():
+        state = {
+            'role': 'initiator', 'stage': 'secret_exposed', 'grant_id': 'g1', 'peer': 'resp',
+            'secret_exposed': True, 'funding_prepared': True, 'funding_broadcast': True,
+            'recovery_ready': True, 'refs': {'a': {'txid': '1' * 64, 'vout': 0}, 'b': {'txid': '2' * 64, 'lock_id': '3' * 32}},
+            'claim_op': 'op-claim',
+        }
+        op = {'id': 'op-claim', 'state': 'prepared'}
+        ca = ChainClock('btx', 100, NOW, NOW, 60, 180)
+        cb = ChainClock('evm', 50, NOW, NOW, 12, 24, headers_behind=5)
+        coord, broadcasts, claimed = _make_coordinator(
+            state, op, ca, cb, FUNDED_A, FUNDED_B, short_family='evm', short_lock_value=NOW + 7200
+        )
+        coord.tick_one('ab' * 32)
+>       assert claimed == []
+E       AssertionError: assert ['abababababa...abababababab'] == []
+E         
+E         Left contains one more item: 'abababababababababababababababababababababababababababababababab'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         - []
+E         + [
+E         +     'abababababababababababababababababababababababababababababababab',
+E         + ]
+
+/tmp/btx-w9-before/test_claim_exposure_safety.py:149: AssertionError
+_ test_coordinator_skips_doomed_rebroadcast_for_refunded_or_expired_evm_short_leg _
+
+    def test_coordinator_skips_doomed_rebroadcast_for_refunded_or_expired_evm_short_leg():
+        # Case 1: expired EVM short leg -> skip rebroadcast.
+        state1 = {
+            'role': 'initiator', 'stage': 'claim_broadcast', 'grant_id': 'g1',
+            'secret_exposed': True, 'claim_broadcast': True, 'funding_prepared': True,
+            'funding_broadcast': True, 'recovery_ready': True,
+            'refs': {'a': {'txid': '1' * 64, 'vout': 0}, 'b': {'txid': '2' * 64, 'lock_id': '3' * 32}},
+            'claim_op': 'op-evm',
+        }
+        ca = ChainClock('btx', 100, NOW, NOW, 60, 180)
+        cb_evm = ChainClock('evm', 50, NOW, NOW, 12, 24)
+        coord1, broadcasts1, _ = _make_coordinator(state1, {'id': 'op-evm', 'state': 'broadcast'}, ca, cb_evm, FUNDED_A, FUNDED_B, short_family='evm')
+        coord1.tick_one('ab' * 32)
+>       assert broadcasts1 == []
+E       AssertionError: assert ['op-evm'] == []
+E         
+E         Left contains one more item: 'op-evm'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         - []
+E         + [
+E         +     'op-evm',
+E         + ]
+
+/tmp/btx-w9-before/test_claim_exposure_safety.py:167: AssertionError
+=========================== short test summary info ============================
+FAILED ../../tmp/btx-w9-before/test_claim_exposure_safety.py::test_session_validates_claim_broadcast_flag
+FAILED ../../tmp/btx-w9-before/test_claim_exposure_safety.py::test_unbroadcast_exposed_session_checks_margin_and_headers_behind
+FAILED ../../tmp/btx-w9-before/test_claim_exposure_safety.py::test_coordinator_blocks_unsafe_first_reveal_after_pre_broadcast_crash
+FAILED ../../tmp/btx-w9-before/test_claim_exposure_safety.py::test_coordinator_skips_doomed_rebroadcast_for_refunded_or_expired_evm_short_leg
+============================== 4 failed in 0.14s ===============================

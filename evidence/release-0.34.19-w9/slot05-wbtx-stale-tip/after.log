@@ -1,0 +1,10 @@
+test_assert_timeout_ordering_at_tip_accepts_synced_tip (btx-daily-run.worktrees.r03419-w9-slot05-wbtx-stale-tip.contrib.wbtx.test.test_btx_wbtx.BtxWbtxSafetyTests.test_assert_timeout_ordering_at_tip_accepts_synced_tip) ... ok
+test_assert_timeout_ordering_at_tip_rejects_ibd (btx-daily-run.worktrees.r03419-w9-slot05-wbtx-stale-tip.contrib.wbtx.test.test_btx_wbtx.BtxWbtxSafetyTests.test_assert_timeout_ordering_at_tip_rejects_ibd) ... ok
+test_assert_timeout_ordering_at_tip_rejects_stale_headers_gap (btx-daily-run.worktrees.r03419-w9-slot05-wbtx-stale-tip.contrib.wbtx.test.test_btx_wbtx.BtxWbtxSafetyTests.test_assert_timeout_ordering_at_tip_rejects_stale_headers_gap) ... ok
+test_import_watch_accepts_success_and_forwards_timestamp (btx-daily-run.worktrees.r03419-w9-slot05-wbtx-stale-tip.contrib.wbtx.test.test_btx_wbtx.BtxWbtxSafetyTests.test_import_watch_accepts_success_and_forwards_timestamp) ... ok
+test_import_watch_rejects_failed_or_malformed_result (btx-daily-run.worktrees.r03419-w9-slot05-wbtx-stale-tip.contrib.wbtx.test.test_btx_wbtx.BtxWbtxSafetyTests.test_import_watch_rejects_failed_or_malformed_result) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

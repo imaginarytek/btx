@@ -1,0 +1,102 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 24 items
+
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_capacity_is_not_double_allocated PASSED [  4%]
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_default_mode_has_no_spending_authority PASSED [  8%]
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_exact_quote_transfer_is_atomic PASSED [ 12%]
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_expired_quote_does_not_exceed_remaining_mandate_budget FAILED [ 16%]
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_expired_quote_does_not_release_a_reserved_swap_slot PASSED [ 20%]
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_expired_quote_does_not_revive_a_withdrawn_or_dead_offer PASSED [ 25%]
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_expired_quote_does_not_revive_under_expired_mandate FAILED [ 29%]
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_expired_quote_does_not_revive_under_revoked_mandate FAILED [ 33%]
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_expiry_releases_only_uncommitted_capacity PASSED [ 37%]
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_failed_withdrawal_keeps_offer_and_capacity_together PASSED [ 41%]
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_indicative_offer_does_not_reserve_inventory PASSED [ 45%]
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_invitation_private_scope_and_unsafe_endpoints PASSED [ 50%]
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_invitation_rejects_noncanonical_ipv4_literals 
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_invitation_rejects_noncanonical_ipv4_literals PASSED [ 54%]
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_invitation_rejects_tamper_and_expiry PASSED [ 58%]
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_nonce_only_cannot_steal_a_capacity_credit PASSED [ 62%]
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_pagination_does_not_stop_at_32 PASSED [ 66%]
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_public_capacity_blocks_unrelated_spending PASSED [ 70%]
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_reopen_retains_allocated_capacity PASSED [ 75%]
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_signature_and_exact_terms PASSED [ 79%]
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_signed_invitation_is_inert_and_chain_bound PASSED [ 83%]
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_startup_recovery_lock_cannot_be_cleared_by_rpc PASSED [ 87%]
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_total_mandate_and_inventory_caps PASSED [ 91%]
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_unused_expired_quote_returns_live_firm_offer_slot PASSED [ 95%]
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py::MarketTest::test_withdrawal_keeps_requester_bound_quote PASSED [100%]
+
+=================================== FAILURES ===================================
+____ MarketTest.test_expired_quote_does_not_exceed_remaining_mandate_budget ____
+
+self = <test_public_market.MarketTest testMethod=test_expired_quote_does_not_exceed_remaining_mandate_budget>
+
+    def test_expired_quote_does_not_exceed_remaining_mandate_budget(self):
+        # Each slot costs buy_atoms(200) - maker_fee(1) + fee(10) = 209.
+        # Publish 2 slots (418), bind quotes to both, let both expire, then consume
+        # mandate held=700 so only 300 remains: at most 1 slot may return to available.
+        env=self.publish(slots=2);b=env['body']
+        _,s1=self.book.allocate(b['offer_id'],b['sequence'],0,self.rfq('8'*64),'buyer',NOW)
+        q1=self.maker.quote(self.rfq('8'*64),self.market,NOW,public_slot=s1).quote;self.book.bind_quote(s1,q1,NOW)
+        _,s2=self.book.allocate(b['offer_id'],b['sequence'],0,self.rfq('9'*64),'buyer',NOW)
+        q2=self.maker.quote(self.rfq('9'*64),self.market,NOW,public_slot=s2).quote;self.book.bind_quote(s2,q2,NOW)
+        self.store.db.execute("UPDATE mandates SET held='700' WHERE id=?",(self.mandate.id,))
+        self.store.db.commit()
+        self.book.close_expired(max(q1.expires_at,q2.expires_at))
+        states=sorted(r[0] for r in self.store.db.execute('SELECT state FROM sn_public_slots WHERE offer_id=?',(b['offer_id'],)).fetchall())
+>       self.assertEqual(states,['available','expired'])
+E       AssertionError: Lists differ: ['available', 'available'] != ['available', 'expired']
+E       
+E       First differing element 1:
+E       'available'
+E       'expired'
+E       
+E       - ['available', 'available']
+E       ?                ^^^ ^^^^
+E       
+E       + ['available', 'expired']
+E       ?                ^^^ ^ +
+
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py:203: AssertionError
+_____ MarketTest.test_expired_quote_does_not_revive_under_expired_mandate ______
+
+self = <test_public_market.MarketTest testMethod=test_expired_quote_does_not_revive_under_expired_mandate>
+
+    def test_expired_quote_does_not_revive_under_expired_mandate(self):
+        short_m=Mandate('owner',BTC,'1000','1000','10',NOW+60,'4'*64)
+        self.store.install_mandate(short_m,owner_authorized=True)
+        policy={**self.policy,'mandate_id':short_m.id}
+        env=self.book.publish(policy,['100'],'firm',1,120,'1000',NOW);b=env['body'];rfq=self.rfq('7'*64)
+        _,slot=self.book.allocate(b['offer_id'],b['sequence'],0,rfq,'buyer',NOW)
+        q=self.maker.quote(rfq,self.market,NOW,public_slot=slot).quote;self.book.bind_quote(slot,q,NOW)
+        self.book.close_expired(q.expires_at)
+>       self.assertEqual(self.store.db.execute('SELECT state FROM sn_public_slots WHERE slot_id=?',(slot,)).fetchone()[0],'expired')
+E       AssertionError: 'available' != 'expired'
+E       - available
+E       + expired
+
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py:189: AssertionError
+_____ MarketTest.test_expired_quote_does_not_revive_under_revoked_mandate ______
+
+self = <test_public_market.MarketTest testMethod=test_expired_quote_does_not_revive_under_revoked_mandate>
+
+    def test_expired_quote_does_not_revive_under_revoked_mandate(self):
+        env=self.publish(slots=1);b=env['body'];rfq=self.rfq()
+        _,slot=self.book.allocate(b['offer_id'],b['sequence'],0,rfq,'buyer',NOW)
+        q=self.maker.quote(rfq,self.market,NOW,public_slot=slot).quote;self.book.bind_quote(slot,q,NOW)
+        self.store.db.execute('UPDATE mandates SET revoked=1 WHERE id=?',(self.mandate.id,))
+        self.store.db.commit()
+        self.book.close_expired(q.expires_at)
+>       self.assertEqual(self.store.db.execute('SELECT state FROM sn_public_slots WHERE slot_id=?',(slot,)).fetchone()[0],'expired')
+E       AssertionError: 'available' != 'expired'
+E       - available
+E       + expired
+
+btx-daily-run/worktrees/r03419-w9-slot04-swapnet-firm-offer/contrib/swapnet/tests/test_public_market.py:180: AssertionError
+=============== 3 failed, 21 passed, 20 subtests passed in 8.99s ===============

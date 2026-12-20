@@ -1,0 +1,54 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 44 items
+
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_machine.py::test_no_implicit_spend PASSED [  2%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_machine.py::test_initiator_funds_first PASSED [  4%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_machine.py::test_responder_requires_confirmed_funding PASSED [  6%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_machine.py::test_reveal_waits_while_headers_are_ahead PASSED [  9%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_machine.py::test_recovery_before_reveal PASSED [ 11%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_machine.py::test_secret_exposed_survives_reorg PASSED [ 13%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_machine.py::test_secret_exposed_rebroadcasts_before_short_expiry PASSED [ 15%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_machine.py::test_crash_after_short_expiry_does_not_reveal PASSED [ 18%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_machine.py::test_first_reveal_before_short_expiry_still_allowed PASSED [ 20%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_machine.py::test_never_reveal_unverified_short[change0] PASSED [ 22%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_machine.py::test_never_reveal_unverified_short[change1] PASSED [ 25%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_machine.py::test_never_reveal_unverified_short[change2] PASSED [ 27%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_machine.py::test_refund_is_available_after_expiry PASSED [ 29%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_machine.py::test_counterparty_conflict_still_refunds_a_mature_local_leg PASSED [ 31%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_machine.py::test_short_leg_must_cover_its_confirmation_wait PASSED [ 34%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_machine.py::test_stale_observation_blocks PASSED [ 36%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_machine.py::test_stalled_chain_blocks PASSED [ 38%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_machine.py::test_timeout_domains PASSED [ 40%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_machine.py::test_two_final_claims_complete PASSED [ 43%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_machine.py::test_evm_requires_finalized PASSED [ 45%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_stale_tip_reveal.py::test_old_tip_counts_against_a_height_lock[btx-45-180-101] PASSED [ 47%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_stale_tip_reveal.py::test_old_tip_counts_against_a_height_lock[btc-300-1200-19] PASSED [ 50%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_stale_tip_reveal.py::test_old_tip_counts_against_a_timestamp_lock PASSED [ 52%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_stale_tip_reveal.py::test_utxo_driver_measures_age_from_the_tip_header_not_the_median_time PASSED [ 54%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_stale_tip_reveal.py::test_initiator_does_not_reveal_on_an_old_short_chain_tip[60-persist_secret_exposure_then_claim_short_leg] PASSED [ 56%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_stale_tip_reveal.py::test_initiator_does_not_reveal_on_an_old_short_chain_tip[5000-wait_or_refund_without_revealing] PASSED [ 59%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_terminal_observation_persistence.py::test_unchanged_terminal_ticks_do_not_write[complete] PASSED [ 61%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_terminal_observation_persistence.py::test_unchanged_terminal_ticks_do_not_write[refunded] PASSED [ 63%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_terminal_observation_persistence.py::test_changed_chain_evidence_recovers_after_reopen[complete] PASSED [ 65%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_terminal_observation_persistence.py::test_changed_chain_evidence_recovers_after_reopen[refunded] PASSED [ 68%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_terminal_observation_persistence.py::test_terminal_journal_keeps_meaningful_changes[complete-error] PASSED [ 70%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_terminal_observation_persistence.py::test_terminal_journal_keeps_meaningful_changes[complete-canonical] PASSED [ 72%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_terminal_observation_persistence.py::test_terminal_journal_keeps_meaningful_changes[complete-reference] PASSED [ 75%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_terminal_observation_persistence.py::test_terminal_journal_keeps_meaningful_changes[complete-new_field] PASSED [ 77%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_terminal_observation_persistence.py::test_terminal_journal_keeps_meaningful_changes[refunded-error] PASSED [ 79%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_terminal_observation_persistence.py::test_terminal_journal_keeps_meaningful_changes[refunded-canonical] PASSED [ 81%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_terminal_observation_persistence.py::test_terminal_journal_keeps_meaningful_changes[refunded-reference] PASSED [ 84%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_terminal_observation_persistence.py::test_terminal_journal_keeps_meaningful_changes[refunded-new_field] PASSED [ 86%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_terminal_observation_persistence.py::test_active_poll_timestamps_do_not_bump_revision PASSED [ 88%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_terminal_observation_persistence.py::test_terminal_poll_still_checks_evm_withdrawal PASSED [ 90%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_terminal_observation_persistence.py::test_terminal_poll_clears_persisted_error[complete] PASSED [ 93%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_terminal_observation_persistence.py::test_terminal_poll_clears_persisted_error[refunded] PASSED [ 95%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_terminal_observation_persistence.py::test_finished_swaps_are_rechecked_once_per_interval[complete] PASSED [ 97%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_terminal_observation_persistence.py::test_finished_swaps_are_rechecked_once_per_interval[refunded] PASSED [100%]
+
+============================= 44 passed in 20.82s ==============================

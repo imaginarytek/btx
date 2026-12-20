@@ -1,0 +1,84 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling typenum v1.20.1
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling serde_core v1.0.230
+   Compiling rustix v1.1.6
+   Compiling zmij v1.0.23
+   Compiling cpufeatures v0.3.2
+   Compiling hybrid-array v0.4.16
+   Compiling cfg-if v1.0.5
+   Compiling getrandom v0.4.4
+   Compiling syn v3.0.10
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.2
+   Compiling linux-raw-sys v0.12.1
+   Compiling serde_json v1.0.157
+   Compiling const-oid v0.10.3
+   Compiling serde v1.0.230
+   Compiling bitflags v2.13.2
+   Compiling digest v0.11.3
+   Compiling serde_derive v1.0.230
+   Compiling once_cell v1.21.4
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling fastrand v2.5.0
+   Compiling sha2 v0.11.3
+   Compiling qrcode v0.15.0
+   Compiling tempfile v3.27.0
+   Compiling base64 v0.22.1
+   Compiling zeroize v1.9.2
+   Compiling btx-atlas-core v0.1.0 (/home/antigravity/btx-daily-run/worktrees/r03419-w9-slot08-atlas-operations/gui/atlas/crates/atlas-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 32.46s
+     Running unittests src/lib.rs (btx-daily-run/worktrees/r03419-w9-slot08-atlas-operations/gui/atlas/target/debug/build/btx-atlas-core/84a1275b7e501009/out/atlas_core-84a1275b7e501009)
+
+running 20 tests
+test operations::tests::args_unwrap_and_feed_reads_require_local_scope ... FAILED
+test operations::tests::block_header_read_is_local_to_atlas ... ok
+test operations::tests::args_key_export_denied ... ok
+test operations::tests::directory_and_swap_reads ... ok
+test operations::tests::epoch ... ok
+test operations::tests::import_and_viewing_key_methods_are_secret_and_redacted ... FAILED
+test operations::tests::network_queries ... ok
+test operations::tests::no_agent_writes ... ok
+test operations::tests::options_private_key_export_denied ... ok
+test operations::tests::path_reads_need_approval ... ok
+test operations::tests::psbt_sign_summary_shows_options_and_warns ... ok
+test operations::tests::read_is_not_prefix ... ok
+test operations::tests::seed_and_viewing_key_export_denied ... ok
+test operations::tests::single_use ... ok
+test operations::tests::state ... ok
+test operations::tests::walletpassphrase_args_summary_hides_passphrase ... ok
+test operations::tests::zero_spend ... FAILED
+test operations::tests::importdescriptors_summary_hides_material ... ok
+test operations::tests::bundle_and_key_credentials_hidden_in_summary ... ok
+test operations::tests::key_export_denied ... ok
+
+failures:
+
+---- operations::tests::args_unwrap_and_feed_reads_require_local_scope stdout ----
+
+thread 'operations::tests::args_unwrap_and_feed_reads_require_local_scope' (293977) panicked at crates/atlas-core/src/operations.rs:1096:9:
+assertion failed: !read_allowed("searchmodels", &json!({"args": [{"scope": "NETWORK"}]}))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- operations::tests::import_and_viewing_key_methods_are_secret_and_redacted stdout ----
+
+thread 'operations::tests::import_and_viewing_key_methods_are_secret_and_redacted' (293982) panicked at crates/atlas-core/src/operations.rs:1138:9:
+assertion failed: imp_desc.sensitive()
+
+---- operations::tests::zero_spend stdout ----
+
+thread 'operations::tests::zero_spend' (293995) panicked at crates/atlas-core/src/operations.rs:1071:9:
+assertion failed: verify_zero_spend("getmodel", &json!(["m", "EXPLICIT_PAID"])).is_err()
+
+
+failures:
+    operations::tests::args_unwrap_and_feed_reads_require_local_scope
+    operations::tests::import_and_viewing_key_methods_are_secret_and_redacted
+    operations::tests::zero_spend
+
+test result: FAILED. 17 passed; 3 failed; 0 ignored; 0 measured; 27 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p btx-atlas-core --lib`

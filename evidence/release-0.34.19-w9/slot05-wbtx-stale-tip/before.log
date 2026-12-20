@@ -1,0 +1,76 @@
+test_assert_timeout_ordering_at_tip_accepts_synced_tip (btx-daily-run.worktrees.r03419-w9-slot05-wbtx-stale-tip.contrib.wbtx.test.test_btx_wbtx.BtxWbtxSafetyTests.test_assert_timeout_ordering_at_tip_accepts_synced_tip) ... ok
+test_assert_timeout_ordering_at_tip_rejects_ibd (btx-daily-run.worktrees.r03419-w9-slot05-wbtx-stale-tip.contrib.wbtx.test.test_btx_wbtx.BtxWbtxSafetyTests.test_assert_timeout_ordering_at_tip_rejects_ibd) ... FAIL
+test_assert_timeout_ordering_at_tip_rejects_stale_headers_gap (btx-daily-run.worktrees.r03419-w9-slot05-wbtx-stale-tip.contrib.wbtx.test.test_btx_wbtx.BtxWbtxSafetyTests.test_assert_timeout_ordering_at_tip_rejects_stale_headers_gap) ... FAIL
+test_import_watch_accepts_success_and_forwards_timestamp (btx-daily-run.worktrees.r03419-w9-slot05-wbtx-stale-tip.contrib.wbtx.test.test_btx_wbtx.BtxWbtxSafetyTests.test_import_watch_accepts_success_and_forwards_timestamp) ... ERROR
+test_import_watch_rejects_failed_or_malformed_result (btx-daily-run.worktrees.r03419-w9-slot05-wbtx-stale-tip.contrib.wbtx.test.test_btx_wbtx.BtxWbtxSafetyTests.test_import_watch_rejects_failed_or_malformed_result) ... 
+  test_import_watch_rejects_failed_or_malformed_result (btx-daily-run.worktrees.r03419-w9-slot05-wbtx-stale-tip.contrib.wbtx.test.test_btx_wbtx.BtxWbtxSafetyTests.test_import_watch_rejects_failed_or_malformed_result) (bad_res=[{'success': False, 'error': {'message': 'invalid descriptor'}}]) ... FAIL
+  test_import_watch_rejects_failed_or_malformed_result (btx-daily-run.worktrees.r03419-w9-slot05-wbtx-stale-tip.contrib.wbtx.test.test_btx_wbtx.BtxWbtxSafetyTests.test_import_watch_rejects_failed_or_malformed_result) (bad_res=[]) ... FAIL
+  test_import_watch_rejects_failed_or_malformed_result (btx-daily-run.worktrees.r03419-w9-slot05-wbtx-stale-tip.contrib.wbtx.test.test_btx_wbtx.BtxWbtxSafetyTests.test_import_watch_rejects_failed_or_malformed_result) (bad_res=[{'warnings': ['no success flag']}]) ... FAIL
+  test_import_watch_rejects_failed_or_malformed_result (btx-daily-run.worktrees.r03419-w9-slot05-wbtx-stale-tip.contrib.wbtx.test.test_btx_wbtx.BtxWbtxSafetyTests.test_import_watch_rejects_failed_or_malformed_result) (bad_res=None) ... FAIL
+
+======================================================================
+ERROR: test_import_watch_accepts_success_and_forwards_timestamp (btx-daily-run.worktrees.r03419-w9-slot05-wbtx-stale-tip.contrib.wbtx.test.test_btx_wbtx.BtxWbtxSafetyTests.test_import_watch_accepts_success_and_forwards_timestamp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w9-slot05-wbtx-stale-tip/contrib/wbtx/test/test_btx_wbtx.py", line 84, in test_import_watch_accepts_success_and_forwards_timestamp
+    btx_wbtx.import_watch(rpc, "mr(...)#00000000", timestamp=1_700_000_000)
+TypeError: import_watch() got an unexpected keyword argument 'timestamp'
+
+======================================================================
+FAIL: test_assert_timeout_ordering_at_tip_rejects_ibd (btx-daily-run.worktrees.r03419-w9-slot05-wbtx-stale-tip.contrib.wbtx.test.test_btx_wbtx.BtxWbtxSafetyTests.test_assert_timeout_ordering_at_tip_rejects_ibd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w9-slot05-wbtx-stale-tip/contrib/wbtx/test/test_btx_wbtx.py", line 31, in test_assert_timeout_ordering_at_tip_rejects_ibd
+    with self.assertRaisesRegex(ValueError, "initial block download|IBD|synced"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_assert_timeout_ordering_at_tip_rejects_stale_headers_gap (btx-daily-run.worktrees.r03419-w9-slot05-wbtx-stale-tip.contrib.wbtx.test.test_btx_wbtx.BtxWbtxSafetyTests.test_assert_timeout_ordering_at_tip_rejects_stale_headers_gap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w9-slot05-wbtx-stale-tip/contrib/wbtx/test/test_btx_wbtx.py", line 43, in test_assert_timeout_ordering_at_tip_rejects_stale_headers_gap
+    with self.assertRaisesRegex(ValueError, "behind headers|stale|synced"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_import_watch_rejects_failed_or_malformed_result (btx-daily-run.worktrees.r03419-w9-slot05-wbtx-stale-tip.contrib.wbtx.test.test_btx_wbtx.BtxWbtxSafetyTests.test_import_watch_rejects_failed_or_malformed_result) (bad_res=[{'success': False, 'error': {'message': 'invalid descriptor'}}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w9-slot05-wbtx-stale-tip/contrib/wbtx/test/test_btx_wbtx.py", line 73, in test_import_watch_rejects_failed_or_malformed_result
+    with self.assertRaises(RuntimeError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_import_watch_rejects_failed_or_malformed_result (btx-daily-run.worktrees.r03419-w9-slot05-wbtx-stale-tip.contrib.wbtx.test.test_btx_wbtx.BtxWbtxSafetyTests.test_import_watch_rejects_failed_or_malformed_result) (bad_res=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w9-slot05-wbtx-stale-tip/contrib/wbtx/test/test_btx_wbtx.py", line 73, in test_import_watch_rejects_failed_or_malformed_result
+    with self.assertRaises(RuntimeError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_import_watch_rejects_failed_or_malformed_result (btx-daily-run.worktrees.r03419-w9-slot05-wbtx-stale-tip.contrib.wbtx.test.test_btx_wbtx.BtxWbtxSafetyTests.test_import_watch_rejects_failed_or_malformed_result) (bad_res=[{'warnings': ['no success flag']}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w9-slot05-wbtx-stale-tip/contrib/wbtx/test/test_btx_wbtx.py", line 73, in test_import_watch_rejects_failed_or_malformed_result
+    with self.assertRaises(RuntimeError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_import_watch_rejects_failed_or_malformed_result (btx-daily-run.worktrees.r03419-w9-slot05-wbtx-stale-tip.contrib.wbtx.test.test_btx_wbtx.BtxWbtxSafetyTests.test_import_watch_rejects_failed_or_malformed_result) (bad_res=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w9-slot05-wbtx-stale-tip/contrib/wbtx/test/test_btx_wbtx.py", line 73, in test_import_watch_rejects_failed_or_malformed_result
+    with self.assertRaises(RuntimeError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+FAILED (failures=6, errors=1)

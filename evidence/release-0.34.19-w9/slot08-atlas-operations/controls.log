@@ -1,0 +1,2428 @@
+   Compiling btx-atlas-core v0.1.0 (/home/antigravity/btx-daily-run/worktrees/r03419-w9-slot08-atlas-operations/gui/atlas/crates/atlas-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.02s
+     Running unittests src/lib.rs (btx-daily-run/worktrees/r03419-w9-slot08-atlas-operations/gui/atlas/target/debug/build/btx-atlas-core/84a1275b7e501009/out/atlas_core-84a1275b7e501009)
+
+running 47 tests
+test agent::tests::secrets_not_projected ... ok
+test amount::tests::exact ... ok
+test agent::tests::wallet_denied ... ok
+test amount::tests::reject ... ok
+test amount::tests::roundtrip ... ok
+test files::tests::a_suggested_name_is_a_plain_file_name_with_an_extension ... ok
+test journal::tests::corrupt ... ok
+test links::tests::a_windows_drive_file_url_drops_one_leading_slash ... ok
+test links::tests::uri_is_kept_and_a_btx_file_must_hold_one_uri ... ok
+test links::tests::a_file_url_from_finder_reads_the_same_file ... ok
+test money::tests::draft_rejects_float_and_duplicates ... ok
+test money::tests::draft_summary_names_reviewed_change_address ... ok
+test money::tests::funded_summary_nonzero_change_names_address ... ok
+test money::tests::funded_summary_zero_change_does_not_claim_restriction ... ok
+test money::tests::skeleton_excludes_witness_not_outputs ... ok
+test operations::tests::args_unwrap_and_feed_reads_require_local_scope ... ok
+test operations::tests::block_header_read_is_local_to_atlas ... ok
+test operations::tests::bundle_and_key_credentials_hidden_in_summary ... ok
+test operations::tests::directory_and_swap_reads ... ok
+test operations::tests::epoch ... ok
+test operations::tests::import_and_viewing_key_methods_are_secret_and_redacted ... ok
+test operations::tests::importdescriptors_summary_hides_material ... ok
+test operations::tests::key_export_denied ... ok
+test operations::tests::network_queries ... ok
+test money::tests::unnamed_wallet_is_explicit_in_draft_summary ... ok
+test operations::tests::no_agent_writes ... ok
+test operations::tests::args_key_export_denied ... ok
+test operations::tests::path_reads_need_approval ... ok
+test operations::tests::psbt_sign_summary_shows_options_and_warns ... ok
+test operations::tests::read_is_not_prefix ... ok
+test operations::tests::seed_and_viewing_key_export_denied ... ok
+test operations::tests::single_use ... ok
+test operations::tests::state ... ok
+test operations::tests::walletpassphrase_args_summary_hides_passphrase ... ok
+test operations::tests::zero_spend ... ok
+test rpc::tests::chunked ... ok
+test rpc::tests::encode_wallet ... ok
+test rpc::tests::redirects ... ok
+test rpc::tests::response ... ok
+test settings::tests::reject_injection ... ok
+test settings::tests::retains_other_sections ... ok
+test strict_json::tests::duplicates ... ok
+test strict_json::tests::escaped ... ok
+test strict_json::tests::exact ... ok
+test strict_json::tests::structure ... ok
+test operations::tests::options_private_key_export_denied ... ok
+test journal::tests::reload ... ok
+
+test result: ok. 47 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/rpc_contract.rs (btx-daily-run/worktrees/r03419-w9-slot08-atlas-operations/gui/atlas/target/debug/build/btx-atlas-core/2abf7e871390e203/out/rpc_contract-2abf7e871390e203)
+
+running 7 tests
+test approval_is_not_portable_across_connection ... ok
+test framing_ambiguity_unknown ... ok
+test model_output_cannot_export_keys ... ok
+test native_review_keeps_timeout_hides_passphrase ... ok
+test request_and_response_exact_wire ... ok
+test unnamed_wallet_and_node_have_distinct_paths ... ok
+test refuses_non_loopback_and_hostnames ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/swapnet_review.rs (btx-daily-run/worktrees/r03419-w9-slot08-atlas-operations/gui/atlas/target/debug/build/btx-atlas-core/1aa62ca44f32cfb2/out/swapnet_review-1aa62ca44f32cfb2)
+
+running 9 tests
+test final_review_shows_exact_stored_terms_and_expiry_without_extending_it ... ok
+test immutable_comparison_detects_financial_changes_but_not_progress ... ok
+test lookup_timeouts_are_not_mutation_unknown ... ok
+test only_exact_request_shapes_select_the_preview ... ok
+test orchestration_cancel_and_changed_terms_do_not_submit ... ok
+test orchestration_real_mutation_failure_keeps_its_outcome_and_no_retry ... ok
+test orchestration_uses_trusted_summary_rechecks_then_submits_original_once ... ok
+test wrong_identity_wallet_missing_or_malformed_amount_refuses_review ... ok
+test orchestration_preflight_timeouts_never_dispatch_or_claim_unknown ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests atlas_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+TAP version 13
+# Subtest: 100 percent estimated verification never hides a native stale-tip warning
+ok 1 - 100 percent estimated verification never hides a native stale-tip warning
+  ---
+  duration_ms: 1.904563
+  type: 'test'
+  ...
+# Subtest: stored quorum outside active chain stays visible without asserting a ban or invalidity
+ok 2 - stored quorum outside active chain stays visible without asserting a ban or invalidity
+  ---
+  duration_ms: 1.068311
+  type: 'test'
+  ...
+# Subtest: missing, malformed and absent quorum observations do not become healthy or stalled claims
+ok 3 - missing, malformed and absent quorum observations do not become healthy or stalled claims
+  ---
+  duration_ms: 0.677804
+  type: 'test'
+  ...
+# Subtest: validation tiers remain distinct and frontier fields stay exact or unavailable
+ok 4 - validation tiers remain distinct and frontier fields stay exact or unavailable
+  ---
+  duration_ms: 0.647688
+  type: 'test'
+  ...
+# Subtest: warning arrays contain only actual strings and preserve the individual warning text
+ok 5 - warning arrays contain only actual strings and preserve the individual warning text
+  ---
+  duration_ms: 0.339324
+  type: 'test'
+  ...
+# Subtest: network diagnostics update from observations and never write or infer remote state
+ok 6 - network diagnostics update from observations and never write or infer remote state
+  ---
+  duration_ms: 43.884397
+  type: 'test'
+  ...
+# (node:297784) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: an existing connection keeps polling after CANCELLED
+ok 7 - an existing connection keeps polling after CANCELLED
+  ---
+  duration_ms: 268.17456
+  type: 'test'
+  ...
+# Subtest: an existing connection keeps polling after NODE_UNAVAILABLE
+ok 8 - an existing connection keeps polling after NODE_UNAVAILABLE
+  ---
+  duration_ms: 70.741973
+  type: 'test'
+  ...
+# Subtest: a successful replacement switches nodes and hidden or disconnected workspaces do not poll
+ok 9 - a successful replacement switches nodes and hidden or disconnected workspaces do not poll
+  ---
+  duration_ms: 25.14016
+  type: 'test'
+  ...
+# Subtest: exact money 0
+ok 10 - exact money 0
+  ---
+  duration_ms: 2.796472
+  type: 'test'
+  ...
+# Subtest: exact money 0.00000001
+ok 11 - exact money 0.00000001
+  ---
+  duration_ms: 0.414175
+  type: 'test'
+  ...
+# Subtest: exact money 1
+ok 12 - exact money 1
+  ---
+  duration_ms: 0.14454
+  type: 'test'
+  ...
+# Subtest: exact money 0.10000001
+ok 13 - exact money 0.10000001
+  ---
+  duration_ms: 0.122848
+  type: 'test'
+  ...
+# Subtest: exact money 21000000
+ok 14 - exact money 21000000
+  ---
+  duration_ms: 0.152466
+  type: 'test'
+  ...
+# Subtest: reject money ""
+ok 15 - reject money ""
+  ---
+  duration_ms: 0.56087
+  type: 'test'
+  ...
+# Subtest: reject money "+1"
+ok 16 - reject money "+1"
+  ---
+  duration_ms: 0.126961
+  type: 'test'
+  ...
+# Subtest: reject money "-1"
+ok 17 - reject money "-1"
+  ---
+  duration_ms: 0.138
+  type: 'test'
+  ...
+# Subtest: reject money "-0"
+ok 18 - reject money "-0"
+  ---
+  duration_ms: 0.451066
+  type: 'test'
+  ...
+# Subtest: reject money "-0.000"
+ok 19 - reject money "-0.000"
+  ---
+  duration_ms: 10.501492
+  type: 'test'
+  ...
+# Subtest: reject money "1e-8"
+ok 20 - reject money "1e-8"
+  ---
+  duration_ms: 0.293706
+  type: 'test'
+  ...
+# Subtest: reject money "01"
+ok 21 - reject money "01"
+  ---
+  duration_ms: 0.118097
+  type: 'test'
+  ...
+# Subtest: reject money "1."
+ok 22 - reject money "1."
+  ---
+  duration_ms: 0.082494
+  type: 'test'
+  ...
+# Subtest: reject money "1.000000001"
+ok 23 - reject money "1.000000001"
+  ---
+  duration_ms: 0.078994
+  type: 'test'
+  ...
+# Subtest: reject money "21000000.00000001"
+ok 24 - reject money "21000000.00000001"
+  ---
+  duration_ms: 0.107741
+  type: 'test'
+  ...
+# Subtest: reject money "NaN"
+ok 25 - reject money "NaN"
+  ---
+  duration_ms: 0.142026
+  type: 'test'
+  ...
+# Subtest: reject money "Infinity"
+ok 26 - reject money "Infinity"
+  ---
+  duration_ms: 0.09224
+  type: 'test'
+  ...
+# Subtest: reject money " 1"
+ok 27 - reject money " 1"
+  ---
+  duration_ms: 0.075015
+  type: 'test'
+  ...
+# Subtest: reject money ".1"
+ok 28 - reject money ".1"
+  ---
+  duration_ms: 0.075711
+  type: 'test'
+  ...
+# Subtest: reject money "0x1"
+ok 29 - reject money "0x1"
+  ---
+  duration_ms: 0.072329
+  type: 'test'
+  ...
+# Subtest: reject money "1,23"
+ok 30 - reject money "1,23"
+  ---
+  duration_ms: 0.084576
+  type: 'test'
+  ...
+# Subtest: money roundtrip 20,000 deterministic values
+ok 31 - money roundtrip 20,000 deterministic values
+  ---
+  duration_ms: 143.330925
+  type: 'test'
+  ...
+# Subtest: money total cannot exceed range
+ok 32 - money total cannot exceed range
+  ---
+  duration_ms: 5.438065
+  type: 'test'
+  ...
+# Subtest: signed units are exact
+ok 33 - signed units are exact
+  ---
+  duration_ms: 0.34442
+  type: 'test'
+  ...
+# Subtest: atoms canonical format
+ok 34 - atoms canonical format
+  ---
+  duration_ms: 0.756325
+  type: 'test'
+  ...
+# Subtest: lossless unsafe integers
+ok 35 - lossless unsafe integers
+  ---
+  duration_ms: 1.236393
+  type: 'test'
+  ...
+# Subtest: lossless decimals
+ok 36 - lossless decimals
+  ---
+  duration_ms: 0.467161
+  type: 'test'
+  ...
+# Subtest: duplicate decoded keys denied
+ok 37 - duplicate decoded keys denied
+  ---
+  duration_ms: 4.633321
+  type: 'test'
+  ...
+# Subtest: prototype names denied recursively
+ok 38 - prototype names denied recursively
+  ---
+  duration_ms: 0.328562
+  type: 'test'
+  ...
+# Subtest: depth, count and bytes bounded
+ok 39 - depth, count and bytes bounded
+  ---
+  duration_ms: 0.434514
+  type: 'test'
+  ...
+# Subtest: unpaired surrogates rejected
+ok 40 - unpaired surrogates rejected
+  ---
+  duration_ms: 0.174202
+  type: 'test'
+  ...
+# Subtest: trailing and malformed JSON
+ok 41 - trailing and malformed JSON
+  ---
+  duration_ms: 0.44116
+  type: 'test'
+  ...
+# Subtest: wire JS floats are rejected
+ok 42 - wire JS floats are rejected
+  ---
+  duration_ms: 0.283288
+  type: 'test'
+  ...
+# Subtest: visual conversion never silently rounds large integers
+ok 43 - visual conversion never silently rounds large integers
+  ---
+  duration_ms: 0.406529
+  type: 'test'
+  ...
+# Subtest: exact parser alias
+ok 44 - exact parser alias
+  ---
+  duration_ms: 0.212992
+  type: 'test'
+  ...
+# Subtest: telemetry numeric conversion
+ok 45 - telemetry numeric conversion
+  ---
+  duration_ms: 0.269964
+  type: 'test'
+  ...
+# Subtest: observed time formats unix seconds in UTC
+ok 46 - observed time formats unix seconds in UTC
+  ---
+  duration_ms: 74.981241
+  type: 'test'
+  ...
+# Subtest: payment URI roundtrip
+ok 47 - payment URI roundtrip
+  ---
+  duration_ms: 1.032911
+  type: 'test'
+  ...
+# Subtest: URI duplicate and remote requests rejected
+ok 48 - URI duplicate and remote requests rejected
+  ---
+  duration_ms: 0.469447
+  type: 'test'
+  ...
+# Subtest: model URI only preview
+ok 49 - model URI only preview
+  ---
+  duration_ms: 0.376845
+  type: 'test'
+  ...
+# Subtest: peer URI does not become a payment
+ok 50 - peer URI does not become a payment
+  ---
+  duration_ms: 0.280542
+  type: 'test'
+  ...
+# Subtest: store unsubscribe bounds
+ok 51 - store unsubscribe bounds
+  ---
+  duration_ms: 0.29338
+  type: 'test'
+  ...
+# Subtest: ring evicts oldest
+ok 52 - ring evicts oldest
+  ---
+  duration_ms: 1.087632
+  type: 'test'
+  ...
+# Subtest: cache count and byte bounds
+ok 53 - cache count and byte bounds
+  ---
+  duration_ms: 0.394764
+  type: 'test'
+  ...
+# Subtest: invalid cache budgets rejected
+ok 54 - invalid cache budgets rejected
+  ---
+  duration_ms: 0.171328
+  type: 'test'
+  ...
+# Subtest: bounded concurrency
+ok 55 - bounded concurrency
+  ---
+  duration_ms: 89.770869
+  type: 'test'
+  ...
+# Subtest: poller never overlaps and stops
+ok 56 - poller never overlaps and stops
+  ---
+  duration_ms: 40.427099
+  type: 'test'
+  ...
+# Subtest: no fabricated peers or lineage
+ok 57 - no fabricated peers or lineage
+  ---
+  duration_ms: 1.114276
+  type: 'test'
+  ...
+# Subtest: missing data is not successful
+ok 58 - missing data is not successful
+  ---
+  duration_ms: 0.161989
+  type: 'test'
+  ...
+# Subtest: expired peer remains stale
+ok 59 - expired peer remains stale
+  ---
+  duration_ms: 0.413523
+  type: 'test'
+  ...
+# Subtest: money peers and model peers share one map
+ok 60 - money peers and model peers share one map
+  ---
+  duration_ms: 5.625776
+  type: 'test'
+  ...
+# Subtest: stable graph layout
+ok 61 - stable graph layout
+  ---
+  duration_ms: 2.846492
+  type: 'test'
+  ...
+# Subtest: bounded traversal of cyclic dense graph
+ok 62 - bounded traversal of cyclic dense graph
+  ---
+  duration_ms: 3.573895
+  type: 'test'
+  ...
+# Subtest: topology rejects cycles and missing endpoints
+ok 63 - topology rejects cycles and missing endpoints
+  ---
+  duration_ms: 0.385805
+  type: 'test'
+  ...
+# Subtest: surface accepts only bounded read projections
+ok 64 - surface accepts only bounded read projections
+  ---
+  duration_ms: 5.352841
+  type: 'test'
+  ...
+# Subtest: surface rejects wallet source and executable HTML
+ok 65 - surface rejects wallet source and executable HTML
+  ---
+  duration_ms: 0.473863
+  type: 'test'
+  ...
+# Subtest: surface cannot issue RPCs or approvals
+ok 66 - surface cannot issue RPCs or approvals
+  ---
+  duration_ms: 0.361712
+  type: 'test'
+  ...
+# Subtest: surface path cannot traverse prototype
+ok 67 - surface path cannot traverse prototype
+  ---
+  duration_ms: 0.141702
+  type: 'test'
+  ...
+# Subtest: surface unknown properties rejected
+ok 68 - surface unknown properties rejected
+  ---
+  duration_ms: 0.241255
+  type: 'test'
+  ...
+# Subtest: surface actual UTF-8 budget
+ok 69 - surface actual UTF-8 budget
+  ---
+  duration_ms: 0.943608
+  type: 'test'
+  ...
+# Subtest: surface revision digest changes with data declaration
+ok 70 - surface revision digest changes with data declaration
+  ---
+  duration_ms: 33.410747
+  type: 'test'
+  ...
+# Subtest: agent context excludes wallets secrets endpoints and prompts
+ok 71 - agent context excludes wallets secrets endpoints and prompts
+  ---
+  duration_ms: 0.461348
+  type: 'test'
+  ...
+# Subtest: workflow cycle denied
+ok 72 - workflow cycle denied
+  ---
+  duration_ms: 0.529028
+  type: 'test'
+  ...
+# Subtest: workflow is not executable authority
+ok 73 - workflow is not executable authority
+  ---
+  duration_ms: 0.122419
+  type: 'test'
+  ...
+# Subtest: comparison never fabricates qualification
+ok 74 - comparison never fabricates qualification
+  ---
+  duration_ms: 0.389743
+  type: 'test'
+  ...
+# Subtest: capture requires provenance and actual finite readings
+ok 75 - capture requires provenance and actual finite readings
+  ---
+  duration_ms: 0.375552
+  type: 'test'
+  ...
+# Subtest: capture creates measured units not invented connections
+ok 76 - capture creates measured units not invented connections
+  ---
+  duration_ms: 0.319408
+  type: 'test'
+  ...
+# Subtest: camera math finite through bounds
+ok 77 - camera math finite through bounds
+  ---
+  duration_ms: 1.481679
+  type: 'test'
+  ...
+# Subtest: camera target projects to centre
+ok 78 - camera target projects to centre
+  ---
+  duration_ms: 0.448941
+  type: 'test'
+  ...
+# Subtest: payment URIs use percent encoding for label and message spaces
+ok 79 - payment URIs use percent encoding for label and message spaces
+  ---
+  duration_ms: 0.21992
+  type: 'test'
+  ...
+# Subtest: payment URI literal plus escaping and legacy Atlas reads still work
+ok 80 - payment URI literal plus escaping and legacy Atlas reads still work
+  ---
+  duration_ms: 0.39476
+  type: 'test'
+  ...
+# Subtest: refreshDownloadsOnObservation repaints Downloads only for a sources observation
+ok 81 - refreshDownloadsOnObservation repaints Downloads only for a sources observation
+  ---
+  duration_ms: 1.273223
+  type: 'test'
+  ...
+# Subtest: the hidden attribute hides an element whatever its display rule
+ok 82 - the hidden attribute hides an element whatever its display rule
+  ---
+  duration_ms: 6.493622
+  type: 'test'
+  ...
+# Subtest: exact JSON mode hides the field form and shows only the JSON editor
+ok 83 - exact JSON mode hides the field form and shows only the JSON editor
+  ---
+  duration_ms: 4.063774
+  type: 'test'
+  ...
+# Subtest: a typed passphrase never reaches the exact JSON editor
+ok 84 - a typed passphrase never reaches the exact JSON editor
+  ---
+  duration_ms: 0.881373
+  type: 'test'
+  ...
+# Subtest: exact JSON mode is not offered for any operation that takes a passphrase
+ok 85 - exact JSON mode is not offered for any operation that takes a passphrase
+  ---
+  duration_ms: 2.874297
+  type: 'test'
+  ...
+# Subtest: exact JSON mode stays available and prefilled for an operation without a secret
+ok 86 - exact JSON mode stays available and prefilled for an operation without a secret
+  ---
+  duration_ms: 0.558357
+  type: 'test'
+  ...
+# Subtest: feedSequenceNote accepts a finite number or a canonical integer string
+ok 87 - feedSequenceNote accepts a finite number or a canonical integer string
+  ---
+  duration_ms: 1.311235
+  type: 'test'
+  ...
+# (node:297849) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: one rendered mempool point per delivered observation, including equal readings
+ok 88 - one rendered mempool point per delivered observation, including equal readings
+  ---
+  duration_ms: 37.076425
+  type: 'test'
+  ...
+# Subtest: the last sixty genuine observations survive unrelated redraws
+ok 89 - the last sixty genuine observations survive unrelated redraws
+  ---
+  duration_ms: 137.750189
+  type: 'test'
+  ...
+# Subtest: native connection changes reset Network observations, while polls and navigation preserve them
+ok 90 - native connection changes reset Network observations, while polls and navigation preserve them
+  ---
+  duration_ms: 421.084297
+  type: 'test'
+  ...
+# Subtest: changing the picker does not route a question to the previous local model
+ok 91 - changing the picker does not route a question to the previous local model
+  ---
+  duration_ms: 68.522985
+  type: 'test'
+  ...
+# Subtest: an existing matching native session can be used after reopening
+ok 92 - an existing matching native session can be used after reopening
+  ---
+  duration_ms: 2.616173
+  type: 'test'
+  ...
+# Subtest: changing to a model during a delayed grant keeps Ask unavailable
+ok 93 - changing to a model during a delayed grant keeps Ask unavailable
+  ---
+  duration_ms: 2.26964
+  type: 'test'
+  ...
+# Subtest: a declined replacement keeps the prior session and its identity intact
+ok 94 - a declined replacement keeps the prior session and its identity intact
+  ---
+  duration_ms: 22.288502
+  type: 'test'
+  ...
+# Subtest: revoking the current session leaves the prompt available for a future grant
+ok 95 - revoking the current session leaves the prompt available for a future grant
+  ---
+  duration_ms: 1.458197
+  type: 'test'
+  ...
+# Subtest: a delayed answer identifies the model that received the question
+ok 96 - a delayed answer identifies the model that received the question
+  ---
+  duration_ms: 13.85545
+  type: 'test'
+  ...
+# Subtest: a failed status read leaves session state unknown until a successful grant
+ok 97 - a failed status read leaves session state unknown until a successful grant
+  ---
+  duration_ms: 1.707553
+  type: 'test'
+  ...
+# Subtest: the open default Catalogue follows host observations without replacing its table filter
+ok 98 - the open default Catalogue follows host observations without replacing its table filter
+  ---
+  duration_ms: 93.96609
+  type: 'test'
+  ...
+# Subtest: the open Catalogue clears old rows on failure and recovers from empty and healthy observations
+ok 99 - the open Catalogue clears old rows on failure and recovers from empty and healthy observations
+  ---
+  duration_ms: 4.387633
+  type: 'test'
+  ...
+# Subtest: a catalogue poll preserves the pending and completed explicit LOCAL search
+ok 100 - a catalogue poll preserves the pending and completed explicit LOCAL search
+  ---
+  duration_ms: 14.268517
+  type: 'test'
+  ...
+# Subtest: a catalogue poll preserves the pending and completed explicit NETWORK search
+ok 101 - a catalogue poll preserves the pending and completed explicit NETWORK search
+  ---
+  duration_ms: 8.386034
+  type: 'test'
+  ...
+# Subtest: a pending initial Catalogue read cannot replace a newer observed result
+ok 102 - a pending initial Catalogue read cannot replace a newer observed result
+  ---
+  duration_ms: 2.394959
+  type: 'test'
+  ...
+# Subtest: refresh keeps keyboard focus on the same catalogue record
+ok 103 - refresh keeps keyboard focus on the same catalogue record
+  ---
+  duration_ms: 2.797107
+  type: 'test'
+  ...
+# Subtest: Models follows helper readiness changes and clears unavailable observations
+ok 104 - Models follows helper readiness changes and clears unavailable observations
+  ---
+  duration_ms: 73.066938
+  type: 'test'
+  ...
+# Subtest: an initially unavailable observation does not use a conflicting direct read
+ok 105 - an initially unavailable observation does not use a conflicting direct read
+  ---
+  duration_ms: 5.06857
+  type: 'test'
+  ...
+# Subtest: Models can still read a profile before the first observation
+ok 106 - Models can still read a profile before the first observation
+  ---
+  duration_ms: 20.538389
+  type: 'test'
+  ...
+# Subtest: a delayed direct profile cannot replace a newer observation
+ok 107 - a delayed direct profile cannot replace a newer observation
+  ---
+  duration_ms: 2.051093
+  type: 'test'
+  ...
+# Subtest: a disconnected view does not read or invent helper readiness
+ok 108 - a disconnected view does not read or invent helper readiness
+  ---
+  duration_ms: 6.557849
+  type: 'test'
+  ...
+# Subtest: an older catalogue load cannot replace a newer search
+ok 109 - an older catalogue load cannot replace a newer search
+  ---
+  duration_ms: 79.184522
+  type: 'test'
+  ...
+# Subtest: a late search cannot replace a newly selected tab
+ok 110 - a late search cannot replace a newly selected tab
+  ---
+  duration_ms: 15.466989
+  type: 'test'
+  ...
+# Subtest: a late subtab reply or error leaves the active tab visible
+    # Subtest: reply
+    ok 1 - reply
+      ---
+      duration_ms: 12.952709
+      type: 'test'
+      ...
+    # Subtest: error
+    ok 2 - error
+      ---
+      duration_ms: 10.83863
+      type: 'test'
+      ...
+    1..2
+ok 111 - a late subtab reply or error leaves the active tab visible
+  ---
+  duration_ms: 24.946499
+  type: 'test'
+  ...
+# Subtest: current native local and approved network search replies show their model rows
+ok 112 - current native local and approved network search replies show their model rows
+  ---
+  duration_ms: 16.685714
+  type: 'test'
+  ...
+# Subtest: a current tab error is rendered and Downloads still shows its own row
+ok 113 - a current tab error is rendered and Downloads still shows its own row
+  ---
+  duration_ms: 10.603607
+  type: 'test'
+  ...
+# Subtest: Shared follows the latest native catalogue while preserving its existing filter and controls
+ok 114 - Shared follows the latest native catalogue while preserving its existing filter and controls
+  ---
+  duration_ms: 122.040637
+  type: 'test'
+  ...
+# Subtest: a catalogue read failure clears old Shared rows, and a later observation recovers
+ok 115 - a catalogue read failure clears old Shared rows, and a later observation recovers
+  ---
+  duration_ms: 20.068132
+  type: 'test'
+  ...
+# Subtest: Shared can read directly when the first poll has not arrived
+ok 116 - Shared can read directly when the first poll has not arrived
+  ---
+  duration_ms: 11.400874
+  type: 'test'
+  ...
+# Subtest: a pending Shared read cannot overwrite a newer observation
+ok 117 - a pending Shared read cannot overwrite a newer observation
+  ---
+  duration_ms: 2.5014
+  type: 'test'
+  ...
+# Subtest: late inventory cannot overwrite a newly selected tab
+ok 118 - late inventory cannot overwrite a newly selected tab
+  ---
+  duration_ms: 18.300128
+  type: 'test'
+  ...
+# Subtest: present readiness and local generate are facts, and spend is the string given
+ok 119 - present readiness and local generate are facts, and spend is the string given
+  ---
+  duration_ms: 2.188692
+  type: 'test'
+  ...
+# Subtest: an empty object invents no lines and does not default spend to 0
+ok 120 - an empty object invents no lines and does not default spend to 0
+  ---
+  duration_ms: 9.359331
+  type: 'test'
+  ...
+# Subtest: missing objects, numeric spend, and non-finite rates stay uninvented
+ok 121 - missing objects, numeric spend, and non-finite rates stay uninvented
+  ---
+  duration_ms: 11.664077
+  type: 'test'
+  ...
+# Subtest: modelRecordRows copies an array of objects and drops non-objects
+ok 122 - modelRecordRows copies an array of objects and drops non-objects
+  ---
+  duration_ms: 0.407925
+  type: 'test'
+  ...
+# Subtest: modelRecordRows uses a peers array on an object
+ok 123 - modelRecordRows uses a peers array on an object
+  ---
+  duration_ms: 0.274775
+  type: 'test'
+  ...
+# Subtest: modelRecordRows uses an identities array on an object
+ok 124 - modelRecordRows uses an identities array on an object
+  ---
+  duration_ms: 0.266321
+  type: 'test'
+  ...
+# Subtest: modelRecordRows returns no rows for a string
+ok 125 - modelRecordRows returns no rows for a string
+  ---
+  duration_ms: 0.187807
+  type: 'test'
+  ...
+# Subtest: modelRecordRows drops the 201st row
+ok 126 - modelRecordRows drops the 201st row
+  ---
+  duration_ms: 0.379318
+  type: 'test'
+  ...
+# Subtest: Downloads exposes job operations only on transfers carrying a native job identifier
+ok 127 - Downloads exposes job operations only on transfers carrying a native job identifier
+  ---
+  duration_ms: 84.377375
+  type: 'test'
+  ...
+# Subtest: trafficDelta subtracts canonical getnettotals counters
+ok 128 - trafficDelta subtracts canonical getnettotals counters
+  ---
+  duration_ms: 11.899533
+  type: 'test'
+  ...
+# Subtest: headerBars keeps at most twelve nonnegative header transaction counts
+ok 129 - headerBars keeps at most twelve nonnegative header transaction counts
+  ---
+  duration_ms: 1.06649
+  type: 'test'
+  ...
+# Subtest: networkWarnings returns a trimmed node warning and nothing else
+ok 130 - networkWarnings returns a trimmed node warning and nothing else
+  ---
+  duration_ms: 0.578048
+  type: 'test'
+  ...
+# Subtest: banDurationSeconds is setban bantime in seconds
+ok 131 - banDurationSeconds is setban bantime in seconds
+  ---
+  duration_ms: 9.130909
+  type: 'test'
+  ...
+# Subtest: banSubnet gives setban the peer address without its port
+ok 132 - banSubnet gives setban the peer address without its port
+  ---
+  duration_ms: 0.519858
+  type: 'test'
+  ...
+# Subtest: disconnectnode takes the address or the node id, never both by default
+ok 133 - disconnectnode takes the address or the node id, never both by default
+  ---
+  duration_ms: 0.350444
+  type: 'test'
+  ...
+# Subtest: moneyPeers shows a safe startingheight and ignores synced_headers
+ok 134 - moneyPeers shows a safe startingheight and ignores synced_headers
+  ---
+  duration_ms: 0.540334
+  type: 'test'
+  ...
+# Subtest: existing network readers stay exported
+ok 135 - existing network readers stay exported
+  ---
+  duration_ms: 10.594084
+  type: 'test'
+  ...
+# Subtest: Recent blocks updates after a same-height tip replacement
+ok 136 - Recent blocks updates after a same-height tip replacement
+  ---
+  duration_ms: 85.557264
+  type: 'test'
+  ...
+# Subtest: Recent blocks does not reread an unchanged tip
+ok 137 - Recent blocks does not reread an unchanged tip
+  ---
+  duration_ms: 6.511442
+  type: 'test'
+  ...
+# Subtest: Recent blocks still updates when the height advances
+ok 138 - Recent blocks still updates when the height advances
+  ---
+  duration_ms: 12.116618
+  type: 'test'
+  ...
+# Subtest: an available header without its body shows hash and time and keeps its count unknown
+ok 139 - an available header without its body shows hash and time and keeps its count unknown
+  ---
+  duration_ms: 10.125601
+  type: 'test'
+  ...
+# Subtest: Recent blocks recovers a temporary getblockhash failure on the next unchanged tip observation
+ok 140 - Recent blocks recovers a temporary getblockhash failure on the next unchanged tip observation
+  ---
+  duration_ms: 20.478817
+  type: 'test'
+  ...
+# Subtest: Recent blocks recovers a temporary getblockheader failure on the next unchanged tip observation
+ok 141 - Recent blocks recovers a temporary getblockheader failure on the next unchanged tip observation
+  ---
+  duration_ms: 16.116634
+  type: 'test'
+  ...
+# Subtest: coefficients have exact millionth representation
+ok 142 - coefficients have exact millionth representation
+  ---
+  duration_ms: 66.983925
+  type: 'test'
+  ...
+# Subtest: malformed coefficient formats refused
+ok 143 - malformed coefficient formats refused
+  ---
+  duration_ms: 8.830787
+  type: 'test'
+  ...
+# Subtest: unknown training recipe remains explicitly unknown
+ok 144 - unknown training recipe remains explicitly unknown
+  ---
+  duration_ms: 0.448684
+  type: 'test'
+  ...
+# Subtest: default draft has no authority, tensors or adoption
+ok 145 - default draft has no authority, tensors or adoption
+  ---
+  duration_ms: 1.744199
+  type: 'test'
+  ...
+# Subtest: malformed scientific coordinates are refused
+ok 146 - malformed scientific coordinates are refused
+  ---
+  duration_ms: 0.719567
+  type: 'test'
+  ...
+# Subtest: unknown metadata cannot smuggle a measured value
+ok 147 - unknown metadata cannot smuggle a measured value
+  ---
+  duration_ms: 0.231433
+  type: 'test'
+  ...
+# Subtest: profile namespace binds precise checkpoint not just unit number
+ok 148 - profile namespace binds precise checkpoint not just unit number
+  ---
+  duration_ms: 8.622979
+  type: 'test'
+  ...
+# Subtest: native origin URI is not physical model identity
+ok 149 - native origin URI is not physical model identity
+  ---
+  duration_ms: 0.575547
+  type: 'test'
+  ...
+# Subtest: pre and post captures never conflate
+ok 150 - pre and post captures never conflate
+  ---
+  duration_ms: 1.013628
+  type: 'test'
+  ...
+# Subtest: capture reduction reports invalid values and stays bounded
+ok 151 - capture reduction reports invalid values and stays bounded
+  ---
+  duration_ms: 0.938523
+  type: 'test'
+  ...
+# Subtest: only fixed numeric operator families offered
+ok 152 - only fixed numeric operator families offered
+  ---
+  duration_ms: 8.687084
+  type: 'test'
+  ...
+# Subtest: mining automatically loads observations after mounting
+ok 153 - mining automatically loads observations after mounting
+  ---
+  duration_ms: 29.419944
+  type: 'test'
+  ...
+# Subtest: compute automatically loads observations after mounting
+ok 154 - compute automatically loads observations after mounting
+  ---
+  duration_ms: 8.283521
+  type: 'test'
+  ...
+# Subtest: economy automatically loads observations after mounting
+ok 155 - economy automatically loads observations after mounting
+  ---
+  duration_ms: 2.3012
+  type: 'test'
+  ...
+# Subtest: swarms automatically loads observations after mounting
+ok 156 - swarms automatically loads observations after mounting
+  ---
+  duration_ms: 51.658701
+  type: 'test'
+  ...
+# Subtest: economy observations explicitly pass LOCAL scope for feed reads
+ok 157 - economy observations explicitly pass LOCAL scope for feed reads
+  ---
+  duration_ms: 14.157353
+  type: 'test'
+  ...
+# Subtest: observationView does not read after the page has already been removed
+ok 158 - observationView does not read after the page has already been removed
+  ---
+  duration_ms: 6.687698
+  type: 'test'
+  ...
+# Subtest: a same-turn refresh supplies the first render without a duplicate read
+ok 159 - a same-turn refresh supplies the first render without a duplicate read
+  ---
+  duration_ms: 1.89593
+  type: 'test'
+  ...
+# Subtest: observationView discards superseded refreshes without duplicating panels or sync banners
+ok 160 - observationView discards superseded refreshes without duplicating panels or sync banners
+  ---
+  duration_ms: 4.01962
+  type: 'test'
+  ...
+# Subtest: activityView keeps the newest audit reply when an earlier refresh finishes late
+ok 161 - activityView keeps the newest audit reply when an earlier refresh finishes late
+  ---
+  duration_ms: 5.898588
+  type: 'test'
+  ...
+# Subtest: toolsView Help fails closed on missing or non-string result and ignores superseded replies
+ok 162 - toolsView Help fails closed on missing or non-string result and ignores superseded replies
+  ---
+  duration_ms: 13.361489
+  type: 'test'
+  ...
+# Subtest: getblockchaininfo with blocks and an object field is Chain, with a blocks metric and no rows
+ok 163 - getblockchaininfo with blocks and an object field is Chain, with a blocks metric and no rows
+  ---
+  duration_ms: 7.80062
+  type: 'test'
+  ...
+# Subtest: getmodelpeers keeps one row and only the address column
+ok 164 - getmodelpeers keeps one row and only the address column
+  ---
+  duration_ms: 0.450105
+  type: 'test'
+  ...
+# Subtest: a string value has no rows and rest false
+ok 165 - a string value has no rows and rest false
+  ---
+  duration_ms: 0.20134
+  type: 'test'
+  ...
+# Subtest: an unknown method keeps its name as the title
+ok 166 - an unknown method keeps its name as the title
+  ---
+  duration_ms: 0.227283
+  type: 'test'
+  ...
+# Subtest: known methods use their observation titles
+ok 167 - known methods use their observation titles
+  ---
+  duration_ms: 0.521664
+  type: 'test'
+  ...
+# Subtest: null, undefined, and scalars are not a native record
+ok 168 - null, undefined, and scalars are not a native record
+  ---
+  duration_ms: 0.399546
+  type: 'test'
+  ...
+# Subtest: columns skip objects and arrays and stop at six scalar keys
+ok 169 - columns skip objects and arrays and stop at six scalar keys
+  ---
+  duration_ms: 0.3376
+  type: 'test'
+  ...
+# Subtest: a models array is used only when record rows are empty, and only objects, capped at 200
+ok 170 - a models array is used only when record rows are empty, and only objects, capped at 200
+  ---
+  duration_ms: 0.528074
+  type: 'test'
+  ...
+# Subtest: example program plans one chain read and realizes the supplied observation
+ok 171 - example program plans one chain read and realizes the supplied observation
+  ---
+  duration_ms: 20.716102
+  type: 'test'
+  ...
+# Subtest: a query with an argument object is not planned and is not read
+ok 172 - a query with an argument object is not planned and is not read
+  ---
+  duration_ms: 9.86614
+  type: 'test'
+  ...
+# Subtest: a query with an empty argument object is still a read
+ok 173 - a query with an empty argument object is still a read
+  ---
+  duration_ms: 0.816405
+  type: 'test'
+  ...
+# Subtest: a missing or failed observation is refused and a mutation is never planned
+ok 174 - a missing or failed observation is refused and a mutation is never planned
+  ---
+  duration_ms: 1.148049
+  type: 'test'
+  ...
+# Subtest: navigate to network is kept and navigate to admin is refused
+ok 175 - navigate to network is kept and navigate to admin is refused
+  ---
+  duration_ms: 1.41254
+  type: 'test'
+  ...
+# Subtest: summarizeObservation keeps six scalar facts and does not read anything else
+ok 176 - summarizeObservation keeps six scalar facts and does not read anything else
+  ---
+  duration_ms: 1.457697
+  type: 'test'
+  ...
+# Subtest: mergedSource returns merged program text only after it parses
+ok 177 - mergedSource returns merged program text only after it parses
+  ---
+  duration_ms: 11.270572
+  type: 'test'
+  ...
+# Subtest: mergeOpenUI replaces one statement and reparses
+ok 178 - mergeOpenUI replaces one statement and reparses
+  ---
+  duration_ms: 5.260334
+  type: 'test'
+  ...
+# Subtest: two stream chunks match one parse of the joined source
+ok 179 - two stream chunks match one parse of the joined source
+  ---
+  duration_ms: 1.894521
+  type: 'test'
+  ...
+# Subtest: a program longer than 32768 characters throws
+ok 180 - a program longer than 32768 characters throws
+  ---
+  duration_ms: 0.715909
+  type: 'test'
+  ...
+# Subtest: an unknown component does not render as a component
+ok 181 - an unknown component does not render as a component
+  ---
+  duration_ms: 4.571657
+  type: 'test'
+  ...
+# Subtest: prompt text names the read and forbids a mutation and a cloud endpoint
+ok 182 - prompt text names the read and forbids a mutation and a cloud endpoint
+  ---
+  duration_ms: 0.356803
+  type: 'test'
+  ...
+# Subtest: vendored parser source has no fetch call
+ok 183 - vendored parser source has no fetch call
+  ---
+  duration_ms: 19.76989
+  type: 'test'
+  ...
+# Subtest: extractOpenUIFence returns the first closed openui block only
+ok 184 - extractOpenUIFence returns the first closed openui block only
+  ---
+  duration_ms: 0.538345
+  type: 'test'
+  ...
+# Subtest: groupRuns groups two or more consecutive buttons and leaves every other node alone
+ok 185 - groupRuns groups two or more consecutive buttons and leaves every other node alone
+  ---
+  duration_ms: 0.592972
+  type: 'test'
+  ...
+# Subtest: rememberOpenUI validates, dedupes, and keeps twelve newest first
+ok 186 - rememberOpenUI validates, dedupes, and keeps twelve newest first
+  ---
+  duration_ms: 43.668219
+  type: 'test'
+  ...
+# Subtest: a doubling fan-out is rejected at the materialised node limit
+ok 187 - a doubling fan-out is rejected at the materialised node limit
+  ---
+  duration_ms: 2.18515
+  type: 'test'
+  ...
+# Subtest: a JsonNumber inside an object prefill stays numeric text
+ok 188 - a JsonNumber inside an object prefill stays numeric text
+  ---
+  duration_ms: 1.763113
+  type: 'test'
+  ...
+# Subtest: a named id object becomes the string parameter
+ok 189 - a named id object becomes the string parameter
+  ---
+  duration_ms: 1.000459
+  type: 'test'
+  ...
+# Subtest: a json request stays the object when its name is not a key
+ok 190 - a json request stays the object when its name is not a key
+  ---
+  duration_ms: 0.603734
+  type: 'test'
+  ...
+# Subtest: "send" in the palette offers the Wallet → Send composer first
+ok 191 - "send" in the palette offers the Wallet → Send composer first
+  ---
+  duration_ms: 9.709875
+  type: 'test'
+  ...
+# Subtest: the raw send templates say they bypass the composer, in the palette and in their dialog
+ok 192 - the raw send templates say they bypass the composer, in the palette and in their dialog
+  ---
+  duration_ms: 13.91929
+  type: 'test'
+  ...
+# Subtest: the composer entry opens Wallet on the Send tab
+ok 193 - the composer entry opens Wallet on the Send tab
+  ---
+  duration_ms: 25.11075
+  type: 'test'
+  ...
+# Subtest: encryptwallet asks for passphrase twice and refuses a mismatch before the native review
+ok 194 - encryptwallet asks for passphrase twice and refuses a mismatch before the native review
+  ---
+  duration_ms: 19.401979
+  type: 'test'
+  ...
+# Subtest: walletpassphrasechange asks for newpassphrase twice and refuses a mismatch before the native review
+ok 195 - walletpassphrasechange asks for newpassphrase twice and refuses a mismatch before the native review
+  ---
+  duration_ms: 11.993528
+  type: 'test'
+  ...
+# Subtest: createwallet asks for passphrase twice and refuses a mismatch before the native review
+ok 196 - createwallet asks for passphrase twice and refuses a mismatch before the native review
+  ---
+  duration_ms: 2.440735
+  type: 'test'
+  ...
+# Subtest: the dialogs that set a passphrase warn that a lost passphrase loses the funds
+ok 197 - the dialogs that set a passphrase warn that a lost passphrase loses the funds
+  ---
+  duration_ms: 1.107247
+  type: 'test'
+  ...
+# Subtest: entering an existing passphrase asks for it once
+ok 198 - entering an existing passphrase asks for it once
+  ---
+  duration_ms: 0.976692
+  type: 'test'
+  ...
+# Subtest: a passphrase prefilled from the Create wallet panel fills both entries
+ok 199 - a passphrase prefilled from the Create wallet panel fills both entries
+  ---
+  duration_ms: 9.244489
+  type: 'test'
+  ...
+# Subtest: the Create wallet panel refuses a mismatched repeat and opens no review
+ok 200 - the Create wallet panel refuses a mismatched repeat and opens no review
+  ---
+  duration_ms: 14.445516
+  type: 'test'
+  ...
+# (node:298081) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Settings takes effect for the first pending read when cadence changes from 30s to 5s
+ok 201 - Settings takes effect for the first pending read when cadence changes from 30s to 5s
+  ---
+  duration_ms: 27.443735
+  type: 'test'
+  ...
+# Subtest: Settings takes effect for the first pending read when cadence changes from 5s to 30s
+ok 202 - Settings takes effect for the first pending read when cadence changes from 5s to 30s
+  ---
+  duration_ms: 14.385043
+  type: 'test'
+  ...
+# Subtest: Settings changes during a read take effect without overlapping or restarting it
+ok 203 - Settings changes during a read take effect without overlapping or restarting it
+  ---
+  duration_ms: 2.821669
+  type: 'test'
+  ...
+# Subtest: Settings changes while polling is stopped wait until the poller starts
+ok 204 - Settings changes while polling is stopped wait until the poller starts
+  ---
+  duration_ms: 9.399335
+  type: 'test'
+  ...
+# Subtest: t falls back to the english catalog, then to the key
+ok 205 - t falls back to the english catalog, then to the key
+  ---
+  duration_ms: 5.998114
+  type: 'test'
+  ...
+# Subtest: unknown language uses english
+ok 206 - unknown language uses english
+  ---
+  duration_ms: 0.517074
+  type: 'test'
+  ...
+# Subtest: fontFamily rejects url(http://x) and keeps only generic families
+ok 207 - fontFamily rejects url(http://x) and keeps only generic families
+  ---
+  duration_ms: 0.275282
+  type: 'test'
+  ...
+# Subtest: redact hides credential_ref and query, keeps name, does not mutate input
+ok 208 - redact hides credential_ref and query, keeps name, does not mutate input
+  ---
+  duration_ms: 7.232835
+  type: 'test'
+  ...
+# Subtest: syncBanner hidden for null; visible for initialblockdownload; visible for progress 0.5; visible for a warning; hidden for progress 1 and empty warnings; string progress 0.5 and 0.25; rejects 1e-1; detail does not contain qualified
+ok 209 - syncBanner hidden for null; visible for initialblockdownload; visible for progress 0.5; visible for a warning; hidden for progress 1 and empty warnings; string progress 0.5 and 0.25; rejects 1e-1; detail does not contain qualified
+  ---
+  duration_ms: 1.210026
+  type: 'test'
+  ...
+# Subtest: historyFilter filters category and query and does not mutate
+ok 210 - historyFilter filters category and query and does not mutate
+  ---
+  duration_ms: 0.67955
+  type: 'test'
+  ...
+# Subtest: paymentRequest includes amount, label, and message for a 20-character alphanumeric address and amount 0.00000001; rejects an empty address
+ok 211 - paymentRequest includes amount, label, and message for a 20-character alphanumeric address and amount 0.00000001; rejects an empty address
+  ---
+  duration_ms: 5.608899
+  type: 'test'
+  ...
+# Subtest: accepts https://example.invalid/tx/%s
+ok 212 - accepts https://example.invalid/tx/%s
+  ---
+  duration_ms: 5.614335
+  type: 'test'
+  ...
+# Subtest: rejects http
+ok 213 - rejects http
+  ---
+  duration_ms: 0.38472
+  type: 'test'
+  ...
+# Subtest: rejects two %s
+ok 214 - rejects two %s
+  ---
+  duration_ms: 0.198054
+  type: 'test'
+  ...
+# Subtest: rejects javascript
+ok 215 - rejects javascript
+  ---
+  duration_ms: 0.233137
+  type: 'test'
+  ...
+# Subtest: rejects data, whitespace, controls, and lengths outside 12..300
+ok 216 - rejects data, whitespace, controls, and lengths outside 12..300
+  ---
+  duration_ms: 0.447032
+  type: 'test'
+  ...
+# Subtest: aboutFacts.qualification is the source candidate string
+ok 217 - aboutFacts.qualification is the source candidate string
+  ---
+  duration_ms: 1.098915
+  type: 'test'
+  ...
+# Subtest: export uses confirmed password fields and excludes raw JSON
+ok 218 - export uses confirmed password fields and excludes raw JSON
+  ---
+  duration_ms: 28.062614
+  type: 'test'
+  ...
+# Subtest: clear before native review and preserve request on CANCELLED
+ok 219 - clear before native review and preserve request on CANCELLED
+  ---
+  duration_ms: 25.468224
+  type: 'test'
+  ...
+# Subtest: clear before native review and preserve request on UNKNOWN
+ok 220 - clear before native review and preserve request on UNKNOWN
+  ---
+  duration_ms: 9.917842
+  type: 'test'
+  ...
+# Subtest: clear before native review and preserve request on success
+ok 221 - clear before native review and preserve request on success
+  ---
+  duration_ms: 12.947064
+  type: 'test'
+  ...
+# Subtest: object prefill stays in password controls, not raw JSON
+ok 222 - object prefill stays in password controls, not raw JSON
+  ---
+  duration_ms: 9.620004
+  type: 'test'
+  ...
+# Subtest: mismatched confirmation does not prepare or execute
+ok 223 - mismatched confirmation does not prepare or execute
+  ---
+  duration_ms: 3.831553
+  type: 'test'
+  ...
+# Subtest: ordinary JSON form retains exact single-object request and approval route
+ok 224 - ordinary JSON form retains exact single-object request and approval route
+  ---
+  duration_ms: 2.611129
+  type: 'test'
+  ...
+# Subtest: schema and generated catalogue agree
+ok 225 - schema and generated catalogue agree
+  ---
+  duration_ms: 20.477767
+  type: 'test'
+  ...
+# Subtest: receive history keeps sixteen cleaned requests
+ok 226 - receive history keeps sixteen cleaned requests
+  ---
+  duration_ms: 12.210776
+  type: 'test'
+  ...
+# Subtest: network reads keep money peers, headers, and fee units distinct
+ok 227 - network reads keep money peers, headers, and fee units distinct
+  ---
+  duration_ms: 1.910012
+  type: 'test'
+  ...
+# Subtest: QR save is an SVG of the matrix and fee bins are the current snapshot
+ok 228 - QR save is an SVG of the matrix and fee bins are the current snapshot
+  ---
+  duration_ms: 2.240835
+  type: 'test'
+  ...
+# Subtest: a saved request time is milliseconds and is shown as its UTC date
+ok 229 - a saved request time is milliseconds and is shown as its UTC date
+  ---
+  duration_ms: 55.002309
+  type: 'test'
+  ...
+# Subtest: the main window may open the native print dialog that window.print() calls
+ok 230 - the main window may open the native print dialog that window.print() calls
+  ---
+  duration_ms: 0.81889
+  type: 'test'
+  ...
+# Subtest: a printed request is placed on the page, not inside the scrolled workspace
+ok 231 - a printed request is placed on the page, not inside the scrolled workspace
+  ---
+  duration_ms: 0.415895
+  type: 'test'
+  ...
+# Subtest: fee bins include every requested mempool floor through 200
+ok 232 - fee bins include every requested mempool floor through 200
+  ---
+  duration_ms: 6.534073
+  type: 'test'
+  ...
+# Subtest: fee bins over the safety cap keep the highest feerates
+ok 233 - fee bins over the safety cap keep the highest feerates
+  ---
+  duration_ms: 0.766259
+  type: 'test'
+  ...
+# Subtest: a native export passes the suggested file name to the save dialog
+ok 234 - a native export passes the suggested file name to the save dialog
+  ---
+  duration_ms: 16.424855
+  type: 'test'
+  ...
+# Subtest: research reports compare measured numbers and numeric strings, including zero
+ok 235 - research reports compare measured numbers and numeric strings, including zero
+  ---
+  duration_ms: 8.062562
+  type: 'test'
+  ...
+# Subtest: flags, blank fields and one-sided metrics remain reported without numeric deltas
+ok 236 - flags, blank fields and one-sided metrics remain reported without numeric deltas
+  ---
+  duration_ms: 16.336944
+  type: 'test'
+  ...
+# Subtest: the 1100px media block keeps scene metrics visible
+ok 237 - the 1100px media block keeps scene metrics visible
+  ---
+  duration_ms: 1.516492
+  type: 'test'
+  ...
+# Subtest: all production JS modules parse without recovery transpilation
+ok 238 - all production JS modules parse without recovery transpilation
+  ---
+  duration_ms: 7754.593121
+  type: 'test'
+  ...
+# Subtest: binary embedding page retains typed original IDs
+ok 239 - binary embedding page retains typed original IDs
+  ---
+  duration_ms: 5.55068
+  type: 'test'
+  ...
+# Subtest: dataset ID and row limits reject cross-dataset data
+ok 240 - dataset ID and row limits reject cross-dataset data
+  ---
+  duration_ms: 1.007603
+  type: 'test'
+  ...
+# Subtest: binary size and nonfinite values refused
+ok 241 - binary size and nonfinite values refused
+  ---
+  duration_ms: 0.511166
+  type: 'test'
+  ...
+# Subtest: out-of-order and repeated pages cannot silently fill data gaps
+ok 242 - out-of-order and repeated pages cannot silently fill data gaps
+  ---
+  duration_ms: 0.874534
+  type: 'test'
+  ...
+# Subtest: continuation and dimensions must match
+ok 243 - continuation and dimensions must match
+  ---
+  duration_ms: 0.397388
+  type: 'test'
+  ...
+# Subtest: strided sample is not presented as complete
+ok 244 - strided sample is not presented as complete
+  ---
+  duration_ms: 0.429236
+  type: 'test'
+  ...
+# Subtest: disposal releases point arrays
+ok 245 - disposal releases point arrays
+  ---
+  duration_ms: 0.306577
+  type: 'test'
+  ...
+# Subtest: row selection bounds and exact values
+ok 246 - row selection bounds and exact values
+  ---
+  duration_ms: 0.714413
+  type: 'test'
+  ...
+# Subtest: spatial grid returns same nearest point as bounded brute force
+ok 247 - spatial grid returns same nearest point as bounded brute force
+  ---
+  duration_ms: 23.787877
+  type: 'test'
+  ...
+# Subtest: spatial index honours display filtering
+ok 248 - spatial index honours display filtering
+  ---
+  duration_ms: 0.839274
+  type: 'test'
+  ...
+# Subtest: lasso geometric membership and capped evidence
+ok 249 - lasso geometric membership and capped evidence
+  ---
+  duration_ms: 0.487468
+  type: 'test'
+  ...
+# Subtest: lasso respects hidden categories
+ok 250 - lasso respects hidden categories
+  ---
+  duration_ms: 0.401446
+  type: 'test'
+  ...
+# Subtest: invalid polygons and selection caps fail closed
+ok 251 - invalid polygons and selection caps fail closed
+  ---
+  duration_ms: 0.521198
+  type: 'test'
+  ...
+# Subtest: large data structures have explicit allocations
+ok 252 - large data structures have explicit allocations
+  ---
+  duration_ms: 0.317665
+  type: 'test'
+  ...
+# Subtest: scientific extensions do not evaluate model-generated code
+ok 253 - scientific extensions do not evaluate model-generated code
+  ---
+  duration_ms: 1.385906
+  type: 'test'
+  ...
+# Subtest: unchanged selection worker handles one million points off the caller thread
+ok 254 - unchanged selection worker handles one million points off the caller thread
+  ---
+  duration_ms: 292.586158
+  type: 'test'
+  ...
+# Subtest: selection worker rejects malformed buffers
+ok 255 - selection worker rejects malformed buffers
+  ---
+  duration_ms: 166.507744
+  type: 'test'
+  ...
+# Subtest: Settings identifies node RPC help and shows the plain index after a failed read
+ok 256 - Settings identifies node RPC help and shows the plain index after a failed read
+  ---
+  duration_ms: 44.765049
+  type: 'test'
+  ...
+# Subtest: changing config section reviews only the values and digest from the selected section
+ok 257 - changing config section reviews only the values and digest from the selected section
+  ---
+  duration_ms: 62.618119
+  type: 'test'
+  ...
+# Subtest: a late response for another selected config section cannot replace current inputs
+ok 258 - a late response for another selected config section cannot replace current inputs
+  ---
+  duration_ms: 27.773418
+  type: 'test'
+  ...
+# Subtest: the Global config path supplies its original digest and exact changed values
+ok 259 - the Global config path supplies its original digest and exact changed values
+  ---
+  duration_ms: 21.935103
+  type: 'test'
+  ...
+# Subtest: a completed diagnostic is visible before the next serial read resolves
+ok 260 - a completed diagnostic is visible before the next serial read resolves
+  ---
+  duration_ms: 28.01388
+  type: 'test'
+  ...
+# Subtest: a slow failing final diagnostic leaves earlier observations readable and finishes once
+ok 261 - a slow failing final diagnostic leaves earlier observations readable and finishes once
+  ---
+  duration_ms: 8.350501
+  type: 'test'
+  ...
+# Subtest: a healthy diagnostics refresh completes twice without duplicating panels
+ok 262 - a healthy diagnostics refresh completes twice without duplicating panels
+  ---
+  duration_ms: 19.182814
+  type: 'test'
+  ...
+# Subtest: an empty market reports paused discovery while the node is in recovery
+ok 263 - an empty market reports paused discovery while the node is in recovery
+  ---
+  duration_ms: 51.193037
+  type: 'test'
+  ...
+# Subtest: an empty market retains its active discovery guidance in observe mode
+ok 264 - an empty market retains its active discovery guidance in observe mode
+  ---
+  duration_ms: 10.191208
+  type: 'test'
+  ...
+# Subtest: a separate readiness failure preserves the current native mode
+ok 265 - a separate readiness failure preserves the current native mode
+  ---
+  duration_ms: 11.47192
+  type: 'test'
+  ...
+# Subtest: mode changes and unavailable observations update the already open Markets tab
+ok 266 - mode changes and unavailable observations update the already open Markets tab
+  ---
+  duration_ms: 17.797684
+  type: 'test'
+  ...
+# Subtest: a failed catalog read keeps the catalog error, even while discovery is paused
+ok 267 - a failed catalog read keeps the catalog error, even while discovery is paused
+  ---
+  duration_ms: 8.093443
+  type: 'test'
+  ...
+# Subtest: a node missing the discovery flag is shown as unknown in both places
+ok 268 - a node missing the discovery flag is shown as unknown in both places
+  ---
+  duration_ms: 15.797917
+  type: 'test'
+  ...
+# Subtest: a detached catalog reply cannot reclaim the visible caption during a failed refresh
+ok 269 - a detached catalog reply cannot reclaim the visible caption during a failed refresh
+  ---
+  duration_ms: 8.789023
+  type: 'test'
+  ...
+# Subtest: bounded maker mandate can be reviewed before quoting a price
+ok 270 - bounded maker mandate can be reviewed before quoting a price
+  ---
+  duration_ms: 68.625361
+  type: 'test'
+  ...
+# Subtest: mandate review still requires positive canonical payout and fee limits
+ok 271 - mandate review still requires positive canonical payout and fee limits
+  ---
+  duration_ms: 15.751147
+  type: 'test'
+  ...
+# Subtest: maker policy still requires its own price and uses the chosen lifetime
+ok 272 - maker policy still requires its own price and uses the chosen lifetime
+  ---
+  duration_ms: 13.115938
+  type: 'test'
+  ...
+# Subtest: two sides retain exact distinct orientation and independent prices
+ok 273 - two sides retain exact distinct orientation and independent prices
+  ---
+  duration_ms: 10.902249
+  type: 'test'
+  ...
+# Subtest: reject noncanonical money and out-of-budget recovery
+ok 274 - reject noncanonical money and out-of-budget recovery
+  ---
+  duration_ms: 9.986188
+  type: 'test'
+  ...
+# Subtest: a second-page failure retains valid offers and labels partial coverage
+ok 275 - a second-page failure retains valid offers and labels partial coverage
+  ---
+  duration_ms: 86.100072
+  type: 'test'
+  ...
+# Subtest: a healthy catalog follows the next cursor and renders both pages
+ok 276 - a healthy catalog follows the next cursor and renders both pages
+  ---
+  duration_ms: 11.767895
+  type: 'test'
+  ...
+# Subtest: a failed first page does not become an empty-market assertion
+ok 277 - a failed first page does not become an empty-market assertion
+  ---
+  duration_ms: 2.15616
+  type: 'test'
+  ...
+# Subtest: a failed catalog read with no error detail still reports a partial result
+ok 278 - a failed catalog read with no error detail still reports a partial result
+  ---
+  duration_ms: 10.970751
+  type: 'test'
+  ...
+# Subtest: a successfully empty catalog retains its ordinary empty state
+ok 279 - a successfully empty catalog retains its ordinary empty state
+  ---
+  duration_ms: 14.395809
+  type: 'test'
+  ...
+# Subtest: an old page error cannot populate another panel
+ok 280 - an old page error cannot populate another panel
+  ---
+  duration_ms: 18.527674
+  type: 'test'
+  ...
+# Subtest: asset atoms retain full precision and reject noncanonical numbers
+ok 281 - asset atoms retain full precision and reject noncanonical numbers
+  ---
+  duration_ms: 3.416858
+  type: 'test'
+  ...
+# Subtest: opening an invitation is inert and bounded
+ok 282 - opening an invitation is inert and bounded
+  ---
+  duration_ms: 1.501007
+  type: 'test'
+  ...
+# Subtest: firm and indicative prices are not mislabeled as guaranteed balances
+ok 283 - firm and indicative prices are not mislabeled as guaranteed balances
+  ---
+  duration_ms: 1.216025
+  type: 'test'
+  ...
+# Subtest: native preparation sends one request object and does not execute
+ok 284 - native preparation sends one request object and does not execute
+  ---
+  duration_ms: 2.877713
+  type: 'test'
+  ...
+# Subtest: requester-bound quotes distinguish a provider refusal from waiting for a reply
+ok 285 - requester-bound quotes distinguish a provider refusal from waiting for a reply
+  ---
+  duration_ms: 84.064277
+  type: 'test'
+  ...
+# Subtest: editing the request ID clears the prior visible quotes before a second read
+ok 286 - editing the request ID clears the prior visible quotes before a second read
+  ---
+  duration_ms: 27.760446
+  type: 'test'
+  ...
+# Subtest: a late quote reply cannot populate the panel after an edit without a second read
+ok 287 - a late quote reply cannot populate the panel after an edit without a second read
+  ---
+  duration_ms: 6.988629
+  type: 'test'
+  ...
+# Subtest: whitespace edits and a refresh keep working for the same request ID
+ok 288 - whitespace edits and a refresh keep working for the same request ID
+  ---
+  duration_ms: 6.498468
+  type: 'test'
+  ...
+# Subtest: SwapNet looks up listswappublicoffers through the read bridge
+ok 289 - SwapNet looks up listswappublicoffers through the read bridge
+  ---
+  duration_ms: 40.04092
+  type: 'test'
+  ...
+# Subtest: SwapNet looks up getswapauthinfo through the read bridge
+ok 290 - SwapNet looks up getswapauthinfo through the read bridge
+  ---
+  duration_ms: 10.89445
+  type: 'test'
+  ...
+# Subtest: SwapNet looks up inspectswapinvite through the read bridge
+ok 291 - SwapNet looks up inspectswapinvite through the read bridge
+  ---
+  duration_ms: 6.570721
+  type: 'test'
+  ...
+# Subtest: SwapNet policy editing still opens native review
+ok 292 - SwapNet policy editing still opens native review
+  ---
+  duration_ms: 6.782471
+  type: 'test'
+  ...
+# Subtest: Refresh updates activity in place and preserves the current form
+ok 293 - Refresh updates activity in place and preserves the current form
+  ---
+  duration_ms: 46.01515
+  type: 'test'
+  ...
+# Subtest: cancelswap reloads the Activity list after successful execution
+ok 294 - cancelswap reloads the Activity list after successful execution
+  ---
+  duration_ms: 4.572557
+  type: 'test'
+  ...
+# Subtest: refundswap reloads the Activity list after successful execution
+ok 295 - refundswap reloads the Activity list after successful execution
+  ---
+  duration_ms: 10.168619
+  type: 'test'
+  ...
+# Subtest: resumeswap reloads the Activity list after successful execution
+ok 296 - resumeswap reloads the Activity list after successful execution
+  ---
+  duration_ms: 17.494681
+  type: 'test'
+  ...
+# Subtest: receipt export and a rejected operation leave Activity untouched
+ok 297 - receipt export and a rejected operation leave Activity untouched
+  ---
+  duration_ms: 22.048883
+  type: 'test'
+  ...
+# Subtest: a late operation result cannot reload Activity after a wallet change
+ok 298 - a late operation result cannot reload Activity after a wallet change
+  ---
+  duration_ms: 37.193425
+  type: 'test'
+  ...
+# Subtest: Refresh updates readiness without replacing the open verifier form
+ok 299 - Refresh updates readiness without replacing the open verifier form
+  ---
+  duration_ms: 8.372837
+  type: 'test'
+  ...
+# Subtest: a late activity read cannot replace the newest refresh result
+ok 300 - a late activity read cannot replace the newest refresh result
+  ---
+  duration_ms: 2.305254
+  type: 'test'
+  ...
+# Subtest: late readiness cannot replace a subsequently selected form
+ok 301 - late readiness cannot replace a subsequently selected form
+  ---
+  duration_ms: 18.429874
+  type: 'test'
+  ...
+# Subtest: Refresh on Markets still reads the current offers
+ok 302 - Refresh on Markets still reads the current offers
+  ---
+  duration_ms: 16.032409
+  type: 'test'
+  ...
+# Subtest: Refresh still fetches the active swap list when readiness is busy
+ok 303 - Refresh still fetches the active swap list when readiness is busy
+  ---
+  duration_ms: 26.854189
+  type: 'test'
+  ...
+# Subtest: Markets still loads a known signed offer when a startup diagnostic is busy
+ok 304 - Markets still loads a known signed offer when a startup diagnostic is busy
+  ---
+  duration_ms: 11.817339
+  type: 'test'
+  ...
+# Subtest: wallet choices remain available after navigating while startup reads the wallet list
+ok 305 - wallet choices remain available after navigating while startup reads the wallet list
+  ---
+  duration_ms: 11.14209
+  type: 'test'
+  ...
+# Subtest: a single wallet is selected only while the original startup context is current
+ok 306 - a single wallet is selected only while the original startup context is current
+  ---
+  duration_ms: 6.891676
+  type: 'test'
+  ...
+# Subtest: a wallet list received after disposal cannot update the old workspace
+ok 307 - a wallet list received after disposal cannot update the old workspace
+  ---
+  duration_ms: 8.308257
+  type: 'test'
+  ...
+# Subtest: a wallet list received after connection change cannot update the old workspace
+ok 308 - a wallet list received after connection change cannot update the old workspace
+  ---
+  duration_ms: 0.809351
+  type: 'test'
+  ...
+# Subtest: Litecoin setup prepares an exact policy for native review without executing
+ok 309 - Litecoin setup prepares an exact policy for native review without executing
+  ---
+  duration_ms: 40.846422
+  type: 'test'
+  ...
+# Subtest: Litecoin setup rejects a different asset family or a reused wallet before review
+ok 310 - Litecoin setup rejects a different asset family or a reused wallet before review
+  ---
+  duration_ms: 12.380051
+  type: 'test'
+  ...
+# Subtest: A preparation failure remains visible and offers no native confirmation
+ok 311 - A preparation failure remains visible and offers no native confirmation
+  ---
+  duration_ms: 18.296086
+  type: 'test'
+  ...
+# Subtest: A node-style refusal after Continue is visible with no automatic retry
+ok 312 - A node-style refusal after Continue is visible with no automatic retry
+  ---
+  duration_ms: 12.88787
+  type: 'test'
+  ...
+# Subtest: Bitcoin setup keeps its discovery-specific reviewed action
+ok 313 - Bitcoin setup keeps its discovery-specific reviewed action
+  ---
+  duration_ms: 10.559292
+  type: 'test'
+  ...
+# Subtest: EVM setup keeps the reviewed policy and deployment object
+ok 314 - EVM setup keeps the reviewed policy and deployment object
+  ---
+  duration_ms: 10.386913
+  type: 'test'
+  ...
+# Subtest: healthy actual market workspace preserves quote identity, exact amounts and fees through final preparation
+ok 315 - healthy actual market workspace preserves quote identity, exact amounts and fees through final preparation
+  ---
+  duration_ms: 85.190503
+  type: 'test'
+  ...
+# Subtest: changing wallet after completed preview removes the old authorization control
+ok 316 - changing wallet after completed preview removes the old authorization control
+  ---
+  duration_ms: 13.366728
+  type: 'test'
+  ...
+# Subtest: wallet change while preview execution is pending must not resurrect old-wallet trade authorization
+ok 317 - wallet change while preview execution is pending must not resurrect old-wallet trade authorization
+  ---
+  duration_ms: 24.506949
+  type: 'test'
+  ...
+# Subtest: wallet change while preview preparation is pending must not restore old-wallet Continue
+ok 318 - wallet change while preview preparation is pending must not restore old-wallet Continue
+  ---
+  duration_ms: 20.94715
+  type: 'test'
+  ...
+# Subtest: context control: returned unused approval is cancelled exactly once on wallet change
+ok 319 - context control: returned unused approval is cancelled exactly once on wallet change
+  ---
+  duration_ms: 8.450136
+  type: 'test'
+  ...
+# Subtest: context control: late preparation is cancelled once and cannot execute
+ok 320 - context control: late preparation is cancelled once and cannot execute
+  ---
+  duration_ms: 17.629681
+  type: 'test'
+  ...
+# Subtest: context control: a new review wins over an older pending preparation
+ok 321 - context control: a new review wins over an older pending preparation
+  ---
+  duration_ms: 15.609983
+  type: 'test'
+  ...
+# Subtest: context control: stale preparation rejection does not overwrite the current wallet view
+ok 322 - context control: stale preparation rejection does not overwrite the current wallet view
+  ---
+  duration_ms: 34.868924
+  type: 'test'
+  ...
+# Subtest: context control: changing connection rejects an old Continue without execute
+ok 323 - context control: changing connection rejects an old Continue without execute
+  ---
+  duration_ms: 17.62287
+  type: 'test'
+  ...
+# Subtest: context control: disposal retires ready approval and late completion cannot restore controls
+ok 324 - context control: disposal retires ready approval and late completion cannot restore controls
+  ---
+  duration_ms: 3.763851
+  type: 'test'
+  ...
+# Subtest: context control: pending execution remains pending after wallet change, never falsely cancelled or retried
+ok 325 - context control: pending execution remains pending after wallet change, never falsely cancelled or retried
+  ---
+  duration_ms: 7.810688
+  type: 'test'
+  ...
+# Subtest: context control: ordinary status refresh does not cancel a valid prepared review
+ok 326 - context control: ordinary status refresh does not cancel a valid prepared review
+  ---
+  duration_ms: 13.678007
+  type: 'test'
+  ...
+# Subtest: context control: explicit cancellation retires one approval without execution
+ok 327 - context control: explicit cancellation retires one approval without execution
+  ---
+  duration_ms: 8.457099
+  type: 'test'
+  ...
+# Subtest: context control: late read rejection cannot overwrite the new wallet review
+ok 328 - context control: late read rejection cannot overwrite the new wallet review
+  ---
+  duration_ms: 26.734748
+  type: 'test'
+  ...
+# Subtest: context control: disposal cancels a late prepared approval once
+ok 329 - context control: disposal cancels a late prepared approval once
+  ---
+  duration_ms: 11.543041
+  type: 'test'
+  ...
+# Subtest: context control: SwapNet view cleanup disposes its workspace through the existing application hook
+ok 330 - context control: SwapNet view cleanup disposes its workspace through the existing application hook
+  ---
+  duration_ms: 24.757192
+  type: 'test'
+  ...
+# Subtest: the SwapNet status gallery stops reading after view cleanup
+ok 331 - the SwapNet status gallery stops reading after view cleanup
+  ---
+  duration_ms: 1.709844
+  type: 'test'
+  ...
+# Subtest: the SwapNet status gallery stops reading after a node change
+ok 332 - the SwapNet status gallery stops reading after a node change
+  ---
+  duration_ms: 13.805682
+  type: 'test'
+  ...
+# Subtest: the current SwapNet status gallery completes and isolates a failed diagnostic
+ok 333 - the current SwapNet status gallery completes and isolates a failed diagnostic
+  ---
+  duration_ms: 2.37914
+  type: 'test'
+  ...
+# Subtest: context control: the newest quote refresh wins over an older response
+ok 334 - context control: the newest quote refresh wins over an older response
+  ---
+  duration_ms: 10.063168
+  type: 'test'
+  ...
+# Subtest: row context control: an old quote action cannot prepare while a new wallet refresh is pending
+ok 335 - row context control: an old quote action cannot prepare while a new wallet refresh is pending
+  ---
+  duration_ms: 15.237523
+  type: 'test'
+  ...
+# Subtest: row context control: an old activity refund action cannot prepare under the new wallet
+ok 336 - row context control: an old activity refund action cannot prepare under the new wallet
+  ---
+  duration_ms: 2.605497
+  type: 'test'
+  ...
+# Subtest: row context control: a pending inspection error cannot overwrite a newer prepared review
+ok 337 - row context control: a pending inspection error cannot overwrite a newer prepared review
+  ---
+  duration_ms: 11.310039
+  type: 'test'
+  ...
+# Subtest: Sending shows only send-purpose addresses that share a receiving label
+ok 338 - Sending shows only send-purpose addresses that share a receiving label
+  ---
+  duration_ms: 124.14894
+  type: 'test'
+  ...
+# Subtest: a normal saved recipient and a receiving address stay in their respective lists
+ok 339 - a normal saved recipient and a receiving address stay in their respective lists
+  ---
+  duration_ms: 25.08716
+  type: 'test'
+  ...
+# Subtest: a failed sending-label read does not substitute wallet-owned addresses
+ok 340 - a failed sending-label read does not substitute wallet-owned addresses
+  ---
+  duration_ms: 10.683639
+  type: 'test'
+  ...
+# Subtest: a funded watch-only descriptor wallet presents its observed trusted amount
+ok 341 - a funded watch-only descriptor wallet presents its observed trusted amount
+  ---
+  duration_ms: 88.876566
+  type: 'test'
+  ...
+# Subtest: an external signer is identified independently of a watch-only wallet
+ok 342 - an external signer is identified independently of a watch-only wallet
+  ---
+  duration_ms: 3.285933
+  type: 'test'
+  ...
+# Subtest: a standard wallet retains the trusted, pending and immature amounts, and privacy hides all three
+ok 343 - a standard wallet retains the trusted, pending and immature amounts, and privacy hides all three
+  ---
+  duration_ms: 11.422069
+  type: 'test'
+  ...
+# Subtest: an ordinary wallet switch does not reuse the first wallet’s selected coin
+ok 344 - an ordinary wallet switch does not reuse the first wallet’s selected coin
+  ---
+  duration_ms: 114.546149
+  type: 'test'
+  ...
+# Subtest: explicit coin selection reaches the same wallet’s composer
+ok 345 - explicit coin selection reaches the same wallet’s composer
+  ---
+  duration_ms: 15.020537
+  type: 'test'
+  ...
+# Subtest: a fresh connection does not reuse selection from a different connection with the same wallet name
+ok 346 - a fresh connection does not reuse selection from a different connection with the same wallet name
+  ---
+  duration_ms: 10.998788
+  type: 'test'
+  ...
+# Subtest: a late coin list cannot add the previous wallet’s controls to the new wallet
+ok 347 - a late coin list cannot add the previous wallet’s controls to the new wallet
+  ---
+  duration_ms: 22.438486
+  type: 'test'
+  ...
+# Subtest: wallet history displays and exports the most recently selected page
+ok 348 - wallet history displays and exports the most recently selected page
+  ---
+  duration_ms: 98.528673
+  type: 'test'
+  ...
+# Subtest: switching wallets stops an unfinished full-history export
+ok 349 - switching wallets stops an unfinished full-history export
+  ---
+  duration_ms: 11.419494
+  type: 'test'
+  ...
+# Subtest: a full-history export stops on a connection change
+ok 350 - a full-history export stops on a connection change
+  ---
+  duration_ms: 7.761662
+  type: 'test'
+  ...
+# Subtest: a new native response epoch stops an export before the bridge reports the change
+ok 351 - a new native response epoch stops an export before the bridge reports the change
+  ---
+  duration_ms: 7.131523
+  type: 'test'
+  ...
+# Subtest: an uninterrupted full-history export includes both pages from the selected wallet
+ok 352 - an uninterrupted full-history export includes both pages from the selected wallet
+  ---
+  duration_ms: 42.38852
+  type: 'test'
+  ...
+# Subtest: confirmed Open adds the new wallet without losing the current selection
+ok 353 - confirmed Open adds the new wallet without losing the current selection
+  ---
+  duration_ms: 71.399738
+  type: 'test'
+  ...
+# Subtest: confirmed Close removes a closed selection and its balance
+ok 354 - confirmed Close removes a closed selection and its balance
+  ---
+  duration_ms: 17.314558
+  type: 'test'
+  ...
+# Subtest: a declined native confirmation leaves the loaded list and wallet untouched
+ok 355 - a declined native confirmation leaves the loaded list and wallet untouched
+  ---
+  duration_ms: 18.9798
+  type: 'test'
+  ...
+# Subtest: a native result after leaving the Wallet workspace does not reload the abandoned view
+ok 356 - a native result after leaving the Wallet workspace does not reload the abandoned view
+  ---
+  duration_ms: 14.807881
+  type: 'test'
+  ...
+# Subtest: a refreshed list from a different connection cannot replace the active wallet
+ok 357 - a refreshed list from a different connection cannot replace the active wallet
+  ---
+  duration_ms: 19.524158
+  type: 'test'
+  ...
+# Subtest: a failed list refresh keeps the current wallet and reports the read failure
+ok 358 - a failed list refresh keeps the current wallet and reports the read failure
+  ---
+  duration_ms: 16.559754
+  type: 'test'
+  ...
+# Subtest: the unnamed wallet is selectable without selecting a wallet implicitly
+ok 359 - the unnamed wallet is selectable without selecting a wallet implicitly
+  ---
+  duration_ms: 33.330399
+  type: 'test'
+  ...
+# Subtest: changing wallet clears the previous balance even while the new wallet read fails
+ok 360 - changing wallet clears the previous balance even while the new wallet read fails
+  ---
+  duration_ms: 130.179316
+  type: 'test'
+  ...
+# Subtest: a delayed Overview cannot replace a newer balance after switching away and back
+ok 361 - a delayed Overview cannot replace a newer balance after switching away and back
+  ---
+  duration_ms: 13.515391
+  type: 'test'
+  ...
+# Subtest: an abandoned Overview success or error cannot add panels to Receive
+ok 362 - an abandoned Overview success or error cannot add panels to Receive
+  ---
+  duration_ms: 8.178357
+  type: 'test'
+  ...
+# Subtest: a current balance remains visible when the same wallet changes tabs
+ok 363 - a current balance remains visible when the same wallet changes tabs
+  ---
+  duration_ms: 11.959246
+  type: 'test'
+  ...
+# Subtest: createwallet draft keeps the eight-argument order
+ok 364 - createwallet draft keeps the eight-argument order
+  ---
+  duration_ms: 6.671377
+  type: 'test'
+  ...
+# Subtest: external signer requires disabled private keys and descriptors
+ok 365 - external signer requires disabled private keys and descriptors
+  ---
+  duration_ms: 1.275611
+  type: 'test'
+  ...
+# Subtest: createwallet draft refuses a passphrase whose repeat differs
+ok 366 - createwallet draft refuses a passphrase whose repeat differs
+  ---
+  duration_ms: 0.553692
+  type: 'test'
+  ...
+# Subtest: two coins of 0.5 and 0.25 sum exactly
+ok 367 - two coins of 0.5 and 0.25 sum exactly
+  ---
+  duration_ms: 0.944358
+  type: 'test'
+  ...
+# Subtest: receiving address args pass a known type and reject anything else
+ok 368 - receiving address args pass a known type and reject anything else
+  ---
+  duration_ms: 6.247373
+  type: 'test'
+  ...
+# Subtest: history walk is a fixed page and the caller owns the cap
+ok 369 - history walk is a fixed page and the caller owns the cap
+  ---
+  duration_ms: 1.068283
+  type: 'test'
+  ...
+# Subtest: history actions allow bump and abandon only for an unconfirmed send
+ok 370 - history actions allow bump and abandon only for an unconfirmed send
+  ---
+  duration_ms: 0.538073
+  type: 'test'
+  ...
+# Subtest: coin tree groups labels and addresses without dropping coins
+ok 371 - coin tree groups labels and addresses without dropping coins
+  ---
+  duration_ms: 43.830476
+  type: 'test'
+  ...
+# Subtest: psbt text is within limit only for a string of at most one million characters
+ok 372 - psbt text is within limit only for a string of at most one million characters
+  ---
+  duration_ms: 4.725984
+  type: 'test'
+  ...
+# Subtest: address facts for a valid address this wallet reports as mine
+ok 373 - address facts for a valid address this wallet reports as mine
+  ---
+  duration_ms: 1.031261
+  type: 'test'
+  ...
+# Subtest: address facts warn when the node does not consider the address valid
+ok 374 - address facts warn when the node does not consider the address valid
+  ---
+  duration_ms: 0.289158
+  type: 'test'
+  ...
+# Subtest: address facts warn when the wallet does not report the address as mine
+ok 375 - address facts warn when the wallet does not report the address as mine
+  ---
+  duration_ms: 0.279565
+  type: 'test'
+  ...
+# Subtest: address facts reject a non-object without throwing
+ok 376 - address facts reject a non-object without throwing
+  ---
+  duration_ms: 7.674454
+  type: 'test'
+  ...
+# Subtest: address facts ignore a scriptPubKey object and every other key
+ok 377 - address facts ignore a scriptPubKey object and every other key
+  ---
+  duration_ms: 0.320693
+  type: 'test'
+  ...
+# Subtest: wallet facts include a non-negative transaction count
+ok 378 - wallet facts include a non-negative transaction count
+  ---
+  duration_ms: 0.837484
+  type: 'test'
+  ...
+# Subtest: wallet facts include descriptors only as yes or no
+ok 379 - wallet facts include descriptors only as yes or no
+  ---
+  duration_ms: 0.184068
+  type: 'test'
+  ...
+# Subtest: wallet facts say the wallet is locked when unlock expiry is zero
+ok 380 - wallet facts say the wallet is locked when unlock expiry is zero
+  ---
+  duration_ms: 0.204775
+  type: 'test'
+  ...
+# Subtest: wallet facts report an unlock expiry for a positive safe integer
+ok 381 - wallet facts report an unlock expiry for a positive safe integer
+  ---
+  duration_ms: 0.171983
+  type: 'test'
+  ...
+# Subtest: wallet facts return an empty list for a non-object
+ok 382 - wallet facts return an empty list for a non-object
+  ---
+  duration_ms: 4.64738
+  type: 'test'
+  ...
+# Subtest: a receiving request keeps its clicked fields after edits during the pending reply
+ok 383 - a receiving request keeps its clicked fields after edits during the pending reply
+  ---
+  duration_ms: 93.918843
+  type: 'test'
+  ...
+# Subtest: ordinary consecutive requests capture each click independently
+ok 384 - ordinary consecutive requests capture each click independently
+  ---
+  duration_ms: 13.203101
+  type: 'test'
+  ...
+# Subtest: a declined native review leaves no request and allows another attempt
+ok 385 - a declined native review leaves no request and allows another attempt
+  ---
+  duration_ms: 7.610967
+  type: 'test'
+  ...
+1..385
+# tests 387
+# suites 0
+# pass 387
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13026.493067

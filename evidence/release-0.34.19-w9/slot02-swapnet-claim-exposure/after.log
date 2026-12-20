@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 4 items
+
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_claim_exposure_safety.py::test_session_validates_claim_broadcast_flag PASSED [ 25%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_claim_exposure_safety.py::test_unbroadcast_exposed_session_checks_margin_and_headers_behind PASSED [ 50%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_claim_exposure_safety.py::test_coordinator_blocks_unsafe_first_reveal_after_pre_broadcast_crash PASSED [ 75%]
+btx-daily-run/worktrees/r03419-w9-slot02-swapnet-claim-exposure/contrib/swapnet/tests/test_claim_exposure_safety.py::test_coordinator_skips_doomed_rebroadcast_for_refunded_or_expired_evm_short_leg PASSED [100%]
+
+============================== 4 passed in 0.11s ===============================

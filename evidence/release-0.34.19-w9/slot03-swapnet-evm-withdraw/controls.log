@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/r03419-w9-slot03-swapnet-evm-withdraw/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 11 items
+
+btx-daily-run/worktrees/r03419-w9-slot03-swapnet-evm-withdraw/contrib/swapnet/tests/test_evm_withdraw_rbf.py::EvmWithdrawRbfTests::test_refunded_btx_leg_bumps_the_incoming_eth_claim_withdraw PASSED [  9%]
+btx-daily-run/worktrees/r03419-w9-slot03-swapnet-evm-withdraw/contrib/swapnet/tests/test_evm_withdraw_rbf.py::EvmWithdrawRbfTests::test_withdraw_rbf_rejects_exceeding_withdrawal_gas_reserve PASSED [ 18%]
+btx-daily-run/worktrees/r03419-w9-slot03-swapnet-evm-withdraw/contrib/swapnet/tests/test_evm_withdraw_rbf.py::EvmWithdrawRbfTests::test_withdraw_rbf_rejects_non_withdrawing_stage PASSED [ 27%]
+btx-daily-run/worktrees/r03419-w9-slot03-swapnet-evm-withdraw/contrib/swapnet/tests/test_evm_withdraw_rbf.py::EvmWithdrawRbfTests::test_withdraw_rbf_replaces_same_nonce_within_half_cap PASSED [ 36%]
+btx-daily-run/worktrees/r03419-w9-slot03-swapnet-evm-withdraw/contrib/swapnet/tests/test_evm_withdrawal_history_paging.py::test_history_longer_than_one_log_window_is_paged PASSED [ 45%]
+btx-daily-run/worktrees/r03419-w9-slot03-swapnet-evm-withdraw/contrib/swapnet/tests/test_evm_withdrawal_history_paging.py::test_the_longest_allowed_history_is_read_in_windows PASSED [ 54%]
+btx-daily-run/worktrees/r03419-w9-slot03-swapnet-evm-withdraw/contrib/swapnet/tests/test_evm_withdrawal_history_paging.py::test_a_withdrawal_in_a_later_window_is_still_refused PASSED [ 63%]
+btx-daily-run/worktrees/r03419-w9-slot03-swapnet-evm-withdraw/contrib/swapnet/tests/test_evm_withdrawal_history_paging.py::test_a_withdrawal_in_a_last_one_block_window_is_refused PASSED [ 72%]
+btx-daily-run/worktrees/r03419-w9-slot03-swapnet-evm-withdraw/contrib/swapnet/tests/test_evm_withdrawal_history_paging.py::test_the_scan_bound_is_unchanged PASSED [ 81%]
+btx-daily-run/worktrees/r03419-w9-slot03-swapnet-evm-withdraw/contrib/swapnet/tests/test_evm_claim_withdraw_independent.py::EvmClaimIndependentWithdrawTests::test_finalized_eth_claim_withdraws_while_waiting_for_counterparty_btx_claim PASSED [ 90%]
+btx-daily-run/worktrees/r03419-w9-slot03-swapnet-evm-withdraw/contrib/swapnet/tests/test_evm_claim_withdraw_independent.py::EvmClaimIndependentWithdrawTests::test_refunded_btx_leg_still_withdraws_claimed_eth_before_terminal PASSED [100%]
+
+============================== 11 passed in 0.30s ==============================

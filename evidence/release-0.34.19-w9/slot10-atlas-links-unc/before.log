@@ -1,0 +1,56 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling typenum v1.20.1
+   Compiling libc v0.2.191
+   Compiling serde_core v1.0.230
+   Compiling rustix v1.1.6
+   Compiling cfg-if v1.0.5
+   Compiling getrandom v0.4.4
+   Compiling cpufeatures v0.3.2
+   Compiling hybrid-array v0.4.16
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.10
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.2
+   Compiling serde v1.0.230
+   Compiling bitflags v2.13.2
+   Compiling linux-raw-sys v0.12.1
+   Compiling const-oid v0.10.3
+   Compiling serde_json v1.0.157
+   Compiling digest v0.11.3
+   Compiling serde_derive v1.0.230
+   Compiling once_cell v1.21.4
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling fastrand v2.5.0
+   Compiling sha2 v0.11.3
+   Compiling tempfile v3.27.0
+   Compiling base64 v0.22.1
+   Compiling qrcode v0.15.0
+   Compiling zeroize v1.9.2
+   Compiling btx-atlas-core v0.1.0 (/home/antigravity/btx-daily-run/worktrees/r03419-w9-slot10-atlas-links-unc/gui/atlas/crates/atlas-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.50s
+     Running unittests src/lib.rs (btx-daily-run/worktrees/r03419-w9-slot10-atlas-links-unc/gui/atlas/target/debug/build/btx-atlas-core/84a1275b7e501009/out/atlas_core-84a1275b7e501009)
+
+running 4 tests
+test links::tests::a_file_url_from_finder_reads_the_same_file ... ok
+test links::tests::uri_is_kept_and_a_btx_file_must_hold_one_uri ... ok
+test links::tests::a_windows_drive_file_url_drops_one_leading_slash ... ok
+test links::tests::unc_and_device_paths_are_rejected ... FAILED
+
+failures:
+
+---- links::tests::unc_and_device_paths_are_rejected stdout ----
+
+thread 'links::tests::unc_and_device_paths_are_rejected' (296135) panicked at crates/atlas-core/src/links.rs:180:13:
+//server/share/a.btx
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    links::tests::unc_and_device_paths_are_rejected
+
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 42 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p btx-atlas-core --lib`

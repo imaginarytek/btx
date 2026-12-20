@@ -1,0 +1,28 @@
+   Compiling btx-atlas-core v0.1.0 (/home/antigravity/btx-daily-run/worktrees/r03419-w9-slot09-atlas-money-bech32/gui/atlas/crates/atlas-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.18s
+     Running unittests src/lib.rs (btx-daily-run/worktrees/r03419-w9-slot09-atlas-money-bech32/gui/atlas/target/debug/build/btx-atlas-core/84a1275b7e501009/out/atlas_core-84a1275b7e501009)
+
+running 8 tests
+test money::tests::draft_rejects_float_and_duplicates ... ok
+test money::tests::draft_summary_names_reviewed_change_address ... ok
+test money::tests::funded_summary_nonzero_change_names_address ... ok
+test money::tests::unnamed_wallet_is_explicit_in_draft_summary ... ok
+test money::tests::funded_summary_zero_change_does_not_claim_restriction ... ok
+test money::tests::skeleton_excludes_witness_not_outputs ... ok
+test money::tests::mixed_case_duplicate_recipient_and_change_collision_rejected ... ok
+test money::tests::uppercase_bech32_change_matches_by_canonical_script_pubkey ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.02s
+
+     Running tests/rpc_contract.rs (btx-daily-run/worktrees/r03419-w9-slot09-atlas-money-bech32/gui/atlas/target/debug/build/btx-atlas-core/2abf7e871390e203/out/rpc_contract-2abf7e871390e203)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/swapnet_review.rs (btx-daily-run/worktrees/r03419-w9-slot09-atlas-money-bech32/gui/atlas/target/debug/build/btx-atlas-core/1aa62ca44f32cfb2/out/swapnet_review-1aa62ca44f32cfb2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+

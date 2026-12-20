@@ -1,0 +1,24 @@
+   Compiling btx-atlas-core v0.1.0 (/home/antigravity/btx-daily-run/worktrees/r03419-w9-slot10-atlas-links-unc/gui/atlas/crates/atlas-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.73s
+     Running unittests src/lib.rs (btx-daily-run/worktrees/r03419-w9-slot10-atlas-links-unc/gui/atlas/target/debug/build/btx-atlas-core/84a1275b7e501009/out/atlas_core-84a1275b7e501009)
+
+running 4 tests
+test links::tests::a_windows_drive_file_url_drops_one_leading_slash ... ok
+test links::tests::a_file_url_from_finder_reads_the_same_file ... ok
+test links::tests::unc_and_device_paths_are_rejected ... ok
+test links::tests::uri_is_kept_and_a_btx_file_must_hold_one_uri ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 42 filtered out; finished in 0.01s
+
+     Running tests/rpc_contract.rs (btx-daily-run/worktrees/r03419-w9-slot10-atlas-links-unc/gui/atlas/target/debug/build/btx-atlas-core/2abf7e871390e203/out/rpc_contract-2abf7e871390e203)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/swapnet_review.rs (btx-daily-run/worktrees/r03419-w9-slot10-atlas-links-unc/gui/atlas/target/debug/build/btx-atlas-core/1aa62ca44f32cfb2/out/swapnet_review-1aa62ca44f32cfb2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
