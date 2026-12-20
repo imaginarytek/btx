@@ -1,0 +1,13 @@
+2026-12-20T10:35:14.392000Z TestFramework (INFO): PRNG seed is: 6039992995855167812
+2026-12-20T10:35:14.393000Z TestFramework (INFO): Initializing test directory /tmp/btx-w10-s2-after
+2026-12-20T10:35:16.242000Z TestFramework (INFO): The node opens with swhello 2:<genesis> and admits only that reply
+2026-12-20T10:35:20.514000Z TestFramework (INFO): A frame over 64 KiB never reaches the transport
+2026-12-20T10:35:43.780000Z TestFramework (INFO): Frames containing embedded NUL bytes are rejected by the transport
+2026-12-20T10:36:04.961000Z TestFramework (INFO): Frames the runtime cannot use are dropped one by one
+2026-12-20T10:36:26.149000Z TestFramework (INFO): A flood is cut to the token bucket
+2026-12-20T10:36:30.423000Z TestFramework (INFO): 13 of 400 frames processed in 2.2 s
+2026-12-20T10:36:30.423000Z TestFramework (INFO): The honest peer and RPC are unaffected
+2026-12-20T10:36:30.531000Z TestFramework (INFO): Stopping nodes
+2026-12-20T10:36:30.736000Z TestFramework (INFO): Cleaning up /tmp/btx-w10-s2-after on exit
+2026-12-20T10:36:30.736000Z TestFramework (INFO): Tests successful
+=== EXIT CODE: 0 ===

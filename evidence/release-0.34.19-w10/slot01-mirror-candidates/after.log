@@ -1,0 +1,65 @@
+2026-12-20T10:58:19.507000Z TestFramework (INFO): PRNG seed is: 2884902644691523194
+2026-12-20T10:58:19.508000Z TestFramework (INFO): Initializing test directory /tmp/btx-w10-s1-after
+2026-12-20T10:58:21.570000Z TestFramework (INFO): Bring up shared tip through Profile-1 activation
+2026-12-20T10:58:22.791000Z TestFramework (INFO): Partition: authority mines winning sibling; loser mines losing sibling
+2026-12-20T10:58:22.965000Z TestFramework (WARNING): disconnect_nodes: 1 and 2 were not connected
+2026-12-20T10:58:22.967000Z TestFramework (WARNING): disconnect_nodes: 1 and 3 were not connected
+2026-12-20T10:58:22.968000Z TestFramework (WARNING): disconnect_nodes: 2 and 3 were not connected
+2026-12-20T10:58:23.235000Z TestFramework (INFO): Authority extends the winning branch past hysteresis; mirror stays at the fork
+2026-12-20T10:58:23.674000Z TestFramework (INFO): Reconnect mirror→authority only; must follow-forward without invalidateblock/restart
+2026-12-20T10:58:27.248000Z TestFramework (INFO): PARK-depth losing fork, >10-header authenticated divergence, and higher bodies already present: root-first must request the holes and recover without operator action
+2026-12-20T10:58:27.306000Z TestFramework (WARNING): disconnect_nodes: 0 and 2 were not connected
+2026-12-20T10:58:27.307000Z TestFramework (WARNING): disconnect_nodes: 0 and 3 were not connected
+2026-12-20T10:58:27.308000Z TestFramework (WARNING): disconnect_nodes: 1 and 2 were not connected
+2026-12-20T10:58:27.310000Z TestFramework (WARNING): disconnect_nodes: 1 and 3 were not connected
+2026-12-20T10:58:27.311000Z TestFramework (WARNING): disconnect_nodes: 2 and 3 were not connected
+2026-12-20T10:58:30.516000Z TestFramework (WARNING): disconnect_nodes: 1 and 2 were not connected
+2026-12-20T10:58:30.517000Z TestFramework (WARNING): disconnect_nodes: 1 and 3 were not connected
+2026-12-20T10:58:30.519000Z TestFramework (WARNING): disconnect_nodes: 2 and 3 were not connected
+2026-12-20T10:58:40.284000Z TestFramework (WARNING): disconnect_nodes: 0 and 1 were not connected
+2026-12-20T10:58:40.286000Z TestFramework (WARNING): disconnect_nodes: 0 and 2 were not connected
+2026-12-20T10:58:40.287000Z TestFramework (WARNING): disconnect_nodes: 0 and 3 were not connected
+2026-12-20T10:58:40.288000Z TestFramework (WARNING): disconnect_nodes: 1 and 2 were not connected
+2026-12-20T10:58:40.344000Z TestFramework (WARNING): disconnect_nodes: 2 and 3 were not connected
+2026-12-20T10:58:40.345000Z TestFramework (INFO): Non-authority relay must serve followed-branch bodies (1-block divergent tip, hysteresis-clearing gap)
+2026-12-20T10:58:40.346000Z TestFramework (WARNING): disconnect_nodes: 0 and 1 were not connected
+2026-12-20T10:58:40.347000Z TestFramework (WARNING): disconnect_nodes: 0 and 2 were not connected
+2026-12-20T10:58:40.348000Z TestFramework (WARNING): disconnect_nodes: 0 and 3 were not connected
+2026-12-20T10:58:40.349000Z TestFramework (WARNING): disconnect_nodes: 1 and 2 were not connected
+2026-12-20T10:58:40.350000Z TestFramework (WARNING): disconnect_nodes: 1 and 3 were not connected
+2026-12-20T10:58:40.351000Z TestFramework (WARNING): disconnect_nodes: 2 and 3 were not connected
+2026-12-20T10:58:52.517000Z TestFramework (WARNING): disconnect_nodes: 1 and 2 were not connected
+2026-12-20T10:58:52.518000Z TestFramework (WARNING): disconnect_nodes: 1 and 3 were not connected
+2026-12-20T10:58:52.519000Z TestFramework (WARNING): disconnect_nodes: 2 and 3 were not connected
+2026-12-20T10:58:53.809000Z TestFramework (WARNING): disconnect_nodes: 0 and 1 were not connected
+2026-12-20T10:58:53.810000Z TestFramework (WARNING): disconnect_nodes: 0 and 2 were not connected
+2026-12-20T10:58:53.812000Z TestFramework (WARNING): disconnect_nodes: 0 and 3 were not connected
+2026-12-20T10:58:53.814000Z TestFramework (WARNING): disconnect_nodes: 1 and 2 were not connected
+2026-12-20T10:58:53.870000Z TestFramework (WARNING): disconnect_nodes: 2 and 3 were not connected
+2026-12-20T10:58:53.871000Z TestFramework (INFO): Non-authority relay must serve followed-branch bodies (gap>6 past fork — claimed-work download)
+2026-12-20T10:58:53.872000Z TestFramework (WARNING): disconnect_nodes: 0 and 1 were not connected
+2026-12-20T10:58:53.873000Z TestFramework (WARNING): disconnect_nodes: 0 and 2 were not connected
+2026-12-20T10:58:53.874000Z TestFramework (WARNING): disconnect_nodes: 0 and 3 were not connected
+2026-12-20T10:58:53.874000Z TestFramework (WARNING): disconnect_nodes: 1 and 2 were not connected
+2026-12-20T10:58:53.875000Z TestFramework (WARNING): disconnect_nodes: 1 and 3 were not connected
+2026-12-20T10:58:53.876000Z TestFramework (WARNING): disconnect_nodes: 2 and 3 were not connected
+2026-12-20T10:58:54.250000Z TestFramework (WARNING): disconnect_nodes: 1 and 2 were not connected
+2026-12-20T10:58:54.251000Z TestFramework (WARNING): disconnect_nodes: 1 and 3 were not connected
+2026-12-20T10:58:54.253000Z TestFramework (WARNING): disconnect_nodes: 2 and 3 were not connected
+2026-12-20T10:58:57.162000Z TestFramework (WARNING): disconnect_nodes: 0 and 1 were not connected
+2026-12-20T10:58:57.163000Z TestFramework (WARNING): disconnect_nodes: 0 and 2 were not connected
+2026-12-20T10:58:57.164000Z TestFramework (WARNING): disconnect_nodes: 0 and 3 were not connected
+2026-12-20T10:58:57.166000Z TestFramework (WARNING): disconnect_nodes: 1 and 2 were not connected
+2026-12-20T10:58:57.223000Z TestFramework (WARNING): disconnect_nodes: 2 and 3 were not connected
+2026-12-20T10:58:57.223000Z TestFramework (INFO): Deep-reorg guard: rewrite deeper than park_depth must stay refused
+2026-12-20T10:58:57.224000Z TestFramework (WARNING): disconnect_nodes: 0 and 1 were not connected
+2026-12-20T10:58:57.225000Z TestFramework (WARNING): disconnect_nodes: 0 and 2 were not connected
+2026-12-20T10:58:57.226000Z TestFramework (WARNING): disconnect_nodes: 0 and 3 were not connected
+2026-12-20T10:58:57.227000Z TestFramework (WARNING): disconnect_nodes: 1 and 2 were not connected
+2026-12-20T10:58:57.228000Z TestFramework (WARNING): disconnect_nodes: 1 and 3 were not connected
+2026-12-20T10:58:57.229000Z TestFramework (WARNING): disconnect_nodes: 2 and 3 were not connected
+2026-12-20T10:58:58.366000Z TestFramework (INFO): Build competing branch from height 49 deeper than park_depth=6
+2026-12-20T10:59:02.481000Z TestFramework (INFO): Stopping nodes
+2026-12-20T10:59:02.482000Z TestFramework (WARNING): Not cleaning up dir /tmp/btx-w10-s1-after
+2026-12-20T10:59:02.482000Z TestFramework (INFO): Tests successful
+=== EXIT CODE: 0 ===

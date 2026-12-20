@@ -1,0 +1,54 @@
+Assigned TEST_RUNNER_PORT_MIN=19527
+Set XDG_RUNTIME_DIR=/tmp/btxrtckg4f5_j
+Temporary test directory at /tmp/test_runner_₿_🏃_20261220_102921_mq7c4irs
+WARNING! The following scripts are not being run: ['feature_cryptocore_consensus.py', 'wallet_cryptocore_protection.py', 'p2p_matmul_rc_provisional_punish.py', 'feature_cryptocore_custody.py']. Check the test lists in test_runner.py.
+WARNING! There is already a btxd/bitcoind process running on this system. Tests may fail unexpectedly due to resource contention!
+Remaining jobs: [p2p_v2pqonly.py]
+1/1 - p2p_v2pqonly.py failed, Duration: 1 s
+
+stdout:
+2026-12-20T10:30:12.309000Z TestFramework (INFO): PRNG seed is: 2060149960568277469
+2026-12-20T10:30:12.310000Z TestFramework (INFO): Initializing test directory /tmp/test_runner_₿_🏃_20261220_102921_mq7c4irs/p2p_v2pqonly_96353536
+2026-12-20T10:30:12.667000Z TestFramework (ERROR): Unexpected exception
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/test_framework/test_framework.py", line 149, in main
+    self.setup()
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/test_framework/test_framework.py", line 350, in setup
+    self.setup_network()
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/test_framework/test_framework.py", line 441, in setup_network
+    self.setup_nodes()
+  File "/home/antigravity/btx-daily-run/build-live-0.34.19/test/functional/p2p_v2pqonly.py", line 59, in setup_nodes
+    super().setup_nodes()
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/test_framework/test_framework.py", line 463, in setup_nodes
+    self.start_nodes()
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/test_framework/test_framework.py", line 636, in start_nodes
+    node.wait_for_rpc_connection()
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/test_framework/test_node.py", line 330, in wait_for_rpc_connection
+    raise FailedToStartError(self._node_msg(
+test_framework.test_node.FailedToStartError: [node 0] bitcoind exited with status 1 during initialization. Error: Error parsing command line arguments: Invalid parameter -modellandiscovery=0
+************************
+
+2026-12-20T10:30:12.720000Z TestFramework (INFO): Not stopping nodes as test failed. The dangling processes will be cleaned up later.
+2026-12-20T10:30:12.720000Z TestFramework (WARNING): Not cleaning up dir /tmp/test_runner_₿_🏃_20261220_102921_mq7c4irs/p2p_v2pqonly_96353536
+2026-12-20T10:30:12.720000Z TestFramework (ERROR): Test failed. Test logging available at /tmp/test_runner_₿_🏃_20261220_102921_mq7c4irs/p2p_v2pqonly_96353536/test_framework.log
+2026-12-20T10:30:12.720000Z TestFramework (ERROR): 
+2026-12-20T10:30:12.720000Z TestFramework (ERROR): Hint: Call /home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/combine_logs.py '/tmp/test_runner_₿_🏃_20261220_102921_mq7c4irs/p2p_v2pqonly_96353536' to consolidate all logs
+2026-12-20T10:30:12.720000Z TestFramework (ERROR): 
+2026-12-20T10:30:12.720000Z TestFramework (ERROR): If this failure happened unexpectedly or intermittently, please file a bug and provide a link or upload of the combined log.
+2026-12-20T10:30:12.721000Z TestFramework (ERROR): https://github.com/btxchain/btx/issues
+2026-12-20T10:30:12.721000Z TestFramework (ERROR): 
+
+
+stderr:
+[node 0] Cleaning up leftover process
+
+
+
+TEST            | STATUS    | DURATION
+
+p2p_v2pqonly.py | ✖ Failed  | 1 s
+
+ALL             | ✖ Failed  | 1 s (accumulated) 
+Runtime: 1 s
+
+=== EXIT CODE: 1 ===

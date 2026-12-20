@@ -1,0 +1,11 @@
+2026-12-20T10:33:53.093000Z TestFramework (INFO): PRNG seed is: 3829343913192824152
+2026-12-20T10:33:53.094000Z TestFramework (INFO): Initializing test directory /tmp/btx-w10-s4-after
+2026-12-20T10:34:45.917000Z TestFramework (INFO): Control: an inbound v1 peer is rejected
+2026-12-20T10:34:45.920000Z TestFramework (INFO): Outbound v2 is opened
+2026-12-20T10:34:45.970000Z TestFramework (INFO): Outbound v1 is not opened
+2026-12-20T10:34:55.986000Z TestFramework (INFO): Automatic outbound to an entry without NODE_P2P_V2 is opened as v2
+2026-12-20T10:34:56.770000Z TestFramework (INFO): -v2pqonly with -v2transport=0 is refused at startup
+2026-12-20T10:34:57.041000Z TestFramework (INFO): Stopping nodes
+2026-12-20T10:34:57.042000Z TestFramework (INFO): Cleaning up /tmp/btx-w10-s4-after on exit
+2026-12-20T10:34:57.042000Z TestFramework (INFO): Tests successful
+=== EXIT CODE: 0 ===

@@ -1,0 +1,88 @@
+=== Running feature_matmul_trusted_mirrors.py ===
+2026-12-20T11:00:34.037000Z TestFramework (INFO): PRNG seed is: 1679453192709529566
+2026-12-20T11:00:34.038000Z TestFramework (INFO): Initializing test directory /tmp/s1c-1
+2026-12-20T11:00:38.783000Z TestFramework (INFO): Trusted mirrors fail closed if configured to sign
+2026-12-20T11:00:41.507000Z TestFramework (INFO): Mine through the toy Profile-1 activation
+2026-12-20T11:00:42.360000Z TestFramework (INFO): Trusted mirrors request attestations for deferred Profile-1 blocks
+2026-12-20T11:00:42.377000Z TestFramework (INFO): Frontier follows two newly produced P2P-attested blocks
+2026-12-20T11:00:42.649000Z TestFramework (INFO): Consensus verifier without local signer syncs Profile-1 tip from the archive (PR 105 qualifier)
+2026-12-20T11:00:46.451000Z TestFramework (INFO): Archive export imports idempotently on both mirrors
+2026-12-20T11:00:46.455000Z TestFramework (INFO): Attestations are bound to the replay authority context
+2026-12-20T11:00:46.457000Z TestFramework (INFO): Insufficient quorum is retryable and non-punitive
+2026-12-20T11:00:48.129000Z TestFramework (INFO): Restoring a satisfiable quorum retries the same block
+2026-12-20T11:00:49.446000Z TestFramework (INFO): Malformed and source-amplified attestation relay fails closed
+2026-12-20T11:00:53.515000Z TestFramework (INFO): Stopping nodes
+2026-12-20T11:00:53.515000Z TestFramework (INFO): Cleaning up /tmp/s1c-1 on exit
+2026-12-20T11:00:53.516000Z TestFramework (INFO): Tests successful
+=== feature_matmul_trusted_mirrors.py EXIT CODE: 0 ===
+=== Running feature_matmul_trusted_mirror_follow_forward.py ===
+2026-12-20T11:00:53.775000Z TestFramework (INFO): PRNG seed is: 5889467525647213400
+2026-12-20T11:00:53.777000Z TestFramework (INFO): Initializing test directory /tmp/s1c-2
+2026-12-20T11:00:55.571000Z TestFramework (INFO): Mine shared prefix through snapshot height H
+2026-12-20T11:00:56.626000Z TestFramework (INFO): Dump attested UTXO snapshot at H
+2026-12-20T11:00:56.668000Z TestFramework (INFO): Partition: authority mines H+1..H+8; competitor mines a heavier unattested fork from H
+2026-12-20T11:00:56.670000Z TestFramework (WARNING): disconnect_nodes: 0 and 1 were not connected
+2026-12-20T11:00:56.728000Z TestFramework (WARNING): disconnect_nodes: 1 and 2 were not connected
+2026-12-20T11:00:59.331000Z TestFramework (INFO): Mirror (genesis): attested headers through H+N, then competing headers-only
+2026-12-20T11:00:59.909000Z TestFramework (INFO): loadtxoutsetattested at H while H+1..H+N are header-known
+2026-12-20T11:01:00.171000Z TestFramework (INFO): Restart mirror: snapshot chainstate and headers must survive
+2026-12-20T11:01:01.430000Z TestFramework (INFO): Reconnect mirror→authority and mirror→competitor; follow-forward must request H+1..H+N with no operator RPC
+2026-12-20T11:01:01.922000Z TestFramework (INFO): Competing most-work suffix must stay headers-only
+2026-12-20T11:01:02.499000Z TestFramework (INFO): Stopping nodes
+2026-12-20T11:01:02.499000Z TestFramework (INFO): Cleaning up /tmp/s1c-2 on exit
+2026-12-20T11:01:02.499000Z TestFramework (INFO): Tests successful
+=== feature_matmul_trusted_mirror_follow_forward.py EXIT CODE: 0 ===
+=== Running feature_matmul_trusted_mirror_bounded_park.py ===
+2026-12-20T11:01:02.744000Z TestFramework (INFO): PRNG seed is: 5772202291915723192
+2026-12-20T11:01:02.746000Z TestFramework (INFO): Initializing test directory /tmp/s1c-3
+2026-12-20T11:01:04.526000Z TestFramework (INFO): Shared chain through Profile-1 activation
+2026-12-20T11:01:05.592000Z TestFramework (WARNING): disconnect_nodes: 1 and 2 were not connected
+2026-12-20T11:01:05.593000Z TestFramework (INFO): Partition: losing branch of 7, winning branch of 12
+2026-12-20T11:01:07.672000Z TestFramework (INFO): Mirror follows the losing branch
+2026-12-20T11:01:13.477000Z TestFramework (INFO): Winning headers and attestations, no bodies
+2026-12-20T11:01:13.876000Z TestFramework (INFO): Depth-7 attested prefix alone: park once and return
+2026-12-20T11:01:16.899000Z TestFramework (INFO): Remaining winning bodies: bounded recovery migrates the mirror
+2026-12-20T11:01:17.935000Z TestFramework (INFO): Stopping nodes
+2026-12-20T11:01:17.936000Z TestFramework (INFO): Cleaning up /tmp/s1c-3 on exit
+2026-12-20T11:01:17.936000Z TestFramework (INFO): Tests successful
+=== feature_matmul_trusted_mirror_bounded_park.py EXIT CODE: 0 ===
+=== Running feature_matmul_trusted_mirror_backfill.py ===
+2026-12-20T11:01:18.179000Z TestFramework (INFO): PRNG seed is: 4211135454275941788
+2026-12-20T11:01:18.180000Z TestFramework (INFO): Initializing test directory /tmp/s1c-4
+2026-12-20T11:01:19.961000Z TestFramework (INFO): Stop mirror so the authority can mine a long Profile-1 lead
+2026-12-20T11:01:22.463000Z TestFramework (INFO): Wipe matmul_attestations.dat and restart authority so historical GETMMATTEST must regenerate across many heights
+2026-12-20T11:01:23.681000Z TestFramework (INFO): Start mirror from genesis and connect to the ahead authority
+2026-12-20T11:01:41.116000Z TestFramework (INFO): Assert GETMMATTEST outcomes were logged with an explicit reason
+2026-12-20T11:01:41.119000Z TestFramework (INFO): Backfill complete: tip=24, getmmattest reasons=['regenerated']
+2026-12-20T11:01:41.575000Z TestFramework (INFO): Stopping nodes
+2026-12-20T11:01:41.576000Z TestFramework (INFO): Cleaning up /tmp/s1c-4 on exit
+2026-12-20T11:01:41.576000Z TestFramework (INFO): Tests successful
+=== feature_matmul_trusted_mirror_backfill.py EXIT CODE: 0 ===
+=== Running feature_matmul_trusted_mirror_bounded_stall_open.py ===
+2026-12-20T11:01:41.815000Z TestFramework (INFO): PRNG seed is: 3493392229229910344
+2026-12-20T11:01:41.817000Z TestFramework (INFO): Initializing test directory /tmp/s1c-5
+2026-12-20T11:01:43.608000Z TestFramework (INFO): Shared chain through Profile-1 activation
+2026-12-20T11:01:44.542000Z TestFramework (WARNING): disconnect_nodes: 1 and 2 were not connected
+2026-12-20T11:01:44.542000Z TestFramework (INFO): Partition: losing branch of 7, winning branch of 12
+2026-12-20T11:01:46.643000Z TestFramework (INFO): Mirror follows the losing branch
+2026-12-20T11:01:52.574000Z TestFramework (INFO): Winning headers and attestations, no bodies
+2026-12-20T11:01:52.931000Z TestFramework (INFO): All winning bodies, while the stall window is still closed
+2026-12-20T11:01:52.987000Z TestFramework (INFO): No further submit: the open window must re-run selection
+2026-12-20T11:02:38.262000Z TestFramework (INFO): Stopping nodes
+2026-12-20T11:02:38.262000Z TestFramework (INFO): Cleaning up /tmp/s1c-5 on exit
+2026-12-20T11:02:38.262000Z TestFramework (INFO): Tests successful
+=== feature_matmul_trusted_mirror_bounded_stall_open.py EXIT CODE: 0 ===
+=== Running feature_matmul_trusted_mirror_no_attestation_peer.py ===
+2026-12-20T11:02:38.503000Z TestFramework (INFO): PRNG seed is: 5040031104971634975
+2026-12-20T11:02:38.505000Z TestFramework (INFO): Initializing test directory /tmp/s1c-6
+2026-12-20T11:02:40.360000Z TestFramework (INFO): Chain through the snapshot height, followed by the non-serving mirror
+2026-12-20T11:02:44.170000Z TestFramework (INFO): Fresh mirror loads the snapshot (headers first, no peers yet)
+2026-12-20T11:02:44.712000Z TestFramework (INFO): Only peer serves no attestations: the mirror stays at the snapshot and says why
+2026-12-20T11:02:44.893000Z TestFramework (INFO): Rate limit: no repeat inside ten minutes
+2026-12-20T11:02:44.942000Z TestFramework (INFO): ... and one repeat after it
+2026-12-20T11:02:45.004000Z TestFramework (INFO): A serving peer fixes it and the warning stops
+2026-12-20T11:02:50.695000Z TestFramework (INFO): Stopping nodes
+2026-12-20T11:02:50.695000Z TestFramework (INFO): Cleaning up /tmp/s1c-6 on exit
+2026-12-20T11:02:50.695000Z TestFramework (INFO): Tests successful
+=== feature_matmul_trusted_mirror_no_attestation_peer.py EXIT CODE: 0 ===
+=== CONTROLS OVERALL OK=1 ===

@@ -1,0 +1,27 @@
+=== Running feature_swapnet.py ===
+2026-12-20T10:35:35.063000Z TestFramework (INFO): PRNG seed is: 1063126517080764423
+2026-12-20T10:35:35.064000Z TestFramework (INFO): Initializing test directory /tmp/btx-w10-s2-ctrl-feature_swapnet.py
+2026-12-20T10:35:42.842000Z TestFramework (INFO): Stopping nodes
+2026-12-20T10:35:43.047000Z TestFramework (INFO): Cleaning up /tmp/btx-w10-s2-ctrl-feature_swapnet.py on exit
+2026-12-20T10:35:43.047000Z TestFramework (INFO): Tests successful
+=== feature_swapnet.py EXIT CODE: 0 ===
+=== Running p2p_swapnet_connection_types.py ===
+2026-12-20T10:35:43.280000Z TestFramework (INFO): PRNG seed is: 1142904616913126686
+2026-12-20T10:35:43.282000Z TestFramework (INFO): Initializing test directory /tmp/btx-w10-s2-ctrl-p2p_swapnet_connection_types.py
+2026-12-20T10:35:44.807000Z TestFramework (INFO): An outbound full-relay peer gets swhello and is admitted
+2026-12-20T10:35:44.962000Z TestFramework (INFO): Block-relay-only and addr-fetch peers send swhello
+2026-12-20T10:35:45.317000Z TestFramework (INFO): An inbound peer gets swhello, and again after 5 s without a reply
+2026-12-20T10:35:50.691000Z TestFramework (INFO): Block-relay-only and addr-fetch peers got no SwapNet frame and were not admitted
+2026-12-20T10:35:50.794000Z TestFramework (INFO): They were not penalized and stay connected
+2026-12-20T10:35:50.847000Z TestFramework (INFO): Stopping nodes
+2026-12-20T10:35:51.049000Z TestFramework (INFO): Cleaning up /tmp/btx-w10-s2-ctrl-p2p_swapnet_connection_types.py on exit
+2026-12-20T10:35:51.050000Z TestFramework (INFO): Tests successful
+=== p2p_swapnet_connection_types.py EXIT CODE: 0 ===
+=== Running feature_swapnet_market.py ===
+2026-12-20T10:35:51.275000Z TestFramework (INFO): PRNG seed is: 1602927347872518092
+2026-12-20T10:35:51.276000Z TestFramework (INFO): Initializing test directory /tmp/btx-w10-s2-ctrl-feature_swapnet_market.py
+2026-12-20T10:35:56.435000Z TestFramework (INFO): Stopping nodes
+2026-12-20T10:35:56.640000Z TestFramework (INFO): Cleaning up /tmp/btx-w10-s2-ctrl-feature_swapnet_market.py on exit
+2026-12-20T10:35:56.640000Z TestFramework (INFO): Tests successful
+=== feature_swapnet_market.py EXIT CODE: 0 ===
+=== CONTROLS OVERALL OK=1 ===

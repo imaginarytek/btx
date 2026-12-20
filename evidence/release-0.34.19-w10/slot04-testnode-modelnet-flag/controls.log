@@ -1,0 +1,27 @@
+=== Running mining_matmul_basic.py ===
+2026-12-20T10:35:16.153000Z TestFramework (INFO): PRNG seed is: 6265582098010331542
+2026-12-20T10:35:16.154000Z TestFramework (INFO): Initializing test directory /tmp/btx-w10-s4-ctrl-mining_matmul_basic.py
+2026-12-20T10:35:18.503000Z TestFramework (INFO): Stopping nodes
+2026-12-20T10:35:18.656000Z TestFramework (INFO): Cleaning up /tmp/btx-w10-s4-ctrl-mining_matmul_basic.py on exit
+2026-12-20T10:35:18.656000Z TestFramework (INFO): Tests successful
+=== mining_matmul_basic.py EXIT CODE: 0 ===
+=== Running p2p_swapnet_connection_types.py ===
+2026-12-20T10:35:18.893000Z TestFramework (INFO): PRNG seed is: 2083230500694221148
+2026-12-20T10:35:18.894000Z TestFramework (INFO): Initializing test directory /tmp/btx-w10-s4-ctrl-p2p_swapnet_connection_types.py
+2026-12-20T10:35:20.419000Z TestFramework (INFO): An outbound full-relay peer gets swhello and is admitted
+2026-12-20T10:35:20.574000Z TestFramework (INFO): Block-relay-only and addr-fetch peers send swhello
+2026-12-20T10:35:20.930000Z TestFramework (INFO): An inbound peer gets swhello, and again after 5 s without a reply
+2026-12-20T10:35:26.307000Z TestFramework (INFO): Block-relay-only and addr-fetch peers got no SwapNet frame and were not admitted
+2026-12-20T10:35:26.411000Z TestFramework (INFO): They were not penalized and stay connected
+2026-12-20T10:35:26.464000Z TestFramework (INFO): Stopping nodes
+2026-12-20T10:35:26.667000Z TestFramework (INFO): Cleaning up /tmp/btx-w10-s4-ctrl-p2p_swapnet_connection_types.py on exit
+2026-12-20T10:35:26.667000Z TestFramework (INFO): Tests successful
+=== p2p_swapnet_connection_types.py EXIT CODE: 0 ===
+=== Running feature_btx_validation_mode_safety.py ===
+2026-12-20T10:35:26.904000Z TestFramework (INFO): PRNG seed is: 4000761670116205992
+2026-12-20T10:35:26.906000Z TestFramework (INFO): Initializing test directory /tmp/btx-w10-s4-ctrl-feature_btx_validation_mode_safety.py
+2026-12-20T10:35:31.532000Z TestFramework (INFO): Stopping nodes
+2026-12-20T10:35:31.532000Z TestFramework (INFO): Cleaning up /tmp/btx-w10-s4-ctrl-feature_btx_validation_mode_safety.py on exit
+2026-12-20T10:35:31.532000Z TestFramework (INFO): Tests successful
+=== feature_btx_validation_mode_safety.py EXIT CODE: 0 ===
+=== CONTROLS OVERALL OK=1 ===

@@ -1,0 +1,68 @@
+2026-12-20T10:33:32.817000Z TestFramework (INFO): PRNG seed is: 980650158970643408
+2026-12-20T10:33:32.818000Z TestFramework (INFO): Initializing test directory /tmp/btx-w10-s2-before
+2026-12-20T10:33:34.729000Z TestFramework (INFO): The node opens with swhello 2:<genesis> and admits only that reply
+2026-12-20T10:33:39.053000Z TestFramework (INFO): A frame over 64 KiB never reaches the transport
+2026-12-20T10:34:02.312000Z TestFramework (INFO): Frames the runtime cannot use are dropped one by one
+2026-12-20T10:34:33.461000Z TestFramework.utils (ERROR): wait_until() failed. Predicate: ''''
+            self.wait_until(lambda: self.dropped() >= expected)
+'''
+2026-12-20T10:34:33.461000Z TestFramework (ERROR): Unexpected exception
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w10-slot02-swapnet-nul-test/test/functional/test_framework/test_framework.py", line 153, in main
+    self.run_test()
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w10-slot02-swapnet-nul-test/test/functional/p2p_swapnet_frames.py", line 120, in run_test
+    assert_equal(self.settle(peer, base + len(junk)), base + len(junk))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w10-slot02-swapnet-nul-test/test/functional/p2p_swapnet_frames.py", line 60, in settle
+    self.wait_until(lambda: self.dropped() >= expected)
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w10-slot02-swapnet-nul-test/test/functional/test_framework/test_framework.py", line 854, in wait_until
+    return wait_until_helper_internal(test_function, timeout=timeout, timeout_factor=self.options.timeout_factor, check_interval=check_interval)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/r03419-w10-slot02-swapnet-nul-test/test/functional/test_framework/util.py", line 333, in wait_until_helper_internal
+    raise AssertionError("Predicate {} not true after {} seconds".format(predicate_source, timeout))
+AssertionError: Predicate ''''
+            self.wait_until(lambda: self.dropped() >= expected)
+''' not true after 12.0 seconds
+2026-12-20T10:34:33.513000Z TestFramework (INFO): Not stopping nodes as test failed. The dangling processes will be cleaned up later.
+2026-12-20T10:34:33.514000Z TestFramework (WARNING): Not cleaning up dir /tmp/btx-w10-s2-before
+2026-12-20T10:34:33.514000Z TestFramework (ERROR): Test failed. Test logging available at /tmp/btx-w10-s2-before/test_framework.log
+2026-12-20T10:34:33.514000Z TestFramework (ERROR): 
+2026-12-20T10:34:33.514000Z TestFramework (ERROR): Hint: Call /home/antigravity/btx-daily-run/worktrees/r03419-w10-slot02-swapnet-nul-test/test/functional/combine_logs.py '/tmp/btx-w10-s2-before' to consolidate all logs
+2026-12-20T10:34:33.514000Z TestFramework (ERROR): 
+2026-12-20T10:34:33.514000Z TestFramework (ERROR): If this failure happened unexpectedly or intermittently, please file a bug and provide a link or upload of the combined log.
+2026-12-20T10:34:33.514000Z TestFramework (ERROR): https://github.com/btxchain/btx/issues
+2026-12-20T10:34:33.514000Z TestFramework (ERROR): 
+[node 1] Cleaning up leftover process
+[node 0] Cleaning up leftover process
+=== EXIT CODE: 1 ===
+=== node0 debug.log tail ===
+2026-12-20T10:34:32.837570Z [msghand] [net_processing.cpp:24950] [{anonymous}::PeerManagerImpl::SendMessages(CNode*)::<lambda(const char*)>] [net] best-known probe declined peer=0 reason=probe_interval advertised=0 tip=0 best_known=set
+2026-12-20T10:34:32.870751Z [http] [httpserver.cpp:311] [void http_request_cb(evhttp_request*, void*)] [http] Received a POST request for / from 127.0.0.1:34840
+2026-12-20T10:34:32.870914Z [httpworker.13] [rpc/request.cpp:249] [void JSONRPCRequest::parse(const UniValue&)] [rpc] ThreadRPCServer method=getswapnetworkinfo user=__cookie__
+2026-12-20T10:34:32.924468Z [http] [httpserver.cpp:311] [void http_request_cb(evhttp_request*, void*)] [http] Received a POST request for / from 127.0.0.1:34840
+2026-12-20T10:34:32.924652Z [httpworker.14] [rpc/request.cpp:249] [void JSONRPCRequest::parse(const UniValue&)] [rpc] ThreadRPCServer method=getswapnetworkinfo user=__cookie__
+2026-12-20T10:34:32.937815Z [msghand] [net_processing.cpp:24950] [{anonymous}::PeerManagerImpl::SendMessages(CNode*)::<lambda(const char*)>] [net] best-known probe declined peer=0 reason=probe_interval advertised=0 tip=0 best_known=set
+2026-12-20T10:34:32.979093Z [http] [httpserver.cpp:311] [void http_request_cb(evhttp_request*, void*)] [http] Received a POST request for / from 127.0.0.1:34840
+2026-12-20T10:34:32.979392Z [httpworker.15] [rpc/request.cpp:249] [void JSONRPCRequest::parse(const UniValue&)] [rpc] ThreadRPCServer method=getswapnetworkinfo user=__cookie__
+2026-12-20T10:34:33.032869Z [http] [httpserver.cpp:311] [void http_request_cb(evhttp_request*, void*)] [http] Received a POST request for / from 127.0.0.1:34840
+2026-12-20T10:34:33.032995Z [httpworker.0] [rpc/request.cpp:249] [void JSONRPCRequest::parse(const UniValue&)] [rpc] ThreadRPCServer method=getswapnetworkinfo user=__cookie__
+2026-12-20T10:34:33.038108Z [msghand] [net_processing.cpp:24950] [{anonymous}::PeerManagerImpl::SendMessages(CNode*)::<lambda(const char*)>] [net] best-known probe declined peer=0 reason=probe_interval advertised=0 tip=0 best_known=set
+2026-12-20T10:34:33.086616Z [http] [httpserver.cpp:311] [void http_request_cb(evhttp_request*, void*)] [http] Received a POST request for / from 127.0.0.1:34840
+2026-12-20T10:34:33.086800Z [httpworker.1] [rpc/request.cpp:249] [void JSONRPCRequest::parse(const UniValue&)] [rpc] ThreadRPCServer method=getswapnetworkinfo user=__cookie__
+2026-12-20T10:34:33.138471Z [msghand] [net_processing.cpp:24950] [{anonymous}::PeerManagerImpl::SendMessages(CNode*)::<lambda(const char*)>] [net] best-known probe declined peer=0 reason=probe_interval advertised=0 tip=0 best_known=set
+2026-12-20T10:34:33.140619Z [http] [httpserver.cpp:311] [void http_request_cb(evhttp_request*, void*)] [http] Received a POST request for / from 127.0.0.1:34840
+2026-12-20T10:34:33.140784Z [httpworker.2] [rpc/request.cpp:249] [void JSONRPCRequest::parse(const UniValue&)] [rpc] ThreadRPCServer method=getswapnetworkinfo user=__cookie__
+2026-12-20T10:34:33.194105Z [http] [httpserver.cpp:311] [void http_request_cb(evhttp_request*, void*)] [http] Received a POST request for / from 127.0.0.1:34840
+2026-12-20T10:34:33.194501Z [httpworker.3] [rpc/request.cpp:249] [void JSONRPCRequest::parse(const UniValue&)] [rpc] ThreadRPCServer method=getswapnetworkinfo user=__cookie__
+2026-12-20T10:34:33.238806Z [msghand] [net_processing.cpp:24950] [{anonymous}::PeerManagerImpl::SendMessages(CNode*)::<lambda(const char*)>] [net] best-known probe declined peer=0 reason=probe_interval advertised=0 tip=0 best_known=set
+2026-12-20T10:34:33.248103Z [http] [httpserver.cpp:311] [void http_request_cb(evhttp_request*, void*)] [http] Received a POST request for / from 127.0.0.1:34840
+2026-12-20T10:34:33.248275Z [httpworker.4] [rpc/request.cpp:249] [void JSONRPCRequest::parse(const UniValue&)] [rpc] ThreadRPCServer method=getswapnetworkinfo user=__cookie__
+2026-12-20T10:34:33.301684Z [http] [httpserver.cpp:311] [void http_request_cb(evhttp_request*, void*)] [http] Received a POST request for / from 127.0.0.1:34840
+2026-12-20T10:34:33.301833Z [httpworker.5] [rpc/request.cpp:249] [void JSONRPCRequest::parse(const UniValue&)] [rpc] ThreadRPCServer method=getswapnetworkinfo user=__cookie__
+2026-12-20T10:34:33.339184Z [msghand] [net_processing.cpp:24950] [{anonymous}::PeerManagerImpl::SendMessages(CNode*)::<lambda(const char*)>] [net] best-known probe declined peer=0 reason=probe_interval advertised=0 tip=0 best_known=set
+2026-12-20T10:34:33.355225Z [http] [httpserver.cpp:311] [void http_request_cb(evhttp_request*, void*)] [http] Received a POST request for / from 127.0.0.1:34840
+2026-12-20T10:34:33.355392Z [httpworker.7] [rpc/request.cpp:249] [void JSONRPCRequest::parse(const UniValue&)] [rpc] ThreadRPCServer method=getswapnetworkinfo user=__cookie__
+2026-12-20T10:34:33.408697Z [http] [httpserver.cpp:311] [void http_request_cb(evhttp_request*, void*)] [http] Received a POST request for / from 127.0.0.1:34840
+2026-12-20T10:34:33.408873Z [httpworker.8] [rpc/request.cpp:249] [void JSONRPCRequest::parse(const UniValue&)] [rpc] ThreadRPCServer method=getswapnetworkinfo user=__cookie__
+2026-12-20T10:34:33.439453Z [msghand] [net_processing.cpp:24950] [{anonymous}::PeerManagerImpl::SendMessages(CNode*)::<lambda(const char*)>] [net] best-known probe declined peer=0 reason=probe_interval advertised=0 tip=0 best_known=set
+2026-12-20T10:34:33.467349Z [scheduler] [init.cpp:2508] [void SyncCoinsTipAfterChainSync(const node::NodeContext&)] [coindb] Node is still in IBD, rescheduling post-IBD chainstate disk sync...
