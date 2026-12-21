@@ -1,0 +1,21 @@
+=== ISSUE 1597 CONTROLS ===
+BASE_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+TESTED_SHA=c167d2a6aab01169925317fbd4f6af2222c881b3
+=== CONTROL: interface_http.py ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/interface_http.py tmpdir=/tmp/bt-cqm3fj cachedir=/tmp/btx-func-cache
+2026-12-21T11:53:42.582000Z TestFramework (INFO): PRNG seed is: 2434678769434358154
+2026-12-21T11:53:42.584000Z TestFramework (INFO): Initializing test directory /tmp/bt-cqm3fj
+2026-12-21T11:53:45.315000Z TestFramework (INFO): Stopping nodes
+2026-12-21T11:53:45.572000Z TestFramework (INFO): Cleaning up /tmp/bt-cqm3fj on exit
+2026-12-21T11:53:45.572000Z TestFramework (INFO): Tests successful
+=== CONTROL: mining_matmul_basic.py ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/mining_matmul_basic.py tmpdir=/tmp/bt-gwCV0M cachedir=/tmp/btx-func-cache
+2026-12-21T11:53:45.828000Z TestFramework (INFO): PRNG seed is: 237169325208994427
+2026-12-21T11:53:45.829000Z TestFramework (INFO): Initializing test directory /tmp/bt-gwCV0M
+2026-12-21T11:53:48.160000Z TestFramework (INFO): Stopping nodes
+2026-12-21T11:53:48.363000Z TestFramework (INFO): Cleaning up /tmp/bt-gwCV0M on exit
+2026-12-21T11:53:48.363000Z TestFramework (INFO): Tests successful
+=== CONTROL: REST /rest/getutxos.bin > MAX_SIZE (32 MiB + 1) ===
+rest_small_status=200 rest_oversized_status=400 body='Error: request body too large'
+debug_log=2026-12-21T11:53:50Z WARNING: REST getutxos request rejected: body size 33554433 exceeds 33554432 bytes
+EXIT CODE: 0

@@ -1,0 +1,16 @@
+=== ISSUE 1597 BEFORE ===
+BASE_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+TESTED_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+WORKTREE=/home/antigravity/btx-daily-run/worktrees/w12-s01-rpc-http-body-limit
+BUILD_LIVE_SHA=c3883b512a6de16e31c3c8b10840da1b34d16721
+content_length_33554433=HTTP/1.1 413 Request Entity Too Large
+content_length_67108865=HTTP/1.1 413 Request Entity Too Large
+confirmed_fanout_txs=17 tip_before=121
+mempool_consolidation_txs=17 total_tx_bytes=19148239
+gbt_tx_count=17 gbt_weightlimit=24000000 block_capacity.rpc_max_body_size=MISSING
+assembled_block_bytes=19148603 submitblock_hex_chars=38297206
+submitblock_http_status=-1
+submitblock_response=CONN_ERROR: [Errno 32] Broken pipe
+tip_before=121 tip_after=121
+PROBE_RESULT=CONFIRMED_BEFORE
+EXIT CODE: 0
