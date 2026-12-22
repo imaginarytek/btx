@@ -1,0 +1,4 @@
+=== Slot 6 BEFORE (fe4b8025) ===
+CURSOR_REPR='provider-1\nbtx:regtest\nbtc:regtest'
+CANONICAL_ROUNDTRIP_OK=0 ERR=JSON_STRING: Only bounded printable ASCII strings are permitted
+EXIT_CODE=1

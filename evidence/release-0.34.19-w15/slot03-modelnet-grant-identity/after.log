@@ -1,0 +1,4 @@
+=== Slot 3 AFTER (b22ae24f) ===
+LOAD_OK=0 OVERWROTE_CORRUPT=0 ERR=existing grant_identity.json is unreadable or corrupt; refusing to overwrite
+SLOT03_OK=1
+EXIT_CODE=0

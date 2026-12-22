@@ -1,0 +1,14 @@
+=== Slot 7 AFTER (7f287949) ===
+test_acceptblock_persist_has_no_p2p_publish_in_window (__main__.Issue116AttestationPublishSitesTest.test_acceptblock_persist_has_no_p2p_publish_in_window) ... ok
+test_net_processing_persist_callers_gossip (__main__.Issue116AttestationPublishSitesTest.test_net_processing_persist_callers_gossip) ... ok
+test_processnewblock_finished_reuses_relay_helper (__main__.Issue116AttestationPublishSitesTest.test_processnewblock_finished_reuses_relay_helper) ... ok
+test_production_signauthoritative_call_files_are_exactly_the_known_set (__main__.Issue116AttestationPublishSitesTest.test_production_signauthoritative_call_files_are_exactly_the_known_set) ... ok
+test_signauthoritative_call_counts (__main__.Issue116AttestationPublishSitesTest.test_signauthoritative_call_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.284s
+
+OK
+ISSUE_116_EXIT=0
+17:BUILD_DIR="${BTX_BUILD_DIR:-${ROOT_DIR}/build-btx}"
+SLOT07_OK=1

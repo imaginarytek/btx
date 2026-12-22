@@ -1,0 +1,30 @@
+=== Slot 2 CONTROLS ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/feature_modelnet_swarm_live.py tmpdir=/tmp/bt-FUbU4B cachedir=/tmp/btx-func-cache
+2026-12-22T13:53:54.270000Z TestFramework (INFO): PRNG seed is: 890323025325091091
+2026-12-22T13:53:54.271000Z TestFramework (INFO): Initializing test directory /tmp/bt-FUbU4B
+2026-12-22T13:53:54.273000Z TestFramework (INFO): starting helper a: /home/antigravity/btx-daily-run/build-modelnet-0.34.19/bin/btx-modeld -modeldir=/tmp/bt-FUbU4B/node0/modeldir-a -modelstorage=64MiB -modelrpcsocket=/tmp/bt-FUbU4B/ms/a.sock -modelbind=127.0.0.1:42089 -modelhost
+2026-12-22T13:53:54.274000Z TestFramework (INFO): starting helper b: /home/antigravity/btx-daily-run/build-modelnet-0.34.19/bin/btx-modeld -modeldir=/tmp/bt-FUbU4B/node0/modeldir-b -modelstorage=64MiB -modelrpcsocket=/tmp/bt-FUbU4B/ms/b.sock -modelbind=127.0.0.1:46267 -modelhost
+2026-12-22T13:53:54.275000Z TestFramework (INFO): starting helper c: /home/antigravity/btx-daily-run/build-modelnet-0.34.19/bin/btx-modeld -modeldir=/tmp/bt-FUbU4B/node0/modeldir-c -modelstorage=64MiB -modelrpcsocket=/tmp/bt-FUbU4B/ms/c.sock -modelbind=127.0.0.1:33845 -modelhost
+2026-12-22T13:53:54.276000Z TestFramework (INFO): starting helper d: /home/antigravity/btx-daily-run/build-modelnet-0.34.19/bin/btx-modeld -modeldir=/tmp/bt-FUbU4B/node0/modeldir-d -modelstorage=64MiB -modelrpcsocket=/tmp/bt-FUbU4B/ms/d.sock -modelpeer=127.0.0.1:42089 -modelpeer=127.0.0.1:46267 -modelpeer=127.0.0.1:33845
+2026-12-22T13:53:54.281000Z TestFramework (INFO): starting helper e: /home/antigravity/btx-daily-run/build-modelnet-0.34.19/bin/btx-modeld -modeldir=/tmp/bt-FUbU4B/node0/modeldir-e -modelstorage=64MiB -modelrpcsocket=/tmp/bt-FUbU4B/ms/e.sock -modelpeer=127.0.0.1:42089 -modelpeer=127.0.0.1:46267 -modelpeer=127.0.0.1:33845
+2026-12-22T13:53:55.817000Z TestFramework (INFO): helper a ready pq1=True
+2026-12-22T13:53:55.820000Z TestFramework (INFO): helper b ready pq1=True
+2026-12-22T13:53:55.822000Z TestFramework (INFO): helper c ready pq1=True
+2026-12-22T13:53:55.825000Z TestFramework (INFO): helper d ready pq1=True
+2026-12-22T13:53:55.827000Z TestFramework (INFO): helper e ready pq1=True
+2026-12-22T13:53:55.913000Z TestFramework (INFO): synthetic safetensors 8388681 bytes
+2026-12-22T13:53:56.184000Z TestFramework (INFO): import a uri=btx://pqm6m9m3u6cjsjwml2dvk25g0wsu2xnzcqe99psnp8q7lydpndf2953l8gaucgs5a5pemcs2awhvhwveeshg5 seeded=True
+2026-12-22T13:53:56.451000Z TestFramework (INFO): import b uri=btx://pqm6m9m3u6cjsjwml2dvk25g0wsu2xnzcqe99psnp8q7lydpndf2953l8gaucgs5a5pemcs2awhvhwveeshg5 seeded=True
+2026-12-22T13:53:56.679000Z TestFramework (INFO): import c uri=btx://pqm6m9m3u6cjsjwml2dvk25g0wsu2xnzcqe99psnp8q7lydpndf2953l8gaucgs5a5pemcs2awhvhwveeshg5 seeded=True
+2026-12-22T13:53:56.680000Z TestFramework (INFO): artifact 025bbb950da5ef439ab5cb29a492c9b865393918aa8608d3d81c44437fb9ac9f45c839c0574654b26de3caa76e5dc716 file_size=8388681 pieces=3
+2026-12-22T13:53:56.683000Z TestFramework (INFO): seeder a pieces [0]
+2026-12-22T13:53:56.683000Z TestFramework (INFO): seeder b pieces [1, 2]
+2026-12-22T13:53:56.683000Z TestFramework (INFO): seeder c pieces [0, 1, 2]
+2026-12-22T13:53:57.093000Z TestFramework (INFO): terminating seeder A at pieces_committed=1
+2026-12-22T13:53:57.439000Z TestFramework (INFO): buyer D committed [0, 1, 2]; sha384 matches manifest
+2026-12-22T13:53:58.265000Z TestFramework (INFO): cold buyer E retrieved [0, 1, 2] with A absent; sha384 matches
+2026-12-22T13:53:58.266000Z TestFramework (INFO): evidence written under /tmp/bt-FUbU4B/swarm-live-evidence
+2026-12-22T13:53:58.267000Z TestFramework (INFO): multi-piece swarm PASS pieces=3 ownership={'a': [0], 'b': [1, 2], 'c': [0, 1, 2]} buyer_d=[0, 1, 2] cold_buyer_e=[0, 1, 2]
+2026-12-22T13:53:58.796000Z TestFramework (INFO): Stopping nodes
+2026-12-22T13:53:59.100000Z TestFramework (INFO): Cleaning up /tmp/bt-FUbU4B on exit
+2026-12-22T13:53:59.100000Z TestFramework (INFO): Tests successful

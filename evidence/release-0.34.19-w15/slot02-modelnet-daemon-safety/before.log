@@ -1,0 +1,8 @@
+=== Slot 2 BEFORE (fe4b8025) ===
+FLOAT_ERR_CODE=INTERNAL MSG=malformed rpc fields
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/waves/w15/scratch/probe_s02_modeld_unix.py", line 43, in <module>
+    assert code == "REJECTED" and msg == "mandate_version", f"BUG: ReadCount threw uncaught exception -> {code}: {msg}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BUG: ReadCount threw uncaught exception -> INTERNAL: malformed rpc fields
+EXIT_CODE=1

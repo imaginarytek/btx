@@ -1,0 +1,5 @@
+=== Slot 1 AFTER (06621799) ===
+CASE_A_CHANGE_SCRIPT_OK=True ERR=None
+CASE_B_NO_CHANGE_REJECTED=True FEE_REPORTED=None ERR={'code': 'INVALID_PARAMETER', 'message': 'change_script or change_destination required when inputs exceed amount_atoms + fee_atoms', 'schema_version': 2}
+SLOT01_OK=1
+EXIT_CODE=0

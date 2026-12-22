@@ -1,0 +1,22 @@
+=== Slot 3 CONTROLS ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/feature_modelnet_helper.py tmpdir=/tmp/bt-z1eZKo cachedir=/tmp/btx-func-cache
+2026-12-22T13:46:59.591000Z TestFramework (INFO): PRNG seed is: 6589546703783446078
+2026-12-22T13:46:59.593000Z TestFramework (INFO): Initializing test directory /tmp/bt-z1eZKo
+2026-12-22T13:46:59.594000Z TestFramework (INFO): starting /home/antigravity/btx-daily-run/build-modelnet-0.34.19/bin/btx-modeld -modeldir=/tmp/bt-z1eZKo/node0/modeldir -modelstorage=8MiB -modelrpcsocket=/tmp/bt-z1eZKo/node0/modeldir/modeld.sock
+2026-12-22T13:47:01.119000Z TestFramework (INFO): waiting for getmodelnetworkinfo helper_ready
+2026-12-22T13:47:01.132000Z TestFramework (INFO): importmodel /tmp/bt-z1eZKo/import/model.safetensors
+2026-12-22T13:47:01.199000Z TestFramework (INFO): sethcpreporting refused: SECRETS: HCP RPC refuses secret fields (-8)
+2026-12-22T13:47:01.200000Z TestFramework (INFO): importhcpstate refused: SECRETS: HCP RPC refuses secret fields (-8)
+2026-12-22T13:47:01.200000Z TestFramework (INFO): resolveresource typed lookup model_id=7eb9389b88f23495743a7282c727a50019716efccd84ee2159c3374f27f88fe8d8a87586119b842f69a0a38763171335
+2026-12-22T13:47:01.202000Z TestFramework (INFO): subscribemodelcollection abababababababababababababababababababababababababababababababababababababababababababababababab
+2026-12-22T13:47:01.205000Z TestFramework (INFO): unsubscribemodelcollection abababababababababababababababababababababababababababababababababababababababababababababababab
+2026-12-22T13:47:01.206000Z TestFramework (INFO): subscribemodelpolicy / unsubscribemodelpolicy cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd
+2026-12-22T13:47:01.214000Z TestFramework (INFO): getmodel EXPLICIT_PAID journals a quote; automatic spend stays 0
+2026-12-22T13:47:01.234000Z TestFramework (INFO): getmodel EXPLICIT_PAID quote: FREE
+2026-12-22T13:47:01.246000Z TestFramework (INFO): stopping test-spawned btx-modeld with SIGTERM (never production btxd)
+2026-12-22T13:47:01.514000Z TestFramework (INFO): getmodelnetworkinfo after helper stop helper_ready=False
+2026-12-22T13:47:01.515000Z TestFramework (INFO): RPCs used: getmodelnetworkinfo, checkmodelsetup, listmodelidentities, createmodelidentity, importmodel, listmodels, getmodel, getmodelmanifest, getmodeljob, getmodelpolicy, hcphealth, gethcpreadiness, resolveresource, subscribemodelcollection, unsubscribemodelcollection, subscribemodelpolicy, unsubscribemodelpolicy, setmodelrule
+2026-12-22T13:47:01.515000Z TestFramework (INFO): modelnet helper e2e passed (uri=btx://pq06un3xug7g6f2ap6w2pvwfa9qqvhzmhuekzwug2ecvm57flc3l5d32r4scgehpp0dxs28pmrzufn22sx2qz)
+2026-12-22T13:47:01.565000Z TestFramework (INFO): Stopping nodes
+2026-12-22T13:47:01.919000Z TestFramework (INFO): Cleaning up /tmp/bt-z1eZKo on exit
+2026-12-22T13:47:01.919000Z TestFramework (INFO): Tests successful

@@ -1,0 +1,9 @@
+=== Slot 1 BEFORE (fe4b8025) ===
+CASE_A_CHANGE_SCRIPT_OK=False ERR={'code': 'INVALID_PARAMETER', 'message': 'destination_script or destination required', 'schema_version': 2}
+CASE_B_NO_CHANGE_REJECTED=False FEE_REPORTED=1000 ERR=None
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/waves/w15/scratch/probe_s01_funding.py", line 56, in <module>
+    assert a_ok, f"BUG: change_script failed: {r_a.get('error')}"
+           ^^^^
+AssertionError: BUG: change_script failed: {'code': 'INVALID_PARAMETER', 'message': 'destination_script or destination required', 'schema_version': 2}
+EXIT_CODE=1

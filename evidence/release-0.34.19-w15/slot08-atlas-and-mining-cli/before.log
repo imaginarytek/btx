@@ -1,0 +1,12 @@
+=== Slot 8 BEFORE (fe4b8025) ===
+CONF_MAIN_RPCPORT=18443
+REGTEST_COOKIE_OK=0 ERR=no rpcuser/rpcpassword in flags or btx.conf, and no .cookie file in datadir; cannot authenticate to JSON-RPC
+SH_MAX_LOOPS_OFF_BY_ONE=True
+ATLAS_DEAD_BACKUP_BTN=True
+ATLAS_INVITE_AUTHORIZE=False
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/waves/w15/scratch/probe_s08_atlas_mining.py", line 47, in <module>
+    assert conf_main.get("rpcport") == "8332", f"BUG: [regtest] overwrote main rpcport: {conf_main}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BUG: [regtest] overwrote main rpcport: {'rpcport': '18443'}
+EXIT_CODE=1

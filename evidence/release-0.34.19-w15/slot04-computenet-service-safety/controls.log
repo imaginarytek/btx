@@ -1,0 +1,8 @@
+=== Slot 4 CONTROLS ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/feature_swapnet.py tmpdir=/tmp/bt-jlyjoq cachedir=/tmp/btx-func-cache
+2026-12-22T13:45:04.368000Z TestFramework (INFO): PRNG seed is: 8454515364604750690
+2026-12-22T13:45:04.369000Z TestFramework (INFO): Initializing test directory /tmp/bt-jlyjoq
+2026-12-22T13:45:11.660000Z TestFramework (INFO): Stopping nodes
+2026-12-22T13:45:11.866000Z TestFramework (INFO): Cleaning up /tmp/bt-jlyjoq on exit
+2026-12-22T13:45:11.866000Z TestFramework (INFO): Tests successful
+COMPUTENET_LINK_AND_FUNC_OK=1

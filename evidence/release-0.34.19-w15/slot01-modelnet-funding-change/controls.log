@@ -1,0 +1,12 @@
+=== Slot 1 CONTROLS ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/feature_modelnet_funding_campaign_quote.py tmpdir=/tmp/bt-Nr46yJ cachedir=/tmp/btx-func-cache
+2026-12-22T13:47:35.795000Z TestFramework (INFO): PRNG seed is: 7463715063358595401
+2026-12-22T13:47:35.796000Z TestFramework (INFO): Initializing test directory /tmp/bt-Nr46yJ
+2026-12-22T13:47:45.040000Z TestFramework (INFO): One local campaign: a quote for another release is not held to its refund_height
+2026-12-22T13:47:46.109000Z TestFramework (INFO): Two local campaigns: an options object is held to the campaign it names
+2026-12-22T13:47:47.048000Z TestFramework (INFO): Two local campaigns: an options object without refund_height takes the named campaign's
+2026-12-22T13:47:48.740000Z TestFramework (INFO): exportmodelrecovery with an options object finds the persisted terms
+2026-12-22T13:47:48.742000Z TestFramework (INFO): exportmodelrecovery keeps the refund_height a funding was made with
+2026-12-22T13:47:55.271000Z TestFramework (INFO): Stopping nodes
+2026-12-22T13:47:55.877000Z TestFramework (INFO): Cleaning up /tmp/bt-Nr46yJ on exit
+2026-12-22T13:47:55.877000Z TestFramework (INFO): Tests successful

@@ -1,0 +1,31 @@
+=== Slot 7 BEFORE (fe4b8025) ===
+.FF.F
+======================================================================
+FAIL: test_net_processing_persist_callers_gossip (__main__.Issue116AttestationPublishSitesTest.test_net_processing_persist_callers_gossip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/util/issue_116_attestation_publish_sites_test.py", line 156, in test_net_processing_persist_callers_gossip
+    self.assertEqual(
+AssertionError: 6 != 5 : net_processing PersistMatMulExactReplayVerdict sites changed; found [4413, 13677, 14436, 14597, 16538, 17918]
+
+======================================================================
+FAIL: test_processnewblock_finished_reuses_relay_helper (__main__.Issue116AttestationPublishSitesTest.test_processnewblock_finished_reuses_relay_helper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/util/issue_116_attestation_publish_sites_test.py", line 213, in test_processnewblock_finished_reuses_relay_helper
+    self.assertIn(
+AssertionError: 'push_mmattest' not found in '                    node::matmul_trusted::SignAuthoritative(\n                        block_hash, height, &produced)};\n                if (!node::matmul_trusted::SignAuthoritativeServesGetMmAttest(result)) {\n                    MaybeLogAttestationServe(\n                        "sign_failed", block_hash, height,\n                        pfrom.GetId());\n                    LogWarning(\n                        "Unable to sign historical MatMul attestation "\n                        "block=%s height=%d result=%s\\n",\n                        block_hash.ToString(), height,\n                        matmul::trusted::AddResultName(result));\n                    return;\n                }\n                if (node::matmul_trusted::IsTrustedMirror()) {\n                    LOCK(cs_main);\n                    (void)m_chainman.PersistMatMulTrustedReplayAttestation(\n                        block_hash);\n                }\n                serve_reason = "regenerated";\n            } else if (locally_exact) {\n                MaybeLogAttestationServe(\n                    "competing_sibling", block_hash, height,\n                    pfrom.GetId());\n            } else if (header.has_value() && on_active_chain) {\n                // Pin coverage is not a substitute for local ExactReplay.\n                const auto admit{MaybeQueueHistoricalAttestationReverify(\n                    block_hash, height, *header)};\n                if (admit ==\n                    node::matmul_trusted::HistoricalReverifyAdmit::Allow) {\n                    MaybeLogAttestationServe(\n                        "reverify_queued", block_hash, height,\n                        pfrom.GetId());\n                    return;\n                }\n                if (node::matmul_trusted::HistoricalReverifyAdmitIsDeferral(\n                        admit)) {\n                    MaybeLogAttestationServe(\n                        admit == node::matmul_trusted::\n                                     HistoricalReverifyAdmit::LiveGpuBusy\n                            ? "reverify_live_gpu"\n                            : "reverify_deferred",\n                        block_hash, height, pfrom.GetId());\n                    return;\n                }\n                note_ignored("reverify_rate_limited");\n                return;\n            } else {\n                // This eligible, nonfailed hash is not yet both locally\n                // exact and on the active chain.\n                // A tip-child may be header-only or its body may still be\n                // replaying. That local state is not requester misconduct\n                // (#1302); repeated normal polls must not accumulate a ban.\n                // Ingress above still bounds floods. Neither spend a serve\n                // token nor clear strikes earned by earlier abusive probes.\n                MaybeLogAttestationServe(\n                    "validation_pending", block_hash, height, pfrom.GetId());\n                return;\n            }\n        }\n' : GETMMATTEST SignAuthoritative at 22288 lost push_mmattest
+
+======================================================================
+FAIL: test_signauthoritative_call_counts (__main__.Issue116AttestationPublishSitesTest.test_signauthoritative_call_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/util/issue_116_attestation_publish_sites_test.py", line 127, in test_signauthoritative_call_counts
+    self.assertEqual(
+AssertionError: 2 != 3 : net_processing SignAuthoritative sites changed: [17849, 22288]
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.293s
+
+FAILED (failures=3)
+EXIT_CODE=1

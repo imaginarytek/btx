@@ -1,0 +1,5 @@
+=== Slot 6 AFTER (13ae987b) ===
+CURSOR_REPR='provider-1|btx:regtest|btc:regtest'
+CANONICAL_ROUNDTRIP_OK=1 DECODED_AFTER='provider-1|btx:regtest|btc:regtest'
+SLOT06_OK=1
+EXIT_CODE=0

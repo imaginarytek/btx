@@ -1,0 +1,3 @@
+=== Slot 4 BEFORE (fe4b8025) ===
+CAP_SEQ1_FAILED=1 OFFERS_COUNT=1 ERR=public identity equivocation
+EXIT_CODE=1
