@@ -1,0 +1,6 @@
+=== WAVE 12 S04 AFTER ===
+BASE_SHA=01bdd0497279c5e4ec4784473ddb161a952e1c60
+TESTED_SHA=ea3a40d97cd0fba1008c1a24ad98811ae93dda59
+fetch_artifact_ok=True bytes=47104 calls=4 all_no_redirects=True body_limit_enforced=True path_guard=True
+PROBE_RESULT=CONFIRMED_AFTER
+EXIT CODE: 0

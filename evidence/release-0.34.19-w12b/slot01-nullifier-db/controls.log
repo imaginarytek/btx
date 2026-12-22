@@ -1,0 +1,19 @@
+HEAD: 3e043e98000f97f1c727335eae9cb12a70309317
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_shielded_restart_persistence.py tmpdir=/tmp/bt-1wzh82 cachedir=/tmp/btx-func-cache
+2026-12-22T01:03:21.445000Z TestFramework (INFO): PRNG seed is: 7258191405998011561
+2026-12-22T01:03:21.447000Z TestFramework (INFO): Initializing test directory /tmp/bt-1wzh82
+2026-12-22T01:03:25.190000Z TestFramework (INFO): Create confirmed shielded balance
+2026-12-22T01:04:29.476000Z TestFramework (INFO): Restart node and reload wallet; shielded balance and spendability must persist
+2026-12-22T01:04:51.071000Z TestFramework (INFO): Restart with full VerifyDB (-checklevel=4 -checkblocks=0)
+2026-12-22T01:05:10.373000Z TestFramework (INFO): Stopping nodes
+2026-12-22T01:05:10.780000Z TestFramework (INFO): Cleaning up /tmp/bt-1wzh82 on exit
+2026-12-22T01:05:10.780000Z TestFramework (INFO): Tests successful
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_shielded_mempool_note_reload.py tmpdir=/tmp/bt-b2gvhw cachedir=/tmp/btx-func-cache
+2026-12-22T01:05:11.263000Z TestFramework (INFO): PRNG seed is: 117851986051972058
+2026-12-22T01:05:11.266000Z TestFramework (INFO): Initializing test directory /tmp/bt-b2gvhw
+2026-12-22T01:05:22.532000Z TestFramework (INFO): A note of a shielding transaction still in the mempool
+2026-12-22T01:05:26.202000Z TestFramework (INFO): A note spent by a transaction still in the mempool
+2026-12-22T01:06:26.619000Z TestFramework (INFO): Stopping nodes
+2026-12-22T01:06:26.923000Z TestFramework (INFO): Cleaning up /tmp/bt-b2gvhw on exit
+2026-12-22T01:06:26.923000Z TestFramework (INFO): Tests successful
+SLOT01_CONTROLS=OK

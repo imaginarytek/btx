@@ -1,0 +1,14 @@
+HEAD: 40b38dbe4ecfcf3d9a86ecb1aad30d3a551765df
+PRUNED_HEIGHT: 9 PRUNED_FLAG: True PRUNEHEIGHT: 10
+AFTER_A_IMPORT_TRAVERSAL_RC: 8
+AFTER_A_IMPORT_TRAVERSAL_ERR: error code: -8
+error message:
+importwalletbundle bundle_file must not contain parent-directory components
+AFTER_A_CLEAN_IMPORT_OK: True
+AFTER_B_RESTORE_PRUNED_RC: 4
+AFTER_B_RESTORE_PRUNED_ERR: error code: -4
+error message:
+Pruned blocks from height 0 required to import keys. Use RPC call getblockchaininfo to determine your pruned height.
+AFTER_B_LISTWALLETS_AFTER_FAILURE: ['srcw', 'impw']
+AFTER_B_HAPPY_RESTORE_OK: restored_ok
+AFTER_FIX_VERIFIED=OK

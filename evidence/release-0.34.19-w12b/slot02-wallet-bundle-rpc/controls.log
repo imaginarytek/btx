@@ -1,0 +1,23 @@
+HEAD: 40b38dbe4ecfcf3d9a86ecb1aad30d3a551765df
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_backupbundle.py tmpdir=/tmp/bt-3YXnG7 cachedir=/tmp/btx-func-cache
+2026-12-22T01:09:54.390000Z TestFramework (INFO): PRNG seed is: 2998255629983502628
+2026-12-22T01:09:54.392000Z TestFramework (INFO): Initializing test directory /tmp/bt-3YXnG7
+2026-12-22T01:09:58.190000Z TestFramework (INFO): Backup bundle help surfaces should render without internal schema errors
+2026-12-22T01:09:58.192000Z TestFramework (INFO): Create confirmed shielded balance
+2026-12-22T01:11:03.498000Z TestFramework (INFO): Lock the encrypted wallet
+2026-12-22T01:11:03.501000Z TestFramework (INFO): Export the bundle through btx-cli with -stdinwalletpassphrase
+2026-12-22T01:11:15.139000Z TestFramework (INFO): The source wallet should be relocked after the bundle export
+2026-12-22T01:11:15.141000Z TestFramework (INFO): Restore from the bundled backup.dat and verify the encrypted wallet round-trip
+2026-12-22T01:11:17.431000Z TestFramework (INFO): Stopping nodes
+2026-12-22T01:11:17.634000Z TestFramework (INFO): Cleaning up /tmp/bt-3YXnG7 on exit
+2026-12-22T01:11:17.634000Z TestFramework (INFO): Tests successful
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_importbundle_shielded.py tmpdir=/tmp/bt-QiL3FE cachedir=/tmp/btx-func-cache
+2026-12-22T01:11:17.933000Z TestFramework (INFO): PRNG seed is: 1702547619072323129
+2026-12-22T01:11:17.935000Z TestFramework (INFO): Initializing test directory /tmp/bt-QiL3FE
+2026-12-22T01:12:20.351000Z TestFramework (INFO): (a) import into a wallet with no shielded keys: the note appears without a restart
+2026-12-22T01:12:26.164000Z TestFramework (INFO): (same seed) re-importing the wallet's own bundle is refused too, with the same message
+2026-12-22T01:12:26.684000Z TestFramework (INFO): (b) import into a wallet with its own shielded note is refused; the own note survives
+2026-12-22T01:12:39.227000Z TestFramework (INFO): Stopping nodes
+2026-12-22T01:12:39.431000Z TestFramework (INFO): Cleaning up /tmp/bt-QiL3FE on exit
+2026-12-22T01:12:39.431000Z TestFramework (INFO): Tests successful
+SLOT02_CONTROLS=OK

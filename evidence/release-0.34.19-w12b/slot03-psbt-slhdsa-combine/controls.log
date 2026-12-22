@@ -1,0 +1,26 @@
+HEAD: c2a767bb0b84056a2e15e01cdc415f22340499a8
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_c002_slh_mempool_boundary.py tmpdir=/tmp/bt-4Cl3Tr cachedir=/tmp/btx-func-cache
+2026-12-22T01:23:05.623000Z TestFramework (INFO): PRNG seed is: 8913779207514369791
+2026-12-22T01:23:05.625000Z TestFramework (INFO): Initializing test directory /tmp/bt-4Cl3Tr
+2026-12-22T01:23:09.557000Z TestFramework (INFO): Mine mature funds up to the pre-boundary setup height
+2026-12-22T01:23:50.604000Z TestFramework (INFO): Fund multiple confirmed SLH-only P2MR outputs before C-002
+2026-12-22T01:23:56.639000Z TestFramework (INFO): A legacy SLH transaction signed for block H-1 becomes stale at the C-002 boundary
+2026-12-22T01:24:01.905000Z TestFramework (INFO): Stale finalized legacy SLH PSBTs are reported incomplete after C-002
+2026-12-22T01:24:05.735000Z TestFramework (INFO): Direct wallet signing creates a FIPS-205 SLH spend for the activation block
+2026-12-22T01:24:08.464000Z TestFramework (INFO): finalizepsbt and analyzepsbt accept fresh post-C-002 FIPS-205 SLH PSBTs
+2026-12-22T01:24:11.151000Z TestFramework (INFO): walletprocesspsbt signs in FIPS-205 mode and passes mempool after activation
+2026-12-22T01:24:13.889000Z TestFramework (INFO): descriptorprocesspsbt signs and extracts fresh post-C-002 FIPS-205 SLH PSBTs
+2026-12-22T01:24:20.165000Z TestFramework (INFO): Stopping nodes
+2026-12-22T01:24:20.370000Z TestFramework (INFO): Cleaning up /tmp/bt-4Cl3Tr on exit
+2026-12-22T01:24:20.371000Z TestFramework (INFO): Tests successful
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_p2mr_multiparty_psbt.py tmpdir=/tmp/bt-zlVJhX cachedir=/tmp/btx-func-cache
+2026-12-22T01:24:20.672000Z TestFramework (INFO): PRNG seed is: 2732061145123852633
+2026-12-22T01:24:20.674000Z TestFramework (INFO): Initializing test directory /tmp/bt-zlVJhX
+2026-12-22T01:24:33.864000Z TestFramework (INFO): walletprocesspsbt before the other party's UTXO is known returns complete=false
+2026-12-22T01:24:36.602000Z TestFramework (INFO): send with another party's coin as an input returns an incomplete PSBT
+2026-12-22T01:24:42.104000Z TestFramework (INFO): descriptorprocesspsbt with another input this node cannot see returns complete=false
+2026-12-22T01:24:45.300000Z TestFramework (INFO): With every spent output known, an unsigned multi-leaf input still needs a selected leaf
+2026-12-22T01:24:48.565000Z TestFramework (INFO): Stopping nodes
+2026-12-22T01:24:48.819000Z TestFramework (INFO): Cleaning up /tmp/bt-zlVJhX on exit
+2026-12-22T01:24:48.819000Z TestFramework (INFO): Tests successful
+SLOT03_CONTROLS=OK

@@ -1,0 +1,20 @@
+HEAD: 01bdd0497279c5e4ec4784473ddb161a952e1c60
+PRUNED_HEIGHT: 9 PRUNED_FLAG: True PRUNEHEIGHT: 10
+REPRO_A_IMPORT_TRAVERSAL_RC: 0
+REPRO_A_IMPORT_TRAVERSAL_OUT: {
+  "success": true,
+  "wallet_name": "impw",
+  "format": "btx-wallet-bundle",
+  "version": 1,
+  "network": "regtest",
+  "birthday": 1,
+  "first_receive_address": "btxrt1zsuz2tnm0q0kk5rfk0aas6ctr8crye5zaupfdxssjaexhfae3frysx2axq8",
+  "rescan": false,
+  "descriptors_imported": 2
+}
+REPRO_B_RESTORE_PRUNED_RC: 4
+REPRO_B_RESTORE_PRUNED_ERR: error code: -4
+error message:
+Pruned blocks from height 0 required to import keys. Use RPC call getblockchaininfo to determine your pruned height.
+REPRO_B_LISTWALLETS_AFTER_FAILURE: ['srcw', 'impw', 'leaked_wallet']
+BEFORE_REPRO_CONFIRMED=OK

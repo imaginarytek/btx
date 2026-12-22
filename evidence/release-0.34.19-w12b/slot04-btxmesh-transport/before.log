@@ -1,0 +1,8 @@
+=== WAVE 12 S04 BEFORE ===
+BASE_SHA=01bdd0497279c5e4ec4784473ddb161a952e1c60
+has_raw= False
+has_fetch_artifact= False
+_post_has_allow_redirects_false= False
+_post_has_bounded_read= False
+PROBE_RESULT=CONFIRMED_BEFORE
+EXIT CODE: 0

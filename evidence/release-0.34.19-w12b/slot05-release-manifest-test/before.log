@@ -1,0 +1,27 @@
+=== WAVE 12 S05 BEFORE ===
+BASE_SHA=01bdd0497279c5e4ec4784473ddb161a952e1c60
+................E......
+======================================================================
+ERROR: test_retry_collection_after_archive_gate_failure (__main__.ReleaseBundleManifestTest.test_retry_collection_after_archive_gate_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/w12b-s05-release-manifest-test/test/util/release_bundle_manifest_test.py", line 701, in test_retry_collection_after_archive_gate_failure
+    self.assertEqual(self.module.main(args), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/w12b-s05-release-manifest-test/scripts/release/collect_release_assets.py", line 640, in main
+    verify_staged_primary_archives(staged_assets)
+  File "/home/antigravity/btx-daily-run/worktrees/w12b-s05-release-manifest-test/scripts/release/collect_release_assets.py", line 559, in verify_staged_primary_archives
+    module.verify_archive(archive)
+  File "/home/antigravity/btx-daily-run/worktrees/w12b-s05-release-manifest-test/scripts/release/verify_release_btxd.py", line 1470, in verify_archive
+    raise VerifyError(f"{archive.name}: {len(problems)} problem(s)\n  - " + "\n  - ".join(problems))
+verify_release_btxd.VerifyError: btx-29.2-x86_64-linux-gnu.tar.gz: 2 problem(s)
+  - archive contains no btx-cli launcher (looked for btx-cli and btx-cli.exe)
+  - ldd failed on btx-29.2/bin/btxd: ldd: exited with unknown exit code (139)
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.411s
+
+FAILED (errors=1)
+TEST_EXIT_CODE=1
+PROBE_RESULT=CONFIRMED_BEFORE
+EXIT CODE: 0

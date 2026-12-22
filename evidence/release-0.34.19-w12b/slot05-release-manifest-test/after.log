@@ -1,0 +1,10 @@
+=== WAVE 12 S05 AFTER ===
+BASE_SHA=01bdd0497279c5e4ec4784473ddb161a952e1c60
+TESTED_SHA=1fe224cce2378000ff3fdc6de7a662e2a19fe5ec
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 0.379s
+
+OK
+PROBE_RESULT=CONFIRMED_AFTER
+EXIT CODE: 0
