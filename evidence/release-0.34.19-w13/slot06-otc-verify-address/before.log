@@ -1,0 +1,14 @@
+REPORT_OK=True
+REPORT_TIER=B
+REPORT_ADDRESS=bcrt1qseller00000000000000000000000000000000
+EXPECTED_VAULT_ADDRESS=bcrt1qvault000000000000000000000000000000000
+SELLER_ATTEST_ADDRESS=bcrt1qseller00000000000000000000000000000000
+ADDRESS_MATCHES_VAULT=False
+CHECK terms-canonical: ok=True detail=terms_hash=bb91844b0df5be39940fd251dd3927ce019a51fae642d4f04fa588eeadea867d
+CHECK commitment: ok=True detail=descriptor commits bb91844b0df5be39940fd251dd3927ce019a51fae642d4f04fa588eeadea867d; expected bb91844b0df5be39940fd251dd3927ce019a51fae642d4f04fa588eeadea867d
+CHECK descriptor-shape: ok=True detail=tier=B refund_locktime=200 expiry=200
+CHECK rbf-replaceable: ok=True detail=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0 is confirmed (RBF moot post-confirmation)
+CHECK outpoints: ok=True detail=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0 0.001 BTX, 25 conf
+CHECK amount: ok=True detail=verified 100000 sats vs terms.amount_sats 100000
+CHECK not-expired: ok=True detail=height=100 expiry=200
+CHECK attestation: ok=True detail=address=bcrt1qseller00000000000000000000000000000000 refund_address=bcrt1qseller00000000000000000000000000000000 address_bound=True challenge_bound=True signature_valid=True

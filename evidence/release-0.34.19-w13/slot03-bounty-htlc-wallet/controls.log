@@ -1,0 +1,16 @@
+=== Clean -Wall -Wextra object compile of src/wallet/bounty_funding.cpp ===
+BOUNTY_FUNDING_COMPILE_OK=1
+=== Control: wallet_bcp1_lock_unspents.py ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_bcp1_lock_unspents.py tmpdir=/tmp/bt-OiZfEV cachedir=/tmp/btx-func-cache
+2026-12-22T02:57:42.417000Z TestFramework (INFO): PRNG seed is: 5005859856383359201
+2026-12-22T02:57:42.419000Z TestFramework (INFO): Initializing test directory /tmp/bt-OiZfEV
+2026-12-22T02:57:54.203000Z TestFramework (INFO): Without lock_unspents a batch locks nothing (unchanged default)
+2026-12-22T02:57:54.213000Z TestFramework (INFO): Six batches with lock_unspents select six different coins and lock them
+2026-12-22T02:57:54.233000Z TestFramework (INFO): A seventh batch finds no unlocked coin
+2026-12-22T02:57:54.235000Z TestFramework (INFO): lockunspent true on a dropped batch's selected_utxos frees its coin for the next batch
+2026-12-22T02:57:54.240000Z TestFramework (INFO): A refused batch (fee_ceiling) locks nothing
+2026-12-22T02:57:54.245000Z TestFramework (INFO): lock_unspents must be a bool
+2026-12-22T02:57:54.247000Z TestFramework (INFO): estimateconsolidationfee locks nothing; createconsolidationtx with lock_unspents locks its inputs
+2026-12-22T02:57:54.324000Z TestFramework (INFO): Stopping nodes
+2026-12-22T02:57:54.528000Z TestFramework (INFO): Cleaning up /tmp/bt-OiZfEV on exit
+2026-12-22T02:57:54.528000Z TestFramework (INFO): Tests successful

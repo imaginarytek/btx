@@ -1,0 +1,14 @@
+HEAD: 01bdd0497279c5e4ec4784473ddb161a952e1c60
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/scripts/m26_remote_shielded_validation_suite.py", line 870, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/scripts/m26_remote_shielded_validation_suite.py", line 375, in main
+    args = parse_args()
+           ^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/scripts/m26_remote_shielded_validation_suite.py", line 360, in parse_args
+    default=str(M22_REMOTE_MODULE.default_do_token_file()),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'm22_remote_shielded_redteam_campaign' has no attribute 'default_do_token_file'
+BEFORE_RC=1
+BEFORE_REPRO_CONFIRMED=OK

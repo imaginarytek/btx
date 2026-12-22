@@ -1,0 +1,6 @@
+HEAD: 01bdd0497279c5e4ec4784473ddb161a952e1c60
+TEST1_RAW_LF_OK=0 SIZE=0 ERR=secret_ref must be 32 raw bytes or 64 hex chars
+TEST2_RAW_SP_OK=0 SIZE=0 ERR=secret_ref must be 32 raw bytes or 64 hex chars
+TEST3_HEX_LF_OK=1 SIZE=32 ERR=
+FAILURES=2
+BEFORE_REPRO_CONFIRMED=OK

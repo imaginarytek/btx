@@ -1,0 +1,30 @@
+HEAD: 01bdd0497279c5e4ec4784473ddb161a952e1c60
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/p2p_matmul_rc_provisional_punish.py tmpdir=/tmp/bt-KXDAAM cachedir=/tmp/btx-func-cache
+2026-12-22T02:22:37.743000Z TestFramework (INFO): PRNG seed is: 1000703343223748391
+2026-12-22T02:22:37.744000Z TestFramework (INFO): Initializing test directory /tmp/bt-KXDAAM
+2026-12-22T02:22:40.632000Z TestFramework (INFO): Reach RC and let node2 select node1 for high-bandwidth relay
+2026-12-22T02:22:41.504000Z TestFramework (INFO): Forge an RC tip child and grind its RCADMIT ticket
+2026-12-22T02:22:45.304000Z TestFramework (INFO): Send it to node1 from an inbound attacker
+2026-12-22T02:22:45.465000Z TestFramework (INFO): node2 must keep node1, the honest relayer
+2026-12-22T02:22:45.468000Z TestFramework (ERROR): Unexpected exception
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/test_framework/test_framework.py", line 153, in main
+    self.run_test()
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/p2p_matmul_rc_provisional_punish.py", line 130, in run_test
+    assert not charged, "node2 charged node1 on the Phase-2 punishment ladder"
+           ^^^^^^^^^^^
+AssertionError: node2 charged node1 on the Phase-2 punishment ladder
+2026-12-22T02:22:45.521000Z TestFramework (INFO): Not stopping nodes as test failed. The dangling processes will be cleaned up later.
+2026-12-22T02:22:45.521000Z TestFramework (WARNING): Not cleaning up dir /tmp/bt-KXDAAM
+2026-12-22T02:22:45.521000Z TestFramework (ERROR): Test failed. Test logging available at /tmp/bt-KXDAAM/test_framework.log
+2026-12-22T02:22:45.521000Z TestFramework (ERROR): 
+2026-12-22T02:22:45.522000Z TestFramework (ERROR): Hint: Call /home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/combine_logs.py '/tmp/bt-KXDAAM' to consolidate all logs
+2026-12-22T02:22:45.522000Z TestFramework (ERROR): 
+2026-12-22T02:22:45.522000Z TestFramework (ERROR): If this failure happened unexpectedly or intermittently, please file a bug and provide a link or upload of the combined log.
+2026-12-22T02:22:45.522000Z TestFramework (ERROR): https://github.com/btxchain/btx/issues
+2026-12-22T02:22:45.522000Z TestFramework (ERROR): 
+[node 2] Cleaning up leftover process
+[node 1] Cleaning up leftover process
+[node 0] Cleaning up leftover process
+BEFORE_RC=1
+BEFORE_REPRO_CONFIRMED=OK

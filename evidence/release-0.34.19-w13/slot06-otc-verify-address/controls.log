@@ -1,0 +1,5 @@
+=== py_compile contrib/otc/btx_otc.py ===
+PY_COMPILE_OK=1
+=== malformed attestation preserves vault address ===
+CTRL1_MALFORMED_ATT_PRESERVES_VAULT_OK=1
+CTRL2_UNATTESTED_PRESERVES_VAULT_OK=1

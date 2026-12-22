@@ -1,0 +1,27 @@
+HEAD: 795849a86a643ba7e627b1f14d8b70060cbc7616
+{
+  "configuration": {
+    "ssh_private_key_name": "id_ed25519"
+  },
+  "steps": [
+    {
+      "command": [
+        "scp",
+        "-i",
+        "~/.ssh/id_ed25519",
+        "source.tar.gz",
+        "root@198.51.100.8:/root/upload.tar.gz"
+      ],
+      "cwd": "<repo>",
+      "log": "logs/remote.log"
+    }
+  ],
+  "artifacts": {
+    "source_archive": {
+      "path": "source.tar.gz"
+    },
+    "remote_extract_dir": "artifacts/remote_artifacts"
+  }
+}
+m22_remote_shielded_redteam_campaign_test: PASS
+SLOT05_CONTROLS=OK

@@ -1,0 +1,14 @@
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/p2p_matmul_rc_provisional_punish.py tmpdir=/tmp/bt-1OjYXD cachedir=/tmp/btx-func-cache
+2026-12-22T02:42:14.854000Z TestFramework (INFO): PRNG seed is: 8876887105876041525
+2026-12-22T02:42:14.855000Z TestFramework (INFO): Initializing test directory /tmp/bt-1OjYXD
+2026-12-22T02:42:17.777000Z TestFramework (INFO): Reach RC and let node2 select node1 for high-bandwidth relay
+2026-12-22T02:42:18.675000Z TestFramework (INFO): Forge an RC tip child and grind its RCADMIT ticket
+2026-12-22T02:42:26.117000Z TestFramework (INFO): Send it to node1 from an inbound attacker
+2026-12-22T02:42:26.281000Z TestFramework (INFO): node2 must keep node1, the honest relayer
+2026-12-22T02:42:56.288000Z TestFramework.utils (ERROR): wait_until() failed. Predicate: ''''
+            self.wait_until(lambda: not node2.getpeerinfo(), timeout=5)
+'''
+2026-12-22T02:42:56.291000Z TestFramework (INFO): The honest block still reaches node2 through node1
+2026-12-22T02:42:56.432000Z TestFramework (INFO): Stopping nodes
+2026-12-22T02:42:56.742000Z TestFramework (INFO): Cleaning up /tmp/bt-1OjYXD on exit
+2026-12-22T02:42:56.742000Z TestFramework (INFO): Tests successful

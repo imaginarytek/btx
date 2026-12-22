@@ -1,0 +1,19 @@
+=== Control 1: wallet_shielded_restart_persistence.py ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_shielded_restart_persistence.py tmpdir=/tmp/bt-9uE91X cachedir=/tmp/btx-func-cache
+2026-12-22T03:00:23.984000Z TestFramework (INFO): PRNG seed is: 4104993190331423070
+2026-12-22T03:00:23.985000Z TestFramework (INFO): Initializing test directory /tmp/bt-9uE91X
+2026-12-22T03:00:29.446000Z TestFramework (INFO): Create confirmed shielded balance
+2026-12-22T03:01:39.569000Z TestFramework (INFO): Restart node and reload wallet; shielded balance and spendability must persist
+2026-12-22T03:02:06.571000Z TestFramework (INFO): Restart with full VerifyDB (-checklevel=4 -checkblocks=0)
+2026-12-22T03:02:29.648000Z TestFramework (INFO): Stopping nodes
+2026-12-22T03:02:30.005000Z TestFramework (INFO): Cleaning up /tmp/bt-9uE91X on exit
+2026-12-22T03:02:30.005000Z TestFramework (INFO): Tests successful
+=== Control 2: wallet_shielded_mempool_note_reload.py ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_shielded_mempool_note_reload.py tmpdir=/tmp/bt-RaMLpd cachedir=/tmp/btx-func-cache
+2026-12-22T03:02:30.338000Z TestFramework (INFO): PRNG seed is: 5515724851386282447
+2026-12-22T03:02:30.340000Z TestFramework (INFO): Initializing test directory /tmp/bt-RaMLpd
+2026-12-22T03:02:41.639000Z TestFramework (INFO): A note of a shielding transaction still in the mempool
+2026-12-22T03:02:45.611000Z TestFramework (INFO): A note spent by a transaction still in the mempool
+2026-12-22T03:03:41.706000Z TestFramework (INFO): Stopping nodes
+2026-12-22T03:03:42.112000Z TestFramework (INFO): Cleaning up /tmp/bt-RaMLpd on exit
+2026-12-22T03:03:42.112000Z TestFramework (INFO): Tests successful

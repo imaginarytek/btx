@@ -1,0 +1,5 @@
+HEAD: 01bdd0497279c5e4ec4784473ddb161a952e1c60
+SINGLE_CUSTOM_INPUT_COMPLETE: True
+MIXED_SOLO_AND_CUSTOM_COMPLETE: False
+MIXED_ERRORS: [{'txid': 'bb109bdbf7b3265f70075f7e06979d9041d4372c8aefb706389fdc3564a3f11a', 'vout': 1, 'witness': [], 'scriptSig': '', 'sequence': 4294967293, 'error': 'multi-leaf P2MR input: no leaf selected'}]
+BEFORE_REPRO_CONFIRMED=OK

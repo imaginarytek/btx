@@ -1,0 +1,35 @@
+=== Control 1: wallet_p2mr_multiparty_psbt.py ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_p2mr_multiparty_psbt.py tmpdir=/tmp/bt-rTv7JO cachedir=/tmp/btx-func-cache
+2026-12-22T02:54:16.933000Z TestFramework (INFO): PRNG seed is: 2191119983934853077
+2026-12-22T02:54:16.935000Z TestFramework (INFO): Initializing test directory /tmp/bt-rTv7JO
+2026-12-22T02:54:30.172000Z TestFramework (INFO): walletprocesspsbt before the other party's UTXO is known returns complete=false
+2026-12-22T02:54:32.864000Z TestFramework (INFO): send with another party's coin as an input returns an incomplete PSBT
+2026-12-22T02:54:38.381000Z TestFramework (INFO): descriptorprocesspsbt with another input this node cannot see returns complete=false
+2026-12-22T02:54:41.462000Z TestFramework (INFO): With every spent output known, an unsigned multi-leaf input still needs a selected leaf
+2026-12-22T02:54:44.589000Z TestFramework (INFO): Stopping nodes
+2026-12-22T02:54:44.843000Z TestFramework (INFO): Cleaning up /tmp/bt-rTv7JO on exit
+2026-12-22T02:54:44.843000Z TestFramework (INFO): Tests successful
+=== Control 2: wallet_pq_psbt_leaf_preference.py ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_pq_psbt_leaf_preference.py tmpdir=/tmp/bt-GjVMpr cachedir=/tmp/btx-func-cache
+2026-12-22T02:54:45.144000Z TestFramework (INFO): PRNG seed is: 172296744604483469
+2026-12-22T02:54:45.146000Z TestFramework (INFO): Initializing test directory /tmp/bt-GjVMpr
+2026-12-22T02:54:59.126000Z TestFramework (INFO): send without a preference signs the ML-DSA leaf
+2026-12-22T02:55:00.051000Z TestFramework (INFO):   signed ['ml_dsa_44'], vsize 3916, paid 3.001 sat/vB, asked 3
+2026-12-22T02:55:00.051000Z TestFramework (INFO): send with slh_dsa_128s signs the SLH-DSA leaf it was sized for
+2026-12-22T02:55:02.611000Z TestFramework (INFO):   signed ['slh_dsa_128s'], vsize 10000, paid 3.000 sat/vB, asked 3
+2026-12-22T02:55:02.611000Z TestFramework (INFO): send with ml_dsa_44 signs the ML-DSA leaf
+2026-12-22T02:55:03.106000Z TestFramework (INFO):   signed ['ml_dsa_44'], vsize 3916, paid 3.001 sat/vB, asked 3
+2026-12-22T02:55:03.106000Z TestFramework (INFO): sendall without a preference signs the ML-DSA leaf
+2026-12-22T02:55:03.840000Z TestFramework (INFO):   signed ['ml_dsa_44', 'ml_dsa_44'], vsize 7691, paid 3.001 sat/vB, asked 3
+2026-12-22T02:55:03.840000Z TestFramework (INFO): sendall with slh_dsa_128s sizes and signs the SLH-DSA leaf
+2026-12-22T02:55:05.962000Z TestFramework (INFO):   signed ['slh_dsa_128s', 'slh_dsa_128s'], vsize 20000, paid 3.000 sat/vB, asked 3
+2026-12-22T02:55:05.962000Z TestFramework (INFO): walletprocesspsbt without a preference signs the ML-DSA leaf
+2026-12-22T02:55:06.455000Z TestFramework (INFO):   signed ['ml_dsa_44'], vsize 3916, paid 3.001 sat/vB, asked 3
+2026-12-22T02:55:06.455000Z TestFramework (INFO): walletprocesspsbt with the preference walletcreatefundedpsbt sized for
+2026-12-22T02:55:08.770000Z TestFramework (INFO):   signed ['slh_dsa_128s'], vsize 10000, paid 3.000 sat/vB, asked 3
+2026-12-22T02:55:08.771000Z TestFramework (INFO): A leaf selected with p2mr_leaf is kept whatever the preference
+2026-12-22T02:55:08.781000Z TestFramework (INFO):   signed ['ml_dsa_44'], vsize 3916, paid 3.001 sat/vB, asked 3
+2026-12-22T02:55:08.783000Z TestFramework (INFO): walletprocesspsbt refuses an invalid preferred_pq_algo
+2026-12-22T02:55:08.836000Z TestFramework (INFO): Stopping nodes
+2026-12-22T02:55:09.091000Z TestFramework (INFO): Cleaning up /tmp/bt-GjVMpr on exit
+2026-12-22T02:55:09.091000Z TestFramework (INFO): Tests successful
