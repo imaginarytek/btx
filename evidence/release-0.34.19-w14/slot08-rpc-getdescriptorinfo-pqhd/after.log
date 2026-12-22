@@ -1,0 +1,12 @@
+=== Slot 8 AFTER (commit 17c5e9b3) ===
+2026-12-22T11:15:46.318000Z TestFramework (INFO): PRNG seed is: 3058934857104731945
+2026-12-22T11:15:46.319000Z TestFramework (INFO): Initializing test directory /tmp/bt-s08
+HEAD: 17c5e9b3d9069b6fa5d9bc7eb0128ba829cade82
+PRIV_STRIPPED_DESC=mr(pqhd([ae216c2e/87h/0h/0h/0]/*))#yhfajscy
+PRIV_HASPRIVATEKEYS=True
+PUB_HASPRIVATEKEYS=False
+SLOT08_OK=1
+2026-12-22T11:15:48.165000Z TestFramework (INFO): Stopping nodes
+2026-12-22T11:15:48.368000Z TestFramework (INFO): Cleaning up /tmp/bt-s08 on exit
+2026-12-22T11:15:48.368000Z TestFramework (INFO): Tests successful
+EXIT_CODE=0

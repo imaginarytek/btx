@@ -1,0 +1,23 @@
+=== Slot 3 CONTROLS ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_bcp1_lock_unspents.py tmpdir=/tmp/bt-VC1YRp cachedir=/tmp/btx-func-cache
+2026-12-22T11:24:55.806000Z TestFramework (INFO): PRNG seed is: 4067366303222790058
+2026-12-22T11:24:55.807000Z TestFramework (INFO): Initializing test directory /tmp/bt-VC1YRp
+2026-12-22T11:25:06.634000Z TestFramework (INFO): Without lock_unspents a batch locks nothing (unchanged default)
+2026-12-22T11:25:06.642000Z TestFramework (INFO): Six batches with lock_unspents select six different coins and lock them
+2026-12-22T11:25:06.659000Z TestFramework (INFO): A seventh batch finds no unlocked coin
+2026-12-22T11:25:06.661000Z TestFramework (INFO): lockunspent true on a dropped batch's selected_utxos frees its coin for the next batch
+2026-12-22T11:25:06.666000Z TestFramework (INFO): A refused batch (fee_ceiling) locks nothing
+2026-12-22T11:25:06.670000Z TestFramework (INFO): lock_unspents must be a bool
+2026-12-22T11:25:06.672000Z TestFramework (INFO): estimateconsolidationfee locks nothing; createconsolidationtx with lock_unspents locks its inputs
+2026-12-22T11:25:06.743000Z TestFramework (INFO): Stopping nodes
+2026-12-22T11:25:06.947000Z TestFramework (INFO): Cleaning up /tmp/bt-VC1YRp on exit
+2026-12-22T11:25:06.947000Z TestFramework (INFO): Tests successful
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_sendall_pq.py tmpdir=/tmp/bt-mpuJ4z cachedir=/tmp/btx-func-cache
+2026-12-22T11:25:07.200000Z TestFramework (INFO): PRNG seed is: 594225171755269691
+2026-12-22T11:25:07.202000Z TestFramework (INFO): Initializing test directory /tmp/bt-mpuJ4z
+2026-12-22T11:25:10.185000Z TestFramework (INFO): mine mature balance for sender
+2026-12-22T11:25:48.958000Z TestFramework (INFO): sendall rejects invalid preferred_pq_algo values
+2026-12-22T11:25:48.959000Z TestFramework (INFO): sendall accepts explicit SLH-DSA preference
+2026-12-22T11:25:51.252000Z TestFramework (INFO): Stopping nodes
+2026-12-22T11:25:51.505000Z TestFramework (INFO): Cleaning up /tmp/bt-mpuJ4z on exit
+2026-12-22T11:25:51.506000Z TestFramework (INFO): Tests successful

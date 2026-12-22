@@ -1,0 +1,27 @@
+=== Slot 1 CONTROLS ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_shielded_viewingkey_rescan.py tmpdir=/tmp/bt-YxCoB9 cachedir=/tmp/btx-func-cache
+2026-12-22T11:32:17.725000Z TestFramework (INFO): PRNG seed is: 8730001597822046557
+2026-12-22T11:32:17.726000Z TestFramework (INFO): Initializing test directory /tmp/bt-YxCoB9
+2026-12-22T11:32:22.542000Z TestFramework (INFO): Fund transparent balance, shield it, and seed enough notes for v2_send recovery coverage
+2026-12-22T11:33:15.915000Z TestFramework (INFO): Address returned by import must match the imported key material, independent of key ordering
+2026-12-22T11:33:15.921000Z TestFramework (INFO): Import with mismatched ML-KEM key material must fail
+2026-12-22T11:33:15.923000Z TestFramework (INFO): Import with malformed key lengths must fail with parameter errors
+2026-12-22T11:33:15.924000Z TestFramework (INFO): disable_private_keys wallets must reject shielded viewing-key imports with a clear error
+2026-12-22T11:33:16.583000Z TestFramework (INFO): Create a historical v2_send before the viewer imports its key
+2026-12-22T11:33:36.629000Z TestFramework (INFO): Import without rescan must not backfill historical v2_send notes
+2026-12-22T11:33:36.866000Z TestFramework (INFO): Re-import with rescan must recover historical v2_send notes
+2026-12-22T11:33:37.178000Z TestFramework (INFO): Re-importing the recovered historical viewing key into owner must not downgrade spend authority
+2026-12-22T11:33:37.918000Z TestFramework (INFO): Viewer can recover historical v2_send data from imported key material but cannot spend
+2026-12-22T11:33:37.919000Z TestFramework (INFO): Import another viewing key without rescan, then verify live v2_send discovery via scan hints
+2026-12-22T11:34:01.301000Z TestFramework (INFO): Advance one more block so the newly discovered view-only note is confirmed past the tip boundary
+2026-12-22T11:34:01.524000Z TestFramework (INFO): Stopping nodes
+2026-12-22T11:34:01.677000Z TestFramework (INFO): Cleaning up /tmp/bt-YxCoB9 on exit
+2026-12-22T11:34:01.677000Z TestFramework (INFO): Tests successful
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_shielded_replacement.py tmpdir=/tmp/bt-vDWpHI cachedir=/tmp/btx-func-cache
+2026-12-22T11:35:32.966000Z TestFramework (INFO): PRNG seed is: 5989454477417210896
+2026-12-22T11:35:32.967000Z TestFramework (INFO): Initializing test directory /tmp/bt-vDWpHI
+2026-12-22T11:36:31.301000Z TestFramework (INFO): Replace a low-fee z_sendtoaddress by respending the same notes
+2026-12-22T11:36:44.567000Z TestFramework (INFO): Replace a low-fee z_sendmany by respending the same notes
+2026-12-22T11:36:56.907000Z TestFramework (INFO): Stopping nodes
+2026-12-22T11:36:57.060000Z TestFramework (INFO): Cleaning up /tmp/bt-vDWpHI on exit
+2026-12-22T11:36:57.060000Z TestFramework (INFO): Tests successful

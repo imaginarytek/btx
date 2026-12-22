@@ -1,0 +1,17 @@
+=== Slot 6 CONTROLS ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_shielded_transfer_builder.py tmpdir=/tmp/bt-ufFkUm cachedir=/tmp/btx-func-cache
+2026-12-22T11:12:33.722000Z TestFramework (INFO): PRNG seed is: 2434719737631329456
+2026-12-22T11:12:33.723000Z TestFramework (INFO): Initializing test directory /tmp/bt-ufFkUm
+2026-12-22T11:12:35.733000Z TestFramework (INFO): Create miner and signer wallets
+2026-12-22T11:13:32.472000Z TestFramework (INFO): Fund signer wallets so they can export PQ keys
+2026-12-22T11:13:33.471000Z TestFramework (INFO): Create a watch-only coordinator for the shared 3-of-3 PQ multisig
+2026-12-22T11:13:34.704000Z TestFramework (INFO): Fund the multisig wallet with many 20 BTX outputs
+2026-12-22T11:13:35.070000Z TestFramework (INFO): Builder config parser should accept btx.conf alongside bitcoin.conf
+2026-12-22T11:13:35.090000Z TestFramework (INFO): No-lock planning should honor pre-existing locks and release temporary plan locks
+2026-12-22T11:13:36.358000Z TestFramework (INFO): Plan a deterministic two-destination transfer bundle
+2026-12-22T11:13:39.117000Z TestFramework (INFO): Simulate the exact bundle and confirm mempool acceptance
+2026-12-22T11:13:40.858000Z TestFramework (INFO): Execute the planned bundle and verify deterministic txids
+2026-12-22T11:13:41.762000Z TestFramework (INFO): Mine and confirm the executed transactions
+2026-12-22T11:13:42.464000Z TestFramework (INFO): Stopping nodes
+2026-12-22T11:13:42.718000Z TestFramework (INFO): Cleaning up /tmp/bt-ufFkUm on exit
+2026-12-22T11:13:42.718000Z TestFramework (INFO): Tests successful

@@ -1,0 +1,16 @@
+=== Slot 8 CONTROLS ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/feature_p2mr_end_to_end.py tmpdir=/tmp/bt-5FwQM3 cachedir=/tmp/btx-func-cache
+2026-12-22T11:15:48.837000Z TestFramework (INFO): PRNG seed is: 7106826393914668355
+2026-12-22T11:15:48.839000Z TestFramework (INFO): Initializing test directory /tmp/bt-5FwQM3
+2026-12-22T11:15:54.283000Z TestFramework (INFO): test_mine_and_spend_p2mr
+2026-12-22T11:16:46.944000Z TestFramework (INFO): test_ctv_end_to_end_and_relay
+2026-12-22T11:17:17.582000Z TestFramework (INFO): test_ctv_package_relay_cpfp
+2026-12-22T11:17:24.782000Z TestFramework (INFO): test_csfs_end_to_end_and_policy_rejection
+2026-12-22T11:17:46.993000Z TestFramework (INFO): test_p2mr_backup_spend_slhdsa
+2026-12-22T11:17:51.945000Z TestFramework (INFO): test_watchonly_xpub_cannot_sign_p2mr
+2026-12-22T11:17:53.118000Z TestFramework (INFO): test_multiple_wallets_p2mr
+2026-12-22T11:17:57.412000Z TestFramework (INFO): test_reorg_p2mr
+2026-12-22T11:18:00.512000Z TestFramework (INFO): test_p2mr_block_full_capacity
+2026-12-22T11:19:11.014000Z TestFramework (INFO): Stopping nodes
+2026-12-22T11:19:11.271000Z TestFramework (INFO): Cleaning up /tmp/bt-5FwQM3 on exit
+2026-12-22T11:19:11.272000Z TestFramework (INFO): Tests successful

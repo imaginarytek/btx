@@ -1,0 +1,10 @@
+=== Slot 3 AFTER (commit 70786b4b) ===
+2026-12-22T11:24:03.323000Z TestFramework (INFO): PRNG seed is: 8505957012790994328
+2026-12-22T11:24:03.324000Z TestFramework (INFO): Initializing test directory /tmp/bt-s03
+HEAD: 70786b4bdaebefaee75a42d3ef60ed00eb8d0f10
+BEFORE_LOCKS=0 AFTER_LOCKS=0 ERR=Error: Please enter the wallet passphrase with walletpassphrase first. (-13)
+SLOT03_OK=1
+2026-12-22T11:24:07.626000Z TestFramework (INFO): Stopping nodes
+2026-12-22T11:24:07.883000Z TestFramework (INFO): Cleaning up /tmp/bt-s03 on exit
+2026-12-22T11:24:07.883000Z TestFramework (INFO): Tests successful
+EXIT_CODE=0

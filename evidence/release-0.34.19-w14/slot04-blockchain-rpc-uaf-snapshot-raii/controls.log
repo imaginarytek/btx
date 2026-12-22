@@ -1,0 +1,59 @@
+=== Slot 4 CONTROLS ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/rpc_dumptxoutset.py tmpdir=/tmp/bt-jkQuew cachedir=/tmp/btx-func-cache
+2026-12-22T11:50:14.234000Z TestFramework (INFO): PRNG seed is: 5722953386894138374
+2026-12-22T11:50:14.235000Z TestFramework (INFO): Initializing test directory /tmp/bt-jkQuew
+2026-12-22T11:50:53.087000Z TestFramework (INFO): no_option
+2026-12-22T11:50:53.113000Z TestFramework (INFO): Test that a path to an existing or invalid file will fail
+2026-12-22T11:50:53.115000Z TestFramework (INFO): Test that dumptxoutset with unknown dump type fails
+2026-12-22T11:50:53.117000Z TestFramework (INFO): Test that dumptxoutset failure does not leave the network activity suspended when it was on previously
+2026-12-22T11:50:53.119000Z TestFramework (INFO): Test that dumptxoutset failure leaves the network activity suspended when it was off
+2026-12-22T11:50:53.123000Z TestFramework (INFO): all_data
+2026-12-22T11:50:53.172000Z TestFramework (INFO): Test that a path to an existing or invalid file will fail
+2026-12-22T11:50:53.174000Z TestFramework (INFO): Test that dumptxoutset with unknown dump type fails
+2026-12-22T11:50:53.175000Z TestFramework (INFO): Test that dumptxoutset failure does not leave the network activity suspended when it was on previously
+2026-12-22T11:50:53.178000Z TestFramework (INFO): Test that dumptxoutset failure leaves the network activity suspended when it was off
+2026-12-22T11:50:53.182000Z TestFramework (INFO): partial_data_1
+2026-12-22T11:50:53.228000Z TestFramework (INFO): Test that a path to an existing or invalid file will fail
+2026-12-22T11:50:53.230000Z TestFramework (INFO): Test that dumptxoutset with unknown dump type fails
+2026-12-22T11:50:53.231000Z TestFramework (INFO): Test that dumptxoutset failure does not leave the network activity suspended when it was on previously
+2026-12-22T11:50:53.234000Z TestFramework (INFO): Test that dumptxoutset failure leaves the network activity suspended when it was off
+2026-12-22T11:50:53.238000Z TestFramework (INFO): partial_data_order
+2026-12-22T11:50:53.288000Z TestFramework (INFO): Test that a path to an existing or invalid file will fail
+2026-12-22T11:50:53.291000Z TestFramework (INFO): Test that dumptxoutset with unknown dump type fails
+2026-12-22T11:50:53.292000Z TestFramework (INFO): Test that dumptxoutset failure does not leave the network activity suspended when it was on previously
+2026-12-22T11:50:53.295000Z TestFramework (INFO): Test that dumptxoutset failure leaves the network activity suspended when it was off
+2026-12-22T11:50:53.299000Z TestFramework (INFO): partial_data_double
+2026-12-22T11:50:53.351000Z TestFramework (INFO): Test that a path to an existing or invalid file will fail
+2026-12-22T11:50:53.353000Z TestFramework (INFO): Test that dumptxoutset with unknown dump type fails
+2026-12-22T11:50:53.354000Z TestFramework (INFO): Test that dumptxoutset failure does not leave the network activity suspended when it was on previously
+2026-12-22T11:50:53.357000Z TestFramework (INFO): Test that dumptxoutset failure leaves the network activity suspended when it was off
+2026-12-22T11:50:53.361000Z TestFramework (INFO): no_header
+2026-12-22T11:50:53.412000Z TestFramework (INFO): Test that a path to an existing or invalid file will fail
+2026-12-22T11:50:53.415000Z TestFramework (INFO): Test that dumptxoutset with unknown dump type fails
+2026-12-22T11:50:53.416000Z TestFramework (INFO): Test that dumptxoutset failure does not leave the network activity suspended when it was on previously
+2026-12-22T11:50:53.419000Z TestFramework (INFO): Test that dumptxoutset failure leaves the network activity suspended when it was off
+2026-12-22T11:50:53.423000Z TestFramework (INFO): separator
+2026-12-22T11:50:53.472000Z TestFramework (INFO): Test that a path to an existing or invalid file will fail
+2026-12-22T11:50:53.475000Z TestFramework (INFO): Test that dumptxoutset with unknown dump type fails
+2026-12-22T11:50:53.476000Z TestFramework (INFO): Test that dumptxoutset failure does not leave the network activity suspended when it was on previously
+2026-12-22T11:50:53.479000Z TestFramework (INFO): Test that dumptxoutset failure leaves the network activity suspended when it was off
+2026-12-22T11:50:53.483000Z TestFramework (INFO): all_options
+2026-12-22T11:50:53.537000Z TestFramework (INFO): Test that a path to an existing or invalid file will fail
+2026-12-22T11:50:53.540000Z TestFramework (INFO): Test that dumptxoutset with unknown dump type fails
+2026-12-22T11:50:53.541000Z TestFramework (INFO): Test that dumptxoutset failure does not leave the network activity suspended when it was on previously
+2026-12-22T11:50:53.544000Z TestFramework (INFO): Test that dumptxoutset failure leaves the network activity suspended when it was off
+2026-12-22T11:50:53.600000Z TestFramework (INFO): Stopping nodes
+2026-12-22T11:50:53.853000Z TestFramework (INFO): Cleaning up /tmp/bt-jkQuew on exit
+2026-12-22T11:50:53.853000Z TestFramework (INFO): Tests successful
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/feature_attested_utxo_snapshot_p2p.py tmpdir=/tmp/bt-EEbos3 cachedir=/tmp/btx-func-cache
+2026-12-22T11:50:54.123000Z TestFramework (INFO): PRNG seed is: 5988687283575255634
+2026-12-22T11:50:54.124000Z TestFramework (INFO): Initializing test directory /tmp/bt-EEbos3
+2026-12-22T11:50:58.754000Z TestFramework (INFO): Non-blocking attested export reports cs_main hold
+2026-12-22T11:50:58.795000Z TestFramework (INFO): Offer from signer; CPU mirror fetches (quorum-before-body)
+2026-12-22T11:50:58.997000Z TestFramework (INFO): Out-of-range timeout_ms and colliding output paths are refused
+2026-12-22T11:50:59.005000Z TestFramework (INFO): Insufficient quorum rejects before body download
+2026-12-22T11:50:59.159000Z TestFramework (INFO): Non-signer CPU mirror re-serves the snapshot
+2026-12-22T11:51:00.428000Z TestFramework (INFO): Default peer choice prefers an outbound server to a lower-id inbound peer
+2026-12-22T11:51:01.182000Z TestFramework (INFO): Stopping nodes
+2026-12-22T11:51:01.182000Z TestFramework (INFO): Cleaning up /tmp/bt-EEbos3 on exit
+2026-12-22T11:51:01.182000Z TestFramework (INFO): Tests successful

@@ -1,0 +1,23 @@
+[run_func_test] test=/home/antigravity/btx-daily-run/waves/w14/scratch/probe_s03_send_lock.py tmpdir=/tmp/bt-BHUsdZ cachedir=/tmp/btx-func-cache
+2026-12-22T10:53:33.649000Z TestFramework (INFO): PRNG seed is: 7602263617681480055
+2026-12-22T10:53:33.651000Z TestFramework (INFO): Initializing test directory /tmp/bt-BHUsdZ
+HEAD: fe4b8025edf8dbdb507780eb18e61691c1622b97
+BEFORE_LOCKS=0 AFTER_LOCKS=25 ERR=Error: Please enter the wallet passphrase with walletpassphrase first. (-13)
+2026-12-22T10:53:36.792000Z TestFramework (ERROR): Unexpected exception
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/test_framework/test_framework.py", line 153, in main
+    self.run_test()
+  File "/home/antigravity/btx-daily-run/waves/w14/scratch/probe_s03_send_lock.py", line 33, in run_test
+    assert len(after_locks) == 0, f"BUG: sendall leaked {len(after_locks)} locked UTXOs on rejected call"
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BUG: sendall leaked 25 locked UTXOs on rejected call
+2026-12-22T10:53:36.844000Z TestFramework (INFO): Not stopping nodes as test failed. The dangling processes will be cleaned up later.
+2026-12-22T10:53:36.844000Z TestFramework (WARNING): Not cleaning up dir /tmp/bt-BHUsdZ
+2026-12-22T10:53:36.845000Z TestFramework (ERROR): Test failed. Test logging available at /tmp/bt-BHUsdZ/test_framework.log
+2026-12-22T10:53:36.845000Z TestFramework (ERROR): 
+2026-12-22T10:53:36.845000Z TestFramework (ERROR): Hint: Call /home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/combine_logs.py '/tmp/bt-BHUsdZ' to consolidate all logs
+2026-12-22T10:53:36.845000Z TestFramework (ERROR): 
+2026-12-22T10:53:36.845000Z TestFramework (ERROR): If this failure happened unexpectedly or intermittently, please file a bug and provide a link or upload of the combined log.
+2026-12-22T10:53:36.845000Z TestFramework (ERROR): https://github.com/btxchain/btx/issues
+2026-12-22T10:53:36.845000Z TestFramework (ERROR): 
+[node 0] Cleaning up leftover process

@@ -1,0 +1,41 @@
+=== Slot 5 CONTROLS ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/mining_basic.py tmpdir=/tmp/bt-WMkQ0Z cachedir=/tmp/btx-func-cache
+2026-12-22T11:20:47.953000Z TestFramework (INFO): PRNG seed is: 6409034713816603487
+2026-12-22T11:20:47.954000Z TestFramework (INFO): Initializing test directory /tmp/bt-WMkQ0Z
+2026-12-22T11:20:50.412000Z TestFramework (INFO): Create some old blocks
+2026-12-22T11:21:46.495000Z TestFramework (INFO): test blockversion
+2026-12-22T11:21:50.277000Z TestFramework (INFO): getblocktemplate: Test -miningminoutboundpeers advisory
+2026-12-22T11:21:54.082000Z TestFramework (INFO): getblocktemplate: Test -miningminsyncedoutboundpeers advisory
+2026-12-22T11:21:55.248000Z TestFramework (WARNING): disconnect_nodes: 0 and 1 were not connected
+2026-12-22T11:21:55.249000Z TestFramework (WARNING): disconnect_nodes: 0 and 2 were not connected
+2026-12-22T11:21:56.724000Z TestFramework (INFO): getblocktemplate: Test -miningmaxheaderlag advisory
+2026-12-22T11:21:59.186000Z TestFramework (INFO): getblocktemplate: Test longpoll preserves advisory peer policy
+2026-12-22T11:22:00.407000Z TestFramework (WARNING): disconnect_nodes: 0 and 1 were not connected
+2026-12-22T11:22:00.409000Z TestFramework (WARNING): disconnect_nodes: 0 and 2 were not connected
+2026-12-22T11:22:03.215000Z TestFramework (INFO): getmininginfo
+2026-12-22T11:22:03.231000Z TestFramework (INFO): getblocktemplate: Test default witness commitment
+2026-12-22T11:22:04.785000Z TestFramework (INFO): getblocktemplate: Test capability advertised
+2026-12-22T11:22:04.786000Z TestFramework (INFO): getblocktemplate: segwit rule must be set
+2026-12-22T11:22:04.787000Z TestFramework (INFO): getblocktemplate: Test valid block
+2026-12-22T11:22:04.790000Z TestFramework (INFO): submitblock: Test block decode failure
+2026-12-22T11:22:04.791000Z TestFramework (INFO): getblocktemplate: Test bad input hash for coinbase transaction
+2026-12-22T11:22:04.793000Z TestFramework (INFO): submitblock: Test bad input hash for coinbase transaction
+2026-12-22T11:22:04.794000Z TestFramework (INFO): submitblock: Test block with no transactions
+2026-12-22T11:22:04.796000Z TestFramework (INFO): submitblock: Test empty block
+2026-12-22T11:22:04.797000Z TestFramework (INFO): getblocktemplate: Test truncated final transaction
+2026-12-22T11:22:04.798000Z TestFramework (INFO): getblocktemplate: Test duplicate transaction
+2026-12-22T11:22:04.802000Z TestFramework (INFO): getblocktemplate: Test invalid transaction
+2026-12-22T11:22:04.807000Z TestFramework (INFO): getblocktemplate: Test nonfinal transaction
+2026-12-22T11:22:04.812000Z TestFramework (INFO): getblocktemplate: Test bad tx count
+2026-12-22T11:22:04.814000Z TestFramework (INFO): getblocktemplate: Test bad bits
+2026-12-22T11:22:04.816000Z TestFramework (INFO): getblocktemplate: Test bad merkle root
+2026-12-22T11:22:04.820000Z TestFramework (INFO): getblocktemplate: Test bad timestamps
+2026-12-22T11:22:04.828000Z TestFramework (INFO): getblocktemplate: Test not best block
+2026-12-22T11:22:04.832000Z TestFramework (INFO): Skipping handcrafted submitheader/submitblock PoW-order assertions under MatMul
+2026-12-22T11:22:04.832000Z TestFramework (INFO): Test -blockmintxfee setting
+2026-12-22T11:22:04.836000Z TestFramework (INFO): Skipping exact blockmintxfee floor assertions under MatMul; BTX block assembly coverage lives in dedicated block-capacity tests
+2026-12-22T11:22:04.836000Z TestFramework (INFO): Test timewarp attack mitigation (BIP94)
+2026-12-22T11:22:07.819000Z TestFramework (INFO): Test that submitblock stores previously pruned block
+2026-12-22T11:22:50.699000Z TestFramework (INFO): Stopping nodes
+2026-12-22T11:22:50.957000Z TestFramework (INFO): Cleaning up /tmp/bt-WMkQ0Z on exit
+2026-12-22T11:22:50.957000Z TestFramework (INFO): Tests successful

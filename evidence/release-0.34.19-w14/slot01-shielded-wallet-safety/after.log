@@ -1,0 +1,11 @@
+=== Slot 1 AFTER (commit 1d330d4c) ===
+2026-12-22T11:32:12.032000Z TestFramework (INFO): PRNG seed is: 3079950590489984798
+2026-12-22T11:32:12.033000Z TestFramework (INFO): Initializing test directory /tmp/bt-s01
+HEAD: 1d330d4c5fd2502bafabc593b03b9a22bf7dd69a
+ALICE_Z_ADDRS_COUNT=1 PREF_COUNT=0
+PREFERRED_IS_WATCHONLY: False
+SLOT01_OK=1
+2026-12-22T11:32:17.215000Z TestFramework (INFO): Stopping nodes
+2026-12-22T11:32:17.468000Z TestFramework (INFO): Cleaning up /tmp/bt-s01 on exit
+2026-12-22T11:32:17.468000Z TestFramework (INFO): Tests successful
+EXIT_CODE=0

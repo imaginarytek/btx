@@ -1,0 +1,54 @@
+=== Slot 2 CONTROLS ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_mldsa_disable_window.py tmpdir=/tmp/bt-YsFGJf cachedir=/tmp/btx-func-cache
+2026-12-22T11:27:09.585000Z TestFramework (INFO): PRNG seed is: 4687767752761996862
+2026-12-22T11:27:09.587000Z TestFramework (INFO): Initializing test directory /tmp/bt-YsFGJf
+2026-12-22T11:27:27.957000Z TestFramework (INFO): Fund default two-leaf wallets and an ML-DSA-only multisig wallet before the window
+2026-12-22T11:27:29.201000Z TestFramework (INFO): Pre-sign ML-DSA spends before the window
+2026-12-22T11:27:31.354000Z TestFramework (INFO): Last block before the window: a default sendtoaddress signs the ML-DSA leaf
+2026-12-22T11:27:33.092000Z TestFramework (INFO):   vsize 3916, paid 3.001 sat/vB, asked 3
+2026-12-22T11:27:34.486000Z TestFramework (INFO): Window open (next block 140): ML-DSA spends are refused
+2026-12-22T11:27:34.490000Z TestFramework (INFO):   refused: mempool-script-verify-flag-failed (Attempted to use a disabled opcode)
+2026-12-22T11:27:34.493000Z TestFramework (INFO):   refused: mempool-script-verify-flag-failed (Attempted to use a disabled opcode)
+2026-12-22T11:27:34.493000Z TestFramework (INFO): A default send signed with the ML-DSA leaf before the window and still unconfirmed
+2026-12-22T11:27:34.493000Z TestFramework (INFO):   the mempool dropped it; the wallet keeps it unconfirmed
+2026-12-22T11:27:34.496000Z TestFramework (INFO):   refused: mempool-script-verify-flag-failed (Attempted to use a disabled opcode)
+2026-12-22T11:27:34.499000Z TestFramework (INFO):   refused: mempool-script-verify-flag-failed (Attempted to use a disabled opcode)
+2026-12-22T11:27:34.499000Z TestFramework (INFO):   bumpfee re-signs it with the SLH-DSA leaf
+2026-12-22T11:27:36.312000Z TestFramework (INFO):   vsize 10000, paid 5.000 sat/vB, asked 5
+2026-12-22T11:27:36.313000Z TestFramework (INFO):   after abandontransaction a new default send signs the SLH-DSA leaf
+2026-12-22T11:27:38.083000Z TestFramework (INFO):   vsize 10000, paid 3.000 sat/vB, asked 3
+2026-12-22T11:27:38.083000Z TestFramework (INFO): A default sendtoaddress signs the SLH-DSA leaf and pays its fee rate
+2026-12-22T11:27:40.537000Z TestFramework (INFO):   vsize 10000, paid 3.000 sat/vB, asked 3
+2026-12-22T11:27:40.537000Z TestFramework (INFO): bumpfee re-signs the SLH-DSA leaf
+2026-12-22T11:27:42.391000Z TestFramework (INFO):   vsize 10000, paid 5.000 sat/vB, asked 5
+2026-12-22T11:27:42.391000Z TestFramework (INFO): signrawtransactionwithwallet signs the SLH-DSA leaf of the same raw transaction
+2026-12-22T11:27:44.172000Z TestFramework (INFO): An explicit ml_dsa_44 preference is kept, and the mempool refuses it
+2026-12-22T11:27:44.900000Z TestFramework (INFO):   refused: mempool-script-verify-flag-failed (Attempted to use a disabled opcode)
+2026-12-22T11:27:44.901000Z TestFramework (INFO): Without a preference the same sweep signs the SLH-DSA leaf
+2026-12-22T11:27:49.329000Z TestFramework (INFO):   vsize 20000, paid 3.000 sat/vB, asked 3
+2026-12-22T11:27:49.329000Z TestFramework (INFO): A coin with only an ML-DSA leaf cannot be spent any more
+2026-12-22T11:27:49.350000Z TestFramework (INFO):   refused: mempool-script-verify-flag-failed (Attempted to use a disabled opcode)
+2026-12-22T11:27:49.350000Z TestFramework (INFO): A default send signs the SLH-DSA leaf and pays its fee rate
+2026-12-22T11:27:51.795000Z TestFramework (INFO):   vsize 10000, paid 3.000 sat/vB, asked 3
+2026-12-22T11:27:51.795000Z TestFramework (INFO): A default sendall signs the SLH-DSA leaf and pays its fee rate
+2026-12-22T11:27:53.994000Z TestFramework (INFO):   vsize 10000, paid 3.000 sat/vB, asked 3
+2026-12-22T11:27:53.995000Z TestFramework (INFO): walletprocesspsbt signs the SLH-DSA leaf of a createpsbt transaction
+2026-12-22T11:27:56.523000Z TestFramework (INFO): After the disable height 1100: default sendtoaddress still spends via SLH-DSA
+2026-12-22T11:28:55.248000Z TestFramework (INFO):   refused: mempool-script-verify-flag-failed (Attempted to use a disabled opcode)
+2026-12-22T11:28:57.540000Z TestFramework (INFO):   vsize 10000, paid 3.000 sat/vB, asked 3
+2026-12-22T11:28:57.837000Z TestFramework (INFO): Stopping nodes
+2026-12-22T11:28:58.040000Z TestFramework (INFO): Cleaning up /tmp/bt-YsFGJf on exit
+2026-12-22T11:28:58.041000Z TestFramework (INFO): Tests successful
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_bcp1_lock_unspents.py tmpdir=/tmp/bt-xtRMgA cachedir=/tmp/btx-func-cache
+2026-12-22T11:28:58.290000Z TestFramework (INFO): PRNG seed is: 4696635583017007067
+2026-12-22T11:28:58.291000Z TestFramework (INFO): Initializing test directory /tmp/bt-xtRMgA
+2026-12-22T11:29:09.113000Z TestFramework (INFO): Without lock_unspents a batch locks nothing (unchanged default)
+2026-12-22T11:29:09.121000Z TestFramework (INFO): Six batches with lock_unspents select six different coins and lock them
+2026-12-22T11:29:09.138000Z TestFramework (INFO): A seventh batch finds no unlocked coin
+2026-12-22T11:29:09.140000Z TestFramework (INFO): lockunspent true on a dropped batch's selected_utxos frees its coin for the next batch
+2026-12-22T11:29:09.149000Z TestFramework (INFO): A refused batch (fee_ceiling) locks nothing
+2026-12-22T11:29:09.154000Z TestFramework (INFO): lock_unspents must be a bool
+2026-12-22T11:29:09.156000Z TestFramework (INFO): estimateconsolidationfee locks nothing; createconsolidationtx with lock_unspents locks its inputs
+2026-12-22T11:29:09.228000Z TestFramework (INFO): Stopping nodes
+2026-12-22T11:29:09.381000Z TestFramework (INFO): Cleaning up /tmp/bt-xtRMgA on exit
+2026-12-22T11:29:09.381000Z TestFramework (INFO): Tests successful

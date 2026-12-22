@@ -1,0 +1,23 @@
+[run_func_test] test=/home/antigravity/btx-daily-run/waves/w14/scratch/probe_s05_coin_age.py tmpdir=/tmp/bt-JjqA8b cachedir=/tmp/btx-func-cache
+2026-12-22T10:56:30.845000Z TestFramework (INFO): PRNG seed is: 5114636023806043041
+2026-12-22T10:56:30.847000Z TestFramework (INFO): Initializing test directory /tmp/bt-JjqA8b
+HEAD: fe4b8025edf8dbdb507780eb18e61691c1622b97
+MEMPOOL_TXID=b9e4f98ed61616cb18447c0851fb507a1c9af5d391d5c14e6e0098d6a344cf1f TEMPLATE_TX_COUNT=1 LOW_FEE_INCLUDED_VIA_PRIORITY_WRAP=True
+2026-12-22T10:56:33.250000Z TestFramework (ERROR): Unexpected exception
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/test_framework/test_framework.py", line 153, in main
+    self.run_test()
+  File "/home/antigravity/btx-daily-run/waves/w14/scratch/probe_s05_coin_age.py", line 29, in run_test
+    assert not included, "BUG: negative -blockprioritysize=-1 wrapped to UINT64_MAX and included low-fee tx via priority"
+           ^^^^^^^^^^^^
+AssertionError: BUG: negative -blockprioritysize=-1 wrapped to UINT64_MAX and included low-fee tx via priority
+2026-12-22T10:56:33.302000Z TestFramework (INFO): Not stopping nodes as test failed. The dangling processes will be cleaned up later.
+2026-12-22T10:56:33.302000Z TestFramework (WARNING): Not cleaning up dir /tmp/bt-JjqA8b
+2026-12-22T10:56:33.302000Z TestFramework (ERROR): Test failed. Test logging available at /tmp/bt-JjqA8b/test_framework.log
+2026-12-22T10:56:33.303000Z TestFramework (ERROR): 
+2026-12-22T10:56:33.303000Z TestFramework (ERROR): Hint: Call /home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/combine_logs.py '/tmp/bt-JjqA8b' to consolidate all logs
+2026-12-22T10:56:33.303000Z TestFramework (ERROR): 
+2026-12-22T10:56:33.303000Z TestFramework (ERROR): If this failure happened unexpectedly or intermittently, please file a bug and provide a link or upload of the combined log.
+2026-12-22T10:56:33.303000Z TestFramework (ERROR): https://github.com/btxchain/btx/issues
+2026-12-22T10:56:33.303000Z TestFramework (ERROR): 
+[node 0] Cleaning up leftover process

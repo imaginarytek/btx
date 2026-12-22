@@ -1,0 +1,10 @@
+=== Slot 2 AFTER (commit b2022fe4) ===
+2026-12-22T11:27:05.809000Z TestFramework (INFO): PRNG seed is: 3918694624642660611
+2026-12-22T11:27:05.811000Z TestFramework (INFO): Initializing test directory /tmp/bt-s02
+HEAD: b2022fe443237c7cbdc7efa68bfc11fc79208d9a
+HEIGHT=205 INPUT_ALGO=slh_dsa_128s FEE_ATOMS=200000
+SLOT02_OK=1
+2026-12-22T11:27:09.191000Z TestFramework (INFO): Stopping nodes
+2026-12-22T11:27:09.344000Z TestFramework (INFO): Cleaning up /tmp/bt-s02 on exit
+2026-12-22T11:27:09.344000Z TestFramework (INFO): Tests successful
+EXIT_CODE=0

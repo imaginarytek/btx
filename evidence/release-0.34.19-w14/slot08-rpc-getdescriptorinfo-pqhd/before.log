@@ -1,0 +1,25 @@
+[run_func_test] test=/home/antigravity/btx-daily-run/waves/w14/scratch/probe_s08_getdescinfo.py tmpdir=/tmp/bt-Ysv4vu cachedir=/tmp/btx-func-cache
+2026-12-22T10:52:07.563000Z TestFramework (INFO): PRNG seed is: 2474101303387215988
+2026-12-22T10:52:07.565000Z TestFramework (INFO): Initializing test directory /tmp/bt-Ysv4vu
+HEAD: fe4b8025edf8dbdb507780eb18e61691c1622b97
+PRIV_STRIPPED_DESC=mr(pqhd([ae216c2e/87h/0h/0h/0]/*))#yhfajscy
+PRIV_HASPRIVATEKEYS=False
+PUB_HASPRIVATEKEYS=False
+2026-12-22T10:52:09.467000Z TestFramework (ERROR): Unexpected exception
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/test_framework/test_framework.py", line 153, in main
+    self.run_test()
+  File "/home/antigravity/btx-daily-run/waves/w14/scratch/probe_s08_getdescinfo.py", line 25, in run_test
+    assert info_priv["hasprivatekeys"] is True, "BUG: getdescriptorinfo returned hasprivatekeys=False for private pqhd seed"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BUG: getdescriptorinfo returned hasprivatekeys=False for private pqhd seed
+2026-12-22T10:52:09.519000Z TestFramework (INFO): Not stopping nodes as test failed. The dangling processes will be cleaned up later.
+2026-12-22T10:52:09.519000Z TestFramework (WARNING): Not cleaning up dir /tmp/bt-Ysv4vu
+2026-12-22T10:52:09.519000Z TestFramework (ERROR): Test failed. Test logging available at /tmp/bt-Ysv4vu/test_framework.log
+2026-12-22T10:52:09.519000Z TestFramework (ERROR): 
+2026-12-22T10:52:09.520000Z TestFramework (ERROR): Hint: Call /home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/combine_logs.py '/tmp/bt-Ysv4vu' to consolidate all logs
+2026-12-22T10:52:09.520000Z TestFramework (ERROR): 
+2026-12-22T10:52:09.520000Z TestFramework (ERROR): If this failure happened unexpectedly or intermittently, please file a bug and provide a link or upload of the combined log.
+2026-12-22T10:52:09.520000Z TestFramework (ERROR): https://github.com/btxchain/btx/issues
+2026-12-22T10:52:09.520000Z TestFramework (ERROR): 
+[node 0] Cleaning up leftover process

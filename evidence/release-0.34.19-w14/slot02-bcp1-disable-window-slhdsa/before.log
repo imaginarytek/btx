@@ -1,0 +1,23 @@
+[run_func_test] test=/home/antigravity/btx-daily-run/waves/w14/scratch/probe_s02_bcp1.py tmpdir=/tmp/bt-1moECG cachedir=/tmp/btx-func-cache
+2026-12-22T10:53:07.684000Z TestFramework (INFO): PRNG seed is: 3424962113251960374
+2026-12-22T10:53:07.685000Z TestFramework (INFO): Initializing test directory /tmp/bt-1moECG
+HEAD: fe4b8025edf8dbdb507780eb18e61691c1622b97
+HEIGHT=205 INPUT_ALGO=ml_dsa_44 FEE_ATOMS=200000
+2026-12-22T10:53:10.783000Z TestFramework (ERROR): Unexpected exception
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/test_framework/test_framework.py", line 153, in main
+    self.run_test()
+  File "/home/antigravity/btx-daily-run/waves/w14/scratch/probe_s02_bcp1.py", line 36, in run_test
+    assert algo == "slh_dsa_128s", f"BUG: expected slh_dsa_128s inside ML-DSA disable window, got {algo}"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BUG: expected slh_dsa_128s inside ML-DSA disable window, got ml_dsa_44
+2026-12-22T10:53:10.835000Z TestFramework (INFO): Not stopping nodes as test failed. The dangling processes will be cleaned up later.
+2026-12-22T10:53:10.836000Z TestFramework (WARNING): Not cleaning up dir /tmp/bt-1moECG
+2026-12-22T10:53:10.836000Z TestFramework (ERROR): Test failed. Test logging available at /tmp/bt-1moECG/test_framework.log
+2026-12-22T10:53:10.836000Z TestFramework (ERROR): 
+2026-12-22T10:53:10.837000Z TestFramework (ERROR): Hint: Call /home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/combine_logs.py '/tmp/bt-1moECG' to consolidate all logs
+2026-12-22T10:53:10.837000Z TestFramework (ERROR): 
+2026-12-22T10:53:10.837000Z TestFramework (ERROR): If this failure happened unexpectedly or intermittently, please file a bug and provide a link or upload of the combined log.
+2026-12-22T10:53:10.838000Z TestFramework (ERROR): https://github.com/btxchain/btx/issues
+2026-12-22T10:53:10.838000Z TestFramework (ERROR): 
+[node 0] Cleaning up leftover process

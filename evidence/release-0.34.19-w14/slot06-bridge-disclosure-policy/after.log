@@ -1,0 +1,5 @@
+=== Slot 6 AFTER (commit 7ffba7e8) ===
+POLICY_REQUIRES_DISCLOSURE=1
+VIEW_GRANTS_SIZE=0
+POLICY_ERROR_RETURNED=1 MSG=plan_hex disclosure_policy required grant is missing from view-grant policy metadata
+EXIT_CODE=0
