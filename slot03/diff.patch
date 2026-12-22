@@ -1,0 +1,383 @@
+commit 74026426666e3f9a3da3fdc9d0f77d440aaccfe6
+Author: imaginarytek <255313950+imaginarytek@users.noreply.github.com>
+Date:   Tue Dec 22 23:19:27 2026 +0000
+
+    modelnet/capability: unify EnsureCapability lease_id, fix broker/runtime leaks, and set UNKNOWN_LEASE error
+---
+ src/modelnet/capability.h             |  7 ++++-
+ src/modelnet/capability_control.cpp   | 31 ++++++++++++++------
+ src/modelnet/capability_ensure.cpp    | 41 ++++++++++++++++++++++----
+ src/modelnet/capability_residency.cpp | 28 +++++++++++++++++-
+ src/modelnet/capability_runtime.cpp   | 54 +++++++++++++++++++++++++++++++----
+ 5 files changed, 141 insertions(+), 20 deletions(-)
+
+diff --git a/src/modelnet/capability.h b/src/modelnet/capability.h
+index ea30a333..1a003f58 100644
+--- a/src/modelnet/capability.h
++++ b/src/modelnet/capability.h
+@@ -72,6 +72,8 @@ struct LeaseRecord {
+     LeaseClass cls{LeaseClass::LOAD};
+     LeaseLife life{LeaseLife::RESERVED};
+     uint64_t bytes{0};
++    uint64_t reserved_host_bytes{0};
++    uint64_t reserved_device_bytes{0};
+     std::string owner;
+     std::string fence_backend;
+     std::string operation_id;
+@@ -202,9 +204,11 @@ public:
+ 
+     LeaseRecord& Create(LeaseClass cls, const std::string& owner, uint64_t bytes, Generation16 gen);
+     LeaseRecord* Find(const std::string& lease_id);
++    std::optional<LeaseRecord> GetCopy(const std::string& lease_id) const;
++    bool SetReservation(const std::string& lease_id, const std::string& operation_id, uint64_t host_bytes, uint64_t device_bytes);
+     bool Transition(const std::string& lease_id, LeaseLife next, std::string& err_code, std::string& err);
+     PhysicalDisposition Cancel(const std::string& lease_id, bool still_inflight);
+-    bool ReleaseIfQuiescent(const std::string& lease_id, std::string& err);
++    bool ReleaseIfQuiescent(const std::string& lease_id, std::string& err, uint64_t* released_host_out = nullptr, uint64_t* released_device_out = nullptr);
+     bool StaleCompletion(const std::string& operation_id, const Generation16& gen, std::string& err);
+     UniValue Json(const std::string& lease_id) const;
+ };
+@@ -249,6 +253,7 @@ std::vector<RuntimeAdapterStatus> ProbeRuntimeAdapters();
+ bool CpuFixtureSmoke(Span<const unsigned char> verified, Digest48& out_digest, std::string& err);
+ bool LoadTrustedRuntime(const std::string& runtime_id, Span<const unsigned char> verified,
+                         const UniValue& typed_params, ReadyReceipt& receipt, std::string& err_code, std::string& err);
++void ReleaseRuntimeSession(const std::string& lease_id);
+ bool SleepRuntimePreserveWeights(const std::string& lease_id, UniValue& status, std::string& err_code, std::string& err);
+ bool WakeRuntimeRemapOnly(const std::string& lease_id, ReadyReceipt& receipt, std::string& err_code, std::string& err);
+ bool WakeRuntimeRebuildKv(const std::string& lease_id, ReadyReceipt& receipt, std::string& err_code, std::string& err);
+diff --git a/src/modelnet/capability_control.cpp b/src/modelnet/capability_control.cpp
+index 8ba73041..ddd8b5e2 100644
+--- a/src/modelnet/capability_control.cpp
++++ b/src/modelnet/capability_control.cpp
+@@ -441,7 +441,10 @@ bool DispatchCapabilityRpcUnchecked(ModelCatalog& cat, const std::string& method
+         auto it = g_jobs.find(id);
+         if (it == g_jobs.end()) {
+             result = GlobalCapabilityLeases().Json(id);
+-            return result.exists("lease_id");
++            if (!result.exists("lease_id")) {
++                return Fail(err_code, err, "UNKNOWN_LEASE", "unknown job or lease");
++            }
++            return true;
+         }
+         result.pushKV("job_id", it->second.job_id);
+         result.pushKV("state", it->second.state);
+@@ -466,15 +469,15 @@ bool DispatchCapabilityRpcUnchecked(ModelCatalog& cat, const std::string& method
+     }
+     if (method == "releasebtxcapability") {
+         const std::string lease = o.exists("lease_id") && o["lease_id"].isStr() ? o["lease_id"].get_str() : "";
+-        if (LeaseRecord* l = GlobalCapabilityLeases().Find(lease)) {
+-            if (l->life == LeaseLife::QUARANTINED || l->life == LeaseLife::POPULATING ||
+-                l->life == LeaseLife::ACTIVE || l->life == LeaseLife::ALLOCATED ||
+-                l->life == LeaseLife::RESERVED) {
++        if (const auto rec = GlobalCapabilityLeases().GetCopy(lease)) {
++            if (rec->life == LeaseLife::QUARANTINED || rec->life == LeaseLife::POPULATING ||
++                rec->life == LeaseLife::ACTIVE || rec->life == LeaseLife::ALLOCATED ||
++                rec->life == LeaseLife::RESERVED) {
+                 err_code = "LEASE_HOLD";
+                 err = "lease not quiescent";
+                 return false;
+             }
+-            if (l->life == LeaseLife::RETIRING) {
++            if (rec->life == LeaseLife::RETIRING) {
+                 std::string tcode, terr;
+                 if (!GlobalCapabilityLeases().Transition(lease, LeaseLife::QUIESCENT, tcode, terr)) {
+                     err_code = "LEASE_HOLD";
+@@ -483,10 +486,16 @@ bool DispatchCapabilityRpcUnchecked(ModelCatalog& cat, const std::string& method
+                 }
+             }
+         }
+-        if (!GlobalCapabilityLeases().ReleaseIfQuiescent(lease, err)) {
++        uint64_t rel_host = 0;
++        uint64_t rel_device = 0;
++        if (!GlobalCapabilityLeases().ReleaseIfQuiescent(lease, err, &rel_host, &rel_device)) {
+             err_code = "LEASE_HOLD";
+             return false;
+         }
++        if (rel_host > 0 || rel_device > 0) {
++            GlobalCapabilityBroker().Release(rel_host, 0, rel_device, false);
++        }
++        ReleaseRuntimeSession(lease);
+         result.pushKV("released", true);
+         PushZero(result);
+         return true;
+@@ -730,7 +739,13 @@ int RunCapabilityDaemon(const fs::path& modeldir, fs::path socket, std::atomic<b
+             }
+         }
+         const std::string out = reply.write() + "\n";
+-        ::send(cfd, out.data(), out.size(), 0);
++        size_t sent = 0;
++        while (sent < out.size()) {
++            const ssize_t n = ::send(cfd, out.data() + sent, out.size() - sent, 0);
++            if (n < 0 && errno == EINTR) continue;
++            if (n <= 0) break;
++            sent += static_cast<size_t>(n);
++        }
+     }
+     // Release the native socket before removing its filesystem entry.
+     listener = Sock{INVALID_SOCKET};
+diff --git a/src/modelnet/capability_ensure.cpp b/src/modelnet/capability_ensure.cpp
+index fdd679be..f4d479c8 100644
+--- a/src/modelnet/capability_ensure.cpp
++++ b/src/modelnet/capability_ensure.cpp
+@@ -742,9 +742,36 @@ bool EnsureCapability(ModelCatalog& cat, const UniValue& request, UniValue& resu
+     }
+     std::string berr;
+     const uint64_t host_need = grant.host_bytes ? grant.host_bytes : 0;
+-    if (host_need > 0 && !GlobalCapabilityBroker().Reserve(host_need, 0, grant.device_bytes, false, berr)) {
++    const uint64_t device_need = grant.device_bytes;
++    bool reserved_broker = false;
++    if ((host_need > 0 || device_need > 0) &&
++        !GlobalCapabilityBroker().Reserve(host_need, 0, device_need, false, berr)) {
+         return FailResult(result, err_code, err, "MEMORY_RESERVATION_FAILED", berr, "reserve");
+     }
++    if (host_need > 0 || device_need > 0) reserved_broker = true;
++
++    std::string table_lease_id;
++    bool committed = false;
++    struct EnsureRollbackGuard {
++        bool& committed;
++        bool& reserved_broker;
++        uint64_t host_need;
++        uint64_t device_need;
++        std::string& table_lease_id;
++        ~EnsureRollbackGuard()
++        {
++            if (committed) return;
++            if (!table_lease_id.empty()) {
++                (void)GlobalCapabilityLeases().Cancel(table_lease_id, /*still_inflight=*/false);
++                std::string rerr;
++                (void)GlobalCapabilityLeases().ReleaseIfQuiescent(table_lease_id, rerr);
++                ReleaseRuntimeSession(table_lease_id);
++            }
++            if (reserved_broker) {
++                GlobalCapabilityBroker().Release(host_need, 0, device_need, false);
++            }
++        }
++    } rollback_guard{committed, reserved_broker, host_need, device_need, table_lease_id};
+ 
+     const bool resident = FieldTrue(request, "resident_base");
+     if (resident) {
+@@ -838,10 +865,12 @@ bool EnsureCapability(ModelCatalog& cat, const UniValue& request, UniValue& resu
+     job.plan_id = plan_id;
+     job.cancel_disp = PhysicalDisposition::NOT_DISPATCHED;
+ 
+-    auto& table_lease = GlobalCapabilityLeases().Create(LeaseClass::LOAD, grant.caller,
+-                                                        host_need ? host_need : fixture.size(), job.generation);
+-    table_lease.operation_id = job.job_id;
+-    const std::string table_lease_id = table_lease.lease_id;
++    table_lease_id = GlobalCapabilityLeases()
++                         .Create(LeaseClass::LOAD, grant.caller, host_need ? host_need : fixture.size(), job.generation)
++                         .lease_id;
++    (void)GlobalCapabilityLeases().SetReservation(table_lease_id, job.job_id,
++                                                  reserved_broker ? host_need : 0,
++                                                  reserved_broker ? device_need : 0);
+     (void)TransitionLease(table_lease_id, LeaseLife::ALLOCATED);
+     (void)TransitionLease(table_lease_id, LeaseLife::POPULATING);
+ 
+@@ -908,6 +937,7 @@ bool EnsureCapability(ModelCatalog& cat, const UniValue& request, UniValue& resu
+     }
+ 
+     ReadyReceipt receipt;
++    receipt.lease_id = table_lease_id;
+     const bool block_warmup = FieldTrue(request, "block_warmup") || FieldTrue(request, "smoke_blocked");
+     if (!LoadTrustedRuntime(runtime_id, Span<const unsigned char>{fixture.data(), fixture.size()}, typed, receipt,
+                             err_code, err)) {
+@@ -949,6 +979,7 @@ bool EnsureCapability(ModelCatalog& cat, const UniValue& request, UniValue& resu
+     if (job.receipt.lease_id.empty()) job.receipt.lease_id = table_lease_id;
+     StoreCapabilityJob(job);
+     RecordTtc(job.job_id, stages);
++    committed = true;
+ 
+     UniValue ev(UniValue::VOBJ);
+     ev.pushKV("kind", "ensure");
+diff --git a/src/modelnet/capability_residency.cpp b/src/modelnet/capability_residency.cpp
+index 914990bd..f7ae3d86 100644
+--- a/src/modelnet/capability_residency.cpp
++++ b/src/modelnet/capability_residency.cpp
+@@ -251,6 +251,27 @@ LeaseRecord* LeaseTable::Find(const std::string& lease_id)
+     return FindUnlocked(lease_id);
+ }
+ 
++std::optional<LeaseRecord> LeaseTable::GetCopy(const std::string& lease_id) const
++{
++    std::lock_guard<std::mutex> lock(*m_mu);
++    for (const auto& l : m_leases) {
++        if (l.lease_id == lease_id) return l;
++    }
++    return std::nullopt;
++}
++
++bool LeaseTable::SetReservation(const std::string& lease_id, const std::string& operation_id,
++                                uint64_t host_bytes, uint64_t device_bytes)
++{
++    std::lock_guard<std::mutex> lock(*m_mu);
++    LeaseRecord* l = FindUnlocked(lease_id);
++    if (!l) return false;
++    l->operation_id = operation_id;
++    l->reserved_host_bytes = host_bytes;
++    l->reserved_device_bytes = device_bytes;
++    return true;
++}
++
+ bool LeaseTable::Transition(const std::string& lease_id, LeaseLife next, std::string& err_code, std::string& err)
+ {
+     std::lock_guard<std::mutex> lock(*m_mu);
+@@ -288,7 +309,8 @@ PhysicalDisposition LeaseTable::Cancel(const std::string& lease_id, bool still_i
+     return PhysicalDisposition::STOPPED_QUIESCENT;
+ }
+ 
+-bool LeaseTable::ReleaseIfQuiescent(const std::string& lease_id, std::string& err)
++bool LeaseTable::ReleaseIfQuiescent(const std::string& lease_id, std::string& err,
++                                    uint64_t* released_host_out, uint64_t* released_device_out)
+ {
+     std::lock_guard<std::mutex> lock(*m_mu);
+     LeaseRecord* l = FindUnlocked(lease_id);
+@@ -301,6 +323,10 @@ bool LeaseTable::ReleaseIfQuiescent(const std::string& lease_id, std::string& er
+         return false;
+     }
+     l->life = LeaseLife::RELEASED;
++    if (released_host_out) *released_host_out = l->reserved_host_bytes;
++    if (released_device_out) *released_device_out = l->reserved_device_bytes;
++    l->reserved_host_bytes = 0;
++    l->reserved_device_bytes = 0;
+     return true;
+ }
+ 
+diff --git a/src/modelnet/capability_runtime.cpp b/src/modelnet/capability_runtime.cpp
+index 717ab211..2b9f4964 100644
+--- a/src/modelnet/capability_runtime.cpp
++++ b/src/modelnet/capability_runtime.cpp
+@@ -62,6 +62,7 @@ struct RuntimeSession {
+     pid_t loader_pid{0};
+ #endif
+     fs::path checkout;
++    bool temp_checkout{false};
+ };
+ 
+ std::mutex g_rt_mu;
+@@ -386,7 +387,10 @@ bool SpawnCudaLoaderHold(const fs::path& loader, const fs::path& dir, pid_t& pid
+     std::string stdout_s;
+     char buf[4096];
+     ssize_t nread = 0;
+-    while ((nread = ::read(pipefd[0], buf, sizeof(buf))) > 0) {
++    while (true) {
++        nread = ::read(pipefd[0], buf, sizeof(buf));
++        if (nread < 0 && errno == EINTR) continue;
++        if (nread <= 0) break;
+         stdout_s.append(buf, static_cast<size_t>(nread));
+         if (stdout_s.find('\n') != std::string::npos) break;
+         if (stdout_s.size() > 1024 * 1024) break;
+@@ -394,7 +398,8 @@ bool SpawnCudaLoaderHold(const fs::path& loader, const fs::path& dir, pid_t& pid
+     close(pipefd[0]);
+     const size_t nl = stdout_s.find('\n');
+     const std::string line = nl == std::string::npos ? stdout_s : stdout_s.substr(0, nl);
+-    if (!json.read(line) || !json.isObject() || (json.exists("ok") && !json["ok"].get_bool())) {
++    if (!json.read(line) || !json.isObject() ||
++        (json.exists("ok") && (!json["ok"].isBool() || !json["ok"].get_bool()))) {
+         ::kill(pid, SIGTERM);
+         int st = 0;
+         waitpid(pid, &st, 0);
+@@ -442,6 +447,7 @@ bool WriteTempSafeTensors(Span<const unsigned char> verified, fs::path& dir, std
+     }
+     if (::close(fd) != 0) {
+         err = "write temp safetensors";
++        fs::remove_all(dir, ec);
+         return false;
+     }
+     return true;
+@@ -480,7 +486,9 @@ bool ProbeRuntimeAdapterAbi(const std::string& candidate_abi, std::string& suppo
+ bool LoadTrustedRuntime(const std::string& runtime_id, Span<const unsigned char> verified,
+                         const UniValue& typed_params, ReadyReceipt& receipt, std::string& err_code, std::string& err)
+ {
++    const std::string requested_lease_id = receipt.lease_id;
+     receipt = {};
++    receipt.lease_id = requested_lease_id;
+     err_code.clear();
+     err.clear();
+     if (!ValidateTypedParams(typed_params, err_code, err)) {
+@@ -544,15 +552,21 @@ bool LoadTrustedRuntime(const std::string& runtime_id, Span<const unsigned char>
+         const std::string checkout_s = ParamStr(typed_params, "checkout_dir");
+         if (!checkout_s.empty()) checkout = fs::PathFromString(checkout_s);
+         if (loader && loader[0] != '\0' && fs::exists(fs::PathFromString(loader))) {
++            bool created_temp_checkout = false;
+             if (checkout.empty() && LooksLikeSafeTensors(verified)) {
+                 if (!WriteTempSafeTensors(verified, checkout, err)) {
+                     return FailReceipt(receipt, err_code, err, "UNVERIFIED_RANGE", err);
+                 }
++                created_temp_checkout = true;
+             }
+             if (!checkout.empty()) {
+                 pid_t child = 0;
+                 UniValue loaded;
+                 if (!SpawnCudaLoaderHold(fs::PathFromString(loader), checkout, child, loaded, err)) {
++                    if (created_temp_checkout) {
++                        std::error_code ec;
++                        fs::remove_all(checkout, ec);
++                    }
+                     return FailReceipt(receipt, err_code, err, "LIVE_RUNTIME_NOT_RUN", err + "; NOT_RUN");
+                 }
+                 Digest48 smoke{};
+@@ -563,7 +577,7 @@ bool LoadTrustedRuntime(const std::string& runtime_id, Span<const unsigned char>
+                 RuntimeSession sess;
+                 sess.runtime_id = rid;
+                 sess.backend = "CUDA";
+-                sess.lease_id = GenerationHex(NewGeneration());
++                sess.lease_id = receipt.lease_id.empty() ? GenerationHex(NewGeneration()) : receipt.lease_id;
+                 if (verified.size() <= 4 * 1024 * 1024) sess.weights.assign(verified.begin(), verified.end());
+                 sess.weight_digest = smoke;
+                 sess.kv_digest = RebuildKvDigest(sess.weights.empty() ? std::vector<unsigned char>(1, 0) : sess.weights);
+@@ -572,7 +586,10 @@ bool LoadTrustedRuntime(const std::string& runtime_id, Span<const unsigned char>
+                 sess.kv_rebuilt = true;
+                 sess.loader_pid = child;
+                 sess.checkout = checkout;
+-                sess.ready = loaded.exists("smoke_passed") ? loaded["smoke_passed"].get_bool() : true;
++                sess.temp_checkout = created_temp_checkout;
++                sess.ready = loaded.exists("smoke_passed")
++                                 ? (loaded["smoke_passed"].isBool() && loaded["smoke_passed"].get_bool())
++                                 : true;
+                 receipt.lease_id = sess.lease_id;
+                 receipt.achieved = sess.ready ? ReadinessTarget::FIRST_USEFUL_RESULT : ReadinessTarget::RUNTIME_LOADED;
+                 receipt.smoke_performed = true;
+@@ -626,7 +643,7 @@ bool LoadTrustedRuntime(const std::string& runtime_id, Span<const unsigned char>
+     RuntimeSession sess;
+     sess.runtime_id = rid;
+     sess.backend = "CPU";
+-    sess.lease_id = GenerationHex(NewGeneration());
++    sess.lease_id = receipt.lease_id.empty() ? GenerationHex(NewGeneration()) : receipt.lease_id;
+     sess.weights.assign(verified.begin(), verified.end());
+     sess.weight_digest = smoke;
+     sess.kv_digest = RebuildKvDigest(sess.weights);
+@@ -648,6 +665,33 @@ bool LoadTrustedRuntime(const std::string& runtime_id, Span<const unsigned char>
+     return true;
+ }
+ 
++void ReleaseRuntimeSession(const std::string& lease_id)
++{
++    RuntimeSession removed;
++    bool found = false;
++    {
++        std::lock_guard<std::mutex> lock(g_rt_mu);
++        auto it = g_sessions.find(lease_id);
++        if (it != g_sessions.end()) {
++            removed = std::move(it->second);
++            g_sessions.erase(it);
++            found = true;
++        }
++    }
++    if (!found) return;
++#ifndef _WIN32
++    if (removed.loader_pid > 0) {
++        ::kill(removed.loader_pid, SIGTERM);
++        int st = 0;
++        while (::waitpid(removed.loader_pid, &st, 0) < 0 && errno == EINTR) {}
++    }
++#endif
++    if (removed.temp_checkout && !removed.checkout.empty()) {
++        std::error_code ec;
++        fs::remove_all(removed.checkout, ec);
++    }
++}
++
+ bool SleepRuntimePreserveWeights(const std::string& lease_id, UniValue& status, std::string& err_code, std::string& err)
+ {
+     status = UniValue(UniValue::VOBJ);

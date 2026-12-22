@@ -1,0 +1,123 @@
+commit c709f4388dccd2c380cac2f3d06a79ad649118b4
+Author: imaginarytek <255313950+imaginarytek@users.noreply.github.com>
+Date:   Tue Dec 22 23:19:28 2026 +0000
+
+    modelnet/capability: enforce DAG depth in RecipeGraphOk, guard NumOrZero/CLI exceptions, and loop partial unix sends
+---
+ src/btx-capability.cpp           |  8 +++++++-
+ src/modelnet/capability_core.cpp | 28 ++++++++++++++++++++--------
+ src/modelnet/capability_sdk.cpp  | 25 +++++++++++++++++++++----
+ 3 files changed, 48 insertions(+), 13 deletions(-)
+
+diff --git a/src/btx-capability.cpp b/src/btx-capability.cpp
+index 2993b90f..f1ec9da9 100644
+--- a/src/btx-capability.cpp
++++ b/src/btx-capability.cpp
+@@ -21,7 +21,13 @@ int main(int argc, char* argv[])
+     args.reserve(static_cast<size_t>(argc));
+     for (int i = 0; i < argc; ++i) args.emplace_back(argv[i]);
+     std::string out, err;
+-    const int rc = modelnet::RunCapabilityCli(args, out, err);
++    int rc = 1;
++    try {
++        rc = modelnet::RunCapabilityCli(args, out, err);
++    } catch (const std::exception& e) {
++        std::cerr << "error: " << e.what() << "\n";
++        return 1;
++    }
+     if (!out.empty()) std::cout << out;
+     if (!err.empty()) std::cerr << err;
+     return rc;
+diff --git a/src/modelnet/capability_core.cpp b/src/modelnet/capability_core.cpp
+index 1e2f7d3d..cf6741f4 100644
+--- a/src/modelnet/capability_core.cpp
++++ b/src/modelnet/capability_core.cpp
+@@ -178,25 +178,37 @@ bool RecipeGraphOk(const CapabilityRecipe& r, std::string& err_code, std::string
+             base_of[name] = c["base_binding"].get_str();
+         }
+     }
+-    std::set<std::string> visiting, done;
+-    std::function<bool(const std::string&)> dfs = [&](const std::string& n) -> bool {
+-        if (done.count(n)) return true;
+-        if (visiting.count(n)) return false;
++    std::set<std::string> visiting;
++    std::map<std::string, int> max_depth;
++    bool depth_exceeded = false;
++    std::function<int(const std::string&)> dfs = [&](const std::string& n) -> int {
++        if (visiting.count(n)) return -1;
++        auto it = max_depth.find(n);
++        if (it != max_depth.end()) return it->second;
+         visiting.insert(n);
++        int best = 0;
+         for (const auto& c : r.json["components"].getValues()) {
+             if (!c.isObject() || c["name"].get_str() != n) continue;
+             if (c.exists("depends_on") && c["depends_on"].isArray()) {
+                 for (const auto& d : c["depends_on"].getValues()) {
+-                    if (d.isStr() && !dfs(d.get_str())) return false;
++                    if (!d.isStr()) continue;
++                    const int sub = dfs(d.get_str());
++                    if (sub < 0) return -1;
++                    if (sub + 1 > best) best = sub + 1;
++                    if (best > CAPABILITY_DEPTH_MAX) {
++                        depth_exceeded = true;
++                        return -1;
++                    }
+                 }
+             }
+         }
+         visiting.erase(n);
+-        done.insert(n);
+-        return true;
++        max_depth[n] = best;
++        return best;
+     };
+     for (const auto& c : r.json["components"].getValues()) {
+-        if (c.isObject() && !dfs(c["name"].get_str())) {
++        if (c.isObject() && dfs(c["name"].get_str()) < 0) {
++            if (depth_exceeded) return Fail(err_code, err, "RESOURCE_LIMIT", "depth 16");
+             return Fail(err_code, err, "CYCLE", "dependency cycle");
+         }
+     }
+diff --git a/src/modelnet/capability_sdk.cpp b/src/modelnet/capability_sdk.cpp
+index 69ca8058..6e0702a7 100644
+--- a/src/modelnet/capability_sdk.cpp
++++ b/src/modelnet/capability_sdk.cpp
+@@ -83,7 +83,18 @@ bool SpendKeyForbidden(const std::string& k)
+ 
+ int64_t NumOrZero(const UniValue& v)
+ {
+-    if (v.isNum()) return v.getInt<int64_t>();
++    if (v.isNum()) {
++        try {
++            return v.getInt<int64_t>();
++        } catch (const std::exception&) {
++            // Non-integer or out-of-range numeric value (e.g. 1.5); treat non-zero as non-zero.
++            const std::string& raw = v.getValStr();
++            for (char c : raw) {
++                if (c >= '1' && c <= '9') return 1;
++            }
++            return 0;
++        }
++    }
+     if (v.isStr()) {
+         const char* s = v.get_str().c_str();
+         char* end = nullptr;
+@@ -401,9 +412,15 @@ bool CallCapabilityUnix(const std::string& socket_path, const std::string& metho
+     req.pushKV("method", method);
+     req.pushKV("params", params);
+     const std::string wire = req.write() + "\n";
+-    if (::send(fd, wire.data(), wire.size(), 0) < 0) {
+-        err = MakeCapabilityError(kErrHelperDown, "unix write", method);
+-        return false;
++    size_t sent = 0;
++    while (sent < wire.size()) {
++        const ssize_t n = ::send(fd, wire.data() + sent, wire.size() - sent, 0);
++        if (n < 0 && errno == EINTR) continue;
++        if (n <= 0) {
++            err = MakeCapabilityError(kErrHelperDown, "unix write", method);
++            return false;
++        }
++        sent += static_cast<size_t>(n);
+     }
+     ::shutdown(fd, SHUT_WR);
+     const std::string raw = RecvLine(fd);

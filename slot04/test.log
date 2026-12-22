@@ -1,0 +1,5 @@
+deep_chain: {'code': 'RESOURCE_LIMIT', 'message': 'depth 16', 'schema_version': 2}
+SLOT 4 DEEP CHAIN RESOURCE_LIMIT PASSED!
+--- CLI TEST ---
+PAID_PATH_FORBIDDEN: automatic_spend_atoms must remain 0
+btx-capability exit_code=1

@@ -1,0 +1,26 @@
+2026-12-22T23:14:59.928000Z TestFramework (INFO): PRNG seed is: 8351409448890848910
+2026-12-22T23:14:59.929000Z TestFramework (INFO): Initializing test directory /tmp/bitcoin_func_test_t1zc_6oz
+2026-12-22T23:15:53.284000Z TestFramework (INFO): Test getconnectioncount
+2026-12-22T23:15:53.285000Z TestFramework (INFO): Test getpeerinfo
+2026-12-22T23:16:02.533000Z TestFramework (INFO): Check getpeerinfo output before a version message was sent
+2026-12-22T23:16:02.646000Z TestFramework (INFO): Test getnettotals
+2026-12-22T23:16:02.762000Z TestFramework (INFO): Test getnetworkinfo
+2026-12-22T23:16:02.953000Z TestFramework (INFO): Test addnode and getaddednodeinfo
+2026-12-22T23:16:02.954000Z TestFramework (INFO): Add a node (node2) to node0
+2026-12-22T23:16:02.955000Z TestFramework (INFO): Try to add an equivalent ip and check it fails
+2026-12-22T23:16:02.956000Z TestFramework (INFO): Check that the node has indeed been added
+2026-12-22T23:16:02.957000Z TestFramework (INFO): Check that filtering by node works
+2026-12-22T23:16:02.960000Z TestFramework (INFO): Check that node cannot be added again
+2026-12-22T23:16:02.961000Z TestFramework (INFO): Check that node can be removed
+2026-12-22T23:16:02.963000Z TestFramework (INFO): Check that an invalid command returns an error
+2026-12-22T23:16:02.964000Z TestFramework (INFO): Check that trying to remove the node again returns an error
+2026-12-22T23:16:02.965000Z TestFramework (INFO): Check that a non-existent node returns an error
+2026-12-22T23:16:02.966000Z TestFramework (INFO): Test service flags
+2026-12-22T23:16:03.126000Z TestFramework (INFO): Test getnodeaddresses
+2026-12-22T23:16:13.774000Z TestFramework (INFO): Test addpeeraddress
+2026-12-22T23:16:16.973000Z TestFramework (INFO): Test sendmsgtopeer
+2026-12-22T23:16:19.228000Z TestFramework (INFO): Test getaddrmaninfo
+2026-12-22T23:16:20.705000Z TestFramework (INFO): Test getrawaddrman
+2026-12-22T23:16:21.951000Z TestFramework (INFO): Stopping nodes
+2026-12-22T23:16:22.258000Z TestFramework (INFO): Cleaning up /tmp/bitcoin_func_test_t1zc_6oz on exit
+2026-12-22T23:16:22.258000Z TestFramework (INFO): Tests successful

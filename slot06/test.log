@@ -1,0 +1,32 @@
+bash -n: OK
+error: option --coordinator requires a value
+Usage:
+  local_pq_multisig_setup.sh --coordinator <wallet> --threshold <m> [options] <signer_wallet>...
+
+Build a deterministic PQ multisig keyset from signer wallets and import it into
+the coordinator wallet via addpqmultisigaddress.
+
+Options:
+  --coordinator <wallet>    Coordinator wallet name (required)
+  --threshold <m>           Required signatures (required)
+  --label <text>            Address book label on coordinator (default: pq-team-safe)
+  --algorithms <csv>        Comma-separated per-signer algorithms
+                            (ml-dsa-44 or slh-dsa-shake-128s). If omitted, all
+                            signers use ml-dsa-44.
+  --no-sort                 Do not lexicographically sort keys (default: sort=true)
+  --help                    Show this help
+
+Environment:
+  BTX_CLI                   bitcoin-cli path (default: bitcoin-cli)
+  BTX_CLI_ARGS              Extra bitcoin-cli args, e.g. "-datadir=/tmp/btx -rpcport=19332"
+
+Example:
+  BTX_CLI=./build/bin/bitcoin-cli \
+  BTX_CLI_ARGS="-regtest" \
+  ./contrib/pq-multisig/local_pq_multisig_setup.sh \
+    --coordinator coordinator \
+    --threshold 2 \
+    signerA signerB signerC
+error: threshold cannot exceed signer count
+error: CLI binary not found: nonexistent-btx-cli-xyz
+SLOT 6 LIVE TESTS: PASS

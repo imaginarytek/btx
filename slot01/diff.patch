@@ -1,0 +1,166 @@
+commit 3efc3379374ee35792039efa0fd38d01ccb2d46a
+Author: imaginarytek <255313950+imaginarytek@users.noreply.github.com>
+Date:   Tue Dec 22 23:19:29 2026 +0000
+
+    rpc/psbt: reject shielded PSBTs in joinpsbts, fix shielded fee calc, reject p2mr_leaf in createrawtransaction
+---
+ src/node/psbt.cpp                     | 13 +++++++++++--
+ src/rpc/rawtransaction.cpp            | 18 ++++++++++++++++--
+ src/rpc/rawtransaction_util.cpp       | 24 ++++++++++++++++++------
+ test/functional/wallet_bridge_psbt.py |  9 +++++++++
+ 4 files changed, 54 insertions(+), 10 deletions(-)
+
+diff --git a/src/node/psbt.cpp b/src/node/psbt.cpp
+index 0b4a6a4f..e5f82732 100644
+--- a/src/node/psbt.cpp
++++ b/src/node/psbt.cpp
+@@ -9,6 +9,7 @@
+ #include <node/psbt.h>
+ #include <policy/policy.h>
+ #include <policy/settings.h>
++#include <shielded/bundle.h>
+ #include <tinyformat.h>
+ 
+ #include <numeric>
+@@ -111,8 +112,16 @@ PSBTAnalysis AnalyzePSBT(PartiallySignedTransaction psbtx, bool slhdsa_fips205)
+             return result;
+         }
+ 
+-        // Get the fee
+-        CAmount fee = in_amt - out_amt;
++        // Get the fee (including shielded value balance when present)
++        CAmount shielded_value_balance = 0;
++        if (psbtx.tx->HasShieldedBundle()) {
++            shielded_value_balance = GetShieldedTxValueBalance(psbtx.tx->GetShieldedBundle());
++            if (shielded_value_balance < -MAX_MONEY || shielded_value_balance > MAX_MONEY) {
++                result.SetInvalid("PSBT is not valid. Shielded value balance out of range");
++                return result;
++            }
++        }
++        CAmount fee = in_amt + shielded_value_balance - out_amt;
+         result.fee = fee;
+ 
+         // Estimate the size
+diff --git a/src/rpc/rawtransaction.cpp b/src/rpc/rawtransaction.cpp
+index 171dded1..b38faa7b 100644
+--- a/src/rpc/rawtransaction.cpp
++++ b/src/rpc/rawtransaction.cpp
+@@ -39,6 +39,7 @@
+ #include <script/sign.h>
+ #include <script/signingprovider.h>
+ #include <script/solver.h>
++#include <shielded/bundle.h>
+ #include <shielded/smile2/ct_proof.h>
+ #include <uint256.h>
+ #include <undo.h>
+@@ -224,7 +225,7 @@ static std::vector<RPCArg> CreateTxDoc()
+                         {"txid", RPCArg::Type::STR_HEX, RPCArg::Optional::NO, "The transaction id"},
+                         {"vout", RPCArg::Type::NUM, RPCArg::Optional::NO, "The output number"},
+                         {"sequence", RPCArg::Type::NUM, RPCArg::DefaultHint{"depends on the value of the 'replaceable' and 'locktime' arguments"}, "The sequence number"},
+-                        {"p2mr_leaf", RPCArg::Type::STR, RPCArg::Optional::OMITTED, "P2MR leaf script hex, or a leaf index. createpsbt rejects both, because it has no descriptor to find the control block a PSBT needs to carry the leaf; select the leaf with utxoupdatepsbt, descriptorprocesspsbt or walletprocesspsbt instead. walletcreatefundedpsbt resolves an index against the wallet descriptor.", RPCArgOptions{.skip_type_check = true}},
++                        {"p2mr_leaf", RPCArg::Type::STR, RPCArg::Optional::OMITTED, "P2MR leaf script hex, or a leaf index. createrawtransaction and createpsbt reject both, because they have no descriptor to resolve or carry the leaf control block; select the leaf with utxoupdatepsbt, descriptorprocesspsbt or walletprocesspsbt instead. walletcreatefundedpsbt resolves an index against the wallet descriptor.", RPCArgOptions{.skip_type_check = true}},
+                     },
+                 },
+             },
+@@ -592,6 +593,9 @@ static RPCHelpMan createrawtransaction()
+         rbf = request.params[3].get_bool();
+     }
+     CMutableTransaction rawTx = ConstructTransaction(request.params[0], request.params[1], request.params[2], rbf);
++    if (!ParseInputsP2MRLeaves(request.params[0]).empty()) {
++        throw JSONRPCError(RPC_INVALID_PARAMETER, "createrawtransaction cannot store a p2mr_leaf selection without the output descriptor; select the leaf with utxoupdatepsbt, descriptorprocesspsbt or walletprocesspsbt");
++    }
+ 
+     return EncodeHexTx(CTransaction(rawTx));
+ },
+@@ -1736,8 +1740,15 @@ static RPCHelpMan decodepsbt()
+         }
+     }
+     result.pushKV("outputs", std::move(outputs));
++    CAmount shielded_value_balance = 0;
++    if (psbtx.tx->HasShieldedBundle()) {
++        shielded_value_balance = GetShieldedTxValueBalance(psbtx.tx->GetShieldedBundle());
++        if (shielded_value_balance < -MAX_MONEY || shielded_value_balance > MAX_MONEY) {
++            have_all_utxos = false;
++        }
++    }
+     if (have_all_utxos) {
+-        result.pushKV("fee", ValueFromAmount(total_in - output_value));
++        result.pushKV("fee", ValueFromAmount(total_in + shielded_value_balance - output_value));
+     }
+ 
+     return result;
+@@ -2108,6 +2119,9 @@ static RPCHelpMan joinpsbts()
+         if (!DecodeBase64PSBT(psbtx, txs[i].get_str(), error)) {
+             throw JSONRPCError(RPC_DESERIALIZATION_ERROR, strprintf("TX decode failed %s", error));
+         }
++        if (psbtx.tx->HasShieldedBundle()) {
++            throw JSONRPCError(RPC_INVALID_PARAMETER, "Cannot join PSBTs containing shielded bundles");
++        }
+         psbtxs.push_back(psbtx);
+         // Choose the highest version number
+         if (psbtx.tx->version > best_version) {
+diff --git a/src/rpc/rawtransaction_util.cpp b/src/rpc/rawtransaction_util.cpp
+index 158f8894..1e360732 100644
+--- a/src/rpc/rawtransaction_util.cpp
++++ b/src/rpc/rawtransaction_util.cpp
+@@ -15,6 +15,7 @@
+ #include <rpc/util.h>
+ #include <script/sign.h>
+ #include <script/signingprovider.h>
++#include <shielded/bundle.h>
+ #include <tinyformat.h>
+ #include <univalue.h>
+ #include <util/rbf.h>
+@@ -330,15 +331,26 @@ void SignTransactionResultToJSON(CMutableTransaction& mtx, bool complete, const
+     result.pushKV("complete", complete);
+     if (inputs_amount_sum) {
+         CAmount inout_amount = *inputs_amount_sum;
++        bool valid_fee = true;
++        if (tx.HasShieldedBundle()) {
++            const CAmount shielded_value_balance = GetShieldedTxValueBalance(tx.GetShieldedBundle());
++            if (shielded_value_balance < -MAX_MONEY || shielded_value_balance > MAX_MONEY) {
++                valid_fee = false;
++            } else {
++                inout_amount += shielded_value_balance;
++            }
++        }
+         for (const CTxOut& txout : mtx.vout) {
+             inout_amount -= txout.nValue;
+         }
+-        result.pushKV("fee", ValueFromAmount(inout_amount));
+-        result.pushKV("feerate",
+-            ValueFromAmount(
+-                CFeeRate(inout_amount, GetVirtualTransactionSize(tx)).GetFeePerK()
+-            )
+-        );
++        if (valid_fee) {
++            result.pushKV("fee", ValueFromAmount(inout_amount));
++            result.pushKV("feerate",
++                ValueFromAmount(
++                    CFeeRate(inout_amount, GetVirtualTransactionSize(tx)).GetFeePerK()
++                )
++            );
++        }
+     }
+     if (!vErrors.empty()) {
+         if (result.exists("errors")) {
+diff --git a/test/functional/wallet_bridge_psbt.py b/test/functional/wallet_bridge_psbt.py
+index f5b3db77..4daddea1 100755
+--- a/test/functional/wallet_bridge_psbt.py
++++ b/test/functional/wallet_bridge_psbt.py
+@@ -96,6 +96,15 @@ class WalletBridgePsbtTest(BitcoinTestFramework):
+         assert_equal(decoded_shield["inputs"][0]["p2mr_leaf_script"], shield_built["p2mr_leaf_script"])
+         assert_equal(decoded_shield["inputs"][0]["p2mr_control_block"], shield_built["p2mr_control_block"])
+         assert_equal(decoded_shield["inputs"][0]["p2mr_leaf_hash"], shield_built["p2mr_leaf_hash"])
++        # Shielded deposit (1.75 BTX) must not be counted as transparent miner fee.
++        assert_equal(decoded_shield["fee"], insufficient_fee_margin)
++        analyzed_shield = node.analyzepsbt(shield_built["psbt"])
++        assert_equal(analyzed_shield["fee"], insufficient_fee_margin)
++        # joinpsbts must reject shielded PSBTs instead of silently stripping shielded_bundle.
++        dummy_psbt = node.createpsbt([{"txid": shield_funding_txid, "vout": shield_vout}], [{mine_addr: Decimal("0.1")}])
++        assert_raises_rpc_error(-8, "Cannot join PSBTs containing shielded bundles", node.joinpsbts, [shield_built["psbt"], dummy_psbt])
++        # createrawtransaction must reject p2mr_leaf instead of silently dropping it.
++        assert_raises_rpc_error(-8, "createrawtransaction cannot store a p2mr_leaf selection", node.createrawtransaction, [{"txid": shield_funding_txid, "vout": shield_vout, "p2mr_leaf": 0}], [{mine_addr: Decimal("0.1")}])
+ 
+         shield_signed = wallet.walletprocesspsbt(shield_built["psbt"], True, "ALL", True, False)
+         decoded_shield_signed = node.decodepsbt(shield_signed["psbt"])

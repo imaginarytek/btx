@@ -1,0 +1,10 @@
+unknown_lease: {'code': 'UNKNOWN_LEASE', 'message': 'unknown job or lease', 'schema_version': 2}
+plan_id: 25e43ffb97dfa64bf24da475234f6b03
+ensure ok: job_id= f2dc57abc53de0e2ed07d94335e51398 lease_id= b27dfa2f1f638abf29f701c3a9adf82a
+get(lease_id): {'lease_id': 'b27dfa2f1f638abf29f701c3a9adf82a', 'generation': '7b9a813684aac753fea60c7248dce095', 'life': 'ACTIVE', 'bytes': '8388608', 'owner': 'local', 'automatic_spend_atoms': 0}
+cancel: {'schema_version': 1, 'automatic_spend_atoms': 0, 'cancelled': True, 'physical_disposition': 'STOPPED_QUIESCENT', 'retained': False}
+release: {'schema_version': 1, 'automatic_spend_atoms': 0, 'released': True}
+deep_chain: {'code': 'NONCANONICAL_PAYLOAD', 'message': 'adapter base_binding', 'schema_version': 2}
+Traceback (most recent call last):
+  File "<stdin>", line 90, in <module>
+AssertionError: expected RESOURCE_LIMIT: {'jsonrpc': '1.0', 'id': 't', 'result': None, 'error': {'code': 'NONCANONICAL_PAYLOAD', 'message': 'adapter base_binding', 'schema_version': 2}}

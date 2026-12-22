@@ -1,0 +1,11 @@
+2026-12-22T23:13:30.306000Z TestFramework (INFO): PRNG seed is: 6082690734195234734
+2026-12-22T23:13:30.308000Z TestFramework (INFO): Initializing test directory /tmp/bitcoin_func_test_qzlsbobb
+2026-12-22T23:14:15.691000Z TestFramework (INFO): Reject postfork bridge-in settlement PSBTs that carry a noncanonical implicit fee bucket
+2026-12-22T23:14:17.096000Z TestFramework (INFO): Build an underfunded bridge-in settlement PSBT and confirm the RPC marks it before relay rejects it
+2026-12-22T23:14:18.981000Z TestFramework (INFO): Build a safely funded bridge-in settlement PSBT and confirm the relay estimate clears policy
+2026-12-22T23:14:20.152000Z TestFramework (INFO): Bridge-in shield settlement headroom can warn at build time and enforce at submit time
+2026-12-22T23:14:25.141000Z TestFramework (INFO): Build an unshield settlement PSBT and inspect the selected CTV+CSFS metadata
+2026-12-22T23:14:25.145000Z TestFramework (INFO): Signing should populate CSFS attestation signatures for the attested unshield path
+2026-12-22T23:14:26.112000Z TestFramework (INFO): Stopping nodes
+2026-12-22T23:14:26.265000Z TestFramework (INFO): Cleaning up /tmp/bitcoin_func_test_qzlsbobb on exit
+2026-12-22T23:14:26.265000Z TestFramework (INFO): Tests successful
