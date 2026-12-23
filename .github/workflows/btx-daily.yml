@@ -1,0 +1,23 @@
+name: BTX daily verification
+on:
+  push:
+    branches: [codex/daily-s1-pr1632-wallet-lock-final-1223]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'imaginarytek/btx' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: imaginarytek/btx
+          ref: 4100f339682d50bdb002dad225cbf2ca6613df2e
+          persist-credentials: false
+      - name: Check hosted runner and source
+        shell: bash
+        run: "set -euo pipefail\ntest \"$GITHUB_ACTIONS\" = true\ntest \"$RUNNER_ENVIRONMENT\" = github-hosted\ntest \"$(git rev-parse HEAD)\" = 4100f339682d50bdb002dad225cbf2ca6613df2e"
+      - name: Verify BTX
+        shell: bash
+        run: "set -euo pipefail\ncandidate=4100f339682d50bdb002dad225cbf2ca6613df2e\npath=src/wallet/rpc/spend.cpp\ntest_path=test/functional/wallet_send_lock_unspents.py\n\nsudo apt-get update -qq -o Acquire::Retries=3\nsudo apt-get install -y -qq -o Acquire::Retries=3 build-essential cmake ninja-build pkg-config libboost-dev libevent-dev libsqlite3-dev libssl-dev python3 python3-dev\ncmake -S . -B build -G Ninja \\\n    -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE=\"-O2 -DNDEBUG -g0\" \\\n    -DBUILD_GUI=OFF -DBUILD_TESTS=OFF -DBUILD_UTIL=OFF -DENABLE_WALLET=ON -DWITH_SQLITE=ON \\\n    -DWITH_MODELNET=OFF -DWITH_COMPUTENET=OFF -DBTX_WITH_CRYPTOCORE=OFF \\\n    -DWITH_ZMQ=OFF -DWITH_CCACHE=OFF -DBTX_ENABLE_CUDA_EXPERIMENTAL=OFF -DBTX_ENABLE_METAL=OFF\nninja -C build -n btxd btx-cli | tail -n 3\nbtx_jobs=$(nproc)\nif [ \"$btx_jobs\" -gt 4 ]; then btx_jobs=4; fi\nbtx_config=\"$PWD/build/test/config.ini\"\ntest -s \"$btx_config\"\n\necho \"::group::candidate $candidate\"\ngit diff --exit-code -- \"$path\"\ngit hash-object \"$path\"\nbuild_log=\"$RUNNER_TEMP/pr1632-candidate-build.log\"\nif ! cmake --build build --parallel \"$btx_jobs\" --target btxd btx-cli >\"$build_log\" 2>&1; then\n    tail -n 100 \"$build_log\"\n    exit 1\nfi\ntail -n 5 \"$build_log\"\nsha256sum build/bin/btxd build/bin/btx-cli\ntest_log=\"$RUNNER_TEMP/pr1632-candidate-test.log\"\npython3 -B \"$test_path\" --configfile=\"$btx_config\" --descriptors --timeout-factor=2 2>&1 | tee \"$test_log\"\nfor rpc in send sendall; do\n    for check in failed-signing uncommitted-reservation successful-commit abandon-restores-input spend-after-abandon; do\n        grep -F \"LOCK_LIFECYCLE $rpc $check PASS\" \"$test_log\" >/dev/null\n    done\ndone\necho 'PR1632 CANDIDATE verified all ten checks'\necho \"::endgroup::\"\n\nfor control in wallet_sendall_pq.py wallet_bcp1_lock_unspents.py; do\n    echo \"::group::$control\"\n    python3 -B \"test/functional/$control\" --configfile=\"$btx_config\" --descriptors --timeout-factor=2\n    echo \"PR1632 CONTROL PASS $control\"\n    echo \"::endgroup::\"\ndone\n"
