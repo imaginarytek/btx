@@ -1,0 +1,193 @@
+commit c834bccc915d702e52dac9ad0d27e8ee199ff80a
+Author: imaginarytek <255313950+imaginarytek@users.noreply.github.com>
+Date:   Wed Dec 23 00:42:33 2026 +0000
+
+    qt: fix btx:// dropEvent hijack, P2MR URI check, shielded tx history/fee, and HTLC RPC redaction
+---
+ src/qt/bitcoingui.cpp          |  2 +-
+ src/qt/paymentserver.cpp       |  8 ++++++--
+ src/qt/rpcconsole.cpp          |  7 ++++++-
+ src/qt/test/rpcnestedtests.cpp |  8 ++++++++
+ src/qt/transactiondesc.cpp     | 22 ++++++++++++++++++----
+ src/qt/transactionrecord.cpp   | 28 +++++++++++++++++++++++++++-
+ 6 files changed, 66 insertions(+), 9 deletions(-)
+
+diff --git a/src/qt/bitcoingui.cpp b/src/qt/bitcoingui.cpp
+index 8412d4cc..3e7a2699 100644
+--- a/src/qt/bitcoingui.cpp
++++ b/src/qt/bitcoingui.cpp
+@@ -1545,7 +1545,7 @@ void BitcoinGUI::dropEvent(QDropEvent *event)
+         for (const QUrl &uri : event->mimeData()->urls())
+         {
+             const QString s = uri.toString();
+-            if (s.startsWith(QLatin1String("btx:"), Qt::CaseInsensitive)) {
++            if (s.startsWith(QLatin1String("btx://"), Qt::CaseInsensitive)) {
+                 handleModelResource(s);
+                 continue;
+             }
+diff --git a/src/qt/paymentserver.cpp b/src/qt/paymentserver.cpp
+index a6fcee72..9a82db34 100644
+--- a/src/qt/paymentserver.cpp
++++ b/src/qt/paymentserver.cpp
+@@ -228,9 +228,13 @@ void PaymentServer::handleURIOrFile(const QString& s)
+                     }
+                     Q_EMIT message(tr("URI handling"), QString::fromStdString(error_msg),
+                         CClientUIInterface::MSG_ERROR);
+-                }
+-                else
++                } else if (!std::holds_alternative<WitnessV2P2MR>(dest)) {
++                    Q_EMIT message(tr("URI handling"),
++                        tr("Only post-quantum P2MR addresses are supported on BTX."),
++                        CClientUIInterface::MSG_ERROR);
++                } else {
+                     Q_EMIT receivedPaymentRequest(recipient);
++                }
+             }
+             else
+                 Q_EMIT message(tr("URI handling"),
+diff --git a/src/qt/rpcconsole.cpp b/src/qt/rpcconsole.cpp
+index 1f6e347b..3d830cef 100644
+--- a/src/qt/rpcconsole.cpp
++++ b/src/qt/rpcconsole.cpp
+@@ -111,7 +111,12 @@ const QStringList historyFilter = QStringList()
+     << "importdescriptors"
+     << "restorewalletbundle"
+     << "restorewalletbundlearchive"
+-    << "z_importviewingkey";
++    << "z_importviewingkey"
++    // BTX commands that accept raw HTLC release secrets or preimages
++    << "buildmodelhtlcclaim"
++    << "claimmodelrelease"
++    << "createmodelrelease"
++    << "finalizepsbt";
+ 
+ }
+ 
+diff --git a/src/qt/test/rpcnestedtests.cpp b/src/qt/test/rpcnestedtests.cpp
+index b1392ae7..7827b9c7 100644
+--- a/src/qt/test/rpcnestedtests.cpp
++++ b/src/qt/test/rpcnestedtests.cpp
+@@ -127,6 +127,14 @@ void RPCNestedTests::rpcNestedTests()
+     QVERIFY(filtered == "help(backupwalletbundlearchive(…))");
+     RPCConsole::RPCParseCommandLine(nullptr, result, "help importdescriptors", false, &filtered);
+     QVERIFY(filtered == "help importdescriptors");
++    RPCConsole::RPCParseCommandLine(nullptr, result, "createmodelrelease rel1 " + std::string(64, 'b'), false, &filtered);
++    QVERIFY(filtered == "createmodelrelease(…)");
++    RPCConsole::RPCParseCommandLine(nullptr, result, "claimmodelrelease rel1 " + std::string(64, 'c'), false, &filtered);
++    QVERIFY(filtered == "claimmodelrelease(…)");
++    RPCConsole::RPCParseCommandLine(nullptr, result, "buildmodelhtlcclaim txid 0 " + std::string(64, 'd'), false, &filtered);
++    QVERIFY(filtered == "buildmodelhtlcclaim(…)");
++    RPCConsole::RPCParseCommandLine(nullptr, result, "finalizepsbt psbtbase64 true '[\"" + std::string(64, 'e') + "\"]'", false, &filtered);
++    QVERIFY(filtered == "finalizepsbt(…)");
+ 
+     RPCConsole::RPCExecuteCommandLine(m_node, result, "rpcNestedTest");
+     QVERIFY(result == "[]");
+diff --git a/src/qt/transactiondesc.cpp b/src/qt/transactiondesc.cpp
+index 8985138c..fa4c92b3 100644
+--- a/src/qt/transactiondesc.cpp
++++ b/src/qt/transactiondesc.cpp
+@@ -16,6 +16,7 @@
+ #include <key_io.h>
+ #include <logging.h>
+ #include <policy/policy.h>
++#include <shielded/bundle.h>
+ #include <validation.h>
+ #include <wallet/types.h>
+ 
+@@ -25,6 +26,7 @@
+ #include <QLatin1String>
+ 
+ using wallet::ISMINE_ALL;
++using wallet::ISMINE_NO;
+ using wallet::ISMINE_SPENDABLE;
+ using wallet::ISMINE_WATCH_ONLY;
+ using wallet::isminetype;
+@@ -205,9 +207,13 @@ QString TransactionDesc::toHTML(interfaces::Node& node, interfaces::Wallet& wall
+     else
+     {
+         isminetype fAllFromMe = ISMINE_SPENDABLE;
+-        for (const isminetype mine : wtx.txin_is_mine)
+-        {
+-            if(fAllFromMe > mine) fAllFromMe = mine;
++        if (wtx.is_coinbase || wtx.tx->vin.empty()) {
++            fAllFromMe = ISMINE_NO;
++        } else {
++            for (const isminetype mine : wtx.txin_is_mine)
++            {
++                if(fAllFromMe > mine) fAllFromMe = mine;
++            }
+         }
+ 
+         isminetype fAllToMe = ISMINE_SPENDABLE;
+@@ -266,7 +272,15 @@ QString TransactionDesc::toHTML(interfaces::Node& node, interfaces::Wallet& wall
+                 strHTML += "<b>" + tr("Total credit") + ":</b> " + BitcoinUnits::formatHtmlWithUnit(font_for_money, unit, nValue) + "<br>";
+             }
+ 
+-            CAmount nTxFee = nDebit - wtx.tx->GetValueOut();
++            CAmount shielded_vb = 0;
++            bool valid_shielded_vb = true;
++            if (wtx.tx->HasShieldedBundle()) {
++                shielded_vb = GetShieldedTxValueBalance(wtx.tx->GetShieldedBundle());
++                if (shielded_vb < -MAX_MONEY || shielded_vb > MAX_MONEY) {
++                    valid_shielded_vb = false;
++                }
++            }
++            CAmount nTxFee = valid_shielded_vb ? (nDebit + shielded_vb - wtx.tx->GetValueOut()) : 0;
+             if (nTxFee > 0)
+                 strHTML += "<b>" + tr("Transaction fee") + ":</b> " + BitcoinUnits::formatHtmlWithUnit(font_for_money, unit, -nTxFee) + "<br>";
+         }
+diff --git a/src/qt/transactionrecord.cpp b/src/qt/transactionrecord.cpp
+index a97010e7..2608f5f7 100644
+--- a/src/qt/transactionrecord.cpp
++++ b/src/qt/transactionrecord.cpp
+@@ -5,8 +5,10 @@
+ #include <qt/transactionrecord.h>
+ 
+ #include <chain.h>
++#include <consensus/amount.h>
+ #include <interfaces/wallet.h>
+ #include <key_io.h>
++#include <shielded/bundle.h>
+ #include <wallet/types.h>
+ 
+ #include <stdint.h>
+@@ -62,7 +64,16 @@ QList<TransactionRecord> TransactionRecord::decomposeTransaction(const interface
+             if(mine & ISMINE_WATCH_ONLY) involvesWatchAddress = true;
+         }
+ 
+-        CAmount nTxFee = nDebit - wtx.tx->GetValueOut();
++        CAmount shielded_vb = 0;
++        bool valid_shielded_vb = true;
++        if (wtx.tx->HasShieldedBundle()) {
++            shielded_vb = GetShieldedTxValueBalance(wtx.tx->GetShieldedBundle());
++            if (shielded_vb < -MAX_MONEY || shielded_vb > MAX_MONEY) {
++                valid_shielded_vb = false;
++                shielded_vb = 0;
++            }
++        }
++        CAmount nTxFee = valid_shielded_vb ? (nDebit + shielded_vb - wtx.tx->GetValueOut()) : 0;
+ 
+         for(unsigned int i = 0; i < wtx.tx->vout.size(); i++)
+         {
+@@ -140,6 +151,21 @@ QList<TransactionRecord> TransactionRecord::decomposeTransaction(const interface
+                 parts.append(sub);
+             }
+         }
++
++        if (fAllFromMe && valid_shielded_vb && shielded_vb < 0) {
++            TransactionRecord sub(hash, nTime);
++            sub.idx = wtx.tx->vout.size();
++            sub.involvesWatchAddress = involvesWatchAddress;
++            sub.type = TransactionRecord::SendToOther;
++            sub.address = mapValue["to"];
++            CAmount nValue = -shielded_vb;
++            if (nTxFee > 0) {
++                nValue += nTxFee;
++                nTxFee = 0;
++            }
++            sub.debit = -nValue;
++            parts.append(sub);
++        }
+     } else {
+         //
+         // Mixed debit transaction, can't break down payees

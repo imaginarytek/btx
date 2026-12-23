@@ -1,0 +1,131 @@
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-antigravity'
+********* Start testing of AppTests *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : AppTests::initTestCase()
+QINFO  : AppTests::appTests() Backing up GUI settings to "/tmp/test_common bitcoin/530bc084a6b8106f3695/guisettings.ini.bak"
+QDEBUG : AppTests::appTests() requestInitialize : Requesting initialize
+QDEBUG : AppTests::appTests() Running initialization in thread
+QDEBUG : AppTests::appTests() initializeResult : Initialization result:  true
+QINFO  : AppTests::appTests() Platform customization: "other"
+QWARN  : AppTests::appTests() This plugin does not support propagateSizeHints()
+QWARN  : AppTests::appTests() This plugin does not support propagateSizeHints()
+QWARN  : AppTests::appTests() This plugin does not support raise()
+QWARN  : AppTests::appTests() This plugin does not support raise()
+QWARN  : AppTests::appTests() This plugin does not support grabbing the keyboard
+QWARN  : AppTests::appTests() This plugin does not support propagateSizeHints()
+QWARN  : AppTests::appTests() This plugin does not support propagateSizeHints()
+QDEBUG : AppTests::appTests() requestShutdown : Requesting shutdown
+QDEBUG : AppTests::appTests() Running Shutdown in thread
+QDEBUG : AppTests::appTests() Shutdown finished
+PASS   : AppTests::appTests()
+PASS   : AppTests::cleanupTestCase()
+Totals: 3 passed, 0 failed, 0 skipped, 0 blacklisted, 2815ms
+********* Finished testing of AppTests *********
+********* Start testing of OptionTests *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : OptionTests::initTestCase()
+PASS   : OptionTests::migrateSettings()
+PASS   : OptionTests::integerGetArgBug()
+PASS   : OptionTests::parametersInteraction()
+PASS   : OptionTests::displayUnitLabels()
+PASS   : OptionTests::extractFilter()
+PASS   : OptionTests::cleanupTestCase()
+Totals: 7 passed, 0 failed, 0 skipped, 0 blacklisted, 297ms
+********* Finished testing of OptionTests *********
+********* Start testing of URITests *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : URITests::initTestCase()
+PASS   : URITests::uriTests()
+PASS   : URITests::cleanupTestCase()
+Totals: 3 passed, 0 failed, 0 skipped, 0 blacklisted, 1ms
+********* Finished testing of URITests *********
+********* Start testing of RPCNestedTests *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : RPCNestedTests::initTestCase()
+PASS   : RPCNestedTests::rpcNestedTests()
+PASS   : RPCNestedTests::cleanupTestCase()
+Totals: 3 passed, 0 failed, 0 skipped, 0 blacklisted, 136ms
+********* Finished testing of RPCNestedTests *********
+********* Start testing of WalletTests *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : WalletTests::initTestCase()
+QDEBUG : WalletTests::walletTests() NotifyUnload
+QWARN  : WalletTests::walletTests() This plugin does not support propagateSizeHints()
+QDEBUG : WalletTests::walletTests() "NotifyTransactionChanged: ce709c202316dccb3149bfbb063ca29af1ca79c0e113c44324b0877f8d767512 status= 0"
+QDEBUG : WalletTests::walletTests() "NotifyTransactionChanged: a80b91857a040748df6eb2ad7953d0a3ba2a6e2ed84ae15415a87ba38f0ceb20 status= 1"
+QDEBUG : WalletTests::walletTests() "NotifyTransactionChanged: 1641611fd1ce4a6a793939073e69e476ca9f0ea754ca2249e4b055f6eaa83e5d status= 1"
+QDEBUG : WalletTests::walletTests() "NotifyAddressBookChanged: btxrt1zqyqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqfhma2d  isMine=0 purpose=1 status=0"
+QWARN  : WalletTests::walletTests() This plugin does not support propagateSizeHints()
+QDEBUG : WalletTests::walletTests() "TransactionTablePriv::updateWallet: ce709c202316dccb3149bfbb063ca29af1ca79c0e113c44324b0877f8d767512 0"
+QDEBUG : WalletTests::walletTests() "    inModel=0 Index=3-3 showTransaction=1 derivedStatus=0"
+QDEBUG : WalletTests::walletTests() "TransactionTablePriv::updateWallet: a80b91857a040748df6eb2ad7953d0a3ba2a6e2ed84ae15415a87ba38f0ceb20 1"
+QDEBUG : WalletTests::walletTests() "    inModel=1 Index=7-8 showTransaction=1 derivedStatus=1"
+QDEBUG : WalletTests::walletTests() "TransactionTablePriv::updateWallet: 1641611fd1ce4a6a793939073e69e476ca9f0ea754ca2249e4b055f6eaa83e5d 1"
+QDEBUG : WalletTests::walletTests() "    inModel=1 Index=32-33 showTransaction=1 derivedStatus=1"
+QWARN  : WalletTests::walletTests() This plugin does not support propagateSizeHints()
+QDEBUG : WalletTests::walletTests() "NotifyTransactionChanged: c8ae0faed8008c185a02de77e94950a29af4efb96a4a7ac5ae550669fab23a92 status= 0"
+QDEBUG : WalletTests::walletTests() "NotifyTransactionChanged: 11d145ad8c94ff012febd6f0cab0c7b0bc4488d9b5a756ff49a9fd13c1e12b81 status= 1"
+QDEBUG : WalletTests::walletTests() "TransactionTablePriv::updateWallet: c8ae0faed8008c185a02de77e94950a29af4efb96a4a7ac5ae550669fab23a92 0"
+QDEBUG : WalletTests::walletTests() "    inModel=0 Index=59-59 showTransaction=1 derivedStatus=0"
+QDEBUG : WalletTests::walletTests() "TransactionTablePriv::updateWallet: 11d145ad8c94ff012febd6f0cab0c7b0bc4488d9b5a756ff49a9fd13c1e12b81 1"
+QDEBUG : WalletTests::walletTests() "    inModel=1 Index=44-45 showTransaction=1 derivedStatus=1"
+QWARN  : WalletTests::walletTests() This plugin does not support raise()
+QWARN  : WalletTests::walletTests() This plugin does not support grabbing the keyboard
+QWARN  : WalletTests::walletTests() This plugin does not support propagateSizeHints()
+QWARN  : WalletTests::walletTests() This plugin does not support raise()
+QWARN  : WalletTests::walletTests() This plugin does not support grabbing the keyboard
+QWARN  : WalletTests::walletTests() This plugin does not support propagateSizeHints()
+QWARN  : WalletTests::walletTests() This plugin does not support raise()
+QWARN  : WalletTests::walletTests() This plugin does not support grabbing the keyboard
+QWARN  : WalletTests::walletTests() This plugin does not support propagateSizeHints()
+QDEBUG : WalletTests::walletTests() "NotifyTransactionChanged: 2350f7cd4ea1bdfff1153e61136d74a2a1c67830ef443b1e78e874c2c14979f0 status= 0"
+QDEBUG : WalletTests::walletTests() "NotifyTransactionChanged: 11d145ad8c94ff012febd6f0cab0c7b0bc4488d9b5a756ff49a9fd13c1e12b81 status= 1"
+QDEBUG : WalletTests::walletTests() "NotifyTransactionChanged: c8ae0faed8008c185a02de77e94950a29af4efb96a4a7ac5ae550669fab23a92 status= 1"
+QDEBUG : WalletTests::walletTests() "TransactionTablePriv::updateWallet: c8ae0faed8008c185a02de77e94950a29af4efb96a4a7ac5ae550669fab23a92 1"
+QDEBUG : WalletTests::walletTests() "    inModel=1 Index=59-60 showTransaction=1 derivedStatus=1"
+QDEBUG : WalletTests::walletTests() "TransactionTablePriv::updateWallet: 2350f7cd4ea1bdfff1153e61136d74a2a1c67830ef443b1e78e874c2c14979f0 0"
+QDEBUG : WalletTests::walletTests() "    inModel=0 Index=103-103 showTransaction=1 derivedStatus=0"
+QDEBUG : WalletTests::walletTests() "TransactionTablePriv::updateWallet: 11d145ad8c94ff012febd6f0cab0c7b0bc4488d9b5a756ff49a9fd13c1e12b81 1"
+QDEBUG : WalletTests::walletTests() "    inModel=1 Index=44-45 showTransaction=1 derivedStatus=1"
+QDEBUG : WalletTests::walletTests() "TransactionTablePriv::updateWallet: c8ae0faed8008c185a02de77e94950a29af4efb96a4a7ac5ae550669fab23a92 1"
+QDEBUG : WalletTests::walletTests() "    inModel=1 Index=59-60 showTransaction=1 derivedStatus=1"
+QWARN  : WalletTests::walletTests() This plugin does not support raise()
+QWARN  : WalletTests::walletTests() This plugin does not support grabbing the keyboard
+QWARN  : WalletTests::walletTests() This plugin does not support propagateSizeHints()
+QDEBUG : WalletTests::walletTests() "NotifyAddressBookChanged: btxrt1zqm2k58zmnln9cngjguz557yeh82p0eg5ghnrwjdu5q8487sclvpqnv6f6k TEST_LABEL_1 isMine=1 purpose=0 status=0"
+QWARN  : WalletTests::walletTests() This plugin does not support propagateSizeHints()
+QDEBUG : WalletTests::walletTests() NotifyUnload
+QDEBUG : WalletTests::walletTests() NotifyKeyStoreStatusChanged
+QWARN  : WalletTests::walletTests() This plugin does not support propagateSizeHints()
+QDEBUG : WalletTests::walletTests() "NotifyTransactionChanged: 321126d740b7613b5950d0d41e354b41bcac25145033ee1dd71a70f2e1daf5ae status= 0"
+QDEBUG : WalletTests::walletTests() "NotifyTransactionChanged: f9bbee723d6f4fc067920c7f2f0edc38e1a67d5b0218212ab1435e0772506f02 status= 1"
+QDEBUG : WalletTests::walletTests() "NotifyTransactionChanged: 99f6a6ce8f54dcef46e6f29000af0275b35815c5ff4fc4ab326354b6df556fb7 status= 1"
+QDEBUG : WalletTests::walletTests() NotifyKeyStoreStatusChanged
+QDEBUG : WalletTests::walletTests() NotifyUnload
+QDEBUG : WalletTests::walletTests() NotifyUnload
+FAIL!  : WalletTests::walletTests() 'find_psbt_dlg() != nullptr' returned FALSE. ()
+   Loc: [../worktrees/live-build-0.34.19/src/qt/test/wallettests.cpp(659)]
+PASS   : WalletTests::decomposeTransactionWithoutTransparentInputs()
+PASS   : WalletTests::cleanupTestCase()
+Totals: 3 passed, 1 failed, 0 skipped, 0 blacklisted, 44676ms
+********* Finished testing of WalletTests *********
+********* Start testing of AddressBookTests *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : AddressBookTests::initTestCase()
+QDEBUG : AddressBookTests::addressBookTests() NotifyUnload
+QWARN  : AddressBookTests::addressBookTests() This plugin does not support propagateSizeHints()
+QWARN  : AddressBookTests::addressBookTests() This plugin does not support propagateSizeHints()
+QWARN  : AddressBookTests::addressBookTests() This plugin does not support propagateSizeHints()
+QWARN  : AddressBookTests::addressBookTests() This plugin does not support propagateSizeHints()
+QWARN  : AddressBookTests::addressBookTests() This plugin does not support propagateSizeHints()
+QDEBUG : AddressBookTests::addressBookTests() "NotifyAddressBookChanged: btxrt1zajkz6z7cwkrmv54g05w0tevy0ehpqvmh6v8edqsdnjzp5dunu6cqrk3hmn io - new A isMine=0 purpose=1 status=0"
+QDEBUG : AddressBookTests::addressBookTests() "NotifyAddressBookChanged: btxrt1z0ctm94rprg3jqw7z4w5882s2udc7lhz3pvl9kd0za8pklplhjquqk54gl2 io - new B isMine=0 purpose=1 status=0"
+PASS   : AddressBookTests::addressBookTests()
+PASS   : AddressBookTests::cleanupTestCase()
+Totals: 3 passed, 0 failed, 0 skipped, 0 blacklisted, 11025ms
+********* Finished testing of AddressBookTests *********
+
+Failed tests: 1
+
+~InitExecutor : Stopping thread
+~InitExecutor : Stopped thread
