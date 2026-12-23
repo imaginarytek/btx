@@ -1,0 +1,23 @@
+name: BTX daily verification
+on:
+  push:
+    branches: [codex/daily-s1-pr1632-wallet-lock-1223]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'imaginarytek/btx' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: imaginarytek/btx
+          ref: 4100f339682d50bdb002dad225cbf2ca6613df2e
+          persist-credentials: false
+      - name: Check hosted runner and source
+        shell: bash
+        run: "set -euo pipefail\ntest \"$GITHUB_ACTIONS\" = true\ntest \"$RUNNER_ENVIRONMENT\" = github-hosted\ntest \"$(git rev-parse HEAD)\" = 4100f339682d50bdb002dad225cbf2ca6613df2e"
+      - name: Verify BTX
+        shell: bash
+        run: "set -euo pipefail\nbase=fe4b8025edf8dbdb507780eb18e61691c1622b97\nprevious=70786b4bdaebefaee75a42d3ef60ed00eb8d0f10\ncandidate=4100f339682d50bdb002dad225cbf2ca6613df2e\npath=src/wallet/rpc/spend.cpp\ntest_path=test/functional/wallet_send_lock_unspents.py\n\ngit fetch --no-tags --depth=1 https://github.com/btxchain/btx.git \"$base\"\ngit fetch --no-tags --depth=1 https://github.com/imaginarytek/btx.git \"$previous\"\ngit show \"$previous:$path\" > \"$path\"\n\nsudo apt-get update -qq -o Acquire::Retries=3\nsudo apt-get install -y -qq -o Acquire::Retries=3 build-essential cmake ninja-build pkg-config libboost-dev libevent-dev libsqlite3-dev libssl-dev python3 python3-dev\ncmake -S . -B build -G Ninja \\\n    -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE=\"-O2 -DNDEBUG -g0\" \\\n    -DBUILD_GUI=OFF -DBUILD_TESTS=OFF -DBUILD_UTIL=OFF -DENABLE_WALLET=ON -DWITH_SQLITE=ON \\\n    -DWITH_MODELNET=OFF -DWITH_COMPUTENET=OFF -DBTX_WITH_CRYPTOCORE=OFF \\\n    -DWITH_ZMQ=OFF -DWITH_CCACHE=OFF -DBTX_ENABLE_CUDA=OFF -DBTX_ENABLE_METAL=OFF\nninja -C build -n btxd btx-cli | tail -n 3\nbtx_jobs=$(nproc)\nif [ \"$btx_jobs\" -gt 4 ]; then btx_jobs=4; fi\nbtx_config=\"$PWD/build/test/config.ini\"\ntest -s \"$btx_config\"\n\nverify_variant() {\n    local label=$1 revision=$2 expected_status=$3 rc=0 rpc check expected\n    local build_log=\"$RUNNER_TEMP/pr1632-${label}-build.log\"\n    local test_log=\"$RUNNER_TEMP/pr1632-${label}-test.log\"\n    echo \"::group::$label $revision\"\n    git show \"$revision:$path\" > \"$path\"\n    printf 'spend.cpp blob '\n    git hash-object \"$path\"\n    if ! cmake --build build --parallel \"$btx_jobs\" --target btxd btx-cli >\"$build_log\" 2>&1; then\n        tail -n 100 \"$build_log\"\n        return 1\n    fi\n    tail -n 4 \"$build_log\"\n    sha256sum build/bin/btxd\n    python3 -B \"$test_path\" --configfile=\"$btx_config\" --descriptors --timeout-factor=2 >\"$test_log\" 2>&1 || rc=$?\n    cat \"$test_log\"\n    test \"$rc\" = \"$expected_status\"\n    for rpc in send sendall; do\n        for check in failed-signing uncommitted-reservation successful-commit abandon-restores-input spend-after-abandon; do\n            expected=PASS\n            if [ \"$label\" = original-base ] && [ \"$check\" = failed-signing ]; then expected=FAIL; fi\n            if [ \"$label\" = original-pr ]; then\n                case \"$check\" in successful-commit|abandon-restores-input|spend-after-abandon) expected=FAIL ;; esac\n            fi\n            grep -F \"LOCK_LIFECYCLE $rpc $check $expected\" \"$test_log\" >/dev/null\n        done\n    done\n    echo \"PR1632 EXPECTED ${label} RESULTS verified (exit $rc)\"\n    echo \"::endgroup::\"\n}\n\nverify_variant original-pr \"$previous\" 1\nverify_variant original-base \"$base\" 1\nverify_variant candidate \"$candidate\" 0\ngit diff --exit-code -- \"$path\"\n\nfor control in wallet_sendall_pq.py wallet_bcp1_lock_unspents.py; do\n    echo \"::group::$control\"\n    python3 -B \"test/functional/$control\" --configfile=\"$btx_config\" --descriptors --timeout-factor=2\n    echo \"PR1632 CONTROL PASS $control\"\n    echo \"::endgroup::\"\ndone\n"
