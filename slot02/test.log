@@ -1,0 +1,2 @@
+other_conflict + local.spend_pending action = freeze_and_reconcile
+SLOT 2 REGRESSION PASS

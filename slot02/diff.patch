@@ -1,0 +1,22 @@
+commit b3e342de39a3e6c28fa7b0ef3181581d67616690
+Author: imaginarytek <255313950+imaginarytek@users.noreply.github.com>
+Date:   Thu Dec 24 00:29:25 2026 +0000
+
+    swapnet: guard other_conflict refund branch with not local.spend_pending
+---
+ contrib/swapnet/swapnet/machine.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/contrib/swapnet/swapnet/machine.py b/contrib/swapnet/swapnet/machine.py
+index e6b72f84..e57fd648 100644
+--- a/contrib/swapnet/swapnet/machine.py
++++ b/contrib/swapnet/swapnet/machine.py
+@@ -78,7 +78,7 @@ def decide(s:Session,a:LegObservation,b:LegObservation,clock_a:ChainClock,clock_
+     local_deadline=long if s.role=='initiator' else short
+     other_conflict=b.conflicting if s.role=='initiator' else a.conflicting
+     if local.refunded and local.settled(local_clock.family,policy,now): return 'refunded'
+-    if other_conflict and not local.conflicting and local.present and not local.claimed and not local.refunded:
++    if other_conflict and not local.conflicting and local.present and not local.claimed and not local.refunded and not local.spend_pending:
+         if _lock_expired(local_clock,local_deadline): return 'refund_local_leg'
+     if a.conflicting or b.conflicting: return 'freeze_and_reconcile'
+     if a.claimed and b.claimed and a_ok and b_ok: return 'complete'

@@ -1,0 +1,11 @@
+2026-12-24T00:26:40.458000Z TestFramework (INFO): PRNG seed is: 8515287480761895049
+2026-12-24T00:26:40.460000Z TestFramework (INFO): Initializing test directory /tmp/bitcoin_func_test_fr_zhcpy
+2026-12-24T00:26:42.249000Z TestFramework (INFO): No proxy: the helper dials a peer directly
+2026-12-24T00:26:48.042000Z TestFramework (INFO): -proxy: IPv4, IPv6, onion and named peers go through the proxy
+2026-12-24T00:27:04.352000Z TestFramework (INFO): -proxyrandomize=0: the helper sends no proxy credentials
+2026-12-24T00:27:15.431000Z TestFramework (INFO): -proxy with -onlynet=onion: peers the operator named still go through the proxy
+2026-12-24T00:27:26.673000Z TestFramework (INFO): -onion with -onlynet=onion: the onion peer goes through -onion
+2026-12-24T00:27:37.923000Z TestFramework (INFO): A proxy for IPv4 only: the onion peer is not handed to it
+2026-12-24T00:27:49.667000Z TestFramework (INFO): Stopping nodes
+2026-12-24T00:27:49.667000Z TestFramework (INFO): Cleaning up /tmp/bitcoin_func_test_fr_zhcpy on exit
+2026-12-24T00:27:49.667000Z TestFramework (INFO): Tests successful

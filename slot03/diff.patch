@@ -1,0 +1,65 @@
+commit 06ae87dfed9f57fab9a93df1818a5ebdeb916c2b
+Author: imaginarytek <255313950+imaginarytek@users.noreply.github.com>
+Date:   Thu Dec 24 00:29:25 2026 +0000
+
+    swapnet: enforce allowlist before ingesting or relaying swprov advertisements
+---
+ contrib/swapnet/swapnet/application.py |  9 ++++++---
+ contrib/swapnet/swapnet/discovery.py   | 10 +++++++---
+ 2 files changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/contrib/swapnet/swapnet/application.py b/contrib/swapnet/swapnet/application.py
+index 4c49b3c1..53a38ac6 100644
+--- a/contrib/swapnet/swapnet/application.py
++++ b/contrib/swapnet/swapnet/application.py
+@@ -241,16 +241,19 @@ class Application:
+             for env in result['providers']:self.send(peer,'swprov',dumps(env).decode())
+             return
+         if command=='swprov':
+-            env=loads(raw);provider_id=env.get('body',{}).get('identity')
++            env=loads(raw)
++            body=self.service.catalog.validate_envelope(env,self.now())
++            provider_id=body['identity']
++            if provider_id!=self._identity() and self._learn_route(provider_id,peer,body['expires_at']) is False:
++                return
+             try:self.service.catalog.ingest(env,self.now(),source=self._provider_source(peer))
+             except SwapError as e:
+                 if e.code!='REPLAY':raise
+                 # A duplicate must be byte-for-byte the still-live signed record.
+                 with self.store.lock:r=self.store.db.execute('SELECT body FROM providers WHERE identity=? AND expires>?',(provider_id,self.now())).fetchone()
+                 require(r and bytes(r[0])==dumps(env),'REPLAY','Old or conflicting advertisement')
+-            if provider_id!=self._identity():self._learn_route(provider_id,peer,env['body']['expires_at'])
+             mid=digest('BTX/SWAPNET/AD-RELAY/2',env)
+-            if self._remember(mid,env['body']['expires_at']):
++            if self._remember(mid,body['expires_at']):
+                 for p in sorted(self.peers-{peer})[:8]:self.send(p,'swprov',dumps(env).decode())
+             return
+         wrapper=loads(raw);exact_fields(wrapper,{'packet','hops'});hops=integer(wrapper['hops'],hi=4)
+diff --git a/contrib/swapnet/swapnet/discovery.py b/contrib/swapnet/swapnet/discovery.py
+index 45a8d7c6..aa558843 100644
+--- a/contrib/swapnet/swapnet/discovery.py
++++ b/contrib/swapnet/swapnet/discovery.py
+@@ -63,9 +63,7 @@ class Catalog:
+         self.store,self.network,self.verify=store,hex32(network),verify
+         with store.lock:apply_script(store.db,SOURCE_SCHEMA)
+ 
+-    def ingest(self,envelope,now,*,source=None,local=False):
+-        if local is True:source=LOCAL_SOURCE
+-        elif type(source) is not str or not 1<=len(source)<=256 or source==LOCAL_SOURCE:source='unattributed'
++    def validate_envelope(self,envelope,now):
+         exact_fields(envelope,{'body','signature'})
+         b=envelope['body']
+         exact_fields(b,{'version','network','identity','sequence','issued_at','expires_at','pairs','settlement'})
+@@ -88,6 +86,12 @@ class Catalog:
+         sig=envelope['signature']
+         require(type(sig) is str and 1 <= len(sig) <= 32768,"SIGNATURE","Invalid provider signature")
+         require(self.verify(b['identity'],sig,msg) is True,"BAD_SIGNATURE","Provider signature rejected")
++        return b
++
++    def ingest(self,envelope,now,*,source=None,local=False):
++        if local is True:source=LOCAL_SOURCE
++        elif type(source) is not str or not 1<=len(source)<=256 or source==LOCAL_SOURCE:source='unattributed'
++        b=self.validate_envelope(envelope,now)
+         raw=dumps(envelope)
+         with self.store.transaction(durable=False) as db:
+             # The expiry lives in its own table so an older build can still write

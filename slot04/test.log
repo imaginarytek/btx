@@ -1,0 +1,25 @@
+..........stopping the btxd started by this script (press Ctrl-C to stop waiting)
+btxd accepted the stop request and is shutting down
+............................
+----------------------------------------------------------------------
+Ran 38 tests in 9.200s
+
+OK
+downloading snapshot: file:///tmp/tmp4t1483yj/source.dat
+snapshot saved to: /tmp/tmp4t1483yj/snapshot.dat
+downloading snapshot: file:///tmp/tmp4t1483yj/source.dat
+snapshot saved to: /tmp/tmp4t1483yj/snapshot.dat
+downloading snapshot: file:///tmp/tmp4t1483yj/source.dat
+downloading snapshot: https://github.com/example/btx/releases/download/v29.2/snapshot.dat
+snapshot saved to: /tmp/tmpfrayh7fv/snapshot.dat
+downloading snapshot: https://github.com/example/btx/releases/download/v29.2/snapshot.dat
+snapshot saved to: /tmp/tmp_re_skbw/snapshot.dat
+downloading snapshot: file:///tmp/tmpf5hq18mr/bundle/snapshot.dat
+snapshot saved to: /tmp/tmpf5hq18mr/download/snapshot.dat
+readiness attach-stalled: elapsed=1.01s result=Timed out checking whether btxd RPC is ready trace=['readiness']
+readiness initial-stalled: elapsed=1.01s result=Timed out checking whether btxd RPC is ready trace=['readiness']
+readiness launch-stalled: elapsed=1.32s result=Timed out waiting for btxd RPC to become ready trace=['readiness', 'launch', 'readiness', 'stop']
+readiness attach-ready: elapsed=0.23s result=0 trace=['readiness', 'load', 'chainstates', 'chainstates']
+readiness launch-ready-after-retry: elapsed=1.42s result=0 trace=['readiness', 'launch', 'readiness', 'readiness', 'load', 'chainstates', 'chainstates']
+waiting for snapshot anchor header: headers=299/299
+waiting for snapshot anchor header: headers=42/299

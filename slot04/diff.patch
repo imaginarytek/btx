@@ -1,0 +1,62 @@
+commit 871613d907728446a49d8b276b2d1a2466ecb5b2
+Author: imaginarytek <255313950+imaginarytek@users.noreply.github.com>
+Date:   Thu Dec 24 00:29:26 2026 +0000
+
+    faststart: strip Authorization on scheme downgrade or port change during redirects
+---
+ contrib/faststart/btx-faststart.py |  8 +++++---
+ test/util/btx_faststart_test.py    | 22 ++++++++++++++++++++++
+ 2 files changed, 27 insertions(+), 3 deletions(-)
+
+diff --git a/contrib/faststart/btx-faststart.py b/contrib/faststart/btx-faststart.py
+index ef093f11..18a21efa 100755
+--- a/contrib/faststart/btx-faststart.py
++++ b/contrib/faststart/btx-faststart.py
+@@ -124,9 +124,11 @@ class _StripAuthOnHostChange(urllib.request.HTTPRedirectHandler):
+         redirected = super().redirect_request(req, fp, code, msg, headers, newurl)
+         if redirected is None:
+             return None
+-        old_host = urllib.parse.urlparse(req.full_url).hostname
+-        new_host = urllib.parse.urlparse(newurl).hostname
+-        if old_host != new_host:
++        old = urllib.parse.urlparse(req.full_url)
++        new = urllib.parse.urlparse(newurl)
++        old_origin = (old.scheme.lower(), old.hostname, old.port)
++        new_origin = (new.scheme.lower(), new.hostname, new.port)
++        if old_origin != new_origin or new.scheme.lower() != "https":
+             redirected.remove_header("Authorization")
+         return redirected
+ 
+diff --git a/test/util/btx_faststart_test.py b/test/util/btx_faststart_test.py
+index 48536f2d..2f0ee559 100755
+--- a/test/util/btx_faststart_test.py
++++ b/test/util/btx_faststart_test.py
+@@ -494,6 +494,28 @@ class BTXFaststartTest(unittest.TestCase):
+         )
+         self.assertEqual(same_host.get_header("Authorization"), "Bearer test-token")
+ 
++        downgraded_scheme = handler.redirect_request(
++            request,
++            None,
++            302,
++            "Found",
++            {},
++            "http://api.github.com/repos/example/btx/releases/assets/3",
++        )
++        self.assertIsNotNone(downgraded_scheme)
++        self.assertIsNone(downgraded_scheme.get_header("Authorization"))
++
++        changed_port = handler.redirect_request(
++            request,
++            None,
++            302,
++            "Found",
++            {},
++            "https://api.github.com:8443/repos/example/btx/releases/assets/3",
++        )
++        self.assertIsNotNone(changed_port)
++        self.assertIsNone(changed_port.get_header("Authorization"))
++
+     def test_download_snapshot_falls_back_to_curl_for_github_asset_disconnect(self):
+         token = "ghp_argv_must_not_show_this"
+         original_open_url = self.module.open_url
