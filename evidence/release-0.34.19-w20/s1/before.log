@@ -1,0 +1,22 @@
+# Wave 20 Slot s1 — BEFORE fix (dcbfb43a)
+# DandelionManager::SelectRelayDestination does not exclude from_peer:
+NodeId DandelionManager::SelectRelayDestination(NodeId from_peer, const uint256& txid)
+{
+    AssertLockHeld(m_mutex);
+    (void)txid;
+
+    if (m_relay_destinations.empty()) {
+        return -1; // No relay destinations; caller should fluff.
+    }
+
+    std::vector<NodeId> connected_relays;
+    connected_relays.reserve(m_relay_destinations.size());
+    for (const NodeId relay_id : m_relay_destinations) {
+        if (IsRelayPeerConnected(relay_id)) {
+            connected_relays.push_back(relay_id);
+        }
+    }
+    if (connected_relays.empty()) {
+        return -1;
+    }
+

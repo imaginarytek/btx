@@ -1,0 +1,26 @@
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/p2p_block_chunk_transport.py tmpdir=/tmp/bt-Fz7xt6 cachedir=/tmp/btx-func-cache
+2026-12-25T11:25:19.647000Z TestFramework (INFO): PRNG seed is: 6774195903465389324
+2026-12-25T11:25:19.649000Z TestFramework (INFO): Initializing test directory /tmp/bt-Fz7xt6
+2026-12-25T11:26:01.806000Z TestFramework (INFO): Reject chunk encoding without reciprocal negotiation
+2026-12-25T11:26:02.216000Z TestFramework (INFO): Reject an out-of-order chunk and release its request
+2026-12-25T11:26:02.322000Z TestFramework (INFO): An interleaved manifest terminates the active stream
+2026-12-25T11:26:02.375000Z TestFramework (INFO): Reject an oversized declared vector before allocation
+2026-12-25T11:26:02.428000Z TestFramework (INFO): Bind the assembled payload's decoded block to request X
+2026-12-25T11:26:02.480000Z TestFramework (INFO): Reject trailing bytes after a manifest
+2026-12-25T11:26:02.532000Z TestFramework (INFO): Trailing bytes after a chunk end the stream
+2026-12-25T11:26:02.584000Z TestFramework (INFO): A chunk after that finds no manifest: the stream ended
+2026-12-25T11:26:02.636000Z TestFramework (INFO): Drop a manifest for a block not requested from this peer
+2026-12-25T11:26:02.893000Z TestFramework (INFO): Disconnect a chunk sender that did not negotiate chunks
+2026-12-25T11:26:03.412000Z TestFramework (INFO): Stopping nodes
+2026-12-25T11:26:03.717000Z TestFramework (INFO): Cleaning up /tmp/bt-Fz7xt6 on exit
+2026-12-25T11:26:03.717000Z TestFramework (INFO): Tests successful
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/p2p_block_chunk_request_race.py tmpdir=/tmp/bt-PmylBt cachedir=/tmp/btx-func-cache
+2026-12-25T11:26:03.962000Z TestFramework (INFO): PRNG seed is: 6147196353969219329
+2026-12-25T11:26:03.963000Z TestFramework (INFO): Initializing test directory /tmp/bt-PmylBt
+2026-12-25T11:26:47.688000Z TestFramework (INFO): The node asks a chunk-capable peer for the block
+2026-12-25T11:26:47.897000Z TestFramework (INFO): Another peer delivers the same block first
+2026-12-25T11:26:48.319000Z TestFramework (INFO): The honest peer's solicited stream arrives after the release
+2026-12-25T11:26:48.421000Z TestFramework (INFO): The delivering peer and the tip are unaffected
+2026-12-25T11:26:48.524000Z TestFramework (INFO): Stopping nodes
+2026-12-25T11:26:48.780000Z TestFramework (INFO): Cleaning up /tmp/bt-PmylBt on exit
+2026-12-25T11:26:48.780000Z TestFramework (INFO): Tests successful

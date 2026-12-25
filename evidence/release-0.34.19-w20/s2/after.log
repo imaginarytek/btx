@@ -1,0 +1,103 @@
+# Wave 20 Slot s2 — AFTER fix (w20-s2)
+# HasOutboundBlockChunks guards ProcessGetData, ServeArchiveBlockGetData, ProcessMessages; PumpOutboundBlockChunks wakes handler on completion:
+bool PeerManagerImpl::HasOutboundBlockChunks(NodeId peer_id) const
+{
+    LOCK(m_block_chunk_mutex);
+    return m_outbound_block_chunks.contains(peer_id);
+}
+
+void PeerManagerImpl::PumpOutboundBlockChunks(CNode& pnode)
+{
+    // Bound each message-handler visit to two MiB and honor the ordinary send
+    // high-water signal. This prevents a 24 MB block from being copied into a
+    // peer's send queue in one uninterruptible burst.
+    static constexpr uint32_t MAX_CHUNKS_PER_PUMP{2};
+    {
+        bool timed_out{false};
+        {
+            LOCK(m_block_chunk_mutex);
+            const auto it{m_outbound_block_chunks.find(pnode.GetId())};
+            if (it != m_outbound_block_chunks.end() &&
+                std::chrono::steady_clock::now() - it->second.last_activity >
+                    node::BLOCK_CHUNK_STALL_TIMEOUT) {
+                Assume(m_outbound_block_chunk_reserved_bytes >=
+                       it->second.bytes.size());
+                m_outbound_block_chunk_reserved_bytes -= it->second.bytes.size();
+                m_outbound_block_chunks.erase(it);
+                timed_out = true;
+            }
+        }
+        if (timed_out) {
+            m_connman.WakeMessageHandler();
+            return;
+        }
+    }
+    for (uint32_t sent = 0; sent < MAX_CHUNKS_PER_PUMP && !pnode.fPauseSend;
+         ++sent) {
+        std::optional<node::BlockChunkManifest> manifest;
+        std::optional<node::BlockChunkMessage> chunk;
+        bool finished{false};
+        {
+            LOCK(m_block_chunk_mutex);
+            auto it{m_outbound_block_chunks.find(pnode.GetId())};
+            if (it == m_outbound_block_chunks.end()) return;
+            auto& transfer{it->second};
+            transfer.last_activity = std::chrono::steady_clock::now();
+            if (!transfer.manifest_sent) {
+                manifest = transfer.manifest;
+                transfer.manifest_sent = true;
+            } else {
+                const uint32_t index{transfer.next_index++};
+                const size_t offset{
+                    static_cast<size_t>(index) * transfer.manifest.chunk_size};
+                const size_t length{std::min<size_t>(
+                    transfer.manifest.chunk_size,
+                    transfer.bytes.size() - offset)};
+                chunk.emplace();
+                chunk->block_hash = transfer.manifest.block_hash;
+                chunk->index = index;
+                chunk->data.assign(transfer.bytes.begin() + offset,
+                                   transfer.bytes.begin() + offset + length);
+                if (transfer.next_index == transfer.manifest.chunk_count) {
+                    Assume(m_outbound_block_chunk_reserved_bytes >=
+                           transfer.bytes.size());
+                    m_outbound_block_chunk_reserved_bytes -= transfer.bytes.size();
+                    m_outbound_block_chunks.erase(it);
+                    finished = true;
+                }
+            }
+        }
+---
+        int served{0};
+        while (it != peer.m_getdata_requests.end()) {
+            skip_unknown();
+            if (it == peer.m_getdata_requests.end() || !it->IsGenBlkMsg()) break;
+            if (interruptMsgProc) break;
+            if (pfrom.fPauseSend) break;
+            if (HasOutboundBlockChunks(pfrom.GetId())) break;
+            if (block_serve_cap >= 0 && served >= block_serve_cap) break;
+            const CInv& inv = *it++;
+            (void)ProcessGetBlockData(pfrom, peer, inv, /*try_cs_main=*/false,
+                                      /*hold_g_msgproc=*/true);
+            ++served;
+        }
+---
+        }
+        const auto first_block{it};
+        while (it != peer->m_getdata_requests.end()) {
+            if (!it->IsGenTxMsg() && !it->IsGenBlkMsg()) {
+                // Unknown type. Skip it even when the send buffer is full so
+                // it cannot pin the blocks queued behind it.
+                ++it;
+                continue;
+            }
+            if (!it->IsGenBlkMsg() || pnode->fPauseSend || interrupt ||
+                HasOutboundBlockChunks(pnode->GetId())) {
+                break;
+            }
+            const GetBlockDataOutcome outcome{ProcessGetBlockData(
+                *pnode, *peer, *it, /*try_cs_main=*/true,
+                /*hold_g_msgproc=*/false)};
+            if (outcome == GetBlockDataOutcome::CsMainBusy) {
+                cs_main_busy = true;
+                break;

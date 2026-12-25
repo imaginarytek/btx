@@ -1,0 +1,25 @@
+# Wave 20 Slot s1 — AFTER fix (w20-s1)
+# DandelionManager::SelectRelayDestination now excludes from_peer:
+NodeId DandelionManager::SelectRelayDestination(NodeId from_peer, const uint256& txid)
+{
+    AssertLockHeld(m_mutex);
+    (void)txid;
+
+    if (m_relay_destinations.empty()) {
+        return -1; // No relay destinations; caller should fluff.
+    }
+
+    std::vector<NodeId> connected_relays;
+    connected_relays.reserve(m_relay_destinations.size());
+    for (const NodeId relay_id : m_relay_destinations) {
+        if (relay_id == from_peer) continue;
+        if (IsRelayPeerConnected(relay_id)) {
+            connected_relays.push_back(relay_id);
+        }
+    }
+    if (connected_relays.empty()) {
+        return -1;
+    }
+
+    auto prune_assignment = [&](RelayAssignment& assignment) {
+# Boost unit test translation unit compiled cleanly: dandelion_tests.cpp.o

@@ -1,0 +1,34 @@
+# Wave 20 Slot s2 — BEFORE fix (dcbfb43a)
+# ProcessGetData and ServeArchiveBlockGetData pop pipelined block GETDATA while m_outbound_block_chunks is active -> spurious NOTFOUND:
+        int served{0};
+        while (it != peer.m_getdata_requests.end()) {
+            skip_unknown();
+            if (it == peer.m_getdata_requests.end() || !it->IsGenBlkMsg()) break;
+            if (interruptMsgProc) break;
+            if (pfrom.fPauseSend) break;
+            if (block_serve_cap >= 0 && served >= block_serve_cap) break;
+            const CInv& inv = *it++;
+            (void)ProcessGetBlockData(pfrom, peer, inv, /*try_cs_main=*/false,
+                                      /*hold_g_msgproc=*/true);
+            ++served;
+        }
+    } else {
+---
+        while (it != peer->m_getdata_requests.end()) {
+            if (!it->IsGenTxMsg() && !it->IsGenBlkMsg()) {
+                // Unknown type. Skip it even when the send buffer is full so
+                // it cannot pin the blocks queued behind it.
+                ++it;
+                continue;
+            }
+            if (!it->IsGenBlkMsg() || pnode->fPauseSend || interrupt) break;
+            const GetBlockDataOutcome outcome{ProcessGetBlockData(
+                *pnode, *peer, *it, /*try_cs_main=*/true,
+                /*hold_g_msgproc=*/false)};
+            if (outcome == GetBlockDataOutcome::CsMainBusy) {
+                cs_main_busy = true;
+                break;
+            }
+            ++it;
+        }
+        peer->m_getdata_requests.erase(first_block, it);

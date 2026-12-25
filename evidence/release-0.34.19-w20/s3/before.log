@@ -1,0 +1,5 @@
+# Wave 20 Slot s3 — BEFORE fix (dcbfb43a)
+verifier_set_exception=DataStream::read(): end of data: iostream error
+proof_policy_exception=DataStream::read(): end of data: iostream error
+v_threw=1 v_has=0 p_threw=1 p_has=0
+PROBE_W20_S3_RESULT=FAIL_UNCAUGHT_EXCEPTION

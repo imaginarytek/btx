@@ -1,0 +1,29 @@
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/p2p_dandelion_originator.py tmpdir=/tmp/bt-t3z84w cachedir=/tmp/btx-func-cache
+2026-12-25T11:25:10.536000Z TestFramework (INFO): PRNG seed is: 355828138022736471
+2026-12-25T11:25:10.537000Z TestFramework (INFO): Initializing test directory /tmp/bt-t3z84w
+2026-12-25T11:25:12.453000Z TestFramework (INFO): Connect the stem peer first, so it is the only Dandelion++ relay candidate
+2026-12-25T11:25:12.813000Z TestFramework (INFO): A transaction from the spy is relayed normally (control for the BIP35 reply)
+2026-12-25T11:25:12.869000Z TestFramework (INFO): A local transaction goes on the stem as DLTX to the stem peer
+2026-12-25T11:25:12.876000Z TestFramework (INFO): During the embargo the originator does not announce it
+2026-12-25T11:25:13.183000Z TestFramework (INFO): During the embargo the originator does not serve it
+2026-12-25T11:25:13.235000Z TestFramework (INFO): During the embargo the originator does not list it in a BIP35 mempool reply
+2026-12-25T11:25:13.339000Z TestFramework (INFO): During the embargo a child of it from a peer does not reveal the originator
+2026-12-25T11:25:13.805000Z TestFramework (INFO): A transaction retried after a rejected submission still goes on the stem
+2026-12-25T11:25:14.119000Z TestFramework (INFO): When a peer announces a stem transaction, the originator requests it like a relay
+2026-12-25T11:25:14.383000Z TestFramework (INFO): When the requested copy arrives, the originator announces it and takes children of it
+2026-12-25T11:25:14.487000Z TestFramework (INFO): A copy with a changed witness does not end the embargo on the originator
+2026-12-25T11:25:14.850000Z TestFramework (INFO): A copy that a peer sends unasked also ends the embargo, as on a stem relay
+2026-12-25T11:25:15.060000Z TestFramework (INFO): A stem relay announces a copy of a transaction it holds only in its stempool
+2026-12-25T11:25:15.681000Z TestFramework (INFO): After the embargo the originator announces it and serves it
+2026-12-25T11:25:16.188000Z TestFramework (INFO): Stopping nodes
+2026-12-25T11:25:16.391000Z TestFramework (INFO): Cleaning up /tmp/bt-t3z84w on exit
+2026-12-25T11:25:16.391000Z TestFramework (INFO): Tests successful
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/p2p_dandelion_nondandelion_relay.py tmpdir=/tmp/bt-OIx3Rl cachedir=/tmp/btx-func-cache
+2026-12-25T11:25:16.629000Z TestFramework (INFO): PRNG seed is: 2689573244950267615
+2026-12-25T11:25:16.630000Z TestFramework (INFO): Initializing test directory /tmp/bt-OIx3Rl
+2026-12-25T11:25:18.656000Z TestFramework (INFO): Connect an outbound peer without Dandelion++ and an inbound sender
+2026-12-25T11:25:18.914000Z TestFramework (INFO): Start a stem epoch whose only relay is the fallback peer
+2026-12-25T11:25:19.071000Z TestFramework (INFO): A DLTX routed to the fallback peer is fluffed, without a lock-order inversion
+2026-12-25T11:25:19.176000Z TestFramework (INFO): Stopping nodes
+2026-12-25T11:25:19.380000Z TestFramework (INFO): Cleaning up /tmp/bt-OIx3Rl on exit
+2026-12-25T11:25:19.380000Z TestFramework (INFO): Tests successful

@@ -1,0 +1,4 @@
+# Wave 20 Slot s3 — AFTER fix (w20-s3)
+v_threw=0 v_has=0 p_threw=0 p_has=0
+PROBE_W20_S3_RESULT=PASS_RETURNS_NULLOPT
+# Boost unit test translation unit compiled cleanly: shielded_bridge_tests.cpp.o
