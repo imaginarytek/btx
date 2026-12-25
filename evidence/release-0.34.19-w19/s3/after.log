@@ -1,0 +1,112 @@
+# Wave 19 Slot s3 — AFTER fix (w19-s3)
+# btxd rebuilt cleanly with produced_pq threaded through PersistMatMulExactReplayVerdict across all 6 callers
+/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/src/validation.h:1585:    bool PersistMatMulExactReplayVerdict(
+/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/src/validation.cpp:13536:    //    (PersistMatMulExactReplayVerdict is the bit's only setter and only
+/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/src/validation.cpp:15373:bool ChainstateManager::PersistMatMulExactReplayVerdict(
+/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/src/validation.cpp:16731:        (void)PersistMatMulExactReplayVerdict(
+/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/src/net_processing.cpp:4415:                        (void)m_chainman.PersistMatMulExactReplayVerdict(hash, &produced, &produced_pq);
+/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/src/net_processing.cpp:13681:                    (void)m_chainman.PersistMatMulExactReplayVerdict(
+/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/src/net_processing.cpp:14442:                                (void)m_chainman.PersistMatMulExactReplayVerdict(
+/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/src/net_processing.cpp:14605:                        (void)m_chainman.PersistMatMulExactReplayVerdict(
+/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/src/net_processing.cpp:16548:                                    (void)m_chainman.PersistMatMulExactReplayVerdict(
+/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/src/net_processing.cpp:17918:        (void)m_chainman.PersistMatMulExactReplayVerdict(hash, &produced, &produced_pq);
+# RelayLocalExactReplayAttestation no longer double-broadcasts MMATTESTPQ:
+            exact_height,
+            matmul::trusted::AddResultName(result));
+    }
+}
+
+void PeerManagerImpl::RelayLocalExactReplayAttestation(
+    matmul::trusted::ExactReplayAttestation produced)
+{
+    AssertLockNotHeld(cs_main);
+    // Only a signature this process just created via SignAuthoritative.
+    // Inbound MMATTEST relay is a separate path and must not use this.
+    if (produced.signature.empty() || !produced.signer.IsValid()) {
+        return;
+    }
+    std::vector<matmul::trusted::ExactReplayAttestation> message{
+        std::move(produced)};
+    m_connman.ForEachNode([&](CNode* target) {
+        if (target->GetCommonVersion() >= MATMUL_ATTESTATION_VERSION) {
+            MakeAndPushMessage(*target, NetMsgType::MMATTEST, message);
+        }
+    });
+}
+
+void PeerManagerImpl::RelayLocalExactReplayPqAttestation(
+    matmul::trusted::ExactReplayPqAttestation produced)
+{
+    AssertLockNotHeld(cs_main);
+    if (produced.signature.empty() ||
+        produced.signer.size() !=
+            matmul::trusted::EXACT_REPLAY_ML_DSA_44_PK) {
+        return;
+    }
+    std::vector<matmul::trusted::ExactReplayPqAttestation> message{
+        std::move(produced)};
+    m_connman.ForEachNode([&](CNode* target) {
+        if (target->GetCommonVersion() >= MATMUL_ATTESTATION_VERSION) {
+            MakeAndPushMessage(*target, NetMsgType::MMATTESTPQ, message);
+        }
+    });
+}
+
+void PeerManagerImpl::PersistExactReplayVerdictAndRelay(const uint256& hash)
+{
+    AssertLockNotHeld(cs_main);
+    matmul::trusted::ExactReplayAttestation produced;
+    matmul::trusted::ExactReplayPqAttestation produced_pq;
+    {
+        LOCK(cs_main);
+        (void)m_chainman.PersistMatMulExactReplayVerdict(hash, &produced, &produced_pq);
+    }
+    RelayLocalExactReplayAttestation(std::move(produced));
+    RelayLocalExactReplayPqAttestation(std::move(produced_pq));
+}
+
+void PeerManagerImpl::ProcessBlockSync(NodeId nodeid, CNode* node, const std::shared_ptr<const CBlock>& block,
+                                       bool force_processing, bool min_pow_checked,
+                                       const std::function<void()>& post_process,
+                                       std::optional<node::MatMulBlockLifecycle::Token>
+                                           lifecycle_token)
+{
+    // Invariant: ProcessNewBlock -> ActivateBestChain ->
+    // SyncWithValidationInterfaceQueue. Holding cs_main here deadlocks against
+    // the scheduler draining BlockConnected callbacks that need cs_main.
+    AssertLockNotHeld(cs_main);
+    // Disconnected retained retry must not ExactReplay on its caller. The
+    // worker completion below runs with depth 0, after a slot and budget
+    // were already taken.
+# Inbound MMATTESTPQ now updates m_matmul_attestation_peer_success and SetCappedAuthorityFrontier:
+                accepted_attestation = true;
+            }
+            if (result == matmul::trusted::AddResult::Accepted) {
+                relay.push_back(attestation);
+                wake_block_fetch = true;
+                {
+                    LOCK(cs_main);
+                    auto& proof{
+                        m_matmul_attestation_peer_success[pfrom.GetId()]};
+                    if (expected_height >= proof.height) {
+                        proof = {
+                            .block_hash = hash,
+                            .chain_id = attestation.statement.chain_id,
+                            .replay_authority_context =
+                                attestation.statement.replay_authority_context,
+                            .height = expected_height,
+                            .seen_at = GetTime<std::chrono::microseconds>(),
+                        };
+                    }
+                    m_matmul_attestation_backoff.erase(hash);
+                    if (node::matmul_trusted::HasQuorum(hash,
+                                                        expected_height)) {
+                        node::matmul_trusted::NoteAuthorityPeerTipHint(
+                            expected_height, hash);
+                    }
+                    if (m_matmul_verify_worker) {
+                        m_matmul_verify_worker->SetCappedAuthorityFrontier(
+                            CappedAuthorityAttestedFrontier(m_chainman));
+                    }
+                }
+            } else if (result != matmul::trusted::AddResult::Duplicate) {

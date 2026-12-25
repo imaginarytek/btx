@@ -1,0 +1,19 @@
+# Wave 19 Slot s5 — BEFORE fix (dcbfb43a)
+valid_orig=1 forged_highbit_accepted=1 single_forged_accepted=1 serves_heard=1
+PROBE_S5_RESULT=FAIL_FORGED_INDEX_ACCEPTED
+# getmatmulattestations rejects AddResult::Heard on pristine dcbfb43a:
+                const auto sign_result{
+                    node::matmul_trusted::SignAuthoritative(
+                        hash, known->height)};
+                if (sign_result !=
+                        matmul::trusted::AddResult::Accepted &&
+                    sign_result !=
+                        matmul::trusted::AddResult::Duplicate) {
+                    throw JSONRPCError(
+                        RPC_INTERNAL_ERROR,
+                        strprintf(
+                            "Attestation signing failed: %s",
+                            matmul::trusted::AddResultName(
+                                sign_result)));
+                }
+            }

@@ -1,0 +1,4 @@
+# Wave 19 Slot s2 — AFTER fix (w19-s2)
+FIRST_SWEEP_RAW: {'destination': 'btxrt1z7aznuqe68rv6g6zstj3ew9kfk26hlpfx9fk6jenp38qgvpqvxffsgj28fz', 'family': 'v2_recovery_exit', 'dry_run': False, 'complete': True, 'selected_notes': 1, 'submitted_txs': 1, 'remaining_recovery_exit_candidates': 1, 'total_input_amount': 1.0, 'total_fee': 0.02, 'total_transparent_amount': 0.98, 'transactions': [{'txid': 'd5c99bbee14e7ca238a0b58d3b6b0ba2310bbcdce8bdd09f0575c5c8fd3dfda3', 'input_commitment': 'd799669bf851c0cec219ad5ac2279b6c1dcff306704852f9e014b8c501c6a69c', 'input_amount': 1.0, 'fee': 0.02, 'transparent_amount': 0.98}]}
+FIRST_SWEEP txid=d5c99bbee14e7ca2 mempool_len=0 AFTER_ABANDON selected=2 z_getbalance={'balance': 19.9996, 'note_count': 2, 'total_balance': 19.9996, 'total_note_count': 2}
+PROBE_S2_RESULT=PASS_NOTE_RELEASED_AFTER_ABANDON

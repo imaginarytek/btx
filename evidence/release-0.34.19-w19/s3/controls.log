@@ -1,0 +1,15 @@
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/feature_issue_116_mmattest_wire.py tmpdir=/tmp/bt-xnIsYd cachedir=/tmp/btx-func-cache
+2026-12-25T08:08:42.714000Z TestFramework (INFO): PRNG seed is: 398526861401270089
+2026-12-25T08:08:42.716000Z TestFramework (INFO): Initializing test directory /tmp/bt-xnIsYd
+2026-12-25T08:08:44.242000Z TestFramework (INFO): Handshake a trusted-mirror P2P peer before mining so generate can publish unsolicited
+2026-12-25T08:08:44.347000Z TestFramework (INFO): after-handshake sent=[{'block': 370, 'dandelionacc': 24, 'feefilter': 32, 'inv': 61, 'ping': 32, 'pong': 64, 'sendaddrv2': 24, 'sendblkchnk': 32, 'sendcmpct': 33, 'swhello': 90, 'verack': 24, 'version': 134, 'wtxidrelay': 24}] recv=[{'getaddr': 24, 'getdata': 61, 'ping': 64, 'pong': 32, 'verack': 24, 'version': 135, 'wtxidrelay': 24}]
+2026-12-25T08:08:44.350000Z TestFramework (INFO): Mine through toy Profile-1 with the peer already connected
+2026-12-25T08:08:44.925000Z TestFramework (INFO): after-generate sent=[{'block': 68726, 'dandelionacc': 24, 'feefilter': 64, 'inv': 549, 'mmattest': 699, 'ping': 32, 'pong': 64, 'rcadmit': 192, 'sendaddrv2': 24, 'sendblkchnk': 32, 'sendcmpct': 33, 'swhello': 90, 'verack': 24, 'version': 134, 'wtxidrelay': 24}] recv=[{'getaddr': 24, 'getdata': 549, 'ping': 64, 'pong': 32, 'verack': 24, 'version': 135, 'wtxidrelay': 24}]
+2026-12-25T08:08:44.928000Z TestFramework (INFO): unsolicited after generate mmattest=699 getmmattest_recv=0
+2026-12-25T08:08:44.929000Z TestFramework (INFO): GETMMATTEST the Profile-1 tip (solicited serve path)
+2026-12-25T08:08:44.932000Z TestFramework (INFO): GETMMATTEST a12ebb5399cd209b434a95724f5b2c26c2a26f5aedcc98c80a3df0b06ac89d21 height=8
+2026-12-25T08:08:44.986000Z TestFramework (INFO): after-getmmattest sent=[{'block': 68726, 'dandelionacc': 24, 'feefilter': 64, 'inv': 549, 'mmattest': 932, 'ping': 32, 'pong': 128, 'rcadmit': 192, 'sendaddrv2': 24, 'sendblkchnk': 32, 'sendcmpct': 33, 'swhello': 90, 'verack': 24, 'version': 134, 'wtxidrelay': 24}] recv=[{'getaddr': 24, 'getdata': 549, 'getmmattest': 56, 'ping': 128, 'pong': 32, 'verack': 24, 'version': 135, 'wtxidrelay': 24}]
+2026-12-25T08:08:44.989000Z TestFramework (INFO): archive bytessent_per_msg mmattest=932 bytesrecv_per_msg getmmattest=56 (before=699)
+2026-12-25T08:08:45.191000Z TestFramework (INFO): Stopping nodes
+2026-12-25T08:08:45.192000Z TestFramework (INFO): Cleaning up /tmp/bt-xnIsYd on exit
+2026-12-25T08:08:45.192000Z TestFramework (INFO): Tests successful

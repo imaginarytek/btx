@@ -1,0 +1,16 @@
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_shielded_c002_sunset_lifecycle.py tmpdir=/tmp/bt-COwOtp cachedir=/tmp/btx-func-cache
+2026-12-25T08:08:45.442000Z TestFramework (INFO): PRNG seed is: 5854364785034372838
+2026-12-25T08:08:45.443000Z TestFramework (INFO): Initializing test directory /tmp/bt-COwOtp
+2026-12-25T08:08:55.954000Z TestFramework (INFO): Create pre-C-002 shielded notes and ring diversity
+2026-12-25T08:09:50.478000Z TestFramework (INFO): Spend pre-C-002 notes into the exact C-002 block
+2026-12-25T08:10:06.339000Z TestFramework (INFO): Verify ordinary transparent unshield still works before sunset
+2026-12-25T08:10:26.938000Z TestFramework (INFO): Seed exact-exit wallets before the sunset
+2026-12-25T08:13:06.208000Z TestFramework (INFO): At next-block sunset, new shielded credits are blocked but exact transparent exit is accepted
+2026-12-25T08:13:11.415000Z TestFramework (INFO): Beyond sunset, ingress remains blocked and exact transparent exits remain spendable
+2026-12-25T08:13:15.884000Z TestFramework (INFO): Combine three shielded notes into one exact transparent exit after zero-output V2_SEND activation
+2026-12-25T08:13:42.831000Z TestFramework (INFO): Batch sweep two post-sunset notes through one-note recovery-exit transactions
+2026-12-25T08:13:50.841000Z TestFramework (INFO): Replace a stuck recovery-exit with the same note and a higher fee
+2026-12-25T08:13:58.761000Z TestFramework (INFO): Non-exact post-sunset transparent exits fail before the ordinary V2_SEND fallback
+2026-12-25T08:13:58.817000Z TestFramework (INFO): Stopping nodes
+2026-12-25T08:13:59.071000Z TestFramework (INFO): Cleaning up /tmp/bt-COwOtp on exit
+2026-12-25T08:13:59.071000Z TestFramework (INFO): Tests successful

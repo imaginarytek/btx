@@ -1,0 +1,55 @@
+# Wave 19 Slot s3 — BEFORE fix (dcbfb43a)
+# PersistMatMulExactReplayVerdict lacks produced_pq out-parameter:
+     *  P2P). Never publish an attestation this process did not just sign. */
+    bool PersistMatMulExactReplayVerdict(
+        const uint256& block_hash,
+        matmul::trusted::ExactReplayAttestation* produced = nullptr)
+        EXCLUSIVE_LOCKS_REQUIRED(::cs_main);
+
+    /** Record that a trusted mirror observed pin coverage of this hash.
+# RelayLocalExactReplayAttestation returns early on PQ-only and double-broadcasts GetPq() on dual-key:
+void PeerManagerImpl::RelayLocalExactReplayAttestation(
+    matmul::trusted::ExactReplayAttestation produced)
+{
+    AssertLockNotHeld(cs_main);
+    // Only a signature this process just created via SignAuthoritative.
+    // Inbound MMATTEST relay is a separate path and must not use this.
+    if (produced.signature.empty() || !produced.signer.IsValid()) {
+        return;
+    }
+    std::vector<matmul::trusted::ExactReplayAttestation> message{
+        std::move(produced)};
+    m_connman.ForEachNode([&](CNode* target) {
+        if (target->GetCommonVersion() >= MATMUL_ATTESTATION_VERSION) {
+            MakeAndPushMessage(*target, NetMsgType::MMATTEST, message);
+        }
+    });
+    auto pq{node::matmul_trusted::GetPq(message.front().statement.block_hash,
+                                        message.front().statement.block_height)};
+    if (!pq.empty()) {
+        if (pq.size() > MATMUL_PQ_ATTESTATIONS_PER_MESSAGE) {
+            pq.resize(MATMUL_PQ_ATTESTATIONS_PER_MESSAGE);
+        }
+        m_connman.ForEachNode([&](CNode* target) {
+            if (target->GetCommonVersion() >= MATMUL_ATTESTATION_VERSION) {
+                MakeAndPushMessage(*target, NetMsgType::MMATTESTPQ, pq);
+            }
+        });
+    }
+}
+
+# Inbound MMATTESTPQ omits m_matmul_attestation_peer_success and SetCappedAuthorityFrontier:
+            if (result == matmul::trusted::AddResult::Accepted) {
+                relay.push_back(attestation);
+                wake_block_fetch = true;
+                {
+                    LOCK(cs_main);
+                    m_matmul_attestation_backoff.erase(hash);
+                    if (node::matmul_trusted::HasQuorum(hash,
+                                                        expected_height)) {
+                        node::matmul_trusted::NoteAuthorityPeerTipHint(
+                            expected_height, hash);
+                    }
+                }
+            } else if (result != matmul::trusted::AddResult::Duplicate) {
+                LogDebug(BCLog::NET,

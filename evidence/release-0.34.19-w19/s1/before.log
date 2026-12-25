@@ -1,0 +1,12 @@
+# Wave 19 Slot s1 — BEFORE fix (dcbfb43a)
+DRY_RUN_CANDIDATES count=8 large_count=4 values=['0.050001', '19.949599', '19.949599', '0.050001', '19.949599', '0.050001', '19.949599', '0.050001']
+SWEEP_RESULT: complete=False selected=8 submitted=0 remaining=8 error=dust-nonanchor
+PROBE_S1_RESULT=FAIL_HEAD_OF_LINE_STRANDED_NOTES
+# z_sendtoaddress conflict_txid balance check on pristine dcbfb43a:
+
+                                const CAmount shielded_balance = pwallet->m_shielded_wallet->GetShieldedBalance(/*min_depth=*/1);
+                                if (shielded_balance < *required_total) {
+                                    throw JSONRPCError(RPC_WALLET_INSUFFICIENT_FUNDS, "Insufficient shielded funds");
+                                }
+
+                                mtx = pwallet->m_shielded_wallet->CreateShieldedSpend(

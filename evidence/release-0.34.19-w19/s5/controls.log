@@ -1,0 +1,8 @@
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/rpc_matmul_attestation_aliases.py tmpdir=/tmp/bt-PaCsNE cachedir=/tmp/btx-func-cache
+2026-12-25T08:08:40.657000Z TestFramework (INFO): PRNG seed is: 2151584694942737309
+2026-12-25T08:08:40.658000Z TestFramework (INFO): Initializing test directory /tmp/bt-PaCsNE
+2026-12-25T08:08:42.187000Z TestFramework (INFO): exportmatmulattestations is getmatmulattestations
+2026-12-25T08:08:42.190000Z TestFramework (INFO): importmatmulattestations is submitmatmulattestations
+2026-12-25T08:08:42.245000Z TestFramework (INFO): Stopping nodes
+2026-12-25T08:08:42.449000Z TestFramework (INFO): Cleaning up /tmp/bt-PaCsNE on exit
+2026-12-25T08:08:42.449000Z TestFramework (INFO): Tests successful

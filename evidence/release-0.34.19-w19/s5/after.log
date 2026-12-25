@@ -1,0 +1,18 @@
+# Wave 19 Slot s5 — AFTER fix (w19-s5)
+valid_orig=1 forged_highbit_accepted=0 single_forged_accepted=0 serves_heard=1
+PROBE_S5_RESULT=PASS
+# getmatmulattestations now uses SignAuthoritativeServesGetMmAttest:
+                const auto sign_result{
+                    node::matmul_trusted::SignAuthoritative(
+                        hash, known->height)};
+                if (!node::matmul_trusted::SignAuthoritativeServesGetMmAttest(
+                        sign_result)) {
+                    throw JSONRPCError(
+                        RPC_INTERNAL_ERROR,
+                        strprintf(
+                            "Attestation signing failed: %s",
+                            matmul::trusted::AddResultName(
+                                sign_result)));
+                }
+            }
+# Boost unit test translation unit compiled cleanly: trusted_exact_replay_attestation_tests.cpp.o

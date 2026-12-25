@@ -1,0 +1,4 @@
+# Wave 19 Slot s4 — AFTER fix (w19-s4)
+expired=1 cancelled=1 lease_expired=1 owned_pin_expired=1 retained=1
+PROBE_S4_RESULT=PASS
+# Boost unit test translation unit compiled cleanly: matmul_block_lifecycle_tests.cpp.o

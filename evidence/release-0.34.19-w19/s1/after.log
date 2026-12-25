@@ -1,0 +1,24 @@
+# Wave 19 Slot s1 — AFTER fix (w19-s1)
+DRY_RUN_CANDIDATES count=8 large_count=4 values=['19.949599', '19.949599', '0.050001', '0.050001', '0.050001', '0.050001', '19.949599', '19.949599']
+SWEEP_RESULT: complete=True selected=4 submitted=4 remaining=0 error=None
+PROBE_S1_RESULT=PASS_ALL_VALID_NOTES_SWEPT
+# z_sendtoaddress conflict_txid balance check now sums conflict_selection:
+
+                                CAmount available_shielded_balance{0};
+                                if (conflict_selection.has_value()) {
+                                    for (const ShieldedCoin& coin : *conflict_selection) {
+                                        const auto next = CheckedAdd(available_shielded_balance, coin.note.value);
+                                        if (!next.has_value() || !MoneyRange(*next)) {
+                                            throw JSONRPCError(RPC_WALLET_ERROR, "Conflicting shielded spend balance overflows");
+                                        }
+                                        available_shielded_balance = *next;
+                                    }
+                                } else {
+                                    available_shielded_balance = pwallet->m_shielded_wallet->GetShieldedBalance(/*min_depth=*/1);
+                                }
+                                if (available_shielded_balance < *required_total) {
+                                    throw JSONRPCError(RPC_WALLET_INSUFFICIENT_FUNDS, "Insufficient shielded funds");
+                                }
+
+                                mtx = pwallet->m_shielded_wallet->CreateShieldedSpend(
+                                    {{*dest, recipient_amount}},

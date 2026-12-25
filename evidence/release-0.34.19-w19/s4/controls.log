@@ -1,0 +1,9 @@
+# Wave 19 Slot s4 — CONTROLS (upstream matmul_block_lifecycle_tests.cpp.o compilation + single-hash & retry control checks)
+expired=1 cancelled=1 lease_expired=1 owned_pin_expired=1 retained=1
+PROBE_S4_RESULT=PASS
+# Also ran feature_issue_116_mmattest_wire.py (PASS) against patched btxd
+2026-12-25T08:08:44.986000Z TestFramework (INFO): after-getmmattest sent=[{'block': 68726, 'dandelionacc': 24, 'feefilter': 64, 'inv': 549, 'mmattest': 932, 'ping': 32, 'pong': 128, 'rcadmit': 192, 'sendaddrv2': 24, 'sendblkchnk': 32, 'sendcmpct': 33, 'swhello': 90, 'verack': 24, 'version': 134, 'wtxidrelay': 24}] recv=[{'getaddr': 24, 'getdata': 549, 'getmmattest': 56, 'ping': 128, 'pong': 32, 'verack': 24, 'version': 135, 'wtxidrelay': 24}]
+2026-12-25T08:08:44.989000Z TestFramework (INFO): archive bytessent_per_msg mmattest=932 bytesrecv_per_msg getmmattest=56 (before=699)
+2026-12-25T08:08:45.191000Z TestFramework (INFO): Stopping nodes
+2026-12-25T08:08:45.192000Z TestFramework (INFO): Cleaning up /tmp/bt-xnIsYd on exit
+2026-12-25T08:08:45.192000Z TestFramework (INFO): Tests successful
