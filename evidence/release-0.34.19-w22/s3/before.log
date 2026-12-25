@@ -1,0 +1,3 @@
+# Wave 22 Slot s3 — BEFORE fix (dcbfb43a)
+leaked_sessions_after_dtor=1
+PROBE_W22_S3_RESULT=FAIL_SESSION_LEAK

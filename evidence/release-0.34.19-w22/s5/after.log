@@ -1,0 +1,23 @@
+Assigned TEST_RUNNER_PORT_MIN=19482
+Set XDG_RUNTIME_DIR=/tmp/btxrtkoxyfbz3
+Temporary test directory at /tmp/bt-w22-s5-after/test_runner_₿_🏃_20261225_132653_x19jsxxl
+1/4 - wallet_bridge_aggregate_settlement.py --descriptors passed, Duration: 4 s
+2/4 - wallet_bridge_state_growth.py --descriptors passed, Duration: 4 s
+3/4 - wallet_bridge_proof_compression_target.py --descriptors passed, Duration: 44 s
+4/4 - wallet_bridge_aggregate_artifact_bundle.py --descriptors passed, Duration: 45 s
+WARNING! The following scripts are not being run: ['feature_cryptocore_consensus.py', 'feature_cryptocore_custody.py', 'wallet_cryptocore_protection.py']. Check the test lists in test_runner.py.
+Remaining jobs: [wallet_bridge_aggregate_settlement.py --descriptors, wallet_bridge_state_growth.py --descriptors, wallet_bridge_aggregate_artifact_bundle.py --descriptors, wallet_bridge_proof_compression_target.py --descriptors]
+Remaining jobs: [wallet_bridge_state_growth.py --descriptors, wallet_bridge_aggregate_artifact_bundle.py --descriptors, wallet_bridge_proof_compression_target.py --descriptors]
+Remaining jobs: [wallet_bridge_aggregate_artifact_bundle.py --descriptors, wallet_bridge_proof_compression_target.py --descriptors]
+Remaining jobs: [wallet_bridge_aggregate_artifact_bundle.py --descriptors]
+
+TEST                                                     | STATUS    | DURATION
+
+wallet_bridge_aggregate_artifact_bundle.py --descriptors | ✓ Passed  | 45 s
+wallet_bridge_aggregate_settlement.py --descriptors      | ✓ Passed  | 4 s
+wallet_bridge_proof_compression_target.py --descriptors  | ✓ Passed  | 44 s
+wallet_bridge_state_growth.py --descriptors              | ✓ Passed  | 4 s
+
+ALL                                                      | ✓ Passed  | 97 s (accumulated) 
+Runtime: 45 s
+

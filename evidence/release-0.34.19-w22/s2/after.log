@@ -1,0 +1,11 @@
+# Wave 22 Slot s2 — AFTER fix (w22-s2)
+42:    assert(!locator.IsNull());
+102:    if (locator.IsNull()) {
+342:    if (!m_synced || locator.IsNull()) {
+365:    if (!best_block_index || best_block_index->GetAncestor(locator_tip_index->nHeight) != locator_tip_index) {
+393:        if (!chain_tip || (best_block_index && best_block_index->GetAncestor(chain_tip->nHeight) == chain_tip)) {
+323:        if (!db_it.Valid() || !db_it.GetKey(key) || key.height != height) {
+362:    const auto last_header = ReadFilterHeader(new_tip.height, new_tip.hash);
+282:        if (!db_it.Valid() || !db_it.GetKey(key) || key.height != height) {
+# Boost unit test translation units compiled cleanly: baseindex_tests.cpp.o, blockfilter_index_tests.cpp.o
+PROBE_W22_S2_RESULT=PASS

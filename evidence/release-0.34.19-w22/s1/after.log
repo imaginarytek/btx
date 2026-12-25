@@ -1,0 +1,9 @@
+# Wave 22 Slot s1 — AFTER fix (w22-s1)
+# subprocess_close_all_fds + EINTR waitpid + wall-clock deadline + deferred PinVerifiedAutoUpdateManifest verified
+519:                raise RuntimeError("download timed out")
+844:            subprocess::detail::subprocess_close_all_fds(/*except_fd=*/-1);
+860:        } while (waited < 0 && errno == EINTR);
+940:bool PinVerifiedAutoUpdateManifest(const fs::path& datadir,
+1292:        if (!PinVerifiedAutoUpdateManifest(config.datadir, manifest_fetch.body, *signature, *manifest)) {
+# Boost unit test translation unit compiled cleanly: autoupdate_tests.cpp.o
+PROBE_W22_S1_RESULT=PASS

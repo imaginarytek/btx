@@ -1,0 +1,5 @@
+# Wave 22 Slot s3 — AFTER fix (w22-s3)
+leaked_sessions_after_dtor=0
+PROBE_W22_S3_RESULT=PASS
+transport: all assertions passed
+PASS: linked C++ worker + frozen isolated Python, native RPC boundary, owner rejection, handshake admission, durable startup and clean shutdown; chain calls mocked

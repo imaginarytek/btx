@@ -1,0 +1,5 @@
+# Wave 22 Slot s4 — BEFORE fix (dcbfb43a)
+computenet_disabled_bad_arg_rc=1 stderr='error code: -1\nerror message:\nunknown or duplicate field'
+buildcomputepassport_bad_profile_rc=3 stderr='error code: -3\nerror message:\nJSON value of type number is not of expected type string'
+getmatmulservicechallenge_40M_rc=8 ok_minted=False
+PROBE_W22_S4_RESULT=UNEXPECTED

@@ -1,0 +1,146 @@
+Assigned TEST_RUNNER_PORT_MIN=19546
+Set XDG_RUNTIME_DIR=/tmp/btxrtvw7re1bj
+Temporary test directory at /tmp/bt-w22-s5-before/test_runner_₿_🏃_20261225_131737_bux_9zde
+WARNING! The following scripts are not being run: ['wallet_cryptocore_protection.py', 'feature_cryptocore_consensus.py', 'feature_cryptocore_custody.py']. Check the test lists in test_runner.py.
+Remaining jobs: [wallet_bridge_aggregate_settlement.py --descriptors, wallet_bridge_state_growth.py --descriptors, wallet_bridge_aggregate_artifact_bundle.py --descriptors, wallet_bridge_proof_compression_target.py --descriptors]
+1/4 - wallet_bridge_aggregate_settlement.py --descriptors failed, Duration: 5 s
+
+stdout:
+2026-12-25T13:17:38.451000Z TestFramework (INFO): PRNG seed is: 3029040583426955873
+2026-12-25T13:17:38.455000Z TestFramework (INFO): Initializing test directory /tmp/bt-w22-s5-before/test_runner_₿_🏃_20261225_131737_bux_9zde/wallet_bridge_aggregate_settlement_235739651
+2026-12-25T13:17:42.847000Z TestFramework (INFO): Build witness-discounted hard-fork validium settlement
+2026-12-25T13:17:42.849000Z TestFramework (ERROR): Unexpected exception
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/test_framework/test_framework.py", line 153, in main
+    self.run_test()
+  File "/home/antigravity/btx-daily-run/build-live-0.34.19/test/functional/wallet_bridge_aggregate_settlement.py", line 114, in run_test
+    assert_equal(witness_estimate["binding_limit"], "serialized_size")
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/test_framework/util.py", line 81, in assert_equal
+    raise AssertionError("not(%s)" % " == ".join(str(arg) for arg in (thing1, thing2) + args))
+AssertionError: not(weight == serialized_size)
+2026-12-25T13:17:42.906000Z TestFramework (INFO): Not stopping nodes as test failed. The dangling processes will be cleaned up later.
+2026-12-25T13:17:42.906000Z TestFramework (WARNING): Not cleaning up dir /tmp/bt-w22-s5-before/test_runner_₿_🏃_20261225_131737_bux_9zde/wallet_bridge_aggregate_settlement_235739651
+2026-12-25T13:17:42.906000Z TestFramework (ERROR): Test failed. Test logging available at /tmp/bt-w22-s5-before/test_runner_₿_🏃_20261225_131737_bux_9zde/wallet_bridge_aggregate_settlement_235739651/test_framework.log
+2026-12-25T13:17:42.906000Z TestFramework (ERROR): 
+2026-12-25T13:17:42.907000Z TestFramework (ERROR): Hint: Call /home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/combine_logs.py '/tmp/bt-w22-s5-before/test_runner_₿_🏃_20261225_131737_bux_9zde/wallet_bridge_aggregate_settlement_235739651' to consolidate all logs
+2026-12-25T13:17:42.907000Z TestFramework (ERROR): 
+2026-12-25T13:17:42.907000Z TestFramework (ERROR): If this failure happened unexpectedly or intermittently, please file a bug and provide a link or upload of the combined log.
+2026-12-25T13:17:42.907000Z TestFramework (ERROR): https://github.com/btxchain/btx/issues
+2026-12-25T13:17:42.907000Z TestFramework (ERROR): 
+
+
+stderr:
+[node 0] Cleaning up leftover process
+
+
+Remaining jobs: [wallet_bridge_state_growth.py --descriptors, wallet_bridge_aggregate_artifact_bundle.py --descriptors, wallet_bridge_proof_compression_target.py --descriptors]
+2/4 - wallet_bridge_state_growth.py --descriptors failed, Duration: 5 s
+
+stdout:
+2026-12-25T13:17:38.346000Z TestFramework (INFO): PRNG seed is: 5756188004630858905
+2026-12-25T13:17:38.347000Z TestFramework (INFO): Initializing test directory /tmp/bt-w22-s5-before/test_runner_₿_🏃_20261225_131737_bux_9zde/wallet_bridge_state_growth_235739650
+2026-12-25T13:17:42.983000Z TestFramework (INFO): Build the DA-lane rollup aggregate settlement used for the state-growth baseline
+2026-12-25T13:17:42.986000Z TestFramework (INFO): Increase first-touch materialization cost to expose wallet/account growth
+2026-12-25T13:17:42.989000Z TestFramework (INFO): Compare the DA-lane rollup with witness-validium to show that higher L1 throughput also accelerates state growth
+2026-12-25T13:17:42.991000Z TestFramework (ERROR): Unexpected exception
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/test_framework/test_framework.py", line 153, in main
+    self.run_test()
+  File "/home/antigravity/btx-daily-run/build-live-0.34.19/test/functional/wallet_bridge_state_growth.py", line 148, in run_test
+    assert_equal(witness_estimate["capacity_estimate"]["binding_limit"], "serialized_size")
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/test_framework/util.py", line 81, in assert_equal
+    raise AssertionError("not(%s)" % " == ".join(str(arg) for arg in (thing1, thing2) + args))
+AssertionError: not(weight == serialized_size)
+2026-12-25T13:17:43.043000Z TestFramework (INFO): Not stopping nodes as test failed. The dangling processes will be cleaned up later.
+2026-12-25T13:17:43.044000Z TestFramework (WARNING): Not cleaning up dir /tmp/bt-w22-s5-before/test_runner_₿_🏃_20261225_131737_bux_9zde/wallet_bridge_state_growth_235739650
+2026-12-25T13:17:43.044000Z TestFramework (ERROR): Test failed. Test logging available at /tmp/bt-w22-s5-before/test_runner_₿_🏃_20261225_131737_bux_9zde/wallet_bridge_state_growth_235739650/test_framework.log
+2026-12-25T13:17:43.044000Z TestFramework (ERROR): 
+2026-12-25T13:17:43.044000Z TestFramework (ERROR): Hint: Call /home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/combine_logs.py '/tmp/bt-w22-s5-before/test_runner_₿_🏃_20261225_131737_bux_9zde/wallet_bridge_state_growth_235739650' to consolidate all logs
+2026-12-25T13:17:43.044000Z TestFramework (ERROR): 
+2026-12-25T13:17:43.044000Z TestFramework (ERROR): If this failure happened unexpectedly or intermittently, please file a bug and provide a link or upload of the combined log.
+2026-12-25T13:17:43.044000Z TestFramework (ERROR): https://github.com/btxchain/btx/issues
+2026-12-25T13:17:43.044000Z TestFramework (ERROR): 
+
+
+stderr:
+[node 0] Cleaning up leftover process
+
+
+Remaining jobs: [wallet_bridge_aggregate_artifact_bundle.py --descriptors, wallet_bridge_proof_compression_target.py --descriptors]
+3/4 - wallet_bridge_aggregate_artifact_bundle.py --descriptors failed, Duration: 45 s
+
+stdout:
+2026-12-25T13:17:38.382000Z TestFramework (INFO): PRNG seed is: 5141508605000581494
+2026-12-25T13:17:38.384000Z TestFramework (INFO): Initializing test directory /tmp/bt-w22-s5-before/test_runner_₿_🏃_20261225_131737_bux_9zde/wallet_bridge_aggregate_artifact_bundle_235739649
+2026-12-25T13:18:23.133000Z TestFramework (INFO): Build proof artifacts representing one settlement proof and one optional DA-query proof
+2026-12-25T13:18:23.135000Z TestFramework (INFO): Derive DA payload bytes from the externalized retention path instead of typing them manually
+2026-12-25T13:18:23.149000Z TestFramework (INFO): Canonicalize the externalized state and snapshot payloads as DA artifacts
+2026-12-25T13:18:23.151000Z TestFramework (INFO): Build an artifact-backed bundle over one proof artifact plus the externalized state payloads
+2026-12-25T13:18:23.154000Z TestFramework (INFO): Use the bundle to derive the aggregate settlement footprint with no manual proof/DA byte inputs
+2026-12-25T13:18:23.158000Z TestFramework (ERROR): Unexpected exception
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/test_framework/test_framework.py", line 153, in main
+    self.run_test()
+  File "/home/antigravity/btx-daily-run/build-live-0.34.19/test/functional/wallet_bridge_aggregate_artifact_bundle.py", line 199, in run_test
+    assert_equal(single_capacity["binding_limit"], "serialized_size")
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/test_framework/util.py", line 81, in assert_equal
+    raise AssertionError("not(%s)" % " == ".join(str(arg) for arg in (thing1, thing2) + args))
+AssertionError: not(weight == serialized_size)
+2026-12-25T13:18:23.217000Z TestFramework (INFO): Not stopping nodes as test failed. The dangling processes will be cleaned up later.
+2026-12-25T13:18:23.218000Z TestFramework (WARNING): Not cleaning up dir /tmp/bt-w22-s5-before/test_runner_₿_🏃_20261225_131737_bux_9zde/wallet_bridge_aggregate_artifact_bundle_235739649
+2026-12-25T13:18:23.218000Z TestFramework (ERROR): Test failed. Test logging available at /tmp/bt-w22-s5-before/test_runner_₿_🏃_20261225_131737_bux_9zde/wallet_bridge_aggregate_artifact_bundle_235739649/test_framework.log
+2026-12-25T13:18:23.218000Z TestFramework (ERROR): 
+2026-12-25T13:18:23.218000Z TestFramework (ERROR): Hint: Call /home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/combine_logs.py '/tmp/bt-w22-s5-before/test_runner_₿_🏃_20261225_131737_bux_9zde/wallet_bridge_aggregate_artifact_bundle_235739649' to consolidate all logs
+2026-12-25T13:18:23.218000Z TestFramework (ERROR): 
+2026-12-25T13:18:23.218000Z TestFramework (ERROR): If this failure happened unexpectedly or intermittently, please file a bug and provide a link or upload of the combined log.
+2026-12-25T13:18:23.218000Z TestFramework (ERROR): https://github.com/btxchain/btx/issues
+2026-12-25T13:18:23.218000Z TestFramework (ERROR): 
+
+
+stderr:
+[node 0] Cleaning up leftover process
+
+
+Remaining jobs: [wallet_bridge_proof_compression_target.py --descriptors]
+4/4 - wallet_bridge_proof_compression_target.py --descriptors failed, Duration: 46 s
+
+stdout:
+2026-12-25T13:17:38.437000Z TestFramework (INFO): PRNG seed is: 4248825892006386701
+2026-12-25T13:17:38.440000Z TestFramework (INFO): Initializing test directory /tmp/bt-w22-s5-before/test_runner_₿_🏃_20261225_131737_bux_9zde/wallet_bridge_proof_compression_target_235739648
+2026-12-25T13:18:23.461000Z TestFramework (INFO): Build the same artifact-backed aggregate bundle used by the hard-fork capacity path
+2026-12-25T13:18:23.466000Z TestFramework (INFO): The DA-lane path cannot recover 8k+ users/block because fixed DA bytes bind before proof size does
+2026-12-25T13:18:23.471000Z TestFramework (ERROR): Unexpected exception
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/test_framework/test_framework.py", line 153, in main
+    self.run_test()
+  File "/home/antigravity/btx-daily-run/build-live-0.34.19/test/functional/wallet_bridge_proof_compression_target.py", line 135, in run_test
+    assert_equal(da_estimate["current_capacity"]["users_per_block"], 1920)
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/test_framework/util.py", line 81, in assert_equal
+    raise AssertionError("not(%s)" % " == ".join(str(arg) for arg in (thing1, thing2) + args))
+AssertionError: not(3776 == 1920)
+2026-12-25T13:18:23.523000Z TestFramework (INFO): Not stopping nodes as test failed. The dangling processes will be cleaned up later.
+2026-12-25T13:18:23.523000Z TestFramework (WARNING): Not cleaning up dir /tmp/bt-w22-s5-before/test_runner_₿_🏃_20261225_131737_bux_9zde/wallet_bridge_proof_compression_target_235739648
+2026-12-25T13:18:23.524000Z TestFramework (ERROR): Test failed. Test logging available at /tmp/bt-w22-s5-before/test_runner_₿_🏃_20261225_131737_bux_9zde/wallet_bridge_proof_compression_target_235739648/test_framework.log
+2026-12-25T13:18:23.524000Z TestFramework (ERROR): 
+2026-12-25T13:18:23.524000Z TestFramework (ERROR): Hint: Call /home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/combine_logs.py '/tmp/bt-w22-s5-before/test_runner_₿_🏃_20261225_131737_bux_9zde/wallet_bridge_proof_compression_target_235739648' to consolidate all logs
+2026-12-25T13:18:23.524000Z TestFramework (ERROR): 
+2026-12-25T13:18:23.524000Z TestFramework (ERROR): If this failure happened unexpectedly or intermittently, please file a bug and provide a link or upload of the combined log.
+2026-12-25T13:18:23.524000Z TestFramework (ERROR): https://github.com/btxchain/btx/issues
+2026-12-25T13:18:23.524000Z TestFramework (ERROR): 
+
+
+stderr:
+[node 0] Cleaning up leftover process
+
+
+
+TEST                                                     | STATUS    | DURATION
+
+wallet_bridge_aggregate_artifact_bundle.py --descriptors | ✖ Failed  | 45 s
+wallet_bridge_aggregate_settlement.py --descriptors      | ✖ Failed  | 5 s
+wallet_bridge_proof_compression_target.py --descriptors  | ✖ Failed  | 46 s
+wallet_bridge_state_growth.py --descriptors              | ✖ Failed  | 5 s
+
+ALL                                                      | ✖ Failed  | 101 s (accumulated) 
+Runtime: 46 s
+

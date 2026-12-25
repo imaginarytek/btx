@@ -1,0 +1,26 @@
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/rpc_getblockfilter.py tmpdir=/tmp/bt-chFR9O cachedir=/tmp/btx-func-cache
+2026-12-25T13:37:24.939000Z TestFramework (INFO): PRNG seed is: 3502489426943899527
+2026-12-25T13:37:24.940000Z TestFramework (INFO): Initializing test directory /tmp/bt-chFR9O
+2026-12-25T13:37:29.498000Z TestFramework (INFO): Stopping nodes
+2026-12-25T13:37:29.755000Z TestFramework (INFO): Cleaning up /tmp/bt-chFR9O on exit
+2026-12-25T13:37:29.755000Z TestFramework (INFO): Tests successful
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/p2p_blockfilters.py tmpdir=/tmp/bt-ybK48h cachedir=/tmp/btx-func-cache
+2026-12-25T13:37:30.029000Z TestFramework (INFO): PRNG seed is: 3266981576625918265
+2026-12-25T13:37:30.031000Z TestFramework (INFO): Initializing test directory /tmp/bt-ybK48h
+2026-12-25T13:42:00.780000Z TestFramework (INFO): get cfcheckpt on chain to be re-orged out.
+2026-12-25T13:42:00.832000Z TestFramework (INFO): Reorg node 0 to a new chain.
+2026-12-25T13:44:54.664000Z TestFramework (INFO): Check that peers can fetch cfcheckpt on active chain.
+2026-12-25T13:44:54.718000Z TestFramework (INFO): Check that peers can fetch cfcheckpt at genesis with empty checkpoint headers.
+2026-12-25T13:44:54.770000Z TestFramework (INFO): Check that peers can fetch cfcheckpt on stale chain.
+2026-12-25T13:44:54.823000Z TestFramework (INFO): Check that peers can fetch cfheaders on active chain.
+2026-12-25T13:44:54.877000Z TestFramework (INFO): Check that peers can fetch cfheaders on stale chain.
+2026-12-25T13:44:54.930000Z TestFramework (INFO): Check that peers can fetch cfilters.
+2026-12-25T13:44:54.983000Z TestFramework (INFO): Check that cfilter responses are correct.
+2026-12-25T13:44:54.992000Z TestFramework (INFO): Check that peers can fetch cfilters for stale blocks.
+2026-12-25T13:44:55.043000Z TestFramework (INFO): Requests to node 1 without NODE_COMPACT_FILTERS results in disconnection.
+2026-12-25T13:44:55.659000Z TestFramework (INFO): Check that invalid requests result in disconnection.
+2026-12-25T13:44:56.685000Z TestFramework (INFO): Test -peerblockfilters without -blockfilterindex raises an error
+2026-12-25T13:44:56.922000Z TestFramework (INFO): Test unknown value to -blockfilterindex raises an error
+2026-12-25T13:44:56.990000Z TestFramework (INFO): Stopping nodes
+2026-12-25T13:44:57.193000Z TestFramework (INFO): Cleaning up /tmp/bt-ybK48h on exit
+2026-12-25T13:44:57.193000Z TestFramework (INFO): Tests successful

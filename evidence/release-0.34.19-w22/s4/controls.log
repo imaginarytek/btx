@@ -1,0 +1,12 @@
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/rpc_compute_qualification.py tmpdir=/tmp/bt-jpxXHX cachedir=/tmp/btx-func-cache
+2026-12-25T13:46:22.063000Z TestFramework (INFO): PRNG seed is: 2167454921679321017
+2026-12-25T13:46:22.065000Z TestFramework (INFO): Initializing test directory /tmp/bt-jpxXHX
+2026-12-25T13:46:26.336000Z TestFramework (INFO): Stopping nodes
+2026-12-25T13:46:26.541000Z TestFramework (INFO): Cleaning up /tmp/bt-jpxXHX on exit
+2026-12-25T13:46:26.541000Z TestFramework (INFO): Tests successful
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/rpc_btx_difficulty_health.py tmpdir=/tmp/bt-s4r1tp cachedir=/tmp/btx-func-cache
+2026-12-25T13:46:26.804000Z TestFramework (INFO): PRNG seed is: 2601394612994957224
+2026-12-25T13:46:26.805000Z TestFramework (INFO): Initializing test directory /tmp/bt-s4r1tp
+2026-12-25T13:46:38.878000Z TestFramework (INFO): Stopping nodes
+2026-12-25T13:46:39.083000Z TestFramework (INFO): Cleaning up /tmp/bt-s4r1tp on exit
+2026-12-25T13:46:39.083000Z TestFramework (INFO): Tests successful

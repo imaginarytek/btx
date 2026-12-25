@@ -1,0 +1,5 @@
+# Wave 22 Slot s4 — AFTER fix (w22-s4)
+computenet_disabled_bad_arg_rc=8 stderr='error code: -8\nerror message:\nINVALID_ARGUMENT: unknown or duplicate field'
+buildcomputepassport_bad_profile_rc=8 stderr='error code: -8\nerror message:\nCOMPUTE_RECORD_INVALID: samples'
+getmatmulservicechallenge_40M_rc=8 stderr='error code: -8\nerror message:\ninvalid service challenge: solve_time_target_s must be finite and in [0, 31536000] seconds'
+PROBE_W22_S4_RESULT=PASS

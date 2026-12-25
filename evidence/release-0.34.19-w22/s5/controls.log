@@ -1,0 +1,7 @@
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_bridge_happy_path.py tmpdir=/tmp/bt-sQHQDM cachedir=/tmp/btx-func-cache
+2026-12-25T13:47:30.857000Z TestFramework (INFO): PRNG seed is: 418803302697236217
+2026-12-25T13:47:30.858000Z TestFramework (INFO): Initializing test directory /tmp/bt-sQHQDM
+2026-12-25T13:48:13.939000Z TestFramework (INFO): Fund the bridge output, settle it through the normal path, and confirm the note lands in the wallet
+2026-12-25T13:48:15.299000Z TestFramework (INFO): Stopping nodes
+2026-12-25T13:48:15.502000Z TestFramework (INFO): Cleaning up /tmp/bt-sQHQDM on exit
+2026-12-25T13:48:15.502000Z TestFramework (INFO): Tests successful

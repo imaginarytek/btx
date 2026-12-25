@@ -1,0 +1,19 @@
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/p2p_swapnet_frames.py tmpdir=/tmp/bt-HVJB5B cachedir=/tmp/btx-func-cache
+2026-12-25T13:44:57.479000Z TestFramework (INFO): PRNG seed is: 1140005122183093843
+2026-12-25T13:44:57.480000Z TestFramework (INFO): Initializing test directory /tmp/bt-HVJB5B
+2026-12-25T13:44:59.635000Z TestFramework (INFO): The node opens with swhello 2:<genesis> and admits only that reply
+2026-12-25T13:45:03.958000Z TestFramework (INFO): A frame over 64 KiB never reaches the transport
+2026-12-25T13:45:27.266000Z TestFramework (INFO): Frames containing embedded NUL bytes are rejected by the transport
+2026-12-25T13:45:48.447000Z TestFramework (INFO): Frames the runtime cannot use are dropped one by one
+2026-12-25T13:46:09.640000Z TestFramework (INFO): A flood is cut to the token bucket
+2026-12-25T13:46:13.883000Z TestFramework (INFO): 13 of 400 frames processed in 2.2 s
+2026-12-25T13:46:13.883000Z TestFramework (INFO): The honest peer and RPC are unaffected
+2026-12-25T13:46:13.991000Z TestFramework (INFO): Stopping nodes
+2026-12-25T13:46:14.196000Z TestFramework (INFO): Cleaning up /tmp/bt-HVJB5B on exit
+2026-12-25T13:46:14.196000Z TestFramework (INFO): Tests successful
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/feature_swapnet.py tmpdir=/tmp/bt-M9eS6y cachedir=/tmp/btx-func-cache
+2026-12-25T13:46:14.454000Z TestFramework (INFO): PRNG seed is: 3777657378558868074
+2026-12-25T13:46:14.455000Z TestFramework (INFO): Initializing test directory /tmp/bt-M9eS6y
+2026-12-25T13:46:21.619000Z TestFramework (INFO): Stopping nodes
+2026-12-25T13:46:21.824000Z TestFramework (INFO): Cleaning up /tmp/bt-M9eS6y on exit
+2026-12-25T13:46:21.824000Z TestFramework (INFO): Tests successful

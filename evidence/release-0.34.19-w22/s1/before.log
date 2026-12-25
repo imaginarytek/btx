@@ -1,0 +1,41 @@
+# Wave 22 Slot s1 — BEFORE fix (dcbfb43a)
+# 1. FD close loop hardcodes < 1024 and unretried EINTR waitpid:
+            }
+            for (int fd = STDERR_FILENO + 1; fd < 1024; ++fd) close(fd);
+
+            // Direct exec relies on the script's shebang; prefer bash for the bash-only syntax,
+            // falling back to /bin/sh. All three carry the explicit, pre-built envp.
+            execve(script_str.c_str(), argv_direct.data(), envp.data());
+            if (!bash_path.empty()) {
+                execve(bash_path.c_str(), argv_bash.data(), envp.data());
+            }
+            execve(sh_path.c_str(), argv_sh.data(), envp.data());
+            _exit(127);
+        }
+
+        int status{0};
+        if (waitpid(first, &status, 0) != first) return false;
+        return WIFEXITED(status) && WEXITSTATUS(status) == 0;
+    }
+# 2. Unbounded response.read(max_bytes + 1) without wall-clock deadline:
+    with opener.open(request, timeout=timeout) as response:
+        body = response.read(max_bytes + 1)
+        if len(body) > max_bytes:
+            raise RuntimeError("response too large")
+        print(json.dumps({
+# 3. PinVerifiedAutoUpdateManifest called unconditionally before NOT_NEWER check:
+    if (!config.datadir.empty()) {
+        // Pin the verified body before any later decision so a refetch of the
+        // manifest URL cannot replace the bytes the installer will read.
+        if (!PinVerifiedAutoUpdateManifest(config.datadir, manifest_fetch.body, *signature, *manifest)) {
+            result.status = AutoUpdateStatus::LAUNCH_FAILED;
+            result.detail = "unable to pin verified manifest";
+            return result;
+        }
+        bool corrupt_highest{false};
+    if (CompareAutoUpdateVersion(manifest->version) <= 0) {
+        result.status = AutoUpdateStatus::NOT_NEWER;
+        return result;
+    }
+
+PROBE_W22_S1_RESULT=FAIL_DEFECTS_PRESENT
