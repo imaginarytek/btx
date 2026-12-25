@@ -1,0 +1,4 @@
+# Wave 21 Slot s1 — AFTER fix (w21-s1)
+active_1=1 active_15=1 full_16=0 idle_at_cap=0 over_cap=0
+PROBE_W21_S1_RESULT=PASS
+# Boost unit test translation unit compiled cleanly: header_sync_tests.cpp.o

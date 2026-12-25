@@ -1,0 +1,3 @@
+# Wave 21 Slot s5 — BEFORE fix (dcbfb43a)
+init_ok=0 init_failed_psocket_null=0 concurrent_sends_ok=0
+PROBE_W21_S5_RESULT=FAIL_DANGLING_PSOCKET_AND_UNSYNCED

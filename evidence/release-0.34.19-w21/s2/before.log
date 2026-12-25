@@ -1,0 +1,53 @@
+# Wave 21 Slot s2 — BEFORE fix (dcbfb43a)
+# Duplicate FLAT_SKETCH_INBLOCK reservations in src/node/miner.cpp:
+    if (chainparams.GetConsensus().IsMatMulV4Active(nHeight)) {
+        const auto& consensus = chainparams.GetConsensus();
+        const auto profile = consensus.GetMatMulProfileParams(nHeight);
+        if (profile.commitment == Consensus::MatMulCommitmentScheme::FLAT_SKETCH_INBLOCK) {
+        const uint64_t b = profile.tile_b;
+        if (b == 0 || consensus.nMatMulV4Dimension % b != 0) {
+            throw std::runtime_error("CreateNewBlock(): invalid MatMul v4 proof shape");
+        }
+        const uint64_t m = consensus.nMatMulV4Dimension / b;
+        if (m != 0 && m > std::numeric_limits<uint64_t>::max() / m) {
+            throw std::runtime_error("CreateNewBlock(): MatMul v4 proof size overflow");
+        }
+        const uint64_t cells = m * m;
+        if (cells > std::numeric_limits<uint64_t>::max() / 2) {
+            throw std::runtime_error("CreateNewBlock(): MatMul v4 proof size overflow");
+        }
+        const uint64_t words = 2 * cells;
+        if (words > (std::numeric_limits<uint64_t>::max() - GetSizeOfCompactSize(words)) / sizeof(uint32_t)) {
+            throw std::runtime_error("CreateNewBlock(): MatMul v4 proof size overflow");
+        }
+        const uint64_t proof_bytes = GetSizeOfCompactSize(words) + words * sizeof(uint32_t);
+        if (proof_bytes > std::numeric_limits<uint64_t>::max() / WITNESS_SCALE_FACTOR) {
+            throw std::runtime_error("CreateNewBlock(): MatMul v4 proof weight overflow");
+        }
+        const uint64_t proof_weight = proof_bytes * WITNESS_SCALE_FACTOR;
+
+        // matrix_c_data is empty while transactions are selected and is filled
+        // only after a nonce wins. Reserve its exact serialized size now, and
+        // constrain the solved block to the smaller of policy and P2P message
+        // ceilings so miners cannot create valid-but-unrelayable templates.
+        m_block_max_size = std::min<uint64_t>(m_block_max_size, MAX_BLOCK_MESSAGE_LENGTH);
+        if (proof_bytes >= m_block_max_size || nBlockSize >= m_block_max_size - proof_bytes ||
+            proof_weight >= m_options.nBlockMaxWeight ||
+            nBlockWeight >= m_options.nBlockMaxWeight - proof_weight) {
+            throw std::runtime_error("CreateNewBlock(): MatMul v4 proof does not fit template limits");
+        }
+        nBlockSize += proof_bytes;
+        nBlockWeight += proof_weight;
+        }
+    }
+---
+    if (chainparams.GetConsensus().IsMatMulV4Active(nHeight) &&
+        chainparams.GetConsensus().GetMatMulProfileParams(nHeight).commitment ==
+            Consensus::MatMulCommitmentScheme::FLAT_SKETCH_INBLOCK) {
+        const uint64_t m{static_cast<uint64_t>(chainparams.GetConsensus().nMatMulV4Dimension) / matmul::v4::kTileB};
+        const uint64_t words{2 * m * m};  // 2 uint32 words per F_q sketch element, m*m elements
+        const size_t payload_bytes{GetSizeOfCompactSize(words) + static_cast<size_t>(words) * sizeof(uint32_t)};
+        nBlockSize += payload_bytes;
+        nBlockWeight += payload_bytes * WITNESS_SCALE_FACTOR;
+    }
+PROBE_W21_S2_DUPLICATE_RESERVATION=PRESENT

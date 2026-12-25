@@ -1,0 +1,4 @@
+# Wave 21 Slot s4 — BEFORE fix (dcbfb43a)
+signals_err=JSON value of type string is not of expected type number
+signals_threw=1 resumed_intensity=10 zero_cap_allowed=0 unavail_search_allowed=1 metered_seed_reason=USER_TRANSFER_PRIORITY auto_sched_immediate=0
+PROBE_W21_S4_RESULT=FAIL_REPRODUCED

@@ -1,0 +1,3 @@
+# Wave 21 Slot s1 — BEFORE fix (dcbfb43a)
+active_1=0 active_15=0 full_16=0 idle_at_cap=0 over_cap=0
+PROBE_W21_S1_RESULT=FAIL_STALLS_AT_CAP

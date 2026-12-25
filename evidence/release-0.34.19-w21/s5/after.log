@@ -1,0 +1,3 @@
+# Wave 21 Slot s5 — AFTER fix (w21-s5)
+init_ok=0 init_failed_psocket_null=1 concurrent_sends_ok=1
+PROBE_W21_S5_RESULT=PASS

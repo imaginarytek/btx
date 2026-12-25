@@ -1,0 +1,5 @@
+# Wave 21 Slot s2 — AFTER fix (w21-s2)
+# Remaining single FLAT_SKETCH_INBLOCK reservation in src/node/miner.cpp:
+1040:        if (profile.commitment == Consensus::MatMulCommitmentScheme::FLAT_SKETCH_INBLOCK) {
+# Boost unit test translation unit compiled cleanly: miner_tests.cpp.o
+PROBE_W21_S2_SINGLE_RESERVATION=VERIFIED

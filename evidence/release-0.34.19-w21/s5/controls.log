@@ -1,0 +1,46 @@
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/interface_zmq.py tmpdir=/tmp/bt-mhlcni cachedir=/tmp/btx-func-cache
+2026-12-25T12:35:06.205000Z TestFramework (INFO): PRNG seed is: 3448718673062224838
+2026-12-25T12:35:06.207000Z TestFramework (INFO): Initializing test directory /tmp/bt-mhlcni
+2026-12-25T12:35:10.226000Z TestFramework (INFO): Test that ZMQ fails startup if the address is already in use
+2026-12-25T12:35:15.097000Z TestFramework (INFO): Running basic test with tcp protocol
+2026-12-25T12:36:18.029000Z TestFramework (INFO): Generate 5 blocks (and 5 coinbase txes)
+2026-12-25T12:36:18.627000Z TestFramework (INFO): Wait for tx from second node
+2026-12-25T12:36:27.823000Z TestFramework (INFO): Test the getzmqnotifications RPC
+2026-12-25T12:36:27.825000Z TestFramework (INFO): Running basic test with ipc protocol
+2026-12-25T12:37:31.050000Z TestFramework (INFO): Generate 5 blocks (and 5 coinbase txes)
+2026-12-25T12:37:31.600000Z TestFramework (INFO): Wait for tx from second node
+2026-12-25T12:37:40.024000Z TestFramework (INFO): Test the getzmqnotifications RPC
+2026-12-25T12:37:40.027000Z TestFramework (INFO): Testing 'sequence' publisher
+2026-12-25T12:37:41.959000Z TestFramework (INFO): Wait for tx from second node
+2026-12-25T12:38:25.280000Z TestFramework (INFO): Testing sequence notifications with mempool sequence values
+2026-12-25T12:38:25.280000Z TestFramework (INFO): Testing RBF notification
+2026-12-25T12:39:56.156000Z TestFramework (INFO): Testing reorg notifications
+2026-12-25T12:39:58.417000Z TestFramework (INFO): Evict mempool transaction by block conflict
+2026-12-25T12:39:58.474000Z TestFramework (ERROR): Unexpected exception
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/test_framework/test_framework.py", line 153, in main
+    self.run_test()
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/interface_zmq.py", line 144, in run_test
+    self.test_sequence()
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/interface_zmq.py", line 504, in test_sequence
+    assert_equal(self.nodes[0].submitblock(block.serialize().hex()), None)
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/test_framework/util.py", line 81, in assert_equal
+    raise AssertionError("not(%s)" % " == ".join(str(arg) for arg in (thing1, thing2) + args))
+AssertionError: not(high-hash == None)
+2026-12-25T12:39:58.528000Z TestFramework (INFO): Not stopping nodes as test failed. The dangling processes will be cleaned up later.
+2026-12-25T12:39:58.528000Z TestFramework (WARNING): Not cleaning up dir /tmp/bt-mhlcni
+2026-12-25T12:39:58.528000Z TestFramework (ERROR): Test failed. Test logging available at /tmp/bt-mhlcni/test_framework.log
+2026-12-25T12:39:58.529000Z TestFramework (ERROR): 
+2026-12-25T12:39:58.529000Z TestFramework (ERROR): Hint: Call /home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/combine_logs.py '/tmp/bt-mhlcni' to consolidate all logs
+2026-12-25T12:39:58.530000Z TestFramework (ERROR): 
+2026-12-25T12:39:58.530000Z TestFramework (ERROR): If this failure happened unexpectedly or intermittently, please file a bug and provide a link or upload of the combined log.
+2026-12-25T12:39:58.530000Z TestFramework (ERROR): https://github.com/btxchain/btx/issues
+2026-12-25T12:39:58.530000Z TestFramework (ERROR): 
+[node 1] Cleaning up leftover process
+[node 0] Cleaning up leftover process
+mined=103 tx1=d1836ecff09e1228c29a1eedfc1cf0d546947fc54b8ea29d821c7771e1cd5674 tx2=997c93642d935480ef4ad75b9b4253c8d9271a35a89e8236316b5d6d7541dcdb
+zmq_topics: {"hashblock": 103, "hashtx": 108, "hashwallettx-block": 107, "hashwallettx-mempool": 6, "rawwallettx-block": 107, "rawwallettx-mempool": 6, "sequence": 106}
+last_seq_by_notifier: {"hashblock": 102, "hashtx": 107, "hashwallettx": 112, "rawwallettx": 112, "sequence": 105}
+total_frames=543
+btxd_exit=0
+ZMQ_LIVE_MULTI_WALLET_CONTROL=PASS

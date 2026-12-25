@@ -1,0 +1,4 @@
+# Wave 21 Slot s3 — AFTER fix (w21-s3)
+missing_ok=1 parked_ok=0 pending_ok=0 watermark_ok=0
+PROBE_W21_S3_RESULT=PASS_FAILS_CLOSED
+# Boost unit test translation unit compiled cleanly: blockmanager_tests.cpp.o

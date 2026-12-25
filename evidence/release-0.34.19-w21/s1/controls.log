@@ -1,0 +1,18 @@
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/feature_block_download_slot_reclaim.py tmpdir=/tmp/bt-cTtDE0 cachedir=/tmp/btx-func-cache
+2026-12-25T12:28:49.030000Z TestFramework (INFO): PRNG seed is: 3740413673240650287
+2026-12-25T12:28:49.031000Z TestFramework (INFO): Initializing test directory /tmp/bt-cTtDE0
+2026-12-25T12:28:51.572000Z TestFramework (INFO): Mine a source chain on node1
+2026-12-25T12:28:53.629000Z TestFramework (INFO): Connect a silent peer that jams in-flight slots
+2026-12-25T12:28:53.782000Z TestFramework (INFO): Silent peer holds 16 unanswered block requests
+2026-12-25T12:28:53.835000Z TestFramework (INFO): Advance mocktime past hard-reclaim bound (180s); slots must free without a restart
+2026-12-25T12:28:54.389000Z TestFramework (INFO): Connect an honest peer after reclaim and expect tip catch-up
+2026-12-25T12:28:54.953000Z TestFramework (INFO): Recovered to tip height 32 without restart (honest delivered after reclaim)
+2026-12-25T12:28:55.007000Z TestFramework (INFO): Stopping nodes
+2026-12-25T12:28:55.263000Z TestFramework (INFO): Cleaning up /tmp/bt-cTtDE0 on exit
+2026-12-25T12:28:55.263000Z TestFramework (INFO): Tests successful
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/p2p_matmul_ibd_budget_enforcement.py tmpdir=/tmp/bt-YMAOsC cachedir=/tmp/btx-func-cache
+2026-12-25T12:28:55.511000Z TestFramework (INFO): PRNG seed is: 3278187154748055713
+2026-12-25T12:28:55.512000Z TestFramework (INFO): Initializing test directory /tmp/bt-YMAOsC
+2026-12-25T12:33:35.952000Z TestFramework (INFO): Stopping nodes
+2026-12-25T12:33:36.209000Z TestFramework (INFO): Cleaning up /tmp/bt-YMAOsC on exit
+2026-12-25T12:33:36.209000Z TestFramework (INFO): Tests successful

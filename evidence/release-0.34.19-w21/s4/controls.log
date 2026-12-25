@@ -1,0 +1,9 @@
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/rpc_resource_governor_info.py tmpdir=/tmp/bt-PVcMvo cachedir=/tmp/btx-func-cache
+2026-12-25T12:34:36.718000Z TestFramework (INFO): PRNG seed is: 2704757646770648162
+2026-12-25T12:34:36.719000Z TestFramework (INFO): Initializing test directory /tmp/bt-PVcMvo
+2026-12-25T12:34:38.248000Z TestFramework (INFO): getresourcegovernorinfo answers under -rpcdoccheck
+2026-12-25T12:34:38.250000Z TestFramework (INFO): The documented fields follow the mode
+2026-12-25T12:34:38.253000Z TestFramework (INFO): The startup option takes the documented modes and refuses anything else
+2026-12-25T12:34:40.972000Z TestFramework (INFO): Stopping nodes
+2026-12-25T12:34:41.176000Z TestFramework (INFO): Cleaning up /tmp/bt-PVcMvo on exit
+2026-12-25T12:34:41.177000Z TestFramework (INFO): Tests successful

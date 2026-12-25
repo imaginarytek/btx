@@ -1,0 +1,16 @@
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/mining_matmul_basic.py tmpdir=/tmp/bt-XzgvVg cachedir=/tmp/btx-func-cache
+2026-12-25T12:33:36.480000Z TestFramework (INFO): PRNG seed is: 4328985109500267463
+2026-12-25T12:33:36.481000Z TestFramework (INFO): Initializing test directory /tmp/bt-XzgvVg
+2026-12-25T12:33:38.823000Z TestFramework (INFO): Stopping nodes
+2026-12-25T12:33:38.976000Z TestFramework (INFO): Cleaning up /tmp/bt-XzgvVg on exit
+2026-12-25T12:33:38.976000Z TestFramework (INFO): Tests successful
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/feature_btx_block_capacity.py tmpdir=/tmp/bt-9aiUyg cachedir=/tmp/btx-func-cache
+2026-12-25T12:33:39.235000Z TestFramework (INFO): PRNG seed is: 1633624222278366480
+2026-12-25T12:33:39.236000Z TestFramework (INFO): Initializing test directory /tmp/bt-9aiUyg
+2026-12-25T12:33:43.157000Z TestFramework (INFO): Build and mine live shielded fixture families through getblocktemplate
+2026-12-25T12:34:24.726000Z TestFramework (INFO): Rebalance should appear in getblocktemplate and mine with its shielded resource footprint
+2026-12-25T12:34:25.660000Z TestFramework (INFO): Reserve-bound settlement anchors should appear in getblocktemplate once the manifest is anchored
+2026-12-25T12:34:26.446000Z TestFramework (INFO): Bare v2 egress should appear in getblocktemplate once prioritised against the active settlement anchor
+2026-12-25T12:34:27.715000Z TestFramework (INFO): Stopping nodes
+2026-12-25T12:34:27.919000Z TestFramework (INFO): Cleaning up /tmp/bt-9aiUyg on exit
+2026-12-25T12:34:27.919000Z TestFramework (INFO): Tests successful

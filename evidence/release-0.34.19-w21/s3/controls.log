@@ -1,0 +1,15 @@
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/feature_fastprune.py tmpdir=/tmp/bt-DwqSnE cachedir=/tmp/btx-func-cache
+2026-12-25T12:34:28.167000Z TestFramework (INFO): PRNG seed is: 6173810813002542992
+2026-12-25T12:34:28.168000Z TestFramework (INFO): Initializing test directory /tmp/bt-DwqSnE
+2026-12-25T12:34:30.027000Z TestFramework (INFO): ensure that large blocks don't crash or freeze in -fastprune
+2026-12-25T12:34:30.258000Z TestFramework (INFO): Stopping nodes
+2026-12-25T12:34:30.411000Z TestFramework (INFO): Cleaning up /tmp/bt-DwqSnE on exit
+2026-12-25T12:34:30.411000Z TestFramework (INFO): Tests successful
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/feature_reindex_init.py tmpdir=/tmp/bt-uLoKVw cachedir=/tmp/btx-func-cache
+2026-12-25T12:34:30.669000Z TestFramework (INFO): PRNG seed is: 5749843697874610749
+2026-12-25T12:34:30.670000Z TestFramework (INFO): Initializing test directory /tmp/bt-uLoKVw
+2026-12-25T12:34:32.671000Z TestFramework (INFO): Removing the block index leads to init error
+2026-12-25T12:34:33.090000Z TestFramework (INFO): Allowing the reindex should work fine
+2026-12-25T12:34:36.274000Z TestFramework (INFO): Stopping nodes
+2026-12-25T12:34:36.478000Z TestFramework (INFO): Cleaning up /tmp/bt-uLoKVw on exit
+2026-12-25T12:34:36.478000Z TestFramework (INFO): Tests successful
