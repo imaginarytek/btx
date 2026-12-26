@@ -1,0 +1,6 @@
+# Wave 23 Slot s2 — AFTER fix (w23-s2)
+btx-hcpd: invalid bind port: notaport
+btx_hcpd_bad_port_exit_code=2
+btx-hcpd: invalid bind port: 70000
+btx_hcpd_overflow_port_exit_code=2
+PROBE_W23_S2_RESULT=PASS

@@ -1,0 +1,11 @@
+2026-12-26T00:11:32.266000Z TestFramework (INFO): PRNG seed is: 53663600793661316
+2026-12-26T00:11:32.267000Z TestFramework (INFO): Initializing test directory /tmp/bt-w23-s3-cc1
+2026-12-26T00:11:50.416000Z TestFramework (INFO): PASS: real CryptoCore custody, independent watch-only nodes, scoped RPC, replay, explicit regtest broadcast and confirmation
+2026-12-26T00:11:50.504000Z TestFramework (INFO): Stopping nodes
+2026-12-26T00:11:50.761000Z TestFramework (INFO): Cleaning up /tmp/bt-w23-s3-cc1 on exit
+2026-12-26T00:11:50.761000Z TestFramework (INFO): Tests successful
+2026-12-26T00:11:51.029000Z TestFramework (INFO): PRNG seed is: 7292816510402473168
+2026-12-26T00:11:51.031000Z TestFramework (INFO): Initializing test directory /tmp/bt-w23-s3-cc2
+2026-12-26T00:12:01.190000Z TestFramework (INFO): Stopping nodes
+2026-12-26T00:12:01.343000Z TestFramework (INFO): Cleaning up /tmp/bt-w23-s3-cc2 on exit
+2026-12-26T00:12:01.343000Z TestFramework (INFO): Tests successful

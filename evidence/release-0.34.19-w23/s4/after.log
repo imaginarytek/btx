@@ -1,0 +1,7 @@
+btx-modeld: PQ1 ready; unix=/tmp/bt-w23-s4-after/regtest/modelnet/modeld.sock storage=FIXED quota=1073741824 seed=auto preserve_rare=0 follow_peers=1 automatic_spend=0 workers=8 unix_workers=2
+# Wave 23 Slot s4 — AFTER fix (w23-s4)
+wbtx_build_refund_timestamp_locktime=REJECTED_CLEAN (locktime=600000000 is not a block-height locktime: it must satisfy 0 < locktime < 500000000 (LOCKTIME_THRESHOLD). A value >= the threshold is a Unix-timestamp locktime — comparing it to a block height is a domain confusion and can be spendable immediately.)
+otc_build_swap_refund_unknown_method=NotImplementedError (buildhtlcrefund RPC unavailable on this node; upgrade to a btxd with the HTLC bridging RPCs)
+submitbountyfunding_int_hex_rc=8 stderr='error code: -8\nerror message:\nhex must be a string'
+preparemodelfunding_int_keyhash_rc=8 stderr='error code: -8\nerror message:\nkey_hash must be a string'
+PROBE_W23_S4_RESULT=PASS

@@ -1,0 +1,55 @@
+# Wave 23 Slot s1 — BEFORE fix (pristine dcbfb43a)
+--- Unprotected m_pinned in src/modelnet/store.cpp ---
+   458	bool ModelStore::Pin(const Digest48& model_id, std::string& err)
+   459	{
+   460	    (void)err;
+   461	    m_pinned.insert(model_id.Hex());
+   462	    return true;
+   463	}
+   464	
+   465	bool ModelStore::Unpin(const Digest48& model_id)
+   466	{
+   467	    return m_pinned.erase(model_id.Hex()) > 0;
+   468	}
+   469	
+   470	bool ModelStore::IsPinned(const Digest48& model_id) const
+   471	{
+   472	    return m_pinned.count(model_id.Hex()) > 0;
+   473	}
+   503	            const std::string hex = fs::PathToString(it->path().filename());
+   504	            if (m_pinned.count(hex)) continue;
+   505	            const auto ftime = std::filesystem::last_write_time(it->path(), ec);
+--- Unchecked PieceProof sibling index in src/modelnet/store.cpp ---
+   200	std::vector<Digest48> PieceProof(const std::vector<std::vector<Digest48>>& rows, uint64_t index)
+   201	{
+   202	    std::vector<Digest48> result;
+   203	    uint64_t i = index;
+   204	    for (size_t level = 0; level + 1 < rows.size(); ++level) {
+   205	        result.push_back(rows[level][i ^ 1]);
+   206	        i /= 2;
+   207	    }
+   208	    return result;
+   209	}
+--- SubscriptionBudget::Unreserve missing broadcast guard ---
+   933	void SubscriptionBudget::Unreserve(const Reservation& r)
+   934	{
+   935	    std::lock_guard<std::mutex> lock(m_mu);
+   936	    auto it = m_by_event.find(r.event_id);
+   937	    if (it == m_by_event.end() || it->second.reservation_id != r.reservation_id) return;
+   938	    m_by_event.erase(it);
+   939	    m_used_principal -= r.principal_atoms;
+   940	    m_used_fees -= r.fee_atoms;
+   941	    m_outstanding -= r.principal_atoms + r.fee_atoms;
+   942	    --m_action_count;
+   943	    --m_concurrent;
+   944	}
+--- StatFilesystem create_directories without ec ---
+   138	bool StatFilesystem(const fs::path& path, FsStats& out, std::string& err)
+   139	{
+   140	    out = {};
+   141	    std::error_code ec;
+   142	    fs::create_directories(path);
+   143	    struct statvfs s {};
+   144	    if (statvfs(path.c_str(), &s) != 0) {
+   145	        err = std::strerror(errno);
+PROBE_W23_S1_BEFORE=CONFIRMED

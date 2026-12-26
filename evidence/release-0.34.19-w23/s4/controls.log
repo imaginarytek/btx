@@ -1,0 +1,58 @@
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/rpc_bounty_secret_ref_wallet_restriction.py tmpdir=/tmp/bt-Xy5T8W cachedir=/tmp/btx-func-cache
+2026-12-26T00:12:01.588000Z TestFramework (INFO): PRNG seed is: 4784800403643359179
+2026-12-26T00:12:01.589000Z TestFramework (INFO): Initializing test directory /tmp/bt-Xy5T8W
+2026-12-26T00:12:04.083000Z TestFramework (INFO): preparebountyclaim missing: {'code': -18, 'message': 'No wallet is loaded. Load a wallet using loadwallet or create a new one with createwallet. (Note: A default wallet is no longer automatically created)'}
+2026-12-26T00:12:04.084000Z TestFramework (INFO): preparebountyclaim directory: {'code': -18, 'message': 'No wallet is loaded. Load a wallet using loadwallet or create a new one with createwallet. (Note: A default wallet is no longer automatically created)'}
+2026-12-26T00:12:04.086000Z TestFramework (INFO): preparebountyclaim empty: {'code': -18, 'message': 'No wallet is loaded. Load a wallet using loadwallet or create a new one with createwallet. (Note: A default wallet is no longer automatically created)'}
+2026-12-26T00:12:04.088000Z TestFramework (INFO): preparebountyclaim large: {'code': -18, 'message': 'No wallet is loaded. Load a wallet using loadwallet or create a new one with createwallet. (Note: A default wallet is no longer automatically created)'}
+2026-12-26T00:12:04.089000Z TestFramework (INFO): preparebountyclaim wrong-format: {'code': -18, 'message': 'No wallet is loaded. Load a wallet using loadwallet or create a new one with createwallet. (Note: A default wallet is no longer automatically created)'}
+2026-12-26T00:12:04.090000Z TestFramework (INFO): preparebountyclaim preimage: {'code': -18, 'message': 'No wallet is loaded. Load a wallet using loadwallet or create a new one with createwallet. (Note: A default wallet is no longer automatically created)'}
+2026-12-26T00:12:04.091000Z TestFramework (INFO): signbountyclaim missing: {'code': -18, 'message': 'No wallet is loaded. Load a wallet using loadwallet or create a new one with createwallet. (Note: A default wallet is no longer automatically created)'}
+2026-12-26T00:12:04.092000Z TestFramework (INFO): signbountyclaim directory: {'code': -18, 'message': 'No wallet is loaded. Load a wallet using loadwallet or create a new one with createwallet. (Note: A default wallet is no longer automatically created)'}
+2026-12-26T00:12:04.093000Z TestFramework (INFO): signbountyclaim empty: {'code': -18, 'message': 'No wallet is loaded. Load a wallet using loadwallet or create a new one with createwallet. (Note: A default wallet is no longer automatically created)'}
+2026-12-26T00:12:04.094000Z TestFramework (INFO): signbountyclaim large: {'code': -18, 'message': 'No wallet is loaded. Load a wallet using loadwallet or create a new one with createwallet. (Note: A default wallet is no longer automatically created)'}
+2026-12-26T00:12:04.095000Z TestFramework (INFO): signbountyclaim wrong-format: {'code': -18, 'message': 'No wallet is loaded. Load a wallet using loadwallet or create a new one with createwallet. (Note: A default wallet is no longer automatically created)'}
+2026-12-26T00:12:04.096000Z TestFramework (INFO): signbountyclaim preimage: {'code': -18, 'message': 'No wallet is loaded. Load a wallet using loadwallet or create a new one with createwallet. (Note: A default wallet is no longer automatically created)'}
+2026-12-26T00:12:04.096000Z TestFramework (INFO): A user restricted to wallet w is refused before secret_ref is read
+2026-12-26T00:12:04.098000Z TestFramework (INFO): preparebountyclaim missing: {'code': -32601, 'message': 'Method not available for wallet-restricted RPC users'}
+2026-12-26T00:12:04.099000Z TestFramework (INFO): preparebountyclaim directory: {'code': -32601, 'message': 'Method not available for wallet-restricted RPC users'}
+2026-12-26T00:12:04.100000Z TestFramework (INFO): preparebountyclaim empty: {'code': -32601, 'message': 'Method not available for wallet-restricted RPC users'}
+2026-12-26T00:12:04.101000Z TestFramework (INFO): preparebountyclaim large: {'code': -32601, 'message': 'Method not available for wallet-restricted RPC users'}
+2026-12-26T00:12:04.102000Z TestFramework (INFO): preparebountyclaim wrong-format: {'code': -32601, 'message': 'Method not available for wallet-restricted RPC users'}
+2026-12-26T00:12:04.103000Z TestFramework (INFO): preparebountyclaim preimage: {'code': -32601, 'message': 'Method not available for wallet-restricted RPC users'}
+2026-12-26T00:12:04.104000Z TestFramework (INFO): signbountyclaim missing: {'code': -32601, 'message': 'Method not available for wallet-restricted RPC users'}
+2026-12-26T00:12:04.105000Z TestFramework (INFO): signbountyclaim directory: {'code': -32601, 'message': 'Method not available for wallet-restricted RPC users'}
+2026-12-26T00:12:04.106000Z TestFramework (INFO): signbountyclaim empty: {'code': -32601, 'message': 'Method not available for wallet-restricted RPC users'}
+2026-12-26T00:12:04.107000Z TestFramework (INFO): signbountyclaim large: {'code': -32601, 'message': 'Method not available for wallet-restricted RPC users'}
+2026-12-26T00:12:04.108000Z TestFramework (INFO): signbountyclaim wrong-format: {'code': -32601, 'message': 'Method not available for wallet-restricted RPC users'}
+2026-12-26T00:12:04.109000Z TestFramework (INFO): signbountyclaim preimage: {'code': -32601, 'message': 'Method not available for wallet-restricted RPC users'}
+2026-12-26T00:12:04.109000Z TestFramework (INFO): An unrestricted user still reads secret_ref
+2026-12-26T00:12:04.162000Z TestFramework (INFO): Stopping nodes
+2026-12-26T00:12:04.416000Z TestFramework (INFO): Cleaning up /tmp/bt-Xy5T8W on exit
+2026-12-26T00:12:04.416000Z TestFramework (INFO): Tests successful
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_bounty_funding_fee_bound.py tmpdir=/tmp/bt-ISYNfQ cachedir=/tmp/btx-func-cache
+2026-12-26T00:12:04.660000Z TestFramework (INFO): PRNG seed is: 7748150126830020317
+2026-12-26T00:12:04.662000Z TestFramework (INFO): Initializing test directory /tmp/bt-ISYNfQ
+2026-12-26T00:12:15.020000Z TestFramework (INFO): A: lowered change output is refused
+2026-12-26T00:12:15.263000Z TestFramework (INFO): B: extra wallet input is refused
+2026-12-26T00:12:15.272000Z TestFramework (INFO): D: fee of 3.5x fee_reserve_atoms is refused
+2026-12-26T00:12:15.276000Z TestFramework (INFO): E: a non-canonical fee_reserve_atoms does not switch the cap off
+2026-12-26T00:12:15.303000Z TestFramework (INFO): G: the refund leaf must open after the award leaf
+2026-12-26T00:12:15.309000Z TestFramework (INFO): Without a fee reserve, -maxtxfee still bounds the fee
+2026-12-26T00:12:15.313000Z TestFramework (INFO): The honest prepared transaction is signed and submitted
+2026-12-26T00:12:15.787000Z TestFramework (INFO): F: signmodelfunding after a restart with a caller fee_cap_atoms is refused
+2026-12-26T00:12:19.430000Z TestFramework (INFO): The unchanged model funding transaction is still signed
+2026-12-26T00:12:19.744000Z TestFramework (INFO): Stopping nodes
+2026-12-26T00:12:19.997000Z TestFramework (INFO): Cleaning up /tmp/bt-ISYNfQ on exit
+2026-12-26T00:12:19.997000Z TestFramework (INFO): Tests successful
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/wallet_bounty_funding_refund_terms.py tmpdir=/tmp/bt-pktZOr cachedir=/tmp/btx-func-cache
+2026-12-26T00:12:20.256000Z TestFramework (INFO): PRNG seed is: 2511764098147561793
+2026-12-26T00:12:20.258000Z TestFramework (INFO): Initializing test directory /tmp/bt-pktZOr
+2026-12-26T00:12:30.911000Z TestFramework (INFO): public: the sign result given to submitbountyfunding leaves the terms on the wallet transaction
+2026-12-26T00:12:32.102000Z TestFramework (INFO): staged: the htlc terms are kept the same way
+2026-12-26T00:12:33.052000Z TestFramework (INFO): dup: a funding already mined and then submitted keeps the terms too
+2026-12-26T00:12:34.071000Z TestFramework (INFO): hex: without the plan nothing is added, as before
+2026-12-26T00:12:35.019000Z TestFramework (INFO): The terms survive a restart
+2026-12-26T00:12:36.753000Z TestFramework (INFO): Stopping nodes
+2026-12-26T00:12:36.956000Z TestFramework (INFO): Cleaning up /tmp/bt-pktZOr on exit
+2026-12-26T00:12:36.956000Z TestFramework (INFO): Tests successful

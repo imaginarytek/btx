@@ -1,0 +1,9 @@
+# Wave 23 Slot s3 — AFTER fix (w23-s3)
+-rwxr-xr-x 1 antigravity antigravity 6.5M Dec 26 00:05 /home/antigravity/btx-daily-run/build-live-0.34.19/bin/btx-cryptocore-gateway
+-rwxr-xr-x 1 antigravity antigravity 6.1M Dec 26 00:05 /home/antigravity/btx-daily-run/build-live-0.34.19/bin/btx-cryptocore-tool
+-rwxr-xr-x 1 antigravity antigravity  16M Dec 26 00:10 /home/antigravity/btx-daily-run/build-live-0.34.19/bin/btx-modelnet-crypto
+11:        struct WipeInput{std::string& s;~WipeInput(){if(!s.empty())OPENSSL_cleanse(s.data(),s.size());}} wipe_input{input};
+54:    struct WipeKeyBio {
+56:        ~WipeKeyBio() {
+305:const ProviderEvidence& Provider::evidence()const noexcept{static const ProviderEvidence empty{};return state_?state_->evidence:empty;}
+PROBE_W23_S3_RESULT=PASS

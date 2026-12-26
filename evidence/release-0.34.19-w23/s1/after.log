@@ -1,0 +1,19 @@
+# Wave 23 Slot s1 — AFTER fix (w23-s1)
+-rwxr-xr-x 1 antigravity antigravity 997M Dec 26 00:10 /home/antigravity/btx-daily-run/build-live-0.34.19/bin/btxd
+-rwxr-xr-x 1 antigravity antigravity 438M Dec 26 00:10 /home/antigravity/btx-daily-run/build-live-0.34.19/bin/btx-modeld
+270:    std::lock_guard<std::mutex> lock(m_mu);
+276:    std::lock_guard<std::mutex> lock(m_mu);
+282:    std::lock_guard<std::mutex> lock(m_mu);
+288:    std::lock_guard<std::mutex> lock(m_mu);
+294:    std::lock_guard<std::mutex> lock(m_mu);
+309:    std::lock_guard<std::mutex> lock(m_mu);
+335:    std::lock_guard<std::mutex> lock(m_mu);
+341:    std::lock_guard<std::mutex> lock(m_mu);
+363:    std::lock_guard<std::mutex> lock(m_mu);
+441:    std::lock_guard<std::mutex> lock(m_mu);
+937:    if (it == m_by_event.end() || it->second.reservation_id != r.reservation_id || it->second.broadcast) return;
+1012:        if (it->second.broadcast) {
+1028:    if (!it->second.broadcast) {
+1029:        it->second.broadcast = true;
+142:    std::filesystem::create_directories(path, ec);
+PROBE_W23_S1_RESULT=PASS

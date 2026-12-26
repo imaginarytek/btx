@@ -1,0 +1,30 @@
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/feature_modelnet_hcp.py tmpdir=/tmp/bt-zO5tW5 cachedir=/tmp/btx-func-cache
+2026-12-26T00:11:21.802000Z TestFramework (INFO): PRNG seed is: 2339496840208967090
+2026-12-26T00:11:21.804000Z TestFramework (INFO): Initializing test directory /tmp/bt-zO5tW5
+2026-12-26T00:11:23.984000Z TestFramework (INFO): Stopping nodes
+2026-12-26T00:11:24.187000Z TestFramework (INFO): Cleaning up /tmp/bt-zO5tW5 on exit
+2026-12-26T00:11:24.187000Z TestFramework (INFO): Tests successful
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/feature_modelnet_cr12.py tmpdir=/tmp/bt-0zBrnU cachedir=/tmp/btx-func-cache
+2026-12-26T00:11:24.447000Z TestFramework (INFO): PRNG seed is: 7199527004748144061
+2026-12-26T00:11:24.448000Z TestFramework (INFO): Initializing test directory /tmp/bt-0zBrnU
+2026-12-26T00:11:25.098000Z TestFramework (INFO): HONEST_NOT_RUN J01: PlanLocal/EnsureLocal are native/helper, not hcpd HTTP
+2026-12-26T00:11:25.131000Z TestFramework (INFO): HONEST_NOT_RUN J03: AUC eligible_count tracks custody observations, not unique beneficial_id
+2026-12-26T00:11:25.162000Z TestFramework (INFO): HONEST_NOT_RUN J05: local BTX PlanLocal is native/helper, not hcpd HTTP
+2026-12-26T00:11:25.172000Z TestFramework (INFO): HONEST_NOT_RUN J06: family_view execute floor is native Cr11SetFamilyView, not an HTTP setter
+2026-12-26T00:11:25.246000Z TestFramework (INFO): HONEST_NOT_RUN J11: EnsureLocal/AcceptHandoff readiness is native-only on this gateway
+2026-12-26T00:11:25.319000Z TestFramework (INFO): HONEST_NOT_RUN J15: DisconnectProvider + surviving EnsureLocal is native-only
+2026-12-26T00:11:25.348000Z TestFramework (INFO): HONEST_NOT_RUN J17: 100k-row Crl12LoadSynthetic is native-only; hcpd body limit is 1MiB
+2026-12-26T00:11:25.348000Z TestFramework (INFO): HONEST_NOT_RUN J17: 10m-row institutional lab: BTX_CR12_10M_LAB unset
+2026-12-26T00:11:25.385000Z TestFramework (INFO): HONEST_NOT_RUN J19: Crl12SetEnabled(false) rollback is native-only; hcpd has no disable flag
+2026-12-26T00:11:25.412000Z TestFramework (INFO): CR12-J01–J20 process sequences complete; HONEST_NOT_RUN=[('J01', 'PlanLocal/EnsureLocal are native/helper, not hcpd HTTP'), ('J03', 'AUC eligible_count tracks custody observations, not unique beneficial_id'), ('J05', 'local BTX PlanLocal is native/helper, not hcpd HTTP'), ('J06', 'family_view execute floor is native Cr11SetFamilyView, not an HTTP setter'), ('J11', 'EnsureLocal/AcceptHandoff readiness is native-only on this gateway'), ('J15', 'DisconnectProvider + surviving EnsureLocal is native-only'), ('J17', '100k-row Crl12LoadSynthetic is native-only; hcpd body limit is 1MiB'), ('J17', '10m-row institutional lab: BTX_CR12_10M_LAB unset'), ('J19', 'Crl12SetEnabled(false) rollback is native-only; hcpd has no disable flag')]
+2026-12-26T00:11:25.469000Z TestFramework (INFO): Stopping nodes
+2026-12-26T00:11:25.469000Z TestFramework (INFO): Cleaning up /tmp/bt-0zBrnU on exit
+2026-12-26T00:11:25.469000Z TestFramework (INFO): Tests successful
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/feature_modelnet_hcpd_slow_client.py tmpdir=/tmp/bt-RWe3Kb cachedir=/tmp/btx-func-cache
+2026-12-26T00:11:25.715000Z TestFramework (INFO): PRNG seed is: 7011150386255039035
+2026-12-26T00:11:25.717000Z TestFramework (INFO): Initializing test directory /tmp/bt-RWe3Kb
+2026-12-26T00:11:26.423000Z TestFramework (INFO): A slow client is dropped at the deadline and the next request is served
+2026-12-26T00:11:31.432000Z TestFramework (INFO): SIGTERM does not wait for a slow client
+2026-12-26T00:11:31.987000Z TestFramework (INFO): Stopping nodes
+2026-12-26T00:11:31.987000Z TestFramework (INFO): Cleaning up /tmp/bt-RWe3Kb on exit
+2026-12-26T00:11:31.987000Z TestFramework (INFO): Tests successful

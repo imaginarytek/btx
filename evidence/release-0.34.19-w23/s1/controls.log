@@ -1,0 +1,91 @@
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/feature_modelnet_packages.py tmpdir=/tmp/bt-OLVvbr cachedir=/tmp/btx-func-cache
+2026-12-26T00:11:15.623000Z TestFramework (INFO): PRNG seed is: 9021034242312664561
+2026-12-26T00:11:15.625000Z TestFramework (INFO): Initializing test directory /tmp/bt-OLVvbr
+2026-12-26T00:11:15.627000Z TestFramework (INFO): starting /home/antigravity/btx-daily-run/build-live-0.34.19/bin/btx-modeld -modeldir=/tmp/bt-OLVvbr/node0/modeldir -modelstorage=8MiB -modelrpcsocket=/tmp/bt-OLVvbr/node0/modeldir/modeld.sock
+2026-12-26T00:11:17.279000Z TestFramework (INFO): btx-open URI previews are preview-only and consent-gated
+2026-12-26T00:11:17.343000Z TestFramework (INFO): btx-open local inspect of valid/ is read-only and preview-only
+2026-12-26T00:11:17.356000Z TestFramework (INFO): codec divergence: 2 frame digests, one package_core_id {'5ebb1309ea2e96545f3a27cc7c4ace8f55cf0fac88c36087ec3fae9668a63e2865cbc009007cd91ac948aff628acd56b'}
+2026-12-26T00:11:17.466000Z TestFramework (INFO): btx-open refused ['frame-bad-digest.btxbundle', 'frame-declared-len-max.btxbundle', 'frame-nonzero-flags.btxbundle', 'frame-trailing-bytes.btxbundle', 'frame-truncated.bin', 'frame-wrong-magic.bin'], previewed inertly ['control-chars-in-copy-text.btx', 'dn-in-uri.btx', 'dup-key-shadowed-float.btxbundle', 'dup-key-shadowed-secret.btxbundle', 'dup-key-toplevel-secret.btxbundle', 'int-overflow-auto-spend.btx', 'non-btx-uri.btx', 'nonzero-auto-spend.btx', 'presigned-url.btx', 'unknown-schema-version.btx'], aborted []
+2026-12-26T00:11:17.496000Z TestFramework (INFO): package RPC inspect is inert; divergent codecs {'bundle-write-order.btxbundle': 'BUNDLE_WRITE', 'pjson1-sorted-order.btxbundle': 'BTX-PJSON1'} share id {'5ebb1309ea2e96545f3a27cc7c4ace8f55cf0fac88c36087ec3fae9668a63e2865cbc009007cd91ac948aff628acd56b'}
+2026-12-26T00:11:17.611000Z TestFramework (INFO): offline economy state is explicit: state=FUNDING funding_source=OBSERVED_NETWORK_STATE
+2026-12-26T00:11:17.779000Z TestFramework (INFO): package vector e2e passed; skipped RPCs=[]
+2026-12-26T00:11:17.829000Z TestFramework (INFO): Stopping nodes
+2026-12-26T00:11:18.183000Z TestFramework (INFO): Cleaning up /tmp/bt-OLVvbr on exit
+2026-12-26T00:11:18.183000Z TestFramework (INFO): Tests successful
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/test/functional/feature_modelnet_unique_todos.py tmpdir=/tmp/bt-kOL1hw cachedir=/tmp/btx-func-cache
+2026-12-26T00:11:18.463000Z TestFramework (INFO): PRNG seed is: 6453970434855725543
+2026-12-26T00:11:18.464000Z TestFramework (INFO): Initializing test directory /tmp/bt-kOL1hw
+2026-12-26T00:11:19.994000Z TestFramework (INFO): unique_todo_gpu_attestor_untouched: test btxd=/home/antigravity/btx-daily-run/build-live-0.34.19/bin/btxd
+2026-12-26T00:11:19.999000Z TestFramework (INFO): unique_todo_f2_wallet_sign mandate_id=88008a4acc5ed7f03c7cc62732f21f71
+2026-12-26T00:11:20.003000Z TestFramework (INFO): unique_todo_getsubscriptionactivity actions=1
+2026-12-26T00:11:20.014000Z TestFramework (INFO): unique_todo_a2_modelindex rc=1
+2026-12-26T00:11:20.014000Z TestFramework (INFO): unique_todo_build_gui DEFERRED_WITH_EVIDENCE
+2026-12-26T00:11:20.256000Z TestFramework (INFO): unique_todo_live_r2_hf_wan HF=True 200 R2/CF=True 403
+2026-12-26T00:11:20.256000Z TestFramework (INFO): unique_todo_400gib sparse addressing allocated=0
+2026-12-26T00:11:20.257000Z TestFramework (INFO): unique_todo_utp_quic NONSHIPPING
+2026-12-26T00:11:20.258000Z TestFramework (INFO): unique_todo_quic_ttc_not_shipping adapter10G=335.5ms full10G=34359.7ms adapter100M=33554.4ms quic=false
+2026-12-26T00:11:20.260000Z TestFramework (INFO): unique_todo_torrentd no process
+2026-12-26T00:11:20.261000Z TestFramework (INFO): unique_todo_hw_cuda command missing: nvidia-smi
+2026-12-26T00:11:20.263000Z TestFramework (INFO): unique_todo_hw_rocm command missing: rocminfo
+2026-12-26T00:11:20.263000Z TestFramework (INFO): unique_todo_hw_metal platform=Linux
+2026-12-26T00:11:20.263000Z TestFramework (INFO): unique_todo_hw_nixl BTX_NIXL_LIB=None
+2026-12-26T00:11:20.263000Z TestFramework (INFO): unique_todo_hw_gds BTX_CUFILE_LIB=None
+2026-12-26T00:11:20.263000Z TestFramework (INFO): unique_todo_hw_cxl /sys/bus/cxl exists=False
+2026-12-26T00:11:20.312000Z TestFramework (INFO): unique_todo_catalog_not_s3 import=btx://pq06un3xug7g6f2ap6w2pvwfa9qqvhzmhuekzwug2ecvm57flc3l5d32r4scgehpp0dxs28pmrzufn22sx2qz
+2026-12-26T00:11:20.314000Z TestFramework (INFO): unique_todo_spend_zero ok
+2026-12-26T00:11:20.316000Z TestFramework (INFO): unique_todo_ordinary_tools_inspect documents=3
+2026-12-26T00:11:20.327000Z TestFramework (INFO): unix ensurebtxcapability fail-closed owner: unix ensurebtxcapability error: {'code': 'INVALID_PARAMETER', 'message': 'unknown plan_id', 'schema_version': 2}
+2026-12-26T00:11:20.331000Z TestFramework (INFO): unique_todo_http_405 unix-only helper (no public HTTP bind)
+2026-12-26T00:11:20.331000Z TestFramework (INFO): unique_todo_priv08_unix_and_http_405 advertised=
+2026-12-26T00:11:20.333000Z TestFramework (INFO): unix hcphealth owner path allowed (not public HTTP; not public unix allowlist)
+2026-12-26T00:11:20.335000Z TestFramework (INFO): unix hcphandle owner path allowed (not public HTTP; not public unix allowlist)
+2026-12-26T00:11:20.335000Z TestFramework (INFO): unix gethcpreadiness owner path allowed (not public HTTP; not public unix allowlist)
+2026-12-26T00:11:20.340000Z TestFramework (INFO): sethcpreporting refused sentinel: SECRETS: HCP RPC refuses secret fields (-8)
+2026-12-26T00:11:20.341000Z TestFramework (INFO): importhcpstate refused sentinel: SECRETS: HCP RPC refuses secret fields (-8)
+2026-12-26T00:11:20.341000Z TestFramework (INFO): unique_todo_hcp_helper_rpc_via_btxd hcphealth/gethcpreadiness/secrets
+2026-12-26T00:11:20.342000Z TestFramework (INFO): unique_todo_remote_process HONEST_NOT_RUN: HONEST_NOT_RUN env-gated unique_todo_remote_process (set BTX_REMOTE_PROCESS=1, BTX_REMOTE_PROCESS_HOST, BTX_REMOTE_PROCESS_BTXD)
+2026-12-26T00:11:20.347000Z TestFramework (INFO): HONEST_NOT_RUN F2 wallet sign (wallet_sign stays false)
+2026-12-26T00:11:20.347000Z TestFramework (INFO): HONEST_NOT_RUN -modelindex (helper/modeld reject)
+2026-12-26T00:11:20.347000Z TestFramework (INFO): HONEST_NOT_RUN BUILD_GUI=ON / Qt journeys
+2026-12-26T00:11:20.348000Z TestFramework (INFO): HONEST_NOT_RUN live R2/HF WAN import
+2026-12-26T00:11:20.348000Z TestFramework (INFO): HONEST_NOT_RUN 400 GiB object I/O (sparse addressing is not I/O)
+2026-12-26T00:11:20.348000Z TestFramework (INFO): HONEST_NOT_RUN uTP/QUIC NONSHIPPING
+2026-12-26T00:11:20.348000Z TestFramework (INFO): HONEST_NOT_RUN torrentd process
+2026-12-26T00:11:20.348000Z TestFramework (INFO): HONEST_NOT_RUN CUDA/Metal live hardware PASS
+2026-12-26T00:11:20.348000Z TestFramework (INFO): HONEST_NOT_RUN catalog-on-S3 (forbidden)
+2026-12-26T00:11:20.348000Z TestFramework (INFO): HONEST_NOT_RUN Core v4 (forbidden; CORE_V4_FORBIDDEN is fail-closed)
+2026-12-26T00:11:20.348000Z TestFramework (INFO): HONEST_NOT_RUN WITH_MODELNET=OFF second tree (disk policy)
+2026-12-26T00:11:20.348000Z TestFramework (INFO): HONEST_NOT_RUN 1000 downloaders
+2026-12-26T00:11:20.348000Z TestFramework (INFO): HONEST_NOT_RUN 10m anti-entropy
+2026-12-26T00:11:20.348000Z TestFramework (INFO): HONEST_NOT_RUN 20-buyer super-seed
+2026-12-26T00:11:20.349000Z TestFramework (INFO): HONEST_NOT_RUN mixed-0.34.7 binary lab
+2026-12-26T00:11:20.349000Z TestFramework (INFO): HONEST_NOT_RUN live CEX/HSM
+2026-12-26T00:11:20.349000Z TestFramework (INFO): HONEST_NOT_RUN env-gated unique_todo_remote_process ssh
+2026-12-26T00:11:20.349000Z TestFramework (INFO): HONEST_NOT_RUN Journeys HTTP J02 (no helper); remaining_04 is the LAN proof
+2026-12-26T00:11:20.349000Z TestFramework (INFO): HONEST_NOT_RUN e2e-swarm-live.sh 45-byte fixture WITH_GAP; sibling multipiece is the multi-piece proof
+2026-12-26T00:11:20.349000Z TestFramework (INFO): HONEST_NOT_RUN env-gated unique_todo_remote_process ssh (BTX_REMOTE_PROCESS unset)
+2026-12-26T00:11:20.349000Z TestFramework (INFO): HONEST_NOT_RUN mixed-0.34.7 binary lab; BTX_MIXED_0347 unset
+2026-12-26T00:11:20.372000Z TestFramework (INFO): unique_todo_delegated_lan revocation targets 21e8ebb10eb1ee2a
+2026-12-26T00:11:20.374000Z TestFramework (INFO): unique_todo_delegated_lan_routing delegation=21e8ebb10eb1ee2a revocation=4524bf18a4a29cbe sample_cap=32 probe_max=8
+2026-12-26T00:11:20.385000Z TestFramework (INFO): watchmodel refused unknown action: INVALID_PARAMETER: action (-8)
+2026-12-26T00:11:20.399000Z TestFramework (INFO): removed watch is NOT_FOUND: NOT_FOUND: watch (-8)
+2026-12-26T00:11:20.399000Z TestFramework (INFO): unique_todo_network_watches watches=4 drop_folder_imports=0
+2026-12-26T00:11:20.400000Z TestFramework (INFO): unique_todo_search_qrp HONEST_NOT_RUN: no QRP/query-routing-table RPC exists; asserting the bounded QueryRouter surface that does ship
+2026-12-26T00:11:20.404000Z TestFramework (INFO): unknown query_id is NOT_FOUND: NOT_FOUND:  (-8)
+2026-12-26T00:11:20.409000Z TestFramework (INFO): unique_todo_search_qrp query_id=ac93bc95fcb62157 sample=1/32 peers=1
+2026-12-26T00:11:20.643000Z TestFramework (INFO): validatesubpiece refused length over SUBPIECE_SIZE: INVALID_PARAMETER: subpiece length (-8)
+2026-12-26T00:11:20.644000Z TestFramework (INFO): validatesubpiece refused unaligned offset: INVALID_PARAMETER: subpiece offset unaligned (-8)
+2026-12-26T00:11:20.646000Z TestFramework (INFO): validatesubpiece refused past the tail piece: INVALID_PARAMETER: subpiece out of piece (-8)
+2026-12-26T00:11:20.648000Z TestFramework (INFO): validatesubpiece refused piece past the file: INVALID_PARAMETER: piece out of file (-8)
+2026-12-26T00:11:20.699000Z TestFramework (INFO): unique_todo_swarm_two_piece pieces=2 piece_size=4194304 sha384=ef63f0242a55a936 root=7c8f59adf3453da1
+2026-12-26T00:11:20.707000Z TestFramework (INFO): unique_todo_first_run HONEST_NOT_RUN GUI intro consent file: headless run wrote no firstrun.json; storage came from the explicit -modelstorage grant
+2026-12-26T00:11:20.710000Z TestFramework (INFO): unique_todo_first_run_consent quota=8388608 used=5242890 consent_files=0 next_actions=4
+2026-12-26T00:11:20.714000Z TestFramework (INFO): unique_todo_planhcplocal_lan_wins selected_source=lan:lan ttc_ms=20
+2026-12-26T00:11:20.717000Z TestFramework (INFO): unique_todo_seedlab_getmodelchannel publisher=b09c5246ddf9615b197897b0da3916dc7f9523a61cd080d848f10a48c19d362145b6f73b07f96775bc6e080fcbe9e2ef name=coder channel=stable
+2026-12-26T00:11:20.832000Z TestFramework (INFO): unique_todo_hosted_accept_signed_good handoff_id=handoff-todo-good spend=0
+2026-12-26T00:11:20.882000Z TestFramework (INFO): unix socket is gone: [Errno 2] No such file or directory
+2026-12-26T00:11:20.948000Z TestFramework (INFO): unique_todo_helper_down_fail_closed btxd never restarted; catalog survived (model=bd157cc265dbc9f3)
+2026-12-26T00:11:20.948000Z TestFramework (INFO): unique 0.34.8 todos process-tier passed
+2026-12-26T00:11:21.214000Z TestFramework (INFO): Stopping nodes
+2026-12-26T00:11:21.517000Z TestFramework (INFO): Cleaning up /tmp/bt-kOL1hw on exit
+2026-12-26T00:11:21.517000Z TestFramework (INFO): Tests successful

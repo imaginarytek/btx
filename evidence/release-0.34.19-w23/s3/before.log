@@ -1,0 +1,38 @@
+# Wave 23 Slot s3 — BEFORE fix (pristine dcbfb43a)
+--- Gateway::reload checkpoint->accept before entries validation ---
+    70	        auto observed_hash=provider->hash(Digest::Sha384,bytes_of(canonical(document)));
+    71	        checkpoint->accept(expected.organization,next,observed_hash);
+    72	        std::vector<Enrollment> entries;for(const auto& row:document["entries"].getValues())entries.push_back(enrollment(row));
+    73	        if(next==epoch)require(constant_time_equal(snapshot_hash,observed_hash),"enrollment snapshot equivocation");
+    74	        else {
+    75	            // Install revocation even when no current peer remains. Keeping the
+    76	            // accepted epoch/hash in sync permits a future-dated enrolled key
+    77	            // to become usable later without treating the same file as replay.
+    78	            trust->replace(expected.organization,next,entries);epoch=next;snapshot_hash=std::move(observed_hash);
+    79	        }
+--- Gateway accept loop unguarded std::async ---
+   215	        Fd accepted(client);
+   216	        if(handshakes.load()>=8||workers.size()>=16)continue;
+   217	        fcntl(accepted.n,F_SETFD,FD_CLOEXEC);
+   218	        const int native=accepted.n;accepted.n=-1;
+   219	        ++handshakes;
+   220	        workers.push_back(std::async(std::launch::async,[gateway,native,&handshakes]{serve_connection(gateway,native,&handshakes);}));
+   221	    }
+--- tool.cpp non-RAII cleanse ---
+    10	        Provider p(cfg);std::string input;std::array<char,65536> buf{};
+    11	        while(std::cin){std::cin.read(buf.data(),buf.size());auto n=std::cin.gcount();require(input.size()+n<=MAX_JSON,"request limit");input.append(buf.data(),n);}auto request=parse(input);shape(request,{"version","op","args"});require(num(request,"version")==1,"request version");
+    12	        // Validate qualification before any operation can mutate state or use a key.
+    20	        auto result=execute(p,manifest,operation,request["args"]);p.require_healthy();UniValue response(UniValue::VOBJ);
+    21	        response.pushKV("version",1);response.pushKV("ok",true);response.pushKV("result",result);response.pushKV("evidence",evidence(p,manifest));std::cout<<response.write()<<'\n';OPENSSL_cleanse(input.data(),input.size());return 0;
+    22	    }catch(const std::exception& e){std::cerr<<"CryptoCore request rejected: "<<e.what()<<'\n';return 1;}
+--- provider.cpp moved-from evidence() null deref & read() without EINTR ---
+   124	            std::size_t done=0;
+   125	            while(done<bytes.size()) { ssize_t n=::read(next,bytes.data()+done,bytes.size()-done);if(n<=0)error(ErrorCode::Integrity,"trusted file truncated");done+=static_cast<std::size_t>(n); }
+   126	            unsigned char extra=0;if(::read(next,&extra,1)!=0)error(ErrorCode::Integrity,"trusted file changed");
+   127	            struct stat after{};
+   302	OSSL_LIB_CTX* Provider::libctx() const noexcept{return state_?state_->ctx:nullptr;}
+   303	const char* Provider::properties()const noexcept{return mode()==Mode::Approved?"fips=yes":"provider=default";}
+   304	Mode Provider::mode()const noexcept{return state_?state_->config.mode:Mode::PublicTest;}
+   305	const ProviderEvidence& Provider::evidence()const noexcept{return state_->evidence;}
+   306	bool Provider::healthy()const noexcept {
+PROBE_W23_S3_BEFORE=CONFIRMED

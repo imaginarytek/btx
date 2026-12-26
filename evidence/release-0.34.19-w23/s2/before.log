@@ -1,0 +1,28 @@
+# Wave 23 Slot s2 — BEFORE fix (pristine dcbfb43a)
+--- Live btx-hcpd -bind=127.0.0.1:notaport ---
+terminate called after throwing an instance of 'std::invalid_argument'
+  what():  stoi
+/bin/bash: line 35: 977015 Aborted                 "$BUILD/bin/btx-hcpd" -bind=127.0.0.1:notaport 2>&1
+btx_hcpd_bad_port_exit_code=134
+--- Partial state mutation before batch commit in hcp_crl12_engine.inc.cpp ---
+   655	            staged.push_back(b);
+   656	            crl12.pos_hash[key] = h;
+   657	            crl12.pos_source_seq[genkey] = seq;
+   658	        }
+   659	        for (auto& b : staged) {
+   660	            crl12.positions[b["observation_id"].get_str()] = b;
+   661	        }
+   662	        UniValue out(UniValue::VOBJ);
+--- Ignored ParseAtomString return values in hcp_engine.cpp ---
+  1948	    int64_t exp = 0, iss = 0;
+  1949	    ParseAtomString(env.body["expires_at_ms"].get_str(), exp, err);
+  1950	    ParseAtomString(env.body["issued_at_ms"].get_str(), iss, err);
+  1951	    if (m->cfg.clock_ms >= exp) {
+  1952	        err_code = "HANDOFF_EXPIRED";
+  1953	        return {};
+  1954	    }
+  1955	    if (iss > m->cfg.clock_ms + m->cfg.clock_skew_ms) {
+  1956	        err_code = "HANDOFF_NOT_YET_VALID";
+  1957	        return {};
+  1958	    }
+PROBE_W23_S2_BEFORE=CONFIRMED
