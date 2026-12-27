@@ -1,0 +1,35 @@
+=== Slot 2 BEFORE (unpatched base dcbfb43aa86e running new SDK test_http_errors.py) ===
+--- crf-sdk/python ---
+test_302_redirect_raises_explicit_policy_error (worktrees.w24-s2.contrib.modelnet.crf-sdk.python.test_http_errors.TestCr11HttpErrors.test_302_redirect_raises_explicit_policy_error) ... ok
+test_400_json_error_validates_and_raises_cr11_http_error (worktrees.w24-s2.contrib.modelnet.crf-sdk.python.test_http_errors.TestCr11HttpErrors.test_400_json_error_validates_and_raises_cr11_http_error) ... ok
+test_500_non_utf8_error_body_raises_cr11_http_error (worktrees.w24-s2.contrib.modelnet.crf-sdk.python.test_http_errors.TestCr11HttpErrors.test_500_non_utf8_error_body_raises_cr11_http_error) ... ok
+test_502_html_error_raises_cr11_http_error (worktrees.w24-s2.contrib.modelnet.crf-sdk.python.test_http_errors.TestCr11HttpErrors.test_502_html_error_raises_cr11_http_error) ... ok
+test_503_empty_error_body_raises_cr11_http_error (worktrees.w24-s2.contrib.modelnet.crf-sdk.python.test_http_errors.TestCr11HttpErrors.test_503_empty_error_body_raises_cr11_http_error) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.206s
+
+OK
+--- crl12-sdk/python ---
+test_302_redirect_raises_explicit_policy_error (worktrees.w24-s2.contrib.modelnet.crl12-sdk.python.test_http_errors.TestCrl12HttpErrors.test_302_redirect_raises_explicit_policy_error) ... ok
+test_400_json_error_validates_and_raises_crl12_http_error (worktrees.w24-s2.contrib.modelnet.crl12-sdk.python.test_http_errors.TestCrl12HttpErrors.test_400_json_error_validates_and_raises_crl12_http_error) ... ok
+test_500_non_utf8_error_body_raises_crl12_http_error (worktrees.w24-s2.contrib.modelnet.crl12-sdk.python.test_http_errors.TestCrl12HttpErrors.test_500_non_utf8_error_body_raises_crl12_http_error) ... ok
+test_502_html_error_raises_crl12_http_error (worktrees.w24-s2.contrib.modelnet.crl12-sdk.python.test_http_errors.TestCrl12HttpErrors.test_502_html_error_raises_crl12_http_error) ... ok
+test_503_empty_error_body_raises_crl12_http_error (worktrees.w24-s2.contrib.modelnet.crl12-sdk.python.test_http_errors.TestCrl12HttpErrors.test_503_empty_error_body_raises_crl12_http_error) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.202s
+
+OK
+--- hcp-sdk/python ---
+test_202_empty_and_non_json_return_unknown (worktrees.w24-s2.contrib.modelnet.hcp-sdk.python.test_http_errors.TestHcpHttpErrors.test_202_empty_and_non_json_return_unknown) ... ok
+test_202_json_dict_merges_unknown_and_status (worktrees.w24-s2.contrib.modelnet.hcp-sdk.python.test_http_errors.TestHcpHttpErrors.test_202_json_dict_merges_unknown_and_status) ... ok
+test_502_html_and_500_non_utf8_raise_hcp_http_error (worktrees.w24-s2.contrib.modelnet.hcp-sdk.python.test_http_errors.TestHcpHttpErrors.test_502_html_and_500_non_utf8_raise_hcp_http_error) ... ok
+test_hcp_error_unknown_flag (worktrees.w24-s2.contrib.modelnet.hcp-sdk.python.test_http_errors.TestHcpHttpErrors.test_hcp_error_unknown_flag) ... ok
+test_socket_timeout_maps_to_unknown_error (worktrees.w24-s2.contrib.modelnet.hcp-sdk.python.test_http_errors.TestHcpHttpErrors.test_socket_timeout_maps_to_unknown_error) ... ok
+test_urlerror_wrapping_timeout_maps_to_unknown_error (worktrees.w24-s2.contrib.modelnet.hcp-sdk.python.test_http_errors.TestHcpHttpErrors.test_urlerror_wrapping_timeout_maps_to_unknown_error) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.029s
+
+OK

@@ -1,0 +1,91 @@
+=== crf-sdk ===
+test_automatic_spend_atoms_zero (test_body_id.TestCr11BodyId.test_automatic_spend_atoms_zero) ... ok
+test_body_id_rejects_unknown_and_v4 (test_body_id.TestCr11BodyId.test_body_id_rejects_unknown_and_v4) ... ok
+test_eighteen_type_domain_separation (test_body_id.TestCr11BodyId.test_eighteen_type_domain_separation) ... ok
+test_eighteen_types (test_body_id.TestCr11BodyId.test_eighteen_types) ... ok
+test_example_vectors (test_body_id.TestCr11BodyId.test_example_vectors) ... ok
+test_fifty_operation_ids_on_client (test_body_id.TestCr11BodyId.test_fifty_operation_ids_on_client) ... ok
+test_https_default_rejects_http (test_body_id.TestCr11BodyId.test_https_default_rejects_http) ... ok
+test_lab_origin_loopback_only (test_body_id.TestCr11BodyId.test_lab_origin_loopback_only) ... ok
+test_no_core_v4_type (test_body_id.TestCr11BodyId.test_no_core_v4_type) ... ok
+test_no_rpc_passthrough (test_body_id.TestCr11BodyId.test_no_rpc_passthrough) ... ok
+test_ops_catalog_count (test_body_id.TestCr11BodyId.test_ops_catalog_count) ... ok
+test_cancel_202_is_unknown_no_retry (test_body_id.TestHttp202Unknown.test_cancel_202_is_unknown_no_retry) ... ok
+test_execute_allocation_202_is_unknown_no_retry (test_body_id.TestHttp202Unknown.test_execute_allocation_202_is_unknown_no_retry) ... ok
+test_timeout_is_unknown_no_retry (test_body_id.TestHttp202Unknown.test_timeout_is_unknown_no_retry) ... ok
+test_302_redirect_raises_explicit_policy_error (test_http_errors.TestCr11HttpErrors.test_302_redirect_raises_explicit_policy_error) ... ok
+test_400_json_error_validates_and_raises_cr11_http_error (test_http_errors.TestCr11HttpErrors.test_400_json_error_validates_and_raises_cr11_http_error) ... ok
+test_500_non_utf8_error_body_raises_cr11_http_error (test_http_errors.TestCr11HttpErrors.test_500_non_utf8_error_body_raises_cr11_http_error) ... ok
+test_502_html_error_raises_cr11_http_error (test_http_errors.TestCr11HttpErrors.test_502_html_error_raises_cr11_http_error) ... ok
+test_503_empty_error_body_raises_cr11_http_error (test_http_errors.TestCr11HttpErrors.test_503_empty_error_body_raises_cr11_http_error) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 4.003s
+
+OK
+=== crl12-sdk ===
+test_automatic_spend_atoms_zero (test_body_id.TestCrl12BodyId.test_automatic_spend_atoms_zero) ... ok
+test_body_id_rejects_unknown_and_v4 (test_body_id.TestCrl12BodyId.test_body_id_rejects_unknown_and_v4) ... ok
+test_catalog_paths_have_no_execute_or_rpc (test_body_id.TestCrl12BodyId.test_catalog_paths_have_no_execute_or_rpc) ... ok
+test_eighteen_type_domain_separation (test_body_id.TestCrl12BodyId.test_eighteen_type_domain_separation) ... ok
+test_eighteen_types (test_body_id.TestCrl12BodyId.test_eighteen_types) ... ok
+test_forty_three_operation_ids_on_client (test_body_id.TestCrl12BodyId.test_forty_three_operation_ids_on_client) ... ok
+test_https_default_rejects_http (test_body_id.TestCrl12BodyId.test_https_default_rejects_http) ... ok
+test_import_not_custody_credit (test_body_id.TestCrl12BodyId.test_import_not_custody_credit) ... ok
+test_lab_origin_loopback_only (test_body_id.TestCrl12BodyId.test_lab_origin_loopback_only) ... ok
+test_no_brand_dispatch (test_body_id.TestCrl12BodyId.test_no_brand_dispatch) ... ok
+test_no_invented_aum_auc (test_body_id.TestCrl12BodyId.test_no_invented_aum_auc) ... ok
+test_no_remote_inference (test_body_id.TestCrl12BodyId.test_no_remote_inference) ... ok
+test_no_rpc_passthrough (test_body_id.TestCrl12BodyId.test_no_rpc_passthrough) ... ok
+test_ops_catalog_count (test_body_id.TestCrl12BodyId.test_ops_catalog_count) ... ok
+test_python_ts_body_id_parity_if_node (test_body_id.TestCrl12BodyId.test_python_ts_body_id_parity_if_node) ... ok
+test_refuse_execute_from_analytics (test_body_id.TestCrl12BodyId.test_refuse_execute_from_analytics) ... ok
+test_refuse_export_secrets (test_body_id.TestCrl12BodyId.test_refuse_export_secrets) ... ok
+test_root_transport_guards (test_body_id.TestCrl12BodyId.test_root_transport_guards) ... ok
+test_compare_is_view_only (test_desktop_context.TestDesktopContext.test_compare_is_view_only) ... ok
+test_draft_maps_to_prepare_not_execute (test_desktop_context.TestDesktopContext.test_draft_maps_to_prepare_not_execute) ... ok
+test_example_is_inspect_view (test_desktop_context.TestDesktopContext.test_example_is_inspect_view) ... ok
+test_rejects_execute_now (test_desktop_context.TestDesktopContext.test_rejects_execute_now) ... ok
+test_rejects_execute_purpose (test_desktop_context.TestDesktopContext.test_rejects_execute_purpose) ... ok
+test_rejects_localhost_execute_url (test_desktop_context.TestDesktopContext.test_rejects_localhost_execute_url) ... ok
+test_rejects_token (test_desktop_context.TestDesktopContext.test_rejects_token) ... ok
+test_source_has_no_http_client (test_desktop_context.TestDesktopContext.test_source_has_no_http_client) ... ok
+test_302_redirect_raises_explicit_policy_error (test_http_errors.TestCrl12HttpErrors.test_302_redirect_raises_explicit_policy_error) ... ok
+test_400_json_error_validates_and_raises_crl12_http_error (test_http_errors.TestCrl12HttpErrors.test_400_json_error_validates_and_raises_crl12_http_error) ... ok
+test_500_non_utf8_error_body_raises_crl12_http_error (test_http_errors.TestCrl12HttpErrors.test_500_non_utf8_error_body_raises_crl12_http_error) ... ok
+test_502_html_error_raises_crl12_http_error (test_http_errors.TestCrl12HttpErrors.test_502_html_error_raises_crl12_http_error) ... ok
+test_503_empty_error_body_raises_crl12_http_error (test_http_errors.TestCrl12HttpErrors.test_503_empty_error_body_raises_crl12_http_error) ... ok
+test_family_group_refuses_financial_drafts_only (test_portal_a11y.TestPortalA11y.test_family_group_refuses_financial_drafts_only) ... ok
+test_portal_a11y_contract (test_portal_a11y.TestPortalA11y.test_portal_a11y_contract) ... ok
+test_portal_and_ux_exist_and_match (test_portal_a11y.TestPortalA11y.test_portal_and_ux_exist_and_match) ... ok
+test_ux_a11y_contract (test_portal_a11y.TestPortalA11y.test_ux_a11y_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 1.769s
+
+OK
+=== hcp-sdk ===
+test_all_ten_adapters_smoke (test_adapters.SdkLabSafetyTests.test_all_ten_adapters_smoke) ... ok
+test_automatic_spend_atoms_zero (test_adapters.SdkLabSafetyTests.test_automatic_spend_atoms_zero) ... ok
+test_broadcast_timeout_unknown (test_adapters.SdkLabSafetyTests.test_broadcast_timeout_unknown) ... ok
+test_disabled_production_signer (test_adapters.SdkLabSafetyTests.test_disabled_production_signer) ... ok
+test_evm_generic_unsupported (test_adapters.SdkLabSafetyTests.test_evm_generic_unsupported) ... ok
+test_fencing (test_adapters.SdkLabSafetyTests.test_fencing) ... ok
+test_idempotent_reserve (test_adapters.SdkLabSafetyTests.test_idempotent_reserve) ... ok
+test_rejects_live_credentials (test_adapters.SdkLabSafetyTests.test_rejects_live_credentials) ... ok
+test_sign_timeout_unknown_no_auto_submit (test_adapters.SdkLabSafetyTests.test_sign_timeout_unknown_no_auto_submit) ... ok
+test_webhook_ssrf (test_adapters.SdkLabSafetyTests.test_webhook_ssrf) ... ok
+test_disables_redirect_following_to_prevent_header_leak (test_hcp_client_security.HcpClientSecurityTests.test_disables_redirect_following_to_prevent_header_leak) ... ok
+test_rejects_traversal_and_special_path_segments (test_hcp_client_security.HcpClientSecurityTests.test_rejects_traversal_and_special_path_segments) ... ok
+test_valid_operation_id_succeeds (test_hcp_client_security.HcpClientSecurityTests.test_valid_operation_id_succeeds) ... ok
+test_202_empty_and_non_json_return_unknown (test_http_errors.TestHcpHttpErrors.test_202_empty_and_non_json_return_unknown) ... ok
+test_202_json_dict_merges_unknown_and_status (test_http_errors.TestHcpHttpErrors.test_202_json_dict_merges_unknown_and_status) ... ok
+test_502_html_and_500_non_utf8_raise_hcp_http_error (test_http_errors.TestHcpHttpErrors.test_502_html_and_500_non_utf8_raise_hcp_http_error) ... ok
+test_hcp_error_unknown_flag (test_http_errors.TestHcpHttpErrors.test_hcp_error_unknown_flag) ... ok
+test_socket_timeout_maps_to_unknown_error (test_http_errors.TestHcpHttpErrors.test_socket_timeout_maps_to_unknown_error) ... ok
+test_urlerror_wrapping_timeout_maps_to_unknown_error (test_http_errors.TestHcpHttpErrors.test_urlerror_wrapping_timeout_maps_to_unknown_error) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 4.539s
+
+OK

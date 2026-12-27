@@ -1,0 +1,20 @@
+=== Slot 1 BEFORE (unpatched base dcbfb43aa86e running new test_robustness_boundaries.py) ===
+test_robustness_boundaries (unittest.loader._FailedTest.test_robustness_boundaries) ... ERROR
+
+======================================================================
+ERROR: test_robustness_boundaries (unittest.loader._FailedTest.test_robustness_boundaries)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_robustness_boundaries
+Traceback (most recent call last):
+  File "/opt/pyenv/versions/3.12.16/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/w24-s1/contrib/cryptocore/tests/test_robustness_boundaries.py", line 27, in <module>
+    from _evidence_test_backend import FixtureBackend
+ModuleNotFoundError: No module named '_evidence_test_backend'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

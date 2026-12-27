@@ -1,0 +1,110 @@
+=== Running contrib/modelnet/crf-reference/test_reference.py (-W error::ResourceWarning) ===
+test_changed_plan (__main__.ApprovalTests.test_changed_plan) ... ok
+test_changed_policy (__main__.ApprovalTests.test_changed_policy) ... ok
+test_distinct_person_quorum (__main__.ApprovalTests.test_distinct_person_quorum) ... ok
+test_equivocation (__main__.ApprovalTests.test_equivocation) ... ok
+test_expiry (__main__.ApprovalTests.test_expiry) ... ok
+test_ineligible (__main__.ApprovalTests.test_ineligible) ... ok
+test_initiator_counted_when_included (__main__.ApprovalTests.test_initiator_counted_when_included) ... ok
+test_invalid_quorum (__main__.ApprovalTests.test_invalid_quorum) ... ok
+test_same_person (__main__.ApprovalTests.test_same_person) ... ok
+test_self (__main__.ApprovalTests.test_self) ... ok
+test_two (__main__.ApprovalTests.test_two) ... ok
+test_veto (__main__.ApprovalTests.test_veto) ... ok
+test_withdraw (__main__.ApprovalTests.test_withdraw) ... ok
+test_wrong_entity (__main__.ApprovalTests.test_wrong_entity) ... ok
+test_authority (__main__.ArithmeticTests.test_authority) ... ok
+test_bool (__main__.ArithmeticTests.test_bool) ... ok
+test_break_even (__main__.ArithmeticTests.test_break_even) ... ok
+test_capacity (__main__.ArithmeticTests.test_capacity) ... ok
+test_exact_large (__main__.ArithmeticTests.test_exact_large) ... ok
+test_floor (__main__.ArithmeticTests.test_floor) ... ok
+test_haircut (__main__.ArithmeticTests.test_haircut) ... ok
+test_horizon (__main__.ArithmeticTests.test_horizon) ... ok
+test_horizon_bool (__main__.ArithmeticTests.test_horizon_bool) ... ok
+test_horizon_high (__main__.ArithmeticTests.test_horizon_high) ... ok
+test_leading_zero (__main__.ArithmeticTests.test_leading_zero) ... ok
+test_mandate_binds_before_cash (__main__.ArithmeticTests.test_mandate_binds_before_cash) ... ok
+test_negative (__main__.ArithmeticTests.test_negative) ... ok
+test_no_float (__main__.ArithmeticTests.test_no_float) ... ok
+test_nonfinite (__main__.ArithmeticTests.test_nonfinite) ... ok
+test_price_round (__main__.ArithmeticTests.test_price_round) ... ok
+test_price_zero (__main__.ArithmeticTests.test_price_zero) ... ok
+test_quality (__main__.ArithmeticTests.test_quality) ... ok
+test_stale (__main__.ArithmeticTests.test_stale) ... ok
+test_tco (__main__.ArithmeticTests.test_tco) ... ok
+test_uint (__main__.ArithmeticTests.test_uint) ... ok
+test_unknown (__main__.ArithmeticTests.test_unknown) ... ok
+test_utilization (__main__.ArithmeticTests.test_utilization) ... ok
+test_zero_service (__main__.ArithmeticTests.test_zero_service) ... ok
+test_50_operations (__main__.ContractTests.test_50_operations) ... ok
+test_base_preserved (__main__.ContractTests.test_base_preserved) ... skipped 'PyYAML not installed'
+test_cycle (__main__.ContractTests.test_cycle) ... ok
+test_dag (__main__.ContractTests.test_dag) ... ok
+test_domain (__main__.ContractTests.test_domain) ... ok
+test_duplicate_json (__main__.ContractTests.test_duplicate_json) ... ok
+test_duplicate_leg (__main__.ContractTests.test_duplicate_leg) ... ok
+test_empty_graph (__main__.ContractTests.test_empty_graph) ... ok
+test_float (__main__.ContractTests.test_float) ... ok
+test_graph_depth (__main__.ContractTests.test_graph_depth) ... ok
+test_graph_depth_ok (__main__.ContractTests.test_graph_depth_ok) ... ok
+test_graph_limit (__main__.ContractTests.test_graph_limit) ... ok
+test_missing (__main__.ContractTests.test_missing) ... ok
+test_negative_vectors (__main__.ContractTests.test_negative_vectors) ... ok
+test_negativezero (__main__.ContractTests.test_negativezero) ... ok
+test_no_signature_claim (__main__.ContractTests.test_no_signature_claim) ... ok
+test_noncanonical (__main__.ContractTests.test_noncanonical) ... ok
+test_offline_disclaimer (__main__.ContractTests.test_offline_disclaimer) ... ok
+test_positive_vectors (__main__.ContractTests.test_positive_vectors) ... ok
+test_roundtrip (__main__.ContractTests.test_roundtrip) ... ok
+test_schemas (__main__.ContractTests.test_schemas) ... ok
+test_two_node_cycle (__main__.ContractTests.test_two_node_cycle) ... ok
+test_unknown_type (__main__.ContractTests.test_unknown_type) ... ok
+test_cancel (__main__.LedgerTests.test_cancel) ... ok
+test_ceiling (__main__.LedgerTests.test_ceiling) ... ok
+test_concurrent (__main__.LedgerTests.test_concurrent) ... ok
+test_conflict (__main__.LedgerTests.test_conflict) ... ok
+test_conflicting_amount (__main__.LedgerTests.test_conflicting_amount) ... ok
+test_duplicate (__main__.LedgerTests.test_duplicate) ... ok
+test_entity (__main__.LedgerTests.test_entity) ... ok
+test_exact_ceiling (__main__.LedgerTests.test_exact_ceiling) ... ok
+test_hold (__main__.LedgerTests.test_hold) ... ok
+test_hold_not_double_subtracted (__main__.LedgerTests.test_hold_not_double_subtracted) ... ok
+test_hold_once (__main__.LedgerTests.test_hold_once) ... ok
+test_missing_operation (__main__.LedgerTests.test_missing_operation) ... ok
+test_refund_not_recycle (__main__.LedgerTests.test_refund_not_recycle) ... ok
+test_refund_once (__main__.LedgerTests.test_refund_once) ... ok
+test_restart (__main__.LedgerTests.test_restart) ... ok
+test_same_id_other_entity (__main__.LedgerTests.test_same_id_other_entity) ... ok
+test_settle (__main__.LedgerTests.test_settle) ... ok
+test_signed_cancel (__main__.LedgerTests.test_signed_cancel) ... ok
+test_signed_settles (__main__.LedgerTests.test_signed_settles) ... ok
+test_transition_idempotent (__main__.LedgerTests.test_transition_idempotent) ... ok
+test_unknown_cancel (__main__.LedgerTests.test_unknown_cancel) ... ok
+test_unknown_hold (__main__.LedgerTests.test_unknown_hold) ... ok
+test_unknown_then_settle (__main__.LedgerTests.test_unknown_then_settle) ... ok
+test_unsafe_refund_from_held (__main__.LedgerTests.test_unsafe_refund_from_held) ... ok
+test_zero (__main__.LedgerTests.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 86 tests in 13.663s
+
+OK (skipped=1)
+
+=== Running contrib/modelnet/test_relay_forwarder_clients.py (-W error::ResourceWarning) ===
+test_init_and_account_close_sqlite_connections (__main__.AtomicLedgerFdTests.test_init_and_account_close_sqlite_connections) ... ok
+test_cli_prints_ephemeral_port_and_closes_cleanly (__main__.BridgeForwarderTests.test_cli_prints_ephemeral_port_and_closes_cleanly) ... ok
+test_idle_client_times_out_and_server_reuses_address (__main__.BridgeForwarderTests.test_idle_client_times_out_and_server_reuses_address) ... ok
+test_unix_rpc_closes_socket_on_errors (__main__.BridgeForwarderTests.test_unix_rpc_closes_socket_on_errors) ... ok
+test_directory_client_rpc_no_fd_leak (__main__.ReferenceClientTests.test_directory_client_rpc_no_fd_leak) ... ok
+test_economy_client_rpc_no_fd_leak (__main__.ReferenceClientTests.test_economy_client_rpc_no_fd_leak) ... ok
+test_paged_enforces_max_pages_cap (__main__.ReferenceClientTests.test_paged_enforces_max_pages_cap) ... ok
+test_paged_terminates_on_repeated_cursor_cycle (__main__.ReferenceClientTests.test_paged_terminates_on_repeated_cursor_cycle) ... ok
+test_paged_terminates_on_repeated_initial_cursor (__main__.ReferenceClientTests.test_paged_terminates_on_repeated_initial_cursor) ... ok
+test_ephemeral_port_and_splice_roundtrip (__main__.UserspaceRelayTests.test_ephemeral_port_and_splice_roundtrip) ... ok
+test_failed_upstream_closes_sockets_and_sets_connect_timeout (__main__.UserspaceRelayTests.test_failed_upstream_closes_sockets_and_sets_connect_timeout) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.968s
+
+OK

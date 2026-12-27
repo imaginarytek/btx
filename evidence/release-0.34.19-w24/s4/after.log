@@ -1,0 +1,56 @@
+=== test_evidence_tools.py ===
+test_allowlisted_ipv6_addresses_pass (contrib.matmul-v4.test_evidence_tools.CheckPublicEvidenceIPv6Tests.test_allowlisted_ipv6_addresses_pass) ... ok
+test_compressed_and_ipv4_mapped_ipv6_addresses_are_rejected (contrib.matmul-v4.test_evidence_tools.CheckPublicEvidenceIPv6Tests.test_compressed_and_ipv4_mapped_ipv6_addresses_are_rejected) ... ok
+test_timestamps_hashes_and_cpp_scopes_do_not_false_positive (contrib.matmul-v4.test_evidence_tools.CheckPublicEvidenceIPv6Tests.test_timestamps_hashes_and_cpp_scopes_do_not_false_positive) ... ok
+test_creator_home_full_path_is_redacted (contrib.matmul-v4.test_evidence_tools.SanitizePublicEvidenceTests.test_creator_home_full_path_is_redacted) ... ok
+test_custom_nonstandard_home_full_path_is_redacted_before_user (contrib.matmul-v4.test_evidence_tools.SanitizePublicEvidenceTests.test_custom_nonstandard_home_full_path_is_redacted_before_user) ... ok
+test_short_hostnames_do_not_corrupt_json_keys_or_identifiers (contrib.matmul-v4.test_evidence_tools.SanitizePublicEvidenceTests.test_short_hostnames_do_not_corrupt_json_keys_or_identifiers) ... ok
+test_load_exclusions_handles_non_utf8_json (contrib.matmul-v4.test_evidence_tools.VerifyEvidenceProvenanceEncodingTests.test_load_exclusions_handles_non_utf8_json) ... ok
+test_main_handles_non_utf8_evidence_json_without_traceback (contrib.matmul-v4.test_evidence_tools.VerifyEvidenceProvenanceEncodingTests.test_main_handles_non_utf8_evidence_json_without_traceback) ... ok
+test_main_handles_non_utf8_exclusions_file_without_traceback (contrib.matmul-v4.test_evidence_tools.VerifyEvidenceProvenanceEncodingTests.test_main_handles_non_utf8_exclusions_file_without_traceback) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.018s
+
+OK
+=== test_rc_gate.py ===
+test_aggregate_binds_device_id_to_per_report_row (contrib.matmul-v4.test_rc_gate.RCGateNumericThresholdTests.test_aggregate_binds_device_id_to_per_report_row)
+Hardware identity must travel with each report row in the summary. ... ok
+test_campaign_simulated_interconnect_never_go (contrib.matmul-v4.test_rc_gate.RCGateNumericThresholdTests.test_campaign_simulated_interconnect_never_go) ... ok
+test_dirty_tip_never_go (contrib.matmul-v4.test_rc_gate.RCGateNumericThresholdTests.test_dirty_tip_never_go)
+Dirty source_revision must not produce GO (hardware tip binding). ... ok
+test_empty_g2_never_pass (contrib.matmul-v4.test_rc_gate.RCGateNumericThresholdTests.test_empty_g2_never_pass) ... ok
+test_empty_reports_never_go (contrib.matmul-v4.test_rc_gate.RCGateNumericThresholdTests.test_empty_reports_never_go)
+Missing evidence aggregate: empty report list is NO-GO, never GO. ... ok
+test_fabricated_projection_label_never_go (contrib.matmul-v4.test_rc_gate.RCGateNumericThresholdTests.test_fabricated_projection_label_never_go)
+Fabricated evidence_kind that is projected/MAC must hard-fail GO. ... ok
+test_load_accepts_campaign_tool (contrib.matmul-v4.test_rc_gate.RCGateNumericThresholdTests.test_load_accepts_campaign_tool) ... ok
+test_nonempty_string_walls_not_numeric_pass (contrib.matmul-v4.test_rc_gate.RCGateNumericThresholdTests.test_nonempty_string_walls_not_numeric_pass)
+Nonempty string wall/variance values are not a numeric GO pass. ... ok
+test_nonempty_toy_is_partial_not_go (contrib.matmul-v4.test_rc_gate.RCGateNumericThresholdTests.test_nonempty_toy_is_partial_not_go) ... ok
+test_omitted_campaign_fields_never_go (contrib.matmul-v4.test_rc_gate.RCGateNumericThresholdTests.test_omitted_campaign_fields_never_go)
+Assessment #6: missing campaign evidence must not GO (only True passes). ... ok
+test_pass_requires_numeric_go_path (contrib.matmul-v4.test_rc_gate.RCGateNumericThresholdTests.test_pass_requires_numeric_go_path) ... ok
+test_scalar_fp4_native_claim_never_go (contrib.matmul-v4.test_rc_gate.RCGateNumericThresholdTests.test_scalar_fp4_native_claim_never_go)
+Scalar-decode MXFP4 labeled as native_mxfp4_qualified must not GO. ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.006s
+
+OK
+=== test_run_full_benchmark.py ===
+test_exit_zero_without_report_fails (contrib.matmul-v4.test_run_full_benchmark.FullBenchmarkWrapperTest.test_exit_zero_without_report_fails) ... ok
+test_explicit_accelerator_reaches_harness_unchanged (contrib.matmul-v4.test_run_full_benchmark.FullBenchmarkWrapperTest.test_explicit_accelerator_reaches_harness_unchanged) ... ok
+test_failed_report_fails (contrib.matmul-v4.test_run_full_benchmark.FullBenchmarkWrapperTest.test_failed_report_fails) ... ok
+test_invocation_failure_fails_distinctly (contrib.matmul-v4.test_run_full_benchmark.FullBenchmarkWrapperTest.test_invocation_failure_fails_distinctly) ... ok
+test_malformed_json_fails (contrib.matmul-v4.test_run_full_benchmark.FullBenchmarkWrapperTest.test_malformed_json_fails) ... ok
+test_nonzero_harness_fails (contrib.matmul-v4.test_run_full_benchmark.FullBenchmarkWrapperTest.test_nonzero_harness_fails) ... ok
+test_production_auto_requires_explicit_opt_in (contrib.matmul-v4.test_run_full_benchmark.FullBenchmarkWrapperTest.test_production_auto_requires_explicit_opt_in) ... ok
+test_schema_invalid_json_fails (contrib.matmul-v4.test_run_full_benchmark.FullBenchmarkWrapperTest.test_schema_invalid_json_fails) ... ok
+test_timeout_fails_distinctly (contrib.matmul-v4.test_run_full_benchmark.FullBenchmarkWrapperTest.test_timeout_fails_distinctly) ... ok
+test_valid_report_succeeds_and_is_copied (contrib.matmul-v4.test_run_full_benchmark.FullBenchmarkWrapperTest.test_valid_report_succeeds_and_is_copied) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.461s
+
+OK

@@ -1,0 +1,24 @@
+=== bash -n syntax checks ===
+bash -n PASS: contrib/matmul-v4/verify-backend.sh
+bash -n PASS: contrib/matmul-v4/multi-gpu-golden-corpus.sh
+bash -n PASS: contrib/matmul-v4/cuda-profile1-soak.sh
+bash -n PASS: contrib/matmul-v4/measure-hardware.sh
+
+=== python3 unittest ===
+test_g2_profile_failure_records_reason_and_prints_in_human_output (contrib.matmul-v4.test_k2b_gate_and_scripts.TestK2bGate.test_g2_profile_failure_records_reason_and_prints_in_human_output) ... ok
+test_nan_and_inf_tensor_share_pct_fail_g4 (contrib.matmul-v4.test_k2b_gate_and_scripts.TestK2bGate.test_nan_and_inf_tensor_share_pct_fail_g4) ... ok
+test_strict_boolean_checks_reject_string_false (contrib.matmul-v4.test_k2b_gate_and_scripts.TestK2bGate.test_strict_boolean_checks_reject_string_false) ... ok
+test_throughput_nps_rejects_nan_inf_nonpositive_and_bool (contrib.matmul-v4.test_k2b_gate_and_scripts.TestK2bGate.test_throughput_nps_rejects_nan_inf_nonpositive_and_bool) ... ok
+test_valid_go_baseline (contrib.matmul-v4.test_k2b_gate_and_scripts.TestK2bGate.test_valid_go_baseline) ... ok
+test_bash_syntax_all_modified_scripts (contrib.matmul-v4.test_k2b_gate_and_scripts.TestMatmulScripts.test_bash_syntax_all_modified_scripts) ... ok
+test_cuda_profile1_soak_competing_branch_and_cleanup_guards (contrib.matmul-v4.test_k2b_gate_and_scripts.TestMatmulScripts.test_cuda_profile1_soak_competing_branch_and_cleanup_guards) ... ok
+test_measure_hardware_rc_build_dirs_distinct (contrib.matmul-v4.test_k2b_gate_and_scripts.TestMatmulScripts.test_measure_hardware_rc_build_dirs_distinct) ... ok
+test_multi_gpu_golden_corpus_compare_only_missing_backend_fails_closed (contrib.matmul-v4.test_k2b_gate_and_scripts.TestMatmulScripts.test_multi_gpu_golden_corpus_compare_only_missing_backend_fails_closed) ... ok
+test_multi_gpu_golden_corpus_required_vs_present_not_tautological (contrib.matmul-v4.test_k2b_gate_and_scripts.TestMatmulScripts.test_multi_gpu_golden_corpus_required_vs_present_not_tautological) ... ok
+test_verify_backend_find_and_marker_hardening (contrib.matmul-v4.test_k2b_gate_and_scripts.TestMatmulScripts.test_verify_backend_find_and_marker_hardening) ... ok
+test_verify_backend_profile_missing_arg_exits_2 (contrib.matmul-v4.test_k2b_gate_and_scripts.TestMatmulScripts.test_verify_backend_profile_missing_arg_exits_2) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.282s
+
+OK

@@ -1,0 +1,10 @@
+=== Slot 5 BEFORE (unpatched base dcbfb43aa86e) ===
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/contrib/matmul-v4/k2b-gate.py", line 192, in evaluate
+    vendor, cls, part = label_for(rep, labels)
+                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/live-build-0.34.19/contrib/matmul-v4/k2b-gate.py", line 149, in label_for
+    for key in (rep["_file"], rep["_file"].replace(".json", ""), host,
+                ~~~^^^^^^^^^
+KeyError: '_file'
