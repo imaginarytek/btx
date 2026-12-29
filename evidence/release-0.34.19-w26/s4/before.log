@@ -1,0 +1,18 @@
+BTX wave 26 s4 before.log
+commit: ec7bc04d79827a78b0c962383f06f33d906d31b9
+build: RelWithDebInfo Ninja WITH_MODELNET=ON BUILD_GUI=OFF BTX_ENABLE_METAL=OFF
+command: test_btx --run_test=modelnet_safety_tests/failed_safety_save_rolls_back_memory:modelnet_safety_tests/pin_succeeds_when_advisories_tmp_is_blocked
+note: safety.cpp is unpatched; only the new regression tests are present
+
+Running 2 test cases...
+test/modelnet_safety_tests.cpp:1037: error: in "modelnet_safety_tests/failed_safety_save_rolls_back_memory": check !modelnet::GlobalSafety().PublisherPinned(other) has failed
+test/modelnet_safety_tests.cpp:1044: error: in "modelnet_safety_tests/failed_safety_save_rolls_back_memory": check !modelnet::GlobalSafety().SubjectBlocked(second) has failed
+test/modelnet_safety_tests.cpp:1045: error: in "modelnet_safety_tests/failed_safety_save_rolls_back_memory": check !modelnet::GlobalSafety().SubjectQuarantined(second) has failed
+test/modelnet_safety_tests.cpp:1058: error: in "modelnet_safety_tests/failed_safety_save_rolls_back_memory": check !applied has failed
+test/modelnet_safety_tests.cpp:1059: error: in "modelnet_safety_tests/failed_safety_save_rolls_back_memory": check !modelnet::GlobalSafety().SubjectBlocked(third) has failed
+test/modelnet_safety_tests.cpp:1066: error: in "modelnet_safety_tests/failed_safety_save_rolls_back_memory": check !modelnet::GlobalSafety().PublisherPinned(other) has failed
+test/modelnet_safety_tests.cpp:1095: fatal error: in "modelnet_safety_tests/pin_succeeds_when_advisories_tmp_is_blocked": critical check modelnet::GlobalSafety().PinPublisher(other, "other", err) has failed
+
+*** 7 failures are detected in the test module "Bitcoin Core Test Suite"
+
+exit: 201

@@ -1,0 +1,10 @@
+BTX wave 26 s4 after.log
+commit: patched fix/w26-s4-safety-save-rollback on ec7bc04d79827a78b0c962383f06f33d906d31b9
+build: RelWithDebInfo Ninja WITH_MODELNET=ON BUILD_GUI=OFF BTX_ENABLE_METAL=OFF
+command: test_btx --run_test=modelnet_safety_tests/failed_safety_save_rolls_back_memory:modelnet_safety_tests/pin_succeeds_when_advisories_tmp_is_blocked
+
+Running 2 test cases...
+
+*** No errors detected
+
+exit: 0

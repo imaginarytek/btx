@@ -1,0 +1,19 @@
+BTX wave 26 s4 controls.log
+commit: patched fix/w26-s4-safety-save-rollback on ec7bc04d79827a78b0c962383f06f33d906d31b9
+build: RelWithDebInfo Ninja WITH_MODELNET=ON BUILD_GUI=OFF BTX_ENABLE_METAL=OFF
+
+=== modelnet_safety_tests ===
+Running 31 test cases...
+btx-modeld: PQ1 ready; unix=/tmp/btx-sock-uxI3gM/modeld.sock storage=FIXED quota=1048576 seed=auto preserve_rare=0 follow_peers=1 automatic_spend=0 workers=8 unix_workers=2
+
+*** No errors detected
+
+exit: 0
+
+=== modelnet_resolve_bounds_tests ===
+Running 14 test cases...
+btx-modeld: PQ1 ready; unix=/tmp/btx-sock-7Tq7sa/modeld.sock storage=FIXED quota=67108864 seed=auto preserve_rare=0 follow_peers=1 automatic_spend=0 workers=8 unix_workers=2
+
+*** No errors detected
+
+exit: 0
