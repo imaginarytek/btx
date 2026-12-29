@@ -1,0 +1,20 @@
+$ bin/test_btx --run_test=modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields --run_test=modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields --log_level=error --report_level=detailed --color_output=no
+Running 2 test cases...
+
+Test module "Bitcoin Core Test Suite" has passed with:
+  2 test cases out of 15902 passed
+  15900 test cases out of 15902 skipped
+  246 assertions out of 246 passed
+
+  Test suite "modelnet_bounty_eval_tests" has passed with:
+    2 test cases out of 3 passed
+    1 test case out of 3 skipped
+    246 assertions out of 246 passed
+
+    Test case "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields" has passed with:
+      145 assertions out of 145 passed
+
+    Test case "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields" has passed with:
+      101 assertions out of 101 passed
+
+exit=0

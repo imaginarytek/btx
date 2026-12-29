@@ -1,0 +1,182 @@
+$ bin/test_btx --run_test=modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields --run_test=modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields --log_level=error --report_level=detailed --color_output=no
+Running 2 test cases...
+test/modelnet_bounty_eval_tests.cpp:48: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = modelnet::PrepareEvaluation(spec, sub, resources, plan, err)
+test/modelnet_bounty_eval_tests.cpp:49: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:50: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == want has failed [ != profile not installed or not executed on this node]
+test/modelnet_bounty_eval_tests.cpp:48: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = modelnet::PrepareEvaluation(spec, sub, resources, plan, err)
+test/modelnet_bounty_eval_tests.cpp:49: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:50: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == want has failed [ != profile not installed or not executed on this node]
+test/modelnet_bounty_eval_tests.cpp:48: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = modelnet::PrepareEvaluation(spec, sub, resources, plan, err)
+test/modelnet_bounty_eval_tests.cpp:49: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:50: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == want has failed [ != profile not installed or not executed on this node]
+test/modelnet_bounty_eval_tests.cpp:48: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = modelnet::PrepareEvaluation(spec, sub, resources, plan, err)
+test/modelnet_bounty_eval_tests.cpp:49: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:50: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == want has failed [ != profile not installed or not executed on this node]
+test/modelnet_bounty_eval_tests.cpp:48: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = modelnet::PrepareEvaluation(spec, sub, resources, plan, err)
+test/modelnet_bounty_eval_tests.cpp:49: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:50: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == want has failed [ != profile not installed or not executed on this node]
+test/modelnet_bounty_eval_tests.cpp:48: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = modelnet::PrepareEvaluation(spec, sub, resources, plan, err)
+test/modelnet_bounty_eval_tests.cpp:49: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:50: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == want has failed [ != timeout bound]
+test/modelnet_bounty_eval_tests.cpp:48: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = modelnet::PrepareEvaluation(spec, sub, resources, plan, err)
+test/modelnet_bounty_eval_tests.cpp:49: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:50: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == want has failed [ != memory_bytes]
+test/modelnet_bounty_eval_tests.cpp:48: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = modelnet::PrepareEvaluation(spec, sub, resources, plan, err)
+test/modelnet_bounty_eval_tests.cpp:49: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:50: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == want has failed [ != timeout bound]
+test/modelnet_bounty_eval_tests.cpp:48: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = modelnet::PrepareEvaluation(spec, sub, resources, plan, err)
+test/modelnet_bounty_eval_tests.cpp:49: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:50: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == want has failed [ != memory_bytes]
+test/modelnet_bounty_eval_tests.cpp:48: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = modelnet::PrepareEvaluation(spec, sub, resources, plan, err)
+test/modelnet_bounty_eval_tests.cpp:49: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:50: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == want has failed [ != timeout bound]
+test/modelnet_bounty_eval_tests.cpp:48: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = modelnet::PrepareEvaluation(spec, sub, resources, plan, err)
+test/modelnet_bounty_eval_tests.cpp:49: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:50: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == want has failed [ != memory_bytes]
+test/modelnet_bounty_eval_tests.cpp:48: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = modelnet::PrepareEvaluation(spec, sub, resources, plan, err)
+test/modelnet_bounty_eval_tests.cpp:49: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:50: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == want has failed [ != timeout bound]
+test/modelnet_bounty_eval_tests.cpp:48: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = modelnet::PrepareEvaluation(spec, sub, resources, plan, err)
+test/modelnet_bounty_eval_tests.cpp:49: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:50: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == want has failed [ != memory_bytes]
+test/modelnet_bounty_eval_tests.cpp:48: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = modelnet::PrepareEvaluation(spec, sub, resources, plan, err)
+test/modelnet_bounty_eval_tests.cpp:49: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:50: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == want has failed [ != timeout bound]
+test/modelnet_bounty_eval_tests.cpp:48: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = modelnet::PrepareEvaluation(spec, sub, resources, plan, err)
+test/modelnet_bounty_eval_tests.cpp:49: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:50: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == want has failed [ != memory_bytes]
+test/modelnet_bounty_eval_tests.cpp:48: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = modelnet::PrepareEvaluation(spec, sub, resources, plan, err)
+test/modelnet_bounty_eval_tests.cpp:49: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:50: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == want has failed [ != timeout bound]
+test/modelnet_bounty_eval_tests.cpp:48: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = modelnet::PrepareEvaluation(spec, sub, resources, plan, err)
+test/modelnet_bounty_eval_tests.cpp:49: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:50: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == want has failed [ != memory_bytes]
+test/modelnet_bounty_eval_tests.cpp:48: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = modelnet::PrepareEvaluation(spec, sub, resources, plan, err)
+test/modelnet_bounty_eval_tests.cpp:49: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:50: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == want has failed [ != timeout bound]
+test/modelnet_bounty_eval_tests.cpp:48: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = modelnet::PrepareEvaluation(spec, sub, resources, plan, err)
+test/modelnet_bounty_eval_tests.cpp:49: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:50: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == want has failed [ != memory_bytes]
+test/modelnet_bounty_eval_tests.cpp:48: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = modelnet::PrepareEvaluation(spec, sub, resources, plan, err)
+test/modelnet_bounty_eval_tests.cpp:49: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:50: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == want has failed [ != timeout bound]
+test/modelnet_bounty_eval_tests.cpp:48: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = modelnet::PrepareEvaluation(spec, sub, resources, plan, err)
+test/modelnet_bounty_eval_tests.cpp:49: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:50: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == want has failed [ != memory_bytes]
+test/modelnet_bounty_eval_tests.cpp:77: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = store.Dispatch("preparebountyevaluation", params, result, code, err)
+test/modelnet_bounty_eval_tests.cpp:78: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:79: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check code == "REJECTED" has failed [ != REJECTED]
+test/modelnet_bounty_eval_tests.cpp:80: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == "timeout bound" has failed [ != timeout bound]
+test/modelnet_bounty_eval_tests.cpp:91: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = store.Dispatch("preparebountyevaluation", typed_params, result, code, err)
+test/modelnet_bounty_eval_tests.cpp:92: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:93: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check code == "REJECTED" has failed [ != REJECTED]
+test/modelnet_bounty_eval_tests.cpp:94: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == "profile not installed or not executed on this node" has failed [ != profile not installed or not executed on this node]
+test/modelnet_bounty_eval_tests.cpp:91: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = store.Dispatch("preparebountyevaluation", typed_params, result, code, err)
+test/modelnet_bounty_eval_tests.cpp:92: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:93: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check code == "REJECTED" has failed [ != REJECTED]
+test/modelnet_bounty_eval_tests.cpp:94: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == "profile not installed or not executed on this node" has failed [ != profile not installed or not executed on this node]
+test/modelnet_bounty_eval_tests.cpp:91: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = store.Dispatch("preparebountyevaluation", typed_params, result, code, err)
+test/modelnet_bounty_eval_tests.cpp:92: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:93: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check code == "REJECTED" has failed [ != REJECTED]
+test/modelnet_bounty_eval_tests.cpp:94: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == "profile not installed or not executed on this node" has failed [ != profile not installed or not executed on this node]
+test/modelnet_bounty_eval_tests.cpp:91: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = store.Dispatch("preparebountyevaluation", typed_params, result, code, err)
+test/modelnet_bounty_eval_tests.cpp:92: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:93: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check code == "REJECTED" has failed [ != REJECTED]
+test/modelnet_bounty_eval_tests.cpp:94: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == "profile not installed or not executed on this node" has failed [ != profile not installed or not executed on this node]
+test/modelnet_bounty_eval_tests.cpp:91: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": unexpected exception thrown by ok = store.Dispatch("preparebountyevaluation", typed_params, result, code, err)
+test/modelnet_bounty_eval_tests.cpp:92: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:93: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check code == "REJECTED" has failed [ != REJECTED]
+test/modelnet_bounty_eval_tests.cpp:94: error: in "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields": check err == "profile not installed or not executed on this node" has failed [ != profile not installed or not executed on this node]
+test/modelnet_bounty_eval_tests.cpp:165: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": unexpected exception thrown by ok = modelnet::RunEvaluationJob(job, err)
+test/modelnet_bounty_eval_tests.cpp:166: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:167: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check err == want has failed [ != plan]
+test/modelnet_bounty_eval_tests.cpp:169: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !job.exists("state") has failed
+test/modelnet_bounty_eval_tests.cpp:165: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": unexpected exception thrown by ok = modelnet::RunEvaluationJob(job, err)
+test/modelnet_bounty_eval_tests.cpp:166: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:167: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check err == want has failed [ != plan]
+test/modelnet_bounty_eval_tests.cpp:169: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !job.exists("state") has failed
+test/modelnet_bounty_eval_tests.cpp:165: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": unexpected exception thrown by ok = modelnet::RunEvaluationJob(job, err)
+test/modelnet_bounty_eval_tests.cpp:166: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:167: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check err == want has failed [ != plan]
+test/modelnet_bounty_eval_tests.cpp:169: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !job.exists("state") has failed
+test/modelnet_bounty_eval_tests.cpp:165: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": unexpected exception thrown by ok = modelnet::RunEvaluationJob(job, err)
+test/modelnet_bounty_eval_tests.cpp:166: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:167: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check err == want has failed [ != plan]
+test/modelnet_bounty_eval_tests.cpp:169: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !job.exists("state") has failed
+test/modelnet_bounty_eval_tests.cpp:165: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": unexpected exception thrown by ok = modelnet::RunEvaluationJob(job, err)
+test/modelnet_bounty_eval_tests.cpp:166: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:167: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check err == want has failed [ != plan]
+test/modelnet_bounty_eval_tests.cpp:169: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !job.exists("state") has failed
+test/modelnet_bounty_eval_tests.cpp:165: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": unexpected exception thrown by ok = modelnet::RunEvaluationJob(job, err)
+test/modelnet_bounty_eval_tests.cpp:166: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:167: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check err == want has failed [ != plan]
+test/modelnet_bounty_eval_tests.cpp:169: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !job.exists("state") has failed
+test/modelnet_bounty_eval_tests.cpp:165: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": unexpected exception thrown by ok = modelnet::RunEvaluationJob(job, err)
+test/modelnet_bounty_eval_tests.cpp:166: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:167: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check err == want has failed [ != plan]
+test/modelnet_bounty_eval_tests.cpp:169: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !job.exists("state") has failed
+test/modelnet_bounty_eval_tests.cpp:165: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": unexpected exception thrown by ok = modelnet::RunEvaluationJob(job, err)
+test/modelnet_bounty_eval_tests.cpp:166: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:167: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check err == want has failed [ != plan]
+test/modelnet_bounty_eval_tests.cpp:169: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !job.exists("state") has failed
+test/modelnet_bounty_eval_tests.cpp:165: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": unexpected exception thrown by ok = modelnet::RunEvaluationJob(job, err)
+test/modelnet_bounty_eval_tests.cpp:166: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:167: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check err == want has failed [ != plan]
+test/modelnet_bounty_eval_tests.cpp:169: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !job.exists("state") has failed
+test/modelnet_bounty_eval_tests.cpp:165: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": unexpected exception thrown by ok = modelnet::RunEvaluationJob(job, err)
+test/modelnet_bounty_eval_tests.cpp:166: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:167: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check err == want has failed [ != plan]
+test/modelnet_bounty_eval_tests.cpp:169: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !job.exists("state") has failed
+test/modelnet_bounty_eval_tests.cpp:165: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": unexpected exception thrown by ok = modelnet::RunEvaluationJob(job, err)
+test/modelnet_bounty_eval_tests.cpp:166: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:167: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check err == want has failed [ != plan]
+test/modelnet_bounty_eval_tests.cpp:169: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !job.exists("state") has failed
+test/modelnet_bounty_eval_tests.cpp:165: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": unexpected exception thrown by ok = modelnet::RunEvaluationJob(job, err)
+test/modelnet_bounty_eval_tests.cpp:166: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:167: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check err == want has failed [ != plan]
+test/modelnet_bounty_eval_tests.cpp:169: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !job.exists("state") has failed
+test/modelnet_bounty_eval_tests.cpp:165: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": unexpected exception thrown by ok = modelnet::RunEvaluationJob(job, err)
+test/modelnet_bounty_eval_tests.cpp:166: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:167: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check err == want has failed [ != plan]
+test/modelnet_bounty_eval_tests.cpp:169: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !job.exists("state") has failed
+test/modelnet_bounty_eval_tests.cpp:165: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": unexpected exception thrown by ok = modelnet::RunEvaluationJob(job, err)
+test/modelnet_bounty_eval_tests.cpp:166: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:167: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check err == want has failed [ != plan]
+test/modelnet_bounty_eval_tests.cpp:169: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !job.exists("state") has failed
+test/modelnet_bounty_eval_tests.cpp:165: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": unexpected exception thrown by ok = modelnet::RunEvaluationJob(job, err)
+test/modelnet_bounty_eval_tests.cpp:166: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:167: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check err == want has failed [ != cancel]
+test/modelnet_bounty_eval_tests.cpp:168: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !job.exists("pid") has failed
+test/modelnet_bounty_eval_tests.cpp:169: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !job.exists("state") has failed
+test/modelnet_bounty_eval_tests.cpp:165: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": unexpected exception thrown by ok = modelnet::RunEvaluationJob(job, err)
+test/modelnet_bounty_eval_tests.cpp:166: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:167: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check err == want has failed [ != cancel]
+test/modelnet_bounty_eval_tests.cpp:168: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !job.exists("pid") has failed
+test/modelnet_bounty_eval_tests.cpp:169: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !job.exists("state") has failed
+test/modelnet_bounty_eval_tests.cpp:165: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": unexpected exception thrown by ok = modelnet::RunEvaluationJob(job, err)
+test/modelnet_bounty_eval_tests.cpp:166: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !ok has failed
+test/modelnet_bounty_eval_tests.cpp:167: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check err == want has failed [ != cancel]
+test/modelnet_bounty_eval_tests.cpp:168: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !job.exists("pid") has failed
+test/modelnet_bounty_eval_tests.cpp:169: error: in "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields": check !job.exists("state") has failed
+
+Test module "Bitcoin Core Test Suite" has failed with:
+  2 test cases out of 15902 failed
+  15900 test cases out of 15902 skipped
+  88 assertions out of 246 passed
+  158 assertions out of 246 failed
+
+  Test suite "modelnet_bounty_eval_tests" has failed with:
+    2 test cases out of 3 failed
+    1 test case out of 3 skipped
+    88 assertions out of 246 passed
+    158 assertions out of 246 failed
+
+    Test case "modelnet_bounty_eval_tests/prepare_rejects_mistyped_evaluation_fields" has failed with:
+      58 assertions out of 145 passed
+      87 assertions out of 145 failed
+
+    Test case "modelnet_bounty_eval_tests/run_rejects_mistyped_job_fields" has failed with:
+      30 assertions out of 101 passed
+      71 assertions out of 101 failed
+
+exit=201
