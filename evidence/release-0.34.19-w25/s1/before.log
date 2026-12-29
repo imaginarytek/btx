@@ -1,0 +1,22 @@
+   Compiling btx-atlas-core v0.1.0 (/home/antigravity/btx-daily-run/worktrees/w25-s1/gui/atlas/crates/atlas-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.37s
+     Running unittests src/lib.rs (target/debug/deps/atlas_core-972ba7bcca94be09)
+
+running 1 test
+test rpc::tests::read_response_retries_eintr_and_transient_timeouts ... FAILED
+
+failures:
+
+---- rpc::tests::read_response_retries_eintr_and_transient_timeouts stdout ----
+
+thread 'rpc::tests::read_response_retries_eintr_and_transient_timeouts' (1045216) panicked at crates/atlas-core/src/rpc.rs:374:87:
+called `Result::unwrap()` on an `Err` value: Error { code: "OUTCOME_UNKNOWN", message: "Connection ended without a complete RPC response", outcome_unknown: true }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    rpc::tests::read_response_retries_eintr_and_transient_timeouts
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 51 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p btx-atlas-core --lib`

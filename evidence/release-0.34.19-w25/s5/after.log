@@ -1,0 +1,32 @@
+=== Compile-check of all 3 patched translation units (w25-s5) ===
+-rw-r--r-- 1 antigravity antigravity  9917584 Dec 29 02:13 /tmp/w25_s5_probe/bcp1_package.o
+-rw-r--r-- 1 antigravity antigravity 10811240 Dec 29 02:14 /tmp/w25_s5_probe/bcp1_watchonly.o
+-rw-r--r-- 1 antigravity antigravity  3709568 Dec 29 02:14 /tmp/w25_s5_probe/controller.o
+
+=== Running probe_after (all checks) against patched w25-s5 ===
+=== Overflow / modulo-2^32 wrap checks ===
+[REJECT-CHECK] overflow_5e9_hardened path="m/5000000000'" -> REJECTED
+[REJECT-CHECK] overflow_5e9_unhardened path="m/5000000000" -> REJECTED
+[REJECT-CHECK] overflow_9999999999_hardened path="m/9999999999'" -> REJECTED
+[REJECT-CHECK] overflow_2p32 path="m/4294967296" -> REJECTED
+[REJECT-CHECK] overflow_mid_component path="m/87'/5000000000'/0'" -> REJECTED
+=== Hardened bit collision checks (v >= 0x80000000) ===
+[REJECT-CHECK] hardened_collision_0_quote path="m/2147483648'" -> REJECTED
+[REJECT-CHECK] hardened_collision_0_h path="m/2147483648h" -> REJECTED
+[REJECT-CHECK] hardened_collision_0_H path="m/2147483648H" -> REJECTED
+[REJECT-CHECK] hardened_collision_87 path="m/2147483735'" -> REJECTED
+[REJECT-CHECK] hardened_collision_max_u32 path="m/4294967295'" -> REJECTED
+=== Valid derivation path controls ===
+[ACCEPT-CHECK] canonical_bcp1_deposit path="m/87h/0h/0h/0/0" -> ACCEPTED [0x80000057, 0x80000000, 0x80000000, 0x00000000, 0x00000000] (EXACT MATCH)
+[ACCEPT-CHECK] canonical_bcp1_change path="m/87'/1'/2'/1/42" -> ACCEPTED [0x80000057, 0x80000001, 0x80000002, 0x00000001, 0x0000002a] (EXACT MATCH)
+[ACCEPT-CHECK] max_hardened_and_unhardened path="M/0H/2147483647'/2147483647" -> ACCEPTED [0x80000000, 0xffffffff, 0x7fffffff] (EXACT MATCH)
+[ACCEPT-CHECK] unhardened_2p31 path="m/2147483648" -> ACCEPTED [0x80000000] (EXACT MATCH)
+[ACCEPT-CHECK] unhardened_max_u32 path="m/4294967295" -> ACCEPTED [0xffffffff] (EXACT MATCH)
+=== Malformed path controls ===
+[REJECT-CHECK] empty path="" -> REJECTED
+[REJECT-CHECK] trailing_slash_only path="m/" -> REJECTED
+[REJECT-CHECK] non_digit path="m/abc" -> REJECTED
+[REJECT-CHECK] missing_m_prefix path="87h/0h" -> REJECTED
+[REJECT-CHECK] double_slash path="m/1//2" -> REJECTED
+SUMMARY: failures=0
+PROBE_AFTER_EXIT=0

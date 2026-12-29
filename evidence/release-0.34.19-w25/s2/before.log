@@ -1,0 +1,1814 @@
+TAP version 13
+# Subtest: wallet Addresses tab ignores stale listlabels response after switching tabs
+not ok 1 - wallet Addresses tab ignores stale listlabels response after switching tabs
+  ---
+  duration_ms: 158.950463
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/w25-s2/gui/atlas/tests/atlas-web-races-swapnet-network.test.mjs:28:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    stale Addresses controls must not append into Receive tab
+    + actual - expected
+    
+    + <ref *58> FakeElement {
+    +   attributes: Map(1) {
+    +     'type' => 'button'
+    +   },
+    +   checked: false,
+    +   childNodes: [
+    +     FakeText {
+    +       data: 'Set address label',
+    +       parentNode: [Circular *58]
+    +     }
+    +   ],
+    +   className: 'button ',
+    +   dataset: {},
+    +   disabled: false,
+    +   hidden: false,
+    +   listeners: [
+    +     {
+    +       fn: [Function (anonymous)],
+    +       once: false,
+    +       type: 'click'
+    +     }
+    +   ],
+    +   open: false,
+    +   parentNode: <ref *25> FakeElement {
+    +     attributes: Map(0) {},
+    +     checked: false,
+    +     childNodes: [
+    +       <ref *26> FakeElement {
+    +         attributes: Map(0) {},
+    +         checked: false,
+    +         childNodes: [
+    +           <ref *27> FakeElement {
+    +             attributes: Map(0) {},
+    +             checked: false,
+    +             childNodes: [
+    +               FakeText {
+    +                 data: 'Request payment',
+    +                 parentNode: [Circular *27]
+    +               }
+    +             ],
+    +             className: '',
+    +             dataset: {},
+    +             disabled: false,
+    +             hidden: false,
+    +             listeners: [],
+    +             open: false,
+    +             parentNode: [Circular *26],
+    +             querySelectorAll: [Function (anonymous)],
+    +             readOnly: false,
+    +             selected: false,
+    +             style: {},
+    +             tagName: 'H2',
+    +             value: ''
+    +           },
+    +           <ref *28> FakeElement {
+    +             attributes: Map(0) {},
+    +             checked: false,
+    +             childNodes: [
+    +               <ref *29> FakeElement {
+    +                 attributes: Map(0) {},
+    +                 checked: false,
+    +                 childNodes: [
+    +                   FakeText {
+    +                     data: 'Amount (optional)',
+    +                     parentNode: [Circular *29]
+    +                   }
+    +                 ],
+    +                 className: '',
+    +                 dataset: {},
+    +                 disabled: false,
+    +                 hidden: false,
+    +                 listeners: [],
+    +                 open: false,
+    +                 parentNode: [Circular *28],
+    +                 querySelectorAll: [Function (anonymous)],
+    +                 readOnly: false,
+    +                 selected: false,
+    +                 style: {},
+    +                 tagName: 'SPAN',
+    +                 value: ''
+    +               },
+    +               FakeElement {
+    +                 attributes: Map(3) {
+    +                   'autocomplete' => 'off',
+    +                   'inputmode' => 'decimal',
+    +                   'placeholder' => 'Optional'
+    +                 },
+    +                 checked: false,
+    +                 childNodes: [],
+    +                 className: '',
+    +                 dataset: {},
+    +                 disabled: false,
+    +                 hidden: false,
+    +                 listeners: [],
+    +                 open: false,
+    +                 parentNode: [Circular *28],
+    +                 querySelectorAll: [Function (anonymous)],
+    +                 readOnly: false,
+    +                 selected: false,
+    +                 style: {},
+    +                 tagName: 'INPUT',
+    +                 value: ''
+    +               },
+    +               FakeText {
+    +                 data: '',
+    +                 parentNode: [Circular *28]
+    +               }
+    +             ],
+    +             className: 'field',
+    +             dataset: {},
+    +             disabled: false,
+    +             hidden: false,
+    +             listeners: [],
+    +             open: false,
+    +             parentNode: [Circular *26],
+    +             querySelectorAll: [Function (anonymous)],
+    +             readOnly: false,
+    +             selected: false,
+    +             style: {},
+    +             tagName: 'LABEL',
+    +             value: ''
+    +           },
+    +           <ref *30> FakeElement {
+    +             attributes: Map(0) {},
+    +             checked: false,
+    +             childNodes: [
+    +               <ref *31> FakeElement {
+    +                 attributes: Map(0) {},
+    +                 checked: false,
+    +                 childNodes: [
+    +                   FakeText {
+    +                     data: 'Label (optional)',
+    +                     parentNode: [Circular *31]
+    +                   }
+    +                 ],
+    +                 className: '',
+    +                 dataset: {},
+    +                 disabled: false,
+    +                 hidden: false,
+    +                 listeners: [],
+    +                 open: false,
+    +                 parentNode: [Circular *30],
+    +                 querySelectorAll: [Function (anonymous)],
+    +                 readOnly: false,
+    +                 selected: false,
+    +                 style: {},
+    +                 tagName: 'SPAN',
+    +                 value: ''
+    +               },
+    +               FakeElement {
+    +                 attributes: Map(2) {
+    +                   'autocomplete' => 'off',
+    +                   'placeholder' => 'Optional receiving label'
+    +                 },
+    +                 checked: false,
+    +                 childNodes: [],
+    +                 className: '',
+    +                 dataset: {},
+    +                 disabled: false,
+    +                 hidden: false,
+    +                 listeners: [],
+    +                 open: false,
+    +                 parentNode: [Circular *30],
+    +                 querySelectorAll: [Function (anonymous)],
+    +                 readOnly: false,
+    +                 selected: false,
+    +                 style: {},
+    +                 tagName: 'INPUT',
+    +                 value: ''
+    +               },
+    +               FakeText {
+    +                 data: '',
+    +                 parentNode: [Circular *30]
+    +               }
+    +             ],
+    +             className: 'field',
+    +             dataset: {},
+    +             disabled: false,
+    +             hidden: false,
+    +             listeners: [],
+    +             open: false,
+    +             parentNode: [Circular *26],
+    +             querySelectorAll: [Function (anonymous)],
+    +             readOnly: false,
+    +             selected: false,
+    +             style: {},
+    +             tagName: 'LABEL',
+    +             value: ''
+    +           },
+    +           <ref *32> FakeElement {
+    +             attributes: Map(0) {},
+    +             checked: false,
+    +             childNodes: [
+    +               <ref *33> FakeElement {
+    +                 attributes: Map(0) {},
+    +                 checked: false,
+    +                 childNodes: [
+    +                   FakeText {
+    +                     data: 'Address type',
+    +                     parentNode: [Circular *33]
+    +                   }
+    +                 ],
+    +                 className: '',
+    +                 dataset: {},
+    +                 disabled: false,
+    +                 hidden: false,
+    +                 listeners: [],
+    +                 open: false,
+    +                 parentNode: [Circular *32],
+    +                 querySelectorAll: [Function (anonymous)],
+    +                 readOnly: false,
+    +                 selected: false,
+    +                 style: {},
+    +                 tagName: 'SPAN',
+    +                 value: ''
+    +               },
+    +               <ref *34> FakeElement {
+    +                 attributes: Map(1) {
+    +                   'aria-label' => 'Address type'
+    +                 },
+    +                 checked: false,
+    +                 childNodes: [
+    +                   <ref *35> FakeElement {
+    +                     attributes: Map(0) {},
+    +                     checked: false,
+    +                     childNodes: [
+    +                       FakeText {
+    +                         data: 'Node default',
+    +                         parentNode: [Circular *35]
+    +                       }
+    +                     ],
+    +                     className: '',
+    +                     dataset: {},
+    +                     disabled: false,
+    +                     hidden: false,
+    +                     listeners: [],
+    +                     open: false,
+    +                     parentNode: [Circular *34],
+    +                     querySelectorAll: [Function (anonymous)],
+    +                     readOnly: false,
+    +                     selected: false,
+    +                     style: {},
+    +                     tagName: 'OPTION',
+    +                     value: ''
+    +                   },
+    +                   <ref *36> FakeElement {
+    +                     attributes: Map(0) {},
+    +                     checked: false,
+    +                     childNodes: [
+    +                       FakeText {
+    +                         data: 'p2mr',
+    +                         parentNode: [Circular *36]
+    +                       }
+    +                     ],
+    +                     className: '',
+    +                     dataset: {},
+    +                     disabled: false,
+    +                     hidden: false,
+    +                     listeners: [],
+    +                     open: false,
+    +                     parentNode: [Circular *34],
+    +                     querySelectorAll: [Function (anonymous)],
+    +                     readOnly: false,
+    +                     selected: false,
+    +                     style: {},
+    +                     tagName: 'OPTION',
+    +                     value: 'p2mr'
+    +                   }
+    +                 ],
+    +                 className: '',
+    +                 dataset: {},
+    +                 disabled: false,
+    +                 hidden: false,
+    +                 listeners: [],
+    +                 open: false,
+    +                 parentNode: [Circular *32],
+    +                 querySelectorAll: [Function (anonymous)],
+    +                 readOnly: false,
+    +                 selected: false,
+    +                 style: {},
+    +                 tagName: 'SELECT',
+    +                 value: ''
+    +               },
+    +               FakeText {
+    +                 data: '',
+    +                 parentNode: [Circular *32]
+    +               }
+    +             ],
+    +             className: 'field',
+    +             dataset: {},
+    +             disabled: false,
+    +             hidden: false,
+    +             listeners: [],
+    +             open: false,
+    +             parentNode: [Circular *26],
+    +             querySelectorAll: [Function (anonymous)],
+    +             readOnly: false,
+    +             selected: false,
+    +             style: {},
+    +             tagName: 'LABEL',
+    +             value: ''
+    +           },
+    +           <ref *37> FakeElement {
+    +             attributes: Map(0) {},
+    +             checked: false,
+    +             childNodes: [
+    +               <ref *38> FakeElement {
+    +                 attributes: Map(0) {},
+    +                 checked: false,
+    +                 childNodes: [
+    +                   FakeText {
+    +                     data: 'Message (optional)',
+    +                     parentNode: [Circular *38]
+    +                   }
+    +                 ],
+    +                 className: '',
+    +                 dataset: {},
+    +                 disabled: false,
+    +                 hidden: false,
+    +                 listeners: [],
+    +                 open: false,
+    +                 parentNode: [Circular *37],
+    +                 querySelectorAll: [Function (anonymous)],
+    +                 readOnly: false,
+    +                 selected: false,
+    +                 style: {},
+    +                 tagName: 'SPAN',
+    +                 value: ''
+    +               },
+    +               FakeElement {
+    +                 attributes: Map(2) {
+    +                   'autocomplete' => 'off',
+    +                   'placeholder' => 'Optional message'
+    +                 },
+    +                 checked: false,
+    +                 childNodes: [],
+    +                 className: '',
+    +                 dataset: {},
+    +                 disabled: false,
+    +                 hidden: false,
+    +                 listeners: [],
+    +                 open: false,
+    +                 parentNode: [Circular *37],
+    +                 querySelectorAll: [Function (anonymous)],
+    +                 readOnly: false,
+    +                 selected: false,
+    +                 style: {},
+    +                 tagName: 'INPUT',
+    +                 value: ''
+    +               },
+    +               FakeText {
+    +                 data: '',
+    +                 parentNode: [Circular *37]
+    +               }
+    +             ],
+    +             className: 'field',
+    +             dataset: {},
+    +             disabled: false,
+    +             hidden: false,
+    +             listeners: [],
+    +             open: false,
+    +             parentNode: [Circular *26],
+    +             querySelectorAll: [Function (anonymous)],
+    +             readOnly: false,
+    +             selected: false,
+    +             style: {},
+    +             tagName: 'LABEL',
+    +             value: ''
+    +           },
+    +           <ref *39> FakeElement {
+    +             attributes: Map(1) {
+    +               'type' => 'button'
+    +             },
+    +             checked: false,
+    +             childNodes: [
+    +               FakeText {
+    +                 data: 'Create receiving address — native review',
+    +                 parentNode: [Circular *39]
+    +               }
+    +             ],
+    +             className: 'button primary',
+    +             dataset: {},
+    +             disabled: false,
+    +             hidden: false,
+    +             listeners: [
+    +               {
+    +                 fn: [AsyncFunction (anonymous)],
+    +                 once: false,
+    +                 type: 'click'
+    +               }
+    +             ],
+    +             open: false,
+    +             parentNode: [Circular *26],
+    +             querySelectorAll: [Function (anonymous)],
+    +             readOnly: false,
+    +             selected: false,
+    +             style: {},
+    +             tagName: 'BUTTON',
+    +             value: ''
+    +           },
+    +           FakeElement {
+    +             attributes: Map(0) {},
+    +             checked: false,
+    +             childNodes: [],
+    +             className: '',
+    +             dataset: {},
+    +             disabled: false,
+    +             hidden: false,
+    +             listeners: [],
+    +             open: false,
+    +             parentNode: [Circular *26],
+    +             querySelectorAll: [Function (anonymous)],
+    +             readOnly: false,
+    +             selected: false,
+    +             style: {},
+    +             tagName: 'DIV',
+    +             value: ''
+    +           },
+    +           <ref *40> FakeElement {
+    +             attributes: Map(0) {},
+    +             checked: false,
+    +             childNodes: [
+    +               FakeText {
+    +                 data: 'Request history',
+    +                 parentNode: [Circular *40]
+    +               }
+    +             ],
+    +             className: '',
+    +             dataset: {},
+    +             disabled: false,
+    +             hidden: false,
+    +             listeners: [],
+    +             open: false,
+    +             parentNode: [Circular *26],
+    +             querySelectorAll: [Function (anonymous)],
+    +             readOnly: false,
+    +             selected: false,
+    +             style: {},
+    +             tagName: 'H3',
+    +             value: ''
+    +           },
+    +           <ref *41> FakeElement {
+    +             attributes: Map(1) {
+    +               'role' => 'note'
+    +             },
+    +             checked: false,
+    +             childNodes: [
+    +               FakeText {
+    +                 data: 'This history is local to Atlas. It is not a wallet transaction and it does not prove a payment.',
+    +                 parentNode: [Circular *41]
+    +               }
+    +             ],
+    +             className: 'note ',
+    +             dataset: {},
+    +             disabled: false,
+    +             hidden: false,
+    +             listeners: [],
+    +             open: false,
+    +             parentNode: [Circular *26],
+    +             querySelectorAll: [Function (anonymous)],
+    +             readOnly: false,
+    +             selected: false,
+    +             style: {},
+    +             tagName: 'DIV',
+    +             value: ''
+    +           },
+    +           <ref *42> FakeElement {
+    +             attributes: Map(0) {},
+    +             checked: false,
+    +             childNodes: [
+    +               <ref *43> FakeElement {
+    +                 attributes: Map(1) {
+    +                   'role' => 'note'
+    +                 },
+    +                 checked: false,
+    +                 childNodes: [
+    +                   FakeText {
+    +                     data: 'No receiving requests saved in this browser profile.',
+    +                     parentNode: [Circular *43]
+    +                   }
+    +                 ],
+    +                 className: 'note ',
+    +                 dataset: {},
+    +                 disabled: false,
+    +                 hidden: false,
+    +                 listeners: [],
+    +                 open: false,
+    +                 parentNode: [Circular *42],
+    +                 querySelectorAll: [Function (anonymous)],
+    +                 readOnly: false,
+    +                 selected: false,
+    +                 style: {},
+    +                 tagName: 'DIV',
+    +                 value: ''
+    +               }
+    +             ],
+    +             className: '',
+    +             dataset: {},
+    +             disabled: false,
+    +             hidden: false,
+    +             listeners: [],
+    +             open: false,
+    +             parentNode: [Circular *26],
+    +             querySelectorAll: [Function (anonymous)],
+    +             readOnly: false,
+    +             selected: false,
+    +             style: {},
+    +             tagName: 'DIV',
+    +             value: ''
+    +           }
+    +         ],
+    +         className: 'panel',
+    +         dataset: {},
+    +         disabled: false,
+    +         hidden: false,
+    +         listeners: [],
+    +         open: false,
+    +         parentNode: [Circular *25],
+    +         querySelectorAll: [Function (anonymous)],
+    +         readOnly: false,
+    +         selected: false,
+    +         style: {},
+    +         tagName: 'SECTION',
+    +         value: ''
+    +       },
+    +       <ref *44> FakeElement {
+    +         attributes: Map(0) {},
+    +         checked: false,
+    +         childNodes: [
+    +           FakeElement {
+    +             attributes: Map(3) {
+    +               'aria-label' => 'Filter table',
+    +               'placeholder' => 'Filter these records…',
+    +               'type' => 'search'
+    +             },
+    +             checked: false,
+    +             childNodes: [],
+    +             className: '',
+    +             dataset: {},
+    +             disabled: false,
+    +             hidden: false,
+    +             listeners: [
+    +               {
+    +                 fn: [Function (anonymous)],
+    +                 once: false,
+    +                 type: 'input'
+    +               }
+    +             ],
+    +             open: false,
+    +             parentNode: [Circular *44],
+    +             querySelectorAll: [Function (anonymous)],
+    +             readOnly: false,
+    +             selected: false,
+    +             style: {},
+    +             tagName: 'INPUT',
+    +             value: ''
+    +           },
+    +           <ref *45> FakeElement {
+    +             attributes: Map(0) {},
+    +             checked: false,
+    +             childNodes: [
+    +               <ref *46> FakeElement {
+    +                 attributes: Map(0) {},
+    +                 checked: false,
+    +                 childNodes: [
+    +                   <ref *47> FakeElement {
+    +                     attributes: Map(0) {},
+    +                     checked: false,
+    +                     childNodes: [
+    +                       <ref *48> FakeElement {
+    +                         attributes: Map(0) {},
+    +                         checked: false,
+    +                         childNodes: [
+    +                           <ref *49> FakeElement {
+    +                             attributes: Map(1) {
+    +                               'scope' => 'col'
+    +                             },
+    +                             checked: false,
+    +                             childNodes: [
+    +                               <ref *50> FakeElement {
+    +                                 attributes: Map(1) {
+    +                                   'type' => 'button'
+    +                                 },
+    +                                 checked: false,
+    +                                 childNodes: [
+    +                                   FakeText {
+    +                                     data: 'label',
+    +                                     parentNode: [Circular *50]
+    +                                   }
+    +                                 ],
+    +                                 className: 'button table-sort',
+    +                                 dataset: {},
+    +                                 disabled: false,
+    +                                 hidden: false,
+    +                                 listeners: [
+    +                                   {
+    +                                     fn: [Function (anonymous)],
+    +                                     once: false,
+    +                                     type: 'click'
+    +                                   }
+    +                                 ],
+    +                                 open: false,
+    +                                 parentNode: [Circular *49],
+    +                                 querySelectorAll: [Function (anonymous)],
+    +                                 readOnly: false,
+    +                                 selected: false,
+    +                                 style: {},
+    +                                 tagName: 'BUTTON',
+    +                                 value: ''
+    +                               }
+    +                             ],
+    +                             className: '',
+    +                             dataset: {},
+    +                             disabled: false,
+    +                             hidden: false,
+    +                             listeners: [],
+    +                             open: false,
+    +                             parentNode: [Circular *48],
+    +                             querySelectorAll: [Function (anonymous)],
+    +                             readOnly: false,
+    +                             selected: false,
+    +                             style: {},
+    +                             tagName: 'TH',
+    +                             value: ''
+    +                           }
+    +                         ],
+    +                         className: '',
+    +                         dataset: {},
+    +                         disabled: false,
+    +                         hidden: false,
+    +                         listeners: [],
+    +                         open: false,
+    +                         parentNode: [Circular *47],
+    +                         querySelectorAll: [Function (anonymous)],
+    +                         readOnly: false,
+    +                         selected: false,
+    +                         style: {},
+    +                         tagName: 'TR',
+    +                         value: ''
+    +                       }
+    +                     ],
+    +                     className: '',
+    +                     dataset: {},
+    +                     disabled: false,
+    +                     hidden: false,
+    +                     listeners: [],
+    +                     open: false,
+    +                     parentNode: [Circular *46],
+    +                     querySelectorAll: [Function (anonymous)],
+    +                     readOnly: false,
+    +                     selected: false,
+    +                     style: {},
+    +                     tagName: 'THEAD',
+    +                     value: ''
+    +                   },
+    +                   <ref *51> FakeElement {
+    +                     attributes: Map(0) {},
+    +                     checked: false,
+    +                     childNodes: [
+    +                       <ref *52> FakeElement {
+    +                         attributes: Map(1) {
+    +                           'tabindex' => '0'
+    +                         },
+    +                         checked: false,
+    +                         childNodes: [
+    +                           <ref *53> FakeElement {
+    +                             attributes: Map(1) {
+    +                               'title' => 'stale-label'
+    +                             },
+    +                             checked: false,
+    +                             childNodes: [
+    +                               FakeText {
+    +                                 data: 'stale-label',
+    +                                 parentNode: [Circular *53]
+    +                               }
+    +                             ],
+    +                             className: '',
+    +                             dataset: {},
+    +                             disabled: false,
+    +                             hidden: false,
+    +                             listeners: [],
+    +                             open: false,
+    +                             parentNode: [Circular *52],
+    +                             querySelectorAll: [Function (anonymous)],
+    +                             readOnly: false,
+    +                             selected: false,
+    +                             style: {},
+    +                             tagName: 'TD',
+    +                             value: ''
+    +                           }
+    +                         ],
+    +                         className: '',
+    +                         dataset: {},
+    +                         disabled: false,
+    +                         hidden: false,
+    +                         listeners: [
+    +                           {
+    +                             fn: [Function (anonymous)],
+    +                             once: false,
+    +                             type: 'click'
+    +                           },
+    +                           {
+    +                             fn: [Function (anonymous)],
+    +                             once: false,
+    +                             type: 'keydown'
+    +                           }
+    +                         ],
+    +                         open: false,
+    +                         parentNode: [Circular *51],
+    +                         querySelectorAll: [Function (anonymous)],
+    +                         readOnly: false,
+    +                         selected: false,
+    +                         style: {},
+    +                         tagName: 'TR',
+    +                         value: ''
+    +                       }
+    +                     ],
+    +                     className: '',
+    +                     dataset: {},
+    +                     disabled: false,
+    +                     hidden: false,
+    +                     listeners: [],
+    +                     open: false,
+    +                     parentNode: [Circular *46],
+    +                     querySelectorAll: [Function (anonymous)],
+    +                     readOnly: false,
+    +                     selected: false,
+    +                     style: {},
+    +                     tagName: 'TBODY',
+    +                     value: ''
+    +                   }
+    +                 ],
+    +                 className: '',
+    +                 dataset: {},
+    +                 disabled: false,
+    +                 hidden: false,
+    +                 listeners: [],
+    +                 open: false,
+    +                 parentNode: [Circular *45],
+    +                 querySelectorAll: [Function (anonymous)],
+    +                 readOnly: false,
+    +                 selected: false,
+    +                 style: {},
+    +                 tagName: 'TABLE',
+    +                 value: ''
+    +               }
+    +             ],
+    +             className: 'table-scroll',
+    +             dataset: {},
+    +             disabled: false,
+    +             hidden: false,
+    +             listeners: [],
+    +             open: false,
+    +             parentNode: [Circular *44],
+    +             querySelectorAll: [Function (anonymous)],
+    +             readOnly: false,
+    +             selected: false,
+    +             style: {},
+    +             tagName: 'DIV',
+    +             value: ''
+    +           },
+    +           <ref *54> FakeElement {
+    +             attributes: Map(0) {},
+    +             checked: false,
+    +             childNodes: [
+    +               <ref *55> FakeElement {
+    +                 attributes: Map(0) {},
+    +                 checked: false,
+    +                 childNodes: [
+    +                   FakeText {
+    +                     data: '1–1 of 1 shown within the loaded scope',
+    +                     parentNode: [Circular *55]
+    +                   }
+    +                 ],
+    +                 className: 'muted',
+    +                 dataset: {},
+    +                 disabled: false,
+    +                 hidden: false,
+    +                 listeners: [],
+    +                 open: false,
+    +                 parentNode: [Circular *54],
+    +                 querySelectorAll: [Function (anonymous)],
+    +                 readOnly: false,
+    +                 selected: false,
+    +                 style: {},
+    +                 tagName: 'SPAN',
+    +                 value: ''
+    +               },
+    +               <ref *56> FakeElement {
+    +                 attributes: Map(1) {
+    +                   'type' => 'button'
+    +                 },
+    +                 checked: false,
+    +                 childNodes: [
+    +                   FakeText {
+    +                     data: 'Previous',
+    +                     parentNode: [Circular *56]
+    +                   }
+    +                 ],
+    +                 className: 'button ',
+    +                 dataset: {},
+    +                 disabled: false,
+    +                 hidden: false,
+    +                 listeners: [
+    +                   {
+    +                     fn: [Function (anonymous)],
+    +                     once: false,
+    +                     type: 'click'
+    +                   }
+    +                 ],
+    +                 open: false,
+    +                 parentNode: [Circular *54],
+    +                 querySelectorAll: [Function (anonymous)],
+    +                 readOnly: false,
+    +                 selected: false,
+    +                 style: {},
+    +                 tagName: 'BUTTON',
+    +                 value: ''
+    +               },
+    +               <ref *57> FakeElement {
+    +                 attributes: Map(1) {
+    +                   'type' => 'button'
+    +                 },
+    +                 checked: false,
+    +                 childNodes: [
+    +                   FakeText {
+    +                     data: 'Next',
+    +                     parentNode: [Circular *57]
+    +                   }
+    +                 ],
+    +                 className: 'button ',
+    +                 dataset: {},
+    +                 disabled: false,
+    +                 hidden: false,
+    +                 listeners: [
+    +                   {
+    +                     fn: [Function (anonymous)],
+    +                     once: false,
+    +                     type: 'click'
+    +                   }
+    +                 ],
+    +                 open: false,
+    +                 parentNode: [Circular *54],
+    +                 querySelectorAll: [Function (anonymous)],
+    +                 readOnly: false,
+    +                 selected: false,
+    +                 style: {},
+    +                 tagName: 'BUTTON',
+    +                 value: ''
+    +               }
+    +             ],
+    +             className: 'pager',
+    +             dataset: {},
+    +             disabled: false,
+    +             hidden: false,
+    +             listeners: [],
+    +             open: false,
+    +             parentNode: [Circular *44],
+    +             querySelectorAll: [Function (anonymous)],
+    +             readOnly: false,
+    +             selected: false,
+    +             style: {},
+    +             tagName: 'DIV',
+    +             value: ''
+    +           }
+    +         ],
+    +         className: 'data-table',
+    +         dataset: {},
+    +         disabled: false,
+    +         hidden: false,
+    +         listeners: [],
+    +         open: false,
+    +         parentNode: [Circular *25],
+    +         querySelectorAll: [Function (anonymous)],
+    +         readOnly: false,
+    +         selected: false,
+    +         setRows: [Function (anonymous)],
+    +         style: {},
+    +         tagName: 'DIV',
+    +         value: ''
+    +       },
+    +       [Circular *58]
+    +     ],
+    +     className: '',
+    +     dataset: {},
+    +     disabled: false,
+    +     hidden: false,
+    +     listeners: [],
+    +     open: false,
+    +     parentNode: <ref *1> FakeElement {
+    +       attributes: Map(0) {},
+    +       checked: false,
+    +       childNodes: [
+    +         <ref *2> FakeElement {
+    +           attributes: Map(0) {},
+    +           checked: false,
+    +           childNodes: [
+    +             <ref *3> FakeElement {
+    +               attributes: Map(0) {},
+    +               checked: false,
+    +               childNodes: [
+    +                 FakeText {
+    +                   data: 'Wallet',
+    +                   parentNode: [Circular *3]
+    +                 }
+    +               ],
+    +               className: '',
+    +               dataset: {},
+    +               disabled: false,
+    +               hidden: false,
+    +               listeners: [],
+    +               open: false,
+    +               parentNode: [Circular *2],
+    +               querySelectorAll: [Function (anonymous)],
+    +               readOnly: false,
+    +               selected: false,
+    +               style: {},
+    +               tagName: 'H1',
+    +               value: ''
+    +             },
+    +             <ref *4> FakeElement {
+    +               attributes: Map(0) {},
+    +               checked: false,
+    +               childNodes: [
+    +                 FakeText {
+    +                   data: 'Self-custody remains in btxd. Signing and broadcasting have independent native reviews.',
+    +                   parentNode: [Circular *4]
+    +                 }
+    +               ],
+    +               className: '',
+    +               dataset: {},
+    +               disabled: false,
+    +               hidden: false,
+    +               listeners: [],
+    +               open: false,
+    +               parentNode: [Circular *2],
+    +               querySelectorAll: [Function (anonymous)],
+    +               readOnly: false,
+    +               selected: false,
+    +               style: {},
+    +               tagName: 'P',
+    +               value: ''
+    +             }
+    +           ],
+    +           className: 'section-heading',
+    +           dataset: {},
+    +           disabled: false,
+    +           hidden: false,
+    +           listeners: [],
+    +           open: false,
+    +           parentNode: [Circular *1],
+    +           querySelectorAll: [Function (anonymous)],
+    +           readOnly: false,
+    +           selected: false,
+    +           style: {},
+    +           tagName: 'DIV',
+    +           value: ''
+    +         },
+    +         <ref *5> FakeElement {
+    +           attributes: Map(0) {},
+    +           checked: false,
+    +           childNodes: [
+    +             <ref *6> FakeElement {
+    +               attributes: Map(0) {},
+    +               checked: false,
+    +               childNodes: [
+    +                 <ref *7> FakeElement {
+    +                   attributes: Map(0) {},
+    +                   checked: false,
+    +                   childNodes: [
+    +                     FakeText {
+    +                       data: 'Loaded wallet',
+    +                       parentNode: [Circular *7]
+    +                     }
+    +                   ],
+    +                   className: '',
+    +                   dataset: {},
+    +                   disabled: false,
+    +                   hidden: false,
+    +                   listeners: [],
+    +                   open: false,
+    +                   parentNode: [Circular *6],
+    +                   querySelectorAll: [Function (anonymous)],
+    +                   readOnly: false,
+    +                   selected: false,
+    +                   style: {},
+    +                   tagName: 'SPAN',
+    +                   value: ''
+    +                 },
+    +                 <ref *8> FakeElement {
+    +                   attributes: Map(1) {
+    +                     'aria-label' => 'Select wallet'
+    +                   },
+    +                   checked: false,
+    +                   childNodes: [
+    +                     <ref *9> FakeElement {
+    +                       attributes: Map(0) {},
+    +                       checked: false,
+    +                       childNodes: [
+    +                         FakeText {
+    +                           data: 'Select a loaded wallet',
+    +                           parentNode: [Circular *9]
+    +                         }
+    +                       ],
+    +                       className: '',
+    +                       dataset: {},
+    +                       disabled: false,
+    +                       hidden: false,
+    +                       listeners: [],
+    +                       open: false,
+    +                       parentNode: [Circular *8],
+    +                       querySelectorAll: [Function (anonymous)],
+    +                       readOnly: false,
+    +                       selected: false,
+    +                       style: {},
+    +                       tagName: 'OPTION',
+    +                       value: ''
+    +                     },
+    +                     <ref *10> FakeElement {
+    +                       attributes: Map(0) {},
+    +                       checked: false,
+    +                       childNodes: [
+    +                         FakeText {
+    +                           data: '"alpha"',
+    +                           parentNode: [Circular *10]
+    +                         }
+    +                       ],
+    +                       className: '',
+    +                       dataset: {},
+    +                       disabled: false,
+    +                       hidden: false,
+    +                       listeners: [],
+    +                       open: false,
+    +                       parentNode: [Circular *8],
+    +                       querySelectorAll: [Function (anonymous)],
+    +                       readOnly: false,
+    +                       selected: false,
+    +                       style: {},
+    +                       tagName: 'OPTION',
+    +                       value: 'alpha'
+    +                     }
+    +                   ],
+    +                   className: '',
+    +                   dataset: {},
+    +                   disabled: false,
+    +                   hidden: false,
+    +                   listeners: [
+    +                     {
+    +                       fn: [Function (anonymous)],
+    +                       once: false,
+    +                       type: 'change'
+    +                     }
+    +                   ],
+    +                   open: false,
+    +                   parentNode: [Circular *6],
+    +                   querySelectorAll: [Function (anonymous)],
+    +                   readOnly: false,
+    +                   selected: false,
+    +                   style: {},
+    +                   tagName: 'SELECT',
+    +                   value: 'alpha'
+    +                 },
+    +                 FakeText {
+    +                   data: '',
+    +                   parentNode: [Circular *6]
+    +                 }
+    +               ],
+    +               className: 'field',
+    +               dataset: {},
+    +               disabled: false,
+    +               hidden: false,
+    +               listeners: [],
+    +               open: false,
+    +               parentNode: [Circular *5],
+    +               querySelectorAll: [Function (anonymous)],
+    +               readOnly: false,
+    +               selected: false,
+    +               style: {},
+    +               tagName: 'LABEL',
+    +               value: ''
+    +             },
+    +             <ref *11> FakeElement {
+    +               attributes: Map(1) {
+    +                 'type' => 'button'
+    +               },
+    +               checked: false,
+    +               childNodes: [
+    +                 FakeText {
+    +                   data: 'Create',
+    +                   parentNode: [Circular *11]
+    +                 }
+    +               ],
+    +               className: 'button ',
+    +               dataset: {},
+    +               disabled: false,
+    +               hidden: false,
+    +               listeners: [
+    +                 {
+    +                   fn: [Function (anonymous)],
+    +                   once: false,
+    +                   type: 'click'
+    +                 }
+    +               ],
+    +               open: false,
+    +               parentNode: [Circular *5],
+    +               querySelectorAll: [Function (anonymous)],
+    +               readOnly: false,
+    +               selected: false,
+    +               style: {},
+    +               tagName: 'BUTTON',
+    +               value: ''
+    +             },
+    +             <ref *12> FakeElement {
+    +               attributes: Map(1) {
+    +                 'type' => 'button'
+    +               },
+    +               checked: false,
+    +               childNodes: [
+    +                 FakeText {
+    +                   data: 'Open',
+    +                   parentNode: [Circular *12]
+    +                 }
+    +               ],
+    +               className: 'button ',
+    +               dataset: {},
+    +               disabled: false,
+    +               hidden: false,
+    +               listeners: [
+    +                 {
+    +                   fn: [Function (anonymous)],
+    +                   once: false,
+    +                   type: 'click'
+    +                 }
+    +               ],
+    +               open: false,
+    +               parentNode: [Circular *5],
+    +               querySelectorAll: [Function (anonymous)],
+    +               readOnly: false,
+    +               selected: false,
+    +               style: {},
+    +               tagName: 'BUTTON',
+    +               value: ''
+    +             },
+    +             <ref *13> FakeElement {
+    +               attributes: Map(1) {
+    +                 'type' => 'button'
+    +               },
+    +               checked: false,
+    +               childNodes: [
+    +                 FakeText {
+    +                   data: 'Restore',
+    +                   parentNode: [Circular *13]
+    +                 }
+    +               ],
+    +               className: 'button ',
+    +               dataset: {},
+    +               disabled: false,
+    +               hidden: false,
+    +               listeners: [
+    +                 {
+    +                   fn: [Function (anonymous)],
+    +                   once: false,
+    +                   type: 'click'
+    +                 }
+    +               ],
+    +               open: false,
+    +               parentNode: [Circular *5],
+    +               querySelectorAll: [Function (anonymous)],
+    +               readOnly: false,
+    +               selected: false,
+    +               style: {},
+    +               tagName: 'BUTTON',
+    +               value: ''
+    +             }
+    +           ],
+    +           className: 'row',
+    +           dataset: {},
+    +           disabled: false,
+    +           hidden: false,
+    +           listeners: [],
+    +           open: false,
+    +           parentNode: [Circular *1],
+    +           querySelectorAll: [Function (anonymous)],
+    +           readOnly: false,
+    +           selected: false,
+    +           style: {},
+    +           tagName: 'DIV',
+    +           value: ''
+    +         },
+    +         FakeElement {
+    +           attributes: Map(1) {
+    +             'role' => 'status'
+    +           },
+    +           checked: false,
+    +           childNodes: [],
+    +           className: '',
+    +           dataset: {},
+    +           disabled: false,
+    +           hidden: false,
+    +           listeners: [],
+    +           open: false,
+    +           parentNode: [Circular *1],
+    +           querySelectorAll: [Function (anonymous)],
+    +           readOnly: false,
+    +           selected: false,
+    +           style: {},
+    +           tagName: 'DIV',
+    +           value: ''
+    +         },
+    +         FakeElement {
+    +           attributes: Map(0) {},
+    +           checked: false,
+    +           childNodes: [],
+    +           className: 'metrics',
+    +           dataset: {},
+    +           disabled: false,
+    +           hidden: false,
+    +           listeners: [],
+    +           open: false,
+    +           parentNode: [Circular *1],
+    +           querySelectorAll: [Function (anonymous)],
+    +           readOnly: false,
+    +           selected: false,
+    +           style: {},
+    +           tagName: 'DIV',
+    +           value: ''
+    +         },
+    +         <ref *14> FakeElement {
+    +           attributes: Map(1) {
+    +             'aria-label' => 'Wallet sections'
+    +           },
+    +           checked: false,
+    +           childNodes: [
+    +             <ref *15> FakeElement {
+    +               attributes: Map(1) {
+    +                 'type' => 'button'
+    +               },
+    +               checked: false,
+    +               childNodes: [
+    +                 FakeText {
+    +                   data: 'Overview',
+    +                   parentNode: [Circular *15]
+    +                 }
+    +               ],
+    +               className: 'button',
+    +               dataset: {
+    +                 walletTab: 'Overview'
+    +               },
+    +               disabled: false,
+    +               hidden: false,
+    +               listeners: [
+    +                 {
+    +                   fn: [Function (anonymous)],
+    +                   once: false,
+    +                   type: 'click'
+    +                 }
+    +               ],
+    +               open: false,
+    +               parentNode: [Circular *14],
+    +               querySelectorAll: [Function (anonymous)],
+    +               readOnly: false,
+    +               selected: false,
+    +               style: {},
+    +               tagName: 'BUTTON',
+    +               value: ''
+    +             },
+    +             <ref *16> FakeElement {
+    +               attributes: Map(1) {
+    +                 'type' => 'button'
+    +               },
+    +               checked: false,
+    +               childNodes: [
+    +                 FakeText {
+    +                   data: 'Send',
+    +                   parentNode: [Circular *16]
+    +                 }
+    +               ],
+    +               className: 'button',
+    +               dataset: {
+    +                 walletTab: 'Send'
+    +               },
+    +               disabled: false,
+    +               hidden: false,
+    +               listeners: [
+    +                 {
+    +                   fn: [Function (anonymous)],
+    +                   once: false,
+    +                   type: 'click'
+    +                 }
+    +               ],
+    +               open: false,
+    +               parentNode: [Circular *14],
+    +               querySelectorAll: [Function (anonymous)],
+    +               readOnly: false,
+    +               selected: false,
+    +               style: {},
+    +               tagName: 'BUTTON',
+    +               value: ''
+    +             },
+    +             <ref *17> FakeElement {
+    +               attributes: Map(1) {
+    +                 'type' => 'button'
+    +               },
+    +               checked: false,
+    +               childNodes: [
+    +                 FakeText {
+    +                   data: 'Receive',
+    +                   parentNode: [Circular *17]
+    +                 }
+    +               ],
+    +               className: 'button active',
+    +               dataset: {
+    +                 walletTab: 'Receive'
+    +               },
+    +               disabled: false,
+    +               hidden: false,
+    +               listeners: [
+    +                 {
+    +                   fn: [Function (anonymous)],
+    +                   once: false,
+    +                   type: 'click'
+    +                 }
+    +               ],
+    +               open: false,
+    +               parentNode: [Circular *14],
+    +               querySelectorAll: [Function (anonymous)],
+    +               readOnly: false,
+    +               selected: false,
+    +               style: {},
+    +               tagName: 'BUTTON',
+    +               value: ''
+    +             },
+    +             <ref *18> FakeElement {
+    +               attributes: Map(1) {
+    +                 'type' => 'button'
+    +               },
+    +               checked: false,
+    +               childNodes: [
+    +                 FakeText {
+    +                   data: 'History',
+    +                   parentNode: [Circular *18]
+    +                 }
+    +               ],
+    +               className: 'button',
+    +               dataset: {
+    +                 walletTab: 'History'
+    +               },
+    +               disabled: false,
+    +               hidden: false,
+    +               listeners: [
+    +                 {
+    +                   fn: [Function (anonymous)],
+    +                   once: false,
+    +                   type: 'click'
+    +                 }
+    +               ],
+    +               open: false,
+    +               parentNode: [Circular *14],
+    +               querySelectorAll: [Function (anonymous)],
+    +               readOnly: false,
+    +               selected: false,
+    +               style: {},
+    +               tagName: 'BUTTON',
+    +               value: ''
+    +             },
+    +             <ref *19> FakeElement {
+    +               attributes: Map(1) {
+    +                 'type' => 'button'
+    +               },
+    +               checked: false,
+    +               childNodes: [
+    +                 FakeText {
+    +                   data: 'Coins',
+    +                   parentNode: [Circular *19]
+    +                 }
+    +               ],
+    +               className: 'button',
+    +               dataset: {
+    +                 walletTab: 'Coins'
+    +               },
+    +               disabled: false,
+    +               hidden: false,
+    +               listeners: [
+    +                 {
+    +                   fn: [Function (anonymous)],
+    +                   once: false,
+    +                   type: 'click'
+    +                 }
+    +               ],
+    +               open: false,
+    +               parentNode: [Circular *14],
+    +               querySelectorAll: [Function (anonymous)],
+    +               readOnly: false,
+    +               selected: false,
+    +               style: {},
+    +               tagName: 'BUTTON',
+    +               value: ''
+    +             },
+    +             <ref *20> FakeElement {
+    +               attributes: Map(1) {
+    +                 'type' => 'button'
+    +               },
+    +               checked: false,
+    +               childNodes: [
+    +                 FakeText {
+    +                   data: 'Address book',
+    +                   parentNode: [Circular *20]
+    +                 }
+    +               ],
+    +               className: 'button',
+    +               dataset: {
+    +                 walletTab: 'Address book'
+    +               },
+    +               disabled: false,
+    +               hidden: false,
+    +               listeners: [
+    +                 {
+    +                   fn: [Function (anonymous)],
+    +                   once: false,
+    +                   type: 'click'
+    +                 }
+    +               ],
+    +               open: false,
+    +               parentNode: [Circular *14],
+    +               querySelectorAll: [Function (anonymous)],
+    +               readOnly: false,
+    +               selected: false,
+    +               style: {},
+    +               tagName: 'BUTTON',
+    +               value: ''
+    +             },
+    +             <ref *21> FakeElement {
+    +               attributes: Map(1) {
+    +                 'type' => 'button'
+    +               },
+    +               checked: false,
+    +               childNodes: [
+    +                 FakeText {
+    +                   data: 'Addresses',
+    +                   parentNode: [Circular *21]
+    +                 }
+    +               ],
+    +               className: 'button',
+    +               dataset: {
+    +                 walletTab: 'Addresses'
+    +               },
+    +               disabled: false,
+    +               hidden: false,
+    +               listeners: [
+    +                 {
+    +                   fn: [Function (anonymous)],
+    +                   once: false,
+    +                   type: 'click'
+    +                 }
+    +               ],
+    +               open: false,
+    +               parentNode: [Circular *14],
+    +               querySelectorAll: [Function (anonymous)],
+    +               readOnly: false,
+    +               selected: false,
+    +               style: {},
+    +               tagName: 'BUTTON',
+    +               value: ''
+    +             },
+    +             <ref *22> FakeElement {
+    +               attributes: Map(1) {
+    +                 'type' => 'button'
+    +               },
+    +               checked: false,
+    +               childNodes: [
+    +                 FakeText {
+    +                   data: 'Sign / Verify',
+    +                   parentNode: [Circular *22]
+    +                 }
+    +               ],
+    +               className: 'button',
+    +               dataset: {
+    +                 walletTab: 'Sign / Verify'
+    +               },
+    +               disabled: false,
+    +               hidden: false,
+    +               listeners: [
+    +                 {
+    +                   fn: [Function (anonymous)],
+    +                   once: false,
+    +                   type: 'click'
+    +                 }
+    +               ],
+    +               open: false,
+    +               parentNode: [Circular *14],
+    +               querySelectorAll: [Function (anonymous)],
+    +               readOnly: false,
+    +               selected: false,
+    +               style: {},
+    +               tagName: 'BUTTON',
+    +               value: ''
+    +             },
+    +             <ref *23> FakeElement {
+    +               attributes: Map(1) {
+    +                 'type' => 'button'
+    +               },
+    +               checked: false,
+    +               childNodes: [
+    +                 FakeText {
+    +                   data: 'PSBT',
+    +                   parentNode: [Circular *23]
+    +                 }
+    +               ],
+    +               className: 'button',
+    +               dataset: {
+    +                 walletTab: 'PSBT'
+    +               },
+    +               disabled: false,
+    +               hidden: false,
+    +               listeners: [
+    +                 {
+    +                   fn: [Function (anonymous)],
+    +                   once: false,
+    +                   type: 'click'
+    +                 }
+    +               ],
+    +               open: false,
+    +               parentNode: [Circular *14],
+    +               querySelectorAll: [Function (anonymous)],
+    +               readOnly: false,
+    +               selected: false,
+    +               style: {},
+    +               tagName: 'BUTTON',
+    +               value: ''
+    +             },
+    +             <ref *24> FakeElement {
+    +               attributes: Map(1) {
+    +                 'type' => 'button'
+    +               },
+    +               checked: false,
+    +               childNodes: [
+    +                 FakeText {
+    +                   data: 'Manage',
+    +                   parentNode: [Circular *24]
+    +                 }
+    +               ],
+    +               className: 'button',
+    +               dataset: {
+    +                 walletTab: 'Manage'
+    +               },
+    +               disabled: false,
+    +               hidden: false,
+    +               listeners: [
+    +                 {
+    +                   fn: [Function (anonymous)],
+    +                   once: false,
+    +                   type: 'click'
+    +                 }
+    +               ],
+    +               open: false,
+    +               parentNode: [Circular *14],
+    +               querySelectorAll: [Function (anonymous)],
+    +               readOnly: false,
+    +               selected: false,
+    +               style: {},
+    +               tagName: 'BUTTON',
+    +               value: ''
+    +             }
+    +           ],
+    +           className: 'tabs',
+    +           dataset: {},
+    +           disabled: false,
+    +           hidden: false,
+    +           listeners: [],
+    +           open: false,
+    +           parentNode: [Circular *1],
+    +           querySelectorAll: [Function (anonymous)],
+    +           readOnly: false,
+    +           selected: false,
+    +           style: {},
+    +           tagName: 'NAV',
+    +           value: ''
+    +         },
+    +         [Circular *25]
+    +       ],
+    +       className: 'page wallet-page',
+    +       dataset: {},
+    +       disabled: false,
+    +       hidden: false,
+    +       listeners: [],
+    +       open: false,
+    +       parentNode: FakeElement {
+    +         attributes: Map(0) {},
+    +         checked: false,
+    +         childNodes: [
+    +           [Circular *1]
+    +         ],
+    +         className: '',
+    +         dataset: {},
+    +         disabled: false,
+    +         hidden: false,
+    +         listeners: [],
+    +         open: false,
+    +         parentNode: null,
+    +         readOnly: false,
+    +         selected: false,
+    +         tagName: 'BODY',
+    +         value: ''
+    +       },
+    +       querySelectorAll: [Function (anonymous)],
+    +       readOnly: false,
+    +       selected: false,
+    +       style: {},
+    +       tagName: 'DIV',
+    +       value: ''
+    +     },
+    +     querySelectorAll: [Function (anonymous)],
+    +     readOnly: false,
+    +     selected: false,
+    +     style: {},
+    +     tagName: 'DIV',
+    +     value: ''
+    +   },
+    +   querySelectorAll: [Function (anonymous)],
+    +   readOnly: false,
+    +   selected: false,
+    +   style: {},
+    +   tagName: 'BUTTON',
+    +   value: ''
+    + }
+    - undefined
+    
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: wallet Addresses tab handles non-array listlabels response without throwing TypeError
+not ok 2 - wallet Addresses tab handles non-array listlabels response without throwing TypeError
+  ---
+  duration_ms: 21.267163
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/w25-s2/gui/atlas/tests/atlas-web-races-swapnet-network.test.mjs:65:1'
+  failureType: 'testCodeFailure'
+  error: 'Addresses tab should still render cleanly'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w25-s2/gui/atlas/tests/atlas-web-races-swapnet-network.test.mjs:84:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: wallet Address book pins target wallet and cancels stale writes across awaits
+not ok 3 - wallet Address book pins target wallet and cancels stale writes across awaits
+  ---
+  duration_ms: 17.13751
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/w25-s2/gui/atlas/tests/atlas-web-races-swapnet-network.test.mjs:89:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    stale alpha address book must not continue into getaddressesbylabel after wallet switch
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w25-s2/gui/atlas/tests/atlas-web-races-swapnet-network.test.mjs:131:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: wallet Send disables Sign and Broadcast buttons while money calls are in-flight
+not ok 4 - wallet Send disables Sign and Broadcast buttons while money calls are in-flight
+  ---
+  duration_ms: 19.027465
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/w25-s2/gui/atlas/tests/atlas-web-races-swapnet-network.test.mjs:140:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Sign button must be disabled while sign is in-flight
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w25-s2/gui/atlas/tests/atlas-web-races-swapnet-network.test.mjs:185:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: swapnet-invitation-entry clears prepared id before execute and re-enables review on error
+not ok 5 - swapnet-invitation-entry clears prepared id before execute and re-enables review on error
+  ---
+  duration_ms: 15.152159
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/w25-s2/gui/atlas/tests/atlas-web-races-swapnet-network.test.mjs:206:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Review button must re-enable after execute error
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w25-s2/gui/atlas/tests/atlas-web-races-swapnet-network.test.mjs:252:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: swapnetWorkspace distinguishes unnamed wallet from Use node binding without collision
+not ok 6 - swapnetWorkspace distinguishes unnamed wallet from Use node binding without collision
+  ---
+  duration_ms: 8.138505
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/w25-s2/gui/atlas/tests/atlas-web-races-swapnet-network.test.mjs:262:1'
+  failureType: 'testCodeFailure'
+  error: 'unnamed wallet must have explicit label'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w25-s2/gui/atlas/tests/atlas-web-races-swapnet-network.test.mjs:289:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: swapnetWorkspace rejects invalid or non-positive market lifetime hours
+not ok 7 - swapnetWorkspace rejects invalid or non-positive market lifetime hours
+  ---
+  duration_ms: 18.984356
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/w25-s2/gui/atlas/tests/atlas-web-races-swapnet-network.test.mjs:306:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    invalid lifetime "" must not prepare a mandate
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w25-s2/gui/atlas/tests/atlas-web-races-swapnet-network.test.mjs:345:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: networkView cleanup cancels in-flight loadBlocks RPC loop
+not ok 8 - networkView cleanup cancels in-flight loadBlocks RPC loop
+  ---
+  duration_ms: 18.429062
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/w25-s2/gui/atlas/tests/atlas-web-races-swapnet-network.test.mjs:349:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    cleanup must cancel remaining block reads instead of continuing the 8-block loop
+    
+    16 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 16
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w25-s2/gui/atlas/tests/atlas-web-races-swapnet-network.test.mjs:379:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Bridge.invoke handles null rejection without throwing TypeError
+not ok 9 - Bridge.invoke handles null rejection without throwing TypeError
+  ---
+  duration_ms: 7.751555
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/w25-s2/gui/atlas/tests/atlas-web-races-swapnet-network.test.mjs:382:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The validation function is expected to return "true". Received false
+    
+    Caught error:
+    
+    TypeError: Cannot read properties of null (reading 'message')
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    async TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w25-s2/gui/atlas/tests/atlas-web-races-swapnet-network.test.mjs:390:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 0
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 630.964245

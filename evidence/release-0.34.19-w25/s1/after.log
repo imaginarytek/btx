@@ -1,0 +1,10 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.19s
+     Running unittests src/lib.rs (target/debug/deps/atlas_core-972ba7bcca94be09)
+
+running 3 tests
+test rpc::tests::read_response_aborts_on_connection_reset_as_unknown ... ok
+test rpc::tests::read_response_retries_eintr_and_transient_timeouts ... ok
+test journal::tests::clean_rejection_clears_unresolved_while_unknown_remains_unresolved ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 50 filtered out; finished in 0.05s
+

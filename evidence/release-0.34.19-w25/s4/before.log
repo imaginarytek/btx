@@ -1,0 +1,9 @@
+=== BEFORE (unpatched live-build-0.34.19) ===
+[check1] Poly256::InfNorm(INT32_MIN) = 0 (expected 2147483647)
+[check2] WindowCap(MAX_MONEY, 87841639) = 116290448384 (expected 2100000000000000)
+[check2] WindowCap(MAX_MONEY, UINT32_MAX) = 0 (expected 2100000000000000)
+[check3a] VerifyOpening(empty_com) safe_false=0 wait_status=11
+[check3b] VerifyWeakOpening(empty_com) safe_false=0 wait_status=11
+[check4] NullifierSet concurrent race anomalies = 0
+[summary] failures = 4
+EXIT_CODE=1

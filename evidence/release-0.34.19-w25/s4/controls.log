@@ -1,0 +1,10 @@
+=== CONTROLS (patched w25-s4, built with -fsanitize=undefined -fno-sanitize-recover=all) ===
+[control] Poly256::InfNorm(INT32_MAX) = 2147483647
+[control] Poly256::InfNorm(-12345) = 12345
+[control] WindowCap(1000*COIN, 1000) = 10000000000
+[control] WindowCap(0, 1000, 250*COIN) = 25000000000
+[control] WindowCap(1000*COIN, 0, 50*COIN) = 5000000000
+[control] BDLOP VerifyOpening(valid) = 1
+[control] NullifierSet netting manifest & recovery exit OK
+[control] failures = 0
+EXIT_CODE=0

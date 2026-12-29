@@ -1,0 +1,111 @@
+=== W25 S3 CONTROLS & INVARIANT CHECKS ===
+Tue Dec 29 02:19:18 AM UTC 2026
+--- 1. Remaining getInt/get_bool/get_real in modelnetpage.cpp ---
+51:        return v.getInt<int64_t>();
+67:        return v.getInt<int>();
+83:        return v.get_real();
+98:    return obj[key].get_bool();
+502:    if (v.isBool()) return v.get_bool() ? QObject::tr("yes") : QObject::tr("no");
+707:            return obj[key].get_bool() ? QObject::tr("yes") : QObject::tr("no");
+2052:        if (v.isBool()) return v.get_bool() ? QStringLiteral("true") : QStringLiteral("false");
+--- 2. tryRpc(..., &err) call sites ---
+2378:    if (const auto xfer = tryRpc("getmodeltransfers", UniValue(UniValue::VARR), &xfer_err)) {
+2385:    if (const auto job = tryRpc("getmodeljob", UniValue(UniValue::VARR), &job_err)) {
+2398:    if (const auto listed = tryRpc("listmodels", UniValue(UniValue::VARR), &list_err)) {
+--- 3. m_campaign_generation sites ---
+src/qt/modelnetpage.cpp:1850:    ++m_campaign_generation;
+src/qt/modelnetpage.cpp:1928:    ++m_campaign_generation;
+src/qt/modelnetpage.cpp:1956:    ++m_campaign_generation;
+src/qt/modelnetpage.cpp:2033:    ++m_campaign_generation;
+src/qt/modelnetpage.cpp:2088:    ++m_campaign_generation;
+src/qt/modelnetpage.cpp:2131:void ModelNetPage::pollCampaign(const QString& id, int attempt, uint64_t generation)
+src/qt/modelnetpage.cpp:2133:    if (generation != m_campaign_generation || attempt >= 20 || id.isEmpty()) return;
+src/qt/modelnetpage.cpp:2137:    if (!status || generation != m_campaign_generation) return;
+src/qt/modelnetpage.cpp:2141:        pollCampaign(id, attempt + 1, generation);
+src/qt/modelnetpage.cpp:2147:    ++m_campaign_generation;
+src/qt/modelnetpage.cpp:2158:    const uint64_t generation = m_campaign_generation;
+src/qt/modelnetpage.cpp:2160:        pollCampaign(full_uri, 0, generation);
+src/qt/modelnetpage.h:87:    void pollCampaign(const QString& id, int attempt, uint64_t generation);
+src/qt/modelnetpage.h:115:    uint64_t m_campaign_generation{0};
+--- 4. QPointer<ModelNetPage> UAF guards ---
+1986:    QPointer<ModelNetPage> self(this);
+1987-    const auto reply = QMessageBox::question(
+1988-        this,
+1989-        tr("Confirm bounty inspection"),
+1990-        tr("preparebountyfunding / inspectbountytransaction will be shown. This page will not broadcast. There is no automatic spend."),
+1991-        QMessageBox::Yes | QMessageBox::Cancel,
+1992-        QMessageBox::Cancel);
+1993-    if (!self) return;
+1994-    if (reply != QMessageBox::Yes) {
+1995-        ui->modelsOutput->setPlainText(tr("Bounty funding cancelled. No transaction was created or broadcast."));
+1996-        return;
+--
+2070:    QPointer<ModelNetPage> self(this);
+2071-    const auto reply = QMessageBox::question(
+2072-        this,
+2073-        tr("Confirm funding inspection"),
+2074-        tr("Amount (atoms): %1\nFee (atoms): %2\nSHA-256 hashlock: %3\nRefund height: %4\nRelease identity: %5\n\nThis page will not broadcast. There is no automatic spend.")
+2075-            .arg(field("amount_atoms"), field("fee_atoms"), field("key_hash"), field("refund_height"), release_id),
+2076-        QMessageBox::Yes | QMessageBox::Cancel,
+2077-        QMessageBox::Cancel);
+2078-    if (!self) return;
+2079-    if (reply != QMessageBox::Yes) {
+2080-        ui->modelsOutput->setPlainText(tr("Funding cancelled. No transaction was created or broadcast."));
+--- 5. pollFeedSequence visibility guard ---
+2100:void ModelNetPage::pollFeedSequence()
+2101-{
+2102-#ifdef ENABLE_MODELNET
+2103-    if (!m_client_model || !isVisible()) return;
+2104-    const auto st = tryRpc("getmodelfeedsequence", UniValue(UniValue::VARR));
+2105-    if (!st) return;
+2106-    const int64_t seq = SafeUniInt64(*st, "feed_sequence", 0);
+--- 6. showFundPlan params & hashlock_algorithm ---
+2041:    const auto result = tryRpc("preparefundmodelrelease", params, &err);
+2044:            tr("preparefundmodelrelease failed.\n") + err);
+2064:    lines << tr("Hashlock algorithm: %1").arg(result->exists("hashlock_algorithm") ? field("hashlock_algorithm") : field("htlc"));
+--- 7. transactiondesc.cpp shielding logic ---
+217-        }
+218-
+219:        CAmount shielded_vb = 0;
+220:        bool valid_shielded_vb = true;
+221-        if (wtx.tx->HasShieldedBundle()) {
+222:            shielded_vb = GetShieldedTxValueBalance(wtx.tx->GetShieldedBundle());
+223:            if (shielded_vb < -MAX_MONEY || shielded_vb > MAX_MONEY) {
+224:                valid_shielded_vb = false;
+225:                shielded_vb = 0;
+226-            }
+227-        }
+228-
+229:        isminetype fAllToMe = ISMINE_SPENDABLE;
+230:        if (wtx.tx->vout.empty() || (valid_shielded_vb && shielded_vb < 0)) {
+231:            fAllToMe = ISMINE_NO;
+232-        } else {
+233-            for (const isminetype mine : wtx.txout_is_mine)
+234-            {
+235:                if(fAllToMe > mine) fAllToMe = mine;
+236-            }
+237-        }
+--
+278-            }
+279-
+280:            if (valid_shielded_vb && shielded_vb < 0)
+281-            {
+282:                strHTML += "<b>" + tr("Debit") + ":</b> " + BitcoinUnits::formatHtmlWithUnit(font_for_money, unit, shielded_vb) + "<br>";
+283-            }
+284-
+285:            if (fAllToMe)
+286-            {
+287-                // Payment to self
+--
+292-            }
+293-
+294:            CAmount nTxFee = valid_shielded_vb ? (nDebit + shielded_vb - wtx.tx->GetValueOut()) : 0;
+295-            if (nTxFee > 0)
+296-                strHTML += "<b>" + tr("Transaction fee") + ":</b> " + BitcoinUnits::formatHtmlWithUnit(font_for_money, unit, -nTxFee) + "<br>";
+--- 8. Modified files check ---
+ M src/qt/modelnetpage.cpp
+ M src/qt/modelnetpage.h
+ M src/qt/transactiondesc.cpp
+--- 9. Forbidden term scan on git diff ---
+PASS: zero forbidden terms in diff
+--- 10. live-build-0.34.19 cleanliness check ---

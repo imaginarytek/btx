@@ -1,0 +1,122 @@
+=== W25 S3 BASELINE AUDIT ===
+Tue Dec 29 02:10:55 AM UTC 2026
+31009d26119f7d680347eef1cb70531409c214ab
+--- raw UniValue accessors in modelnetpage.cpp ---
+52:        const int fp = model["format_profile"].getInt<int>();
+75:        return obj[key].getInt<int64_t>();
+85:        return obj[key].getInt<int>();
+94:    return obj[key].get_bool();
+239:        const double d = v.get_real();
+251:        return HumanBytes(static_cast<int64_t>(v.get_real())) + QStringLiteral("/s");
+382:    if (job.exists("active") && job["active"].get_bool()) {
+384:    } else if (job.exists("running") && job["running"].get_bool()) {
+408:        lines << QObject::tr("Enabled: %1").arg(info["enabled"].get_bool() ? QStringLiteral("yes")
+423:            if (gpu.exists("mining_active") && gpu["mining_active"].get_bool()) {
+426:                    gpu_line += QStringLiteral(" @") + QString::number(gpu["mining_intensity"].getInt<int>()) +
+429:            } else if (gpu.exists("mining_allowed") && !gpu["mining_allowed"].get_bool()) {
+473:    if (v.isBool()) return v.get_bool() ? QObject::tr("yes") : QObject::tr("no");
+483:        return v.getInt<int>() != 0 ? QObject::tr("yes") : QObject::tr("no");
+578:                bytes = (*q)["bytes"].getInt<int64_t>();
+580:                bytes = (*q)["quota_bytes"].getInt<int64_t>();
+583:                used = (*q)["used_bytes"].getInt<int64_t>();
+585:                used = (*q)["used"].getInt<int64_t>();
+678:            return obj[key].get_bool() ? QObject::tr("yes") : QObject::tr("no");
+681:            return QString::number(obj[key].getInt<int64_t>());
+778:    if (obj[key].isNum()) return obj[key].getInt<int64_t>();
+999:            && p["percent_ready"].getInt<int>() >= 100) {
+1047:                    if (v[k][pk].isNum()) percent = v[k][pk].getInt<int>();
+1524:                connected_peers = cov["connected_peers_queried"].getInt<int>();
+1527:                index_peers = cov["index_peers_queried"].getInt<int>();
+1529:            if (cov.exists("local") && cov["local"].get_bool()) {
+1608:        if (rel && (*rel).exists("target_atoms") && (*rel)["target_atoms"].getInt<int64_t>() > 0) {
+1609:            const int64_t target = (*rel)["target_atoms"].getInt<int64_t>();
+1610:            const int64_t confirmed = (*rel).exists("confirmed_funded_atoms") ? (*rel)["confirmed_funded_atoms"].getInt<int64_t>() : 0;
+1611:            const int64_t remaining = (*rel).exists("remaining_atoms") ? (*rel)["remaining_atoms"].getInt<int64_t>() : 0;
+1614:                pct = QString::number((*rel)["funded_percent"].get_real(), 'f', 1) + QStringLiteral("%");
+1616:            const bool known = !(*rel).exists("value_known") || (*rel)["value_known"].get_bool();
+1621:                      .arg((*rel).exists("pledged_atoms") ? (*rel)["pledged_atoms"].getInt<int64_t>() : 0);
+1996:        if (v.isNum()) return QString::number(v.getInt<int64_t>());
+1998:        if (v.isBool()) return v.get_bool() ? QStringLiteral("true") : QStringLiteral("false");
+2051:        seq = (*st)["feed_sequence"].getInt<int64_t>();
+--- tryRpc followed by callRpc sites ---
+1234:QString ModelNetPage::callRpc(const std::string& method, const UniValue& params) const
+1260:std::optional<UniValue> ModelNetPage::tryRpc(const std::string& method, const UniValue& params) const
+1321:        const auto info = tryRpc("getresourcegovernorinfo", UniValue(UniValue::VARR));
+1341:        info = tryRpc("getsetupstatus", UniValue(UniValue::VARR));
+1345:            info = tryRpc("checkmodelsetup", UniValue(UniValue::VARR));
+1349:                info = tryRpc("getmodelnetworkinfo", UniValue(UniValue::VARR));
+1384:    const auto profile = tryRpc("getmodelprofile", UniValue(UniValue::VARR));
+1385:    const auto cloud = tryRpc("getcloudstorageinfo", UniValue(UniValue::VARR));
+1410:    const auto listed = tryRpc("listmodelwatches", UniValue(UniValue::VARR));
+1413:    const auto sequence = tryRpc("getmodeleventsequence", UniValue(UniValue::VARR));
+1431:    const auto events = tryRpc("getmodelevents", params);
+1449:    const auto parsed = tryRpc("listmodels", UniValue(UniValue::VARR));
+1743:    const auto status = tryRpc("getsearchstatus", params);
+1753:        const auto refreshed = tryRpc(m_last_search_method, m_last_search_params);
+1865:    const auto result = tryRpc(method, params);
+1867:        ui->modelsOutput->setPlainText(callRpc(method, params));
+1912:        callRpc("getmodel", params));
+1945:        callRpc("getbountycapabilities") + QLatin1Char('\n') +
+1946:        callRpc("searchbounties", params));
+1955:        callRpc("getbountycapabilities"));
+1964:        callRpc("getbountycapabilities"));
+1987:    const auto result = tryRpc("preparefundmodelrelease", params);
+1990:            tr("preparefundmodelrelease failed.\n") + callRpc("preparefundmodelrelease", params));
+2040:        callRpc("cacheencryptedmodel", params));
+2047:    const auto st = tryRpc("getmodelfeedsequence", UniValue(UniValue::VARR));
+2065:        if (const auto feed = tryRpc("getmodelfeed", params)) {
+2082:    const auto status = tryRpc("getmodelreleaseeconomics", params);
+2100:        callRpc("getmodeleconomyentry", params) + QLatin1Char('\n') +
+2101:        callRpc("getmodeldirectoryentry", params));
+2139:    const auto result = tryRpc("publishmodelsearchrecord", params);
+2141:        ui->publishOutput->setPlainText(callRpc("publishmodelsearchrecord", params));
+2258:        const auto preview = tryRpc("openmodelshare", share_params);
+2263:                callRpc("openmodelshare", share_params));
+2278:    const auto result = tryRpc("importmodel", params);
+2281:        ui->publishOutput->setPlainText(callRpc("importmodel", params));
+2316:    if (const auto xfer = tryRpc("getmodeltransfers", UniValue(UniValue::VARR))) {
+2320:                    callRpc("getmodeltransfers");
+2323:    if (const auto job = tryRpc("getmodeljob", UniValue(UniValue::VARR))) {
+2330:        downloads += callRpc("getmodeljob");
+2335:    if (const auto listed = tryRpc("listmodels", UniValue(UniValue::VARR))) {
+2338:        shared += QLatin1String("\n\n") + callRpc("listmodels");
+2345:    const auto caps = tryRpc("getbtxruntimecapabilities", UniValue(UniValue::VARR));
+2385:    const auto plan = tryRpc("planbtxcapability", params);
+2395:    const auto got = tryRpc("ensurebtxcapability", ens_params);
+2424:    const auto got = tryRpc("prefetchbtxcapability", CapabilityRpcParams(o));
+2433:    const auto got = tryRpc("sleepbtxcapability", CapabilityRpcParams(o));
+2443:    const auto got = tryRpc("releasebtxcapability", CapabilityRpcParams(o));
+2454:    const auto got = tryRpc("wakebtxcapability", CapabilityRpcParams(o));
+2479:    const auto got = tryRpc("planbtxcapabilityupdate", CapabilityRpcParams(o));
+2498:    const auto got = tryRpc("switchbtxcapability", CapabilityRpcParams(o));
+2508:    const auto got = tryRpc("getbtxcapabilityevents", CapabilityRpcParams(o));
+2519:    const auto got = tryRpc("getbtxttctrace", CapabilityRpcParams(o));
+2528:    const auto got = tryRpc("getbtxruntimecapabilities", CapabilityRpcParams(o));
+2551:        if (const auto feed = tryRpc("getmodelfeed", params)) {
+2558:                tr("getmodelnetworkinfo") + QLatin1Char('\n') + callRpc("getmodelnetworkinfo") +
+2565:        callRpc("searchcollections") +
+2569:        callRpc("searchpublishers") +
+2572:        callRpc("listmodelidentities") +
+2575:        tr("getmodelpolicy") + QLatin1Char('\n') + callRpc("getmodelpolicy") +
+2578:        tr("getmodelpeers") + QLatin1Char('\n') + callRpc("getmodelpeers") +
+--- QMessageBox::question sites ---
+1933:    const auto reply = QMessageBox::question(
+2016:    const auto reply = QMessageBox::question(
+--- pollCampaign / pollFeedSequence ---
+src/qt/modelnetpage.h:87:    void pollCampaign(const QString& id, int attempt);
+src/qt/modelnetpage.h:88:    void pollFeedSequence();
+src/qt/modelnetpage.cpp:1170:    connect(feed_timer, &QTimer::timeout, this, &ModelNetPage::pollFeedSequence);
+src/qt/modelnetpage.cpp:2043:void ModelNetPage::pollFeedSequence()
+src/qt/modelnetpage.cpp:2077:void ModelNetPage::pollCampaign(const QString& id, int attempt)
+src/qt/modelnetpage.cpp:2087:    QTimer::singleShot(1500, this, [this, id, attempt]() { pollCampaign(id, attempt + 1); });
+src/qt/modelnetpage.cpp:2102:    pollCampaign(full_uri, 0);
+--- transactiondesc.cpp fAllToMe / shielded_vb ---
+219:        isminetype fAllToMe = ISMINE_SPENDABLE;
+222:            if(fAllToMe > mine) fAllToMe = mine;
+266:            if (fAllToMe)
+275:            CAmount shielded_vb = 0;
+276:            bool valid_shielded_vb = true;
+278:                shielded_vb = GetShieldedTxValueBalance(wtx.tx->GetShieldedBundle());
+279:                if (shielded_vb < -MAX_MONEY || shielded_vb > MAX_MONEY) {
+280:                    valid_shielded_vb = false;
+283:            CAmount nTxFee = valid_shielded_vb ? (nDebit + shielded_vb - wtx.tx->GetValueOut()) : 0;

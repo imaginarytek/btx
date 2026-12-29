@@ -1,0 +1,9 @@
+=== AFTER (patched w25-s4, built with -fsanitize=undefined -fno-sanitize-recover=all) ===
+[check1] Poly256::InfNorm(INT32_MIN) = 2147483647 (expected 2147483647)
+[check2] WindowCap(MAX_MONEY, 87841639) = 2100000000000000 (expected 2100000000000000)
+[check2] WindowCap(MAX_MONEY, UINT32_MAX) = 2100000000000000 (expected 2100000000000000)
+[check3a] VerifyOpening(empty_com) safe_false=1 wait_status=0
+[check3b] VerifyWeakOpening(empty_com) safe_false=1 wait_status=0
+[check4] NullifierSet concurrent race anomalies = 0
+[summary] failures = 0
+EXIT_CODE=0

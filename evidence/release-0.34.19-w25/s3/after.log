@@ -1,0 +1,14 @@
+=== W25 S3 COMPILE & STATIC VERIFICATION ===
+Tue Dec 29 02:18:12 AM UTC 2026
+MOC_BIN=/usr/lib/qt6/libexec/moc
+--- 1. Running moc on src/qt/modelnetpage.h ---
+moc exit=0
+--- 2. Compiling moc_modelnetpage.cpp ---
+moc compile exit=0
+--- 3. Compiling src/qt/modelnetpage.cpp ---
+modelnetpage.cpp compile exit=0
+--- 4. Compiling src/qt/transactiondesc.cpp ---
+transactiondesc.cpp compile exit=0
+-rw-r--r-- 1 antigravity antigravity 824K Dec 29 02:18 /tmp/w25_s3_obj/moc_modelnetpage.cpp.o
+-rw-r--r-- 1 antigravity antigravity  10M Dec 29 02:18 /tmp/w25_s3_obj/modelnetpage.cpp.o
+-rw-r--r-- 1 antigravity antigravity 4.8M Dec 29 02:18 /tmp/w25_s3_obj/transactiondesc.cpp.o

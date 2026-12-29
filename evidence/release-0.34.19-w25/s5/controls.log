@@ -1,0 +1,15 @@
+=== Running probe_after (controls) against patched w25-s5 ===
+=== Valid derivation path controls ===
+[ACCEPT-CHECK] canonical_bcp1_deposit path="m/87h/0h/0h/0/0" -> ACCEPTED [0x80000057, 0x80000000, 0x80000000, 0x00000000, 0x00000000] (EXACT MATCH)
+[ACCEPT-CHECK] canonical_bcp1_change path="m/87'/1'/2'/1/42" -> ACCEPTED [0x80000057, 0x80000001, 0x80000002, 0x00000001, 0x0000002a] (EXACT MATCH)
+[ACCEPT-CHECK] max_hardened_and_unhardened path="M/0H/2147483647'/2147483647" -> ACCEPTED [0x80000000, 0xffffffff, 0x7fffffff] (EXACT MATCH)
+[ACCEPT-CHECK] unhardened_2p31 path="m/2147483648" -> ACCEPTED [0x80000000] (EXACT MATCH)
+[ACCEPT-CHECK] unhardened_max_u32 path="m/4294967295" -> ACCEPTED [0xffffffff] (EXACT MATCH)
+=== Malformed path controls ===
+[REJECT-CHECK] empty path="" -> REJECTED
+[REJECT-CHECK] trailing_slash_only path="m/" -> REJECTED
+[REJECT-CHECK] non_digit path="m/abc" -> REJECTED
+[REJECT-CHECK] missing_m_prefix path="87h/0h" -> REJECTED
+[REJECT-CHECK] double_slash path="m/1//2" -> REJECTED
+SUMMARY: failures=0
+PROBE_CONTROLS_EXIT=0

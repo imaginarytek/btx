@@ -1,0 +1,123 @@
+   Compiling btx-atlas-core v0.1.0 (/home/antigravity/btx-daily-run/worktrees/w25-s1/gui/atlas/crates/atlas-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.38s
+     Running unittests src/lib.rs (target/debug/deps/atlas_core-972ba7bcca94be09)
+
+running 53 tests
+test agent::tests::wallet_denied ... ok
+test amount::tests::exact ... ok
+test amount::tests::reject ... ok
+test agent::tests::secrets_not_projected ... ok
+test files::tests::a_suggested_name_is_a_plain_file_name_with_an_extension ... ok
+test amount::tests::roundtrip ... ok
+test journal::tests::corrupt ... ok
+test links::tests::a_windows_drive_file_url_drops_one_leading_slash ... ok
+test links::tests::unc_and_device_paths_are_rejected ... ok
+test links::tests::a_file_url_from_finder_reads_the_same_file ... ok
+test money::tests::draft_rejects_float_and_duplicates ... ok
+test money::tests::draft_summary_names_reviewed_change_address ... ok
+test money::tests::funded_summary_nonzero_change_names_address ... ok
+test money::tests::funded_summary_zero_change_does_not_claim_restriction ... ok
+test links::tests::uri_is_kept_and_a_btx_file_must_hold_one_uri ... ok
+test money::tests::skeleton_excludes_witness_not_outputs ... ok
+test money::tests::unnamed_wallet_is_explicit_in_draft_summary ... ok
+test money::tests::mixed_case_duplicate_recipient_and_change_collision_rejected ... ok
+test operations::tests::args_key_export_denied ... ok
+test operations::tests::args_unwrap_and_feed_reads_require_local_scope ... ok
+test operations::tests::block_header_read_is_local_to_atlas ... ok
+test operations::tests::bundle_and_key_credentials_hidden_in_summary ... ok
+test operations::tests::directory_and_swap_reads ... ok
+test operations::tests::epoch ... ok
+test money::tests::uppercase_bech32_change_matches_by_canonical_script_pubkey ... ok
+test operations::tests::import_and_viewing_key_methods_are_secret_and_redacted ... ok
+test operations::tests::importdescriptors_summary_hides_material ... ok
+test operations::tests::key_export_denied ... ok
+test operations::tests::network_queries ... ok
+test operations::tests::no_agent_writes ... ok
+test operations::tests::path_reads_need_approval ... ok
+test operations::tests::options_private_key_export_denied ... ok
+test operations::tests::psbt_sign_summary_shows_options_and_warns ... ok
+test operations::tests::read_is_not_prefix ... ok
+test operations::tests::seed_and_viewing_key_export_denied ... ok
+test operations::tests::state ... ok
+test operations::tests::single_use ... ok
+test operations::tests::walletpassphrase_args_summary_hides_passphrase ... ok
+test rpc::tests::chunked ... ok
+test operations::tests::zero_spend ... ok
+test rpc::tests::encode_wallet ... ok
+test rpc::tests::read_response_aborts_on_connection_reset_as_unknown ... ok
+test rpc::tests::read_response_retries_eintr_and_transient_timeouts ... ok
+test rpc::tests::redirects ... ok
+test rpc::tests::response ... ok
+test settings::tests::reject_injection ... ok
+test settings::tests::retains_other_sections ... ok
+test strict_json::tests::escaped ... ok
+test strict_json::tests::exact ... ok
+test strict_json::tests::duplicates ... ok
+test strict_json::tests::structure ... ok
+test journal::tests::reload ... ok
+test journal::tests::clean_rejection_clears_unresolved_while_unknown_remains_unresolved ... ok
+
+test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/rpc_contract.rs (target/debug/deps/rpc_contract-42c368d9f30216e7)
+
+running 7 tests
+test framing_ambiguity_unknown ... ok
+test native_review_keeps_timeout_hides_passphrase ... ok
+test approval_is_not_portable_across_connection ... ok
+test model_output_cannot_export_keys ... ok
+test request_and_response_exact_wire ... ok
+test unnamed_wallet_and_node_have_distinct_paths ... ok
+test refuses_non_loopback_and_hostnames ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/swapnet_review.rs (target/debug/deps/swapnet_review-bf2c5b9dbf346cd0)
+
+running 9 tests
+test lookup_timeouts_are_not_mutation_unknown ... ok
+test immutable_comparison_detects_financial_changes_but_not_progress ... ok
+test only_exact_request_shapes_select_the_preview ... ok
+test final_review_shows_exact_stored_terms_and_expiry_without_extending_it ... ok
+test orchestration_cancel_and_changed_terms_do_not_submit ... ok
+test wrong_identity_wallet_missing_or_malformed_amount_refuses_review ... ok
+test orchestration_real_mutation_failure_keeps_its_outcome_and_no_retry ... ok
+test orchestration_preflight_timeouts_never_dispatch_or_claim_unknown ... ok
+test orchestration_uses_trusted_summary_rechecks_then_submits_original_once ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests atlas_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Checking typenum v1.20.1
+    Checking cfg-if v1.0.5
+    Checking serde_core v1.0.230
+    Checking libc v0.2.191
+    Checking linux-raw-sys v0.12.1
+    Checking bitflags v2.13.2
+    Checking const-oid v0.10.3
+    Checking rustix v1.1.6
+    Checking hybrid-array v0.4.16
+    Checking getrandom v0.4.4
+    Checking cpufeatures v0.3.2
+    Checking crypto-common v0.2.2
+    Checking block-buffer v0.12.2
+    Checking zmij v1.0.23
+    Checking once_cell v1.21.4
+    Checking fastrand v2.5.0
+    Checking memchr v2.8.4
+    Checking itoa v1.0.19
+    Checking serde v1.0.230
+    Checking digest v0.11.3
+    Checking tempfile v3.27.0
+    Checking sha2 v0.11.3
+    Checking serde_json v1.0.157
+    Checking base64 v0.22.1
+    Checking zeroize v1.9.2
+    Checking qrcode v0.15.0
+    Checking btx-atlas-core v0.1.0 (/home/antigravity/btx-daily-run/worktrees/w25-s1/gui/atlas/crates/atlas-core)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.02s
