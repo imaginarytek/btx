@@ -1,0 +1,244 @@
+# unpatched contrib/modelnet lab RPC helpers
+# base ec7bc04d79827a78b0c962383f06f33d906d31b9
+# Darwin Python 3.14.8
+$ cd contrib/modelnet && python3 -W error::ResourceWarning -m unittest -v test_lab_rpc_fd
+test_bad_json_closes_fd (test_lab_rpc_fd.BountyScenariosRpcTests.test_bad_json_closes_fd) ... ok
+test_missing_socket_closes_fd (test_lab_rpc_fd.BountyScenariosRpcTests.test_missing_socket_closes_fd) ... FAIL
+test_success_returns_result (test_lab_rpc_fd.BountyScenariosRpcTests.test_success_returns_result) ... ok
+test_timeout_closes_fd (test_lab_rpc_fd.BountyScenariosRpcTests.test_timeout_closes_fd) ... FAIL
+test_unserializable_request_closes_fd (test_lab_rpc_fd.BountyScenariosRpcTests.test_unserializable_request_closes_fd) ... FAIL
+test_bad_json_closes_fd (test_lab_rpc_fd.GraniteHostRoundtripRpcTests.test_bad_json_closes_fd) ... ok
+test_missing_socket_closes_fd (test_lab_rpc_fd.GraniteHostRoundtripRpcTests.test_missing_socket_closes_fd) ... FAIL
+test_success_returns_result (test_lab_rpc_fd.GraniteHostRoundtripRpcTests.test_success_returns_result) ... ok
+test_timeout_closes_fd (test_lab_rpc_fd.GraniteHostRoundtripRpcTests.test_timeout_closes_fd) ... FAIL
+test_unserializable_request_closes_fd (test_lab_rpc_fd.GraniteHostRoundtripRpcTests.test_unserializable_request_closes_fd) ... FAIL
+test_bad_json_closes_fd (test_lab_rpc_fd.GraniteLoopbackRetrieveRpcTests.test_bad_json_closes_fd) ... ok
+test_missing_socket_closes_fd (test_lab_rpc_fd.GraniteLoopbackRetrieveRpcTests.test_missing_socket_closes_fd) ... FAIL
+test_success_returns_result (test_lab_rpc_fd.GraniteLoopbackRetrieveRpcTests.test_success_returns_result) ... ok
+test_timeout_closes_fd (test_lab_rpc_fd.GraniteLoopbackRetrieveRpcTests.test_timeout_closes_fd) ... FAIL
+test_unserializable_request_closes_fd (test_lab_rpc_fd.GraniteLoopbackRetrieveRpcTests.test_unserializable_request_closes_fd) ... FAIL
+test_bad_json_closes_fd (test_lab_rpc_fd.GraniteSecondProcessRetrieveRpcTests.test_bad_json_closes_fd) ... ok
+test_missing_socket_closes_fd (test_lab_rpc_fd.GraniteSecondProcessRetrieveRpcTests.test_missing_socket_closes_fd) ... FAIL
+test_success_returns_result (test_lab_rpc_fd.GraniteSecondProcessRetrieveRpcTests.test_success_returns_result) ... ok
+test_timeout_closes_fd (test_lab_rpc_fd.GraniteSecondProcessRetrieveRpcTests.test_timeout_closes_fd) ... FAIL
+test_unserializable_request_closes_fd (test_lab_rpc_fd.GraniteSecondProcessRetrieveRpcTests.test_unserializable_request_closes_fd) ... FAIL
+test_bad_json_closes_fd (test_lab_rpc_fd.GraniteUserScenariosRpcTests.test_bad_json_closes_fd) ... ok
+test_missing_socket_closes_fd (test_lab_rpc_fd.GraniteUserScenariosRpcTests.test_missing_socket_closes_fd) ... FAIL
+test_success_returns_result (test_lab_rpc_fd.GraniteUserScenariosRpcTests.test_success_returns_result) ... ok
+test_timeout_closes_fd (test_lab_rpc_fd.GraniteUserScenariosRpcTests.test_timeout_closes_fd) ... FAIL
+test_unserializable_request_closes_fd (test_lab_rpc_fd.GraniteUserScenariosRpcTests.test_unserializable_request_closes_fd) ... FAIL
+test_bad_json_closes_fd (test_lab_rpc_fd.TwoHelperRetrieveRpcTests.test_bad_json_closes_fd) ... ok
+test_missing_socket_closes_fd (test_lab_rpc_fd.TwoHelperRetrieveRpcTests.test_missing_socket_closes_fd) ... FAIL
+test_success_returns_result (test_lab_rpc_fd.TwoHelperRetrieveRpcTests.test_success_returns_result) ... ok
+test_timeout_closes_fd (test_lab_rpc_fd.TwoHelperRetrieveRpcTests.test_timeout_closes_fd) ... FAIL
+test_unserializable_request_closes_fd (test_lab_rpc_fd.TwoHelperRetrieveRpcTests.test_unserializable_request_closes_fd) ... FAIL
+
+======================================================================
+FAIL: test_missing_socket_closes_fd (test_lab_rpc_fd.BountyScenariosRpcTests.test_missing_socket_closes_fd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 138, in test_missing_socket_closes_fd
+    fd_before = self._assert_closes_on_error(self.tmp / "missing.sock", [], OSError)
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 133, in _assert_closes_on_error
+    self.assertFalse(leaked, f"{self.SCRIPT} left its RPC socket open after {error.__name__}: {res_warnings}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : e2e-bounty-scenarios left its RPC socket open after OSError: ['unclosed <test_lab_rpc_fd._LabRpcCase._assert_closes_on_error.<locals>.RecordingSocket fd=5, family=1, type=1, proto=0>']
+
+======================================================================
+FAIL: test_timeout_closes_fd (test_lab_rpc_fd.BountyScenariosRpcTests.test_timeout_closes_fd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 154, in test_timeout_closes_fd
+    self._assert_closes_on_error(sock, [], TimeoutError, timeout=0.1)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 133, in _assert_closes_on_error
+    self.assertFalse(leaked, f"{self.SCRIPT} left its RPC socket open after {error.__name__}: {res_warnings}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : e2e-bounty-scenarios left its RPC socket open after TimeoutError: ['unclosed <test_lab_rpc_fd._LabRpcCase._assert_closes_on_error.<locals>.RecordingSocket fd=6, family=1, type=1, proto=0, raddr=/tmp/btx-rpc-qpu4ailr/slow.sock>']
+
+======================================================================
+FAIL: test_unserializable_request_closes_fd (test_lab_rpc_fd.BountyScenariosRpcTests.test_unserializable_request_closes_fd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 146, in test_unserializable_request_closes_fd
+    fd_before = self._assert_closes_on_error(sock, [object()], TypeError)
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 133, in _assert_closes_on_error
+    self.assertFalse(leaked, f"{self.SCRIPT} left its RPC socket open after {error.__name__}: {res_warnings}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : e2e-bounty-scenarios left its RPC socket open after TypeError: ['unclosed <test_lab_rpc_fd._LabRpcCase._assert_closes_on_error.<locals>.RecordingSocket fd=6, family=1, type=1, proto=0, raddr=/tmp/btx-rpc-z4oq2uu9/req.sock>']
+
+======================================================================
+FAIL: test_missing_socket_closes_fd (test_lab_rpc_fd.GraniteHostRoundtripRpcTests.test_missing_socket_closes_fd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 138, in test_missing_socket_closes_fd
+    fd_before = self._assert_closes_on_error(self.tmp / "missing.sock", [], OSError)
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 133, in _assert_closes_on_error
+    self.assertFalse(leaked, f"{self.SCRIPT} left its RPC socket open after {error.__name__}: {res_warnings}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : granite_host_roundtrip left its RPC socket open after OSError: ['unclosed <test_lab_rpc_fd._LabRpcCase._assert_closes_on_error.<locals>.RecordingSocket fd=5, family=1, type=1, proto=0>']
+
+======================================================================
+FAIL: test_timeout_closes_fd (test_lab_rpc_fd.GraniteHostRoundtripRpcTests.test_timeout_closes_fd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 154, in test_timeout_closes_fd
+    self._assert_closes_on_error(sock, [], TimeoutError, timeout=0.1)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 133, in _assert_closes_on_error
+    self.assertFalse(leaked, f"{self.SCRIPT} left its RPC socket open after {error.__name__}: {res_warnings}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : granite_host_roundtrip left its RPC socket open after TimeoutError: ['unclosed <test_lab_rpc_fd._LabRpcCase._assert_closes_on_error.<locals>.RecordingSocket fd=6, family=1, type=1, proto=0, raddr=/tmp/btx-rpc-srfq04ht/slow.sock>']
+
+======================================================================
+FAIL: test_unserializable_request_closes_fd (test_lab_rpc_fd.GraniteHostRoundtripRpcTests.test_unserializable_request_closes_fd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 146, in test_unserializable_request_closes_fd
+    fd_before = self._assert_closes_on_error(sock, [object()], TypeError)
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 133, in _assert_closes_on_error
+    self.assertFalse(leaked, f"{self.SCRIPT} left its RPC socket open after {error.__name__}: {res_warnings}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : granite_host_roundtrip left its RPC socket open after TypeError: ['unclosed <test_lab_rpc_fd._LabRpcCase._assert_closes_on_error.<locals>.RecordingSocket fd=6, family=1, type=1, proto=0, raddr=/tmp/btx-rpc-idr1rqur/req.sock>']
+
+======================================================================
+FAIL: test_missing_socket_closes_fd (test_lab_rpc_fd.GraniteLoopbackRetrieveRpcTests.test_missing_socket_closes_fd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 138, in test_missing_socket_closes_fd
+    fd_before = self._assert_closes_on_error(self.tmp / "missing.sock", [], OSError)
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 133, in _assert_closes_on_error
+    self.assertFalse(leaked, f"{self.SCRIPT} left its RPC socket open after {error.__name__}: {res_warnings}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : granite_loopback_retrieve left its RPC socket open after OSError: ['unclosed <test_lab_rpc_fd._LabRpcCase._assert_closes_on_error.<locals>.RecordingSocket fd=5, family=1, type=1, proto=0>']
+
+======================================================================
+FAIL: test_timeout_closes_fd (test_lab_rpc_fd.GraniteLoopbackRetrieveRpcTests.test_timeout_closes_fd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 154, in test_timeout_closes_fd
+    self._assert_closes_on_error(sock, [], TimeoutError, timeout=0.1)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 133, in _assert_closes_on_error
+    self.assertFalse(leaked, f"{self.SCRIPT} left its RPC socket open after {error.__name__}: {res_warnings}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : granite_loopback_retrieve left its RPC socket open after TimeoutError: ['unclosed <test_lab_rpc_fd._LabRpcCase._assert_closes_on_error.<locals>.RecordingSocket fd=6, family=1, type=1, proto=0, raddr=/tmp/btx-rpc-hn74yaf5/slow.sock>']
+
+======================================================================
+FAIL: test_unserializable_request_closes_fd (test_lab_rpc_fd.GraniteLoopbackRetrieveRpcTests.test_unserializable_request_closes_fd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 146, in test_unserializable_request_closes_fd
+    fd_before = self._assert_closes_on_error(sock, [object()], TypeError)
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 133, in _assert_closes_on_error
+    self.assertFalse(leaked, f"{self.SCRIPT} left its RPC socket open after {error.__name__}: {res_warnings}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : granite_loopback_retrieve left its RPC socket open after TypeError: ['unclosed <test_lab_rpc_fd._LabRpcCase._assert_closes_on_error.<locals>.RecordingSocket fd=6, family=1, type=1, proto=0, raddr=/tmp/btx-rpc-rwtn2f7k/req.sock>']
+
+======================================================================
+FAIL: test_missing_socket_closes_fd (test_lab_rpc_fd.GraniteSecondProcessRetrieveRpcTests.test_missing_socket_closes_fd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 138, in test_missing_socket_closes_fd
+    fd_before = self._assert_closes_on_error(self.tmp / "missing.sock", [], OSError)
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 133, in _assert_closes_on_error
+    self.assertFalse(leaked, f"{self.SCRIPT} left its RPC socket open after {error.__name__}: {res_warnings}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : granite_second_process_retrieve left its RPC socket open after OSError: ['unclosed <test_lab_rpc_fd._LabRpcCase._assert_closes_on_error.<locals>.RecordingSocket fd=5, family=1, type=1, proto=0>']
+
+======================================================================
+FAIL: test_timeout_closes_fd (test_lab_rpc_fd.GraniteSecondProcessRetrieveRpcTests.test_timeout_closes_fd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 154, in test_timeout_closes_fd
+    self._assert_closes_on_error(sock, [], TimeoutError, timeout=0.1)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 133, in _assert_closes_on_error
+    self.assertFalse(leaked, f"{self.SCRIPT} left its RPC socket open after {error.__name__}: {res_warnings}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : granite_second_process_retrieve left its RPC socket open after TimeoutError: ['unclosed <test_lab_rpc_fd._LabRpcCase._assert_closes_on_error.<locals>.RecordingSocket fd=6, family=1, type=1, proto=0, raddr=/tmp/btx-rpc-e434h1yi/slow.sock>']
+
+======================================================================
+FAIL: test_unserializable_request_closes_fd (test_lab_rpc_fd.GraniteSecondProcessRetrieveRpcTests.test_unserializable_request_closes_fd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 146, in test_unserializable_request_closes_fd
+    fd_before = self._assert_closes_on_error(sock, [object()], TypeError)
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 133, in _assert_closes_on_error
+    self.assertFalse(leaked, f"{self.SCRIPT} left its RPC socket open after {error.__name__}: {res_warnings}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : granite_second_process_retrieve left its RPC socket open after TypeError: ['unclosed <test_lab_rpc_fd._LabRpcCase._assert_closes_on_error.<locals>.RecordingSocket fd=6, family=1, type=1, proto=0, raddr=/tmp/btx-rpc-aaleyjv5/req.sock>']
+
+======================================================================
+FAIL: test_missing_socket_closes_fd (test_lab_rpc_fd.GraniteUserScenariosRpcTests.test_missing_socket_closes_fd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 138, in test_missing_socket_closes_fd
+    fd_before = self._assert_closes_on_error(self.tmp / "missing.sock", [], OSError)
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 133, in _assert_closes_on_error
+    self.assertFalse(leaked, f"{self.SCRIPT} left its RPC socket open after {error.__name__}: {res_warnings}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : granite_user_scenarios left its RPC socket open after OSError: ['unclosed <test_lab_rpc_fd._LabRpcCase._assert_closes_on_error.<locals>.RecordingSocket fd=5, family=1, type=1, proto=0>']
+
+======================================================================
+FAIL: test_timeout_closes_fd (test_lab_rpc_fd.GraniteUserScenariosRpcTests.test_timeout_closes_fd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 154, in test_timeout_closes_fd
+    self._assert_closes_on_error(sock, [], TimeoutError, timeout=0.1)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 133, in _assert_closes_on_error
+    self.assertFalse(leaked, f"{self.SCRIPT} left its RPC socket open after {error.__name__}: {res_warnings}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : granite_user_scenarios left its RPC socket open after TimeoutError: ['unclosed <test_lab_rpc_fd._LabRpcCase._assert_closes_on_error.<locals>.RecordingSocket fd=6, family=1, type=1, proto=0, raddr=/tmp/btx-rpc-x3prccin/slow.sock>']
+
+======================================================================
+FAIL: test_unserializable_request_closes_fd (test_lab_rpc_fd.GraniteUserScenariosRpcTests.test_unserializable_request_closes_fd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 146, in test_unserializable_request_closes_fd
+    fd_before = self._assert_closes_on_error(sock, [object()], TypeError)
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 133, in _assert_closes_on_error
+    self.assertFalse(leaked, f"{self.SCRIPT} left its RPC socket open after {error.__name__}: {res_warnings}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : granite_user_scenarios left its RPC socket open after TypeError: ['unclosed <test_lab_rpc_fd._LabRpcCase._assert_closes_on_error.<locals>.RecordingSocket fd=6, family=1, type=1, proto=0, raddr=/tmp/btx-rpc-d3xuxi6j/req.sock>']
+
+======================================================================
+FAIL: test_missing_socket_closes_fd (test_lab_rpc_fd.TwoHelperRetrieveRpcTests.test_missing_socket_closes_fd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 138, in test_missing_socket_closes_fd
+    fd_before = self._assert_closes_on_error(self.tmp / "missing.sock", [], OSError)
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 133, in _assert_closes_on_error
+    self.assertFalse(leaked, f"{self.SCRIPT} left its RPC socket open after {error.__name__}: {res_warnings}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : two_helper_retrieve left its RPC socket open after OSError: ['unclosed <test_lab_rpc_fd._LabRpcCase._assert_closes_on_error.<locals>.RecordingSocket fd=5, family=1, type=1, proto=0>']
+
+======================================================================
+FAIL: test_timeout_closes_fd (test_lab_rpc_fd.TwoHelperRetrieveRpcTests.test_timeout_closes_fd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 154, in test_timeout_closes_fd
+    self._assert_closes_on_error(sock, [], TimeoutError, timeout=0.1)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 133, in _assert_closes_on_error
+    self.assertFalse(leaked, f"{self.SCRIPT} left its RPC socket open after {error.__name__}: {res_warnings}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : two_helper_retrieve left its RPC socket open after TimeoutError: ['unclosed <test_lab_rpc_fd._LabRpcCase._assert_closes_on_error.<locals>.RecordingSocket fd=6, family=1, type=1, proto=0, raddr=/tmp/btx-rpc-ugbuoqru/slow.sock>']
+
+======================================================================
+FAIL: test_unserializable_request_closes_fd (test_lab_rpc_fd.TwoHelperRetrieveRpcTests.test_unserializable_request_closes_fd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 146, in test_unserializable_request_closes_fd
+    fd_before = self._assert_closes_on_error(sock, [object()], TypeError)
+  File "./contrib/modelnet/test_lab_rpc_fd.py", line 133, in _assert_closes_on_error
+    self.assertFalse(leaked, f"{self.SCRIPT} left its RPC socket open after {error.__name__}: {res_warnings}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : two_helper_retrieve left its RPC socket open after TypeError: ['unclosed <test_lab_rpc_fd._LabRpcCase._assert_closes_on_error.<locals>.RecordingSocket fd=6, family=1, type=1, proto=0, raddr=/tmp/btx-rpc-7y3gfeh_/req.sock>']
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.834s
+
+FAILED (failures=18)
+exit_code=1

@@ -1,0 +1,110 @@
+# before: new tests on unpatched release-0.34.19 ec7bc04d
+# cwd: gui/atlas
+$ node --test --test-reporter=tap tests/model-catalogue-columns.test.mjs
+TAP version 13
+# Subtest: Catalogue shows the format and size reported by native listmodels
+not ok 1 - Catalogue shows the format and size reported by native listmodels
+  ---
+  duration_ms: 63.761834
+  type: 'test'
+  location: 'gui/atlas/tests/model-catalogue-columns.test.mjs:68:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'Native model',
+    +   '—',
+    +   '—'
+    -   'gguf',
+    -   '2.0 MiB'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'Native model'
+    1: 'gguf'
+    2: '2.0 MiB'
+  actual:
+    0: 'Native model'
+    1: '—'
+    2: '—'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (gui/atlas/tests/model-catalogue-columns.test.mjs:71:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: Catalogue sorts by the native listmodels size
+not ok 2 - Catalogue sorts by the native listmodels size
+  ---
+  duration_ms: 19.640375
+  type: 'test'
+  location: 'gui/atlas/tests/model-catalogue-columns.test.mjs:75:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'Large',
+        'Small',
+    -   'Large'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'Small'
+    1: 'Large'
+  actual:
+    0: 'Large'
+    1: 'Small'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (gui/atlas/tests/model-catalogue-columns.test.mjs:78:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: Shared shows the bytes served reported by native listmodels
+not ok 3 - Shared shows the bytes served reported by native listmodels
+  ---
+  duration_ms: 1.173375
+  type: 'test'
+  location: 'gui/atlas/tests/model-catalogue-columns.test.mjs:81:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '—' !== '2048'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '2048'
+  actual: '—'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (gui/atlas/tests/model-catalogue-columns.test.mjs:85:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: Catalogue keeps top-level fields and leaves unreported values unknown
+ok 4 - Catalogue keeps top-level fields and leaves unreported values unknown
+  ---
+  duration_ms: 0.716708
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 171.264375
+# exit: 1

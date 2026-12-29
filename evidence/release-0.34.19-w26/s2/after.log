@@ -1,0 +1,40 @@
+# patched contrib/modelnet lab RPC helpers
+# base ec7bc04d79827a78b0c962383f06f33d906d31b9
+# Darwin Python 3.14.8
+$ cd contrib/modelnet && python3 -W error::ResourceWarning -m unittest -v test_lab_rpc_fd
+test_bad_json_closes_fd (test_lab_rpc_fd.BountyScenariosRpcTests.test_bad_json_closes_fd) ... ok
+test_missing_socket_closes_fd (test_lab_rpc_fd.BountyScenariosRpcTests.test_missing_socket_closes_fd) ... ok
+test_success_returns_result (test_lab_rpc_fd.BountyScenariosRpcTests.test_success_returns_result) ... ok
+test_timeout_closes_fd (test_lab_rpc_fd.BountyScenariosRpcTests.test_timeout_closes_fd) ... ok
+test_unserializable_request_closes_fd (test_lab_rpc_fd.BountyScenariosRpcTests.test_unserializable_request_closes_fd) ... ok
+test_bad_json_closes_fd (test_lab_rpc_fd.GraniteHostRoundtripRpcTests.test_bad_json_closes_fd) ... ok
+test_missing_socket_closes_fd (test_lab_rpc_fd.GraniteHostRoundtripRpcTests.test_missing_socket_closes_fd) ... ok
+test_success_returns_result (test_lab_rpc_fd.GraniteHostRoundtripRpcTests.test_success_returns_result) ... ok
+test_timeout_closes_fd (test_lab_rpc_fd.GraniteHostRoundtripRpcTests.test_timeout_closes_fd) ... ok
+test_unserializable_request_closes_fd (test_lab_rpc_fd.GraniteHostRoundtripRpcTests.test_unserializable_request_closes_fd) ... ok
+test_bad_json_closes_fd (test_lab_rpc_fd.GraniteLoopbackRetrieveRpcTests.test_bad_json_closes_fd) ... ok
+test_missing_socket_closes_fd (test_lab_rpc_fd.GraniteLoopbackRetrieveRpcTests.test_missing_socket_closes_fd) ... ok
+test_success_returns_result (test_lab_rpc_fd.GraniteLoopbackRetrieveRpcTests.test_success_returns_result) ... ok
+test_timeout_closes_fd (test_lab_rpc_fd.GraniteLoopbackRetrieveRpcTests.test_timeout_closes_fd) ... ok
+test_unserializable_request_closes_fd (test_lab_rpc_fd.GraniteLoopbackRetrieveRpcTests.test_unserializable_request_closes_fd) ... ok
+test_bad_json_closes_fd (test_lab_rpc_fd.GraniteSecondProcessRetrieveRpcTests.test_bad_json_closes_fd) ... ok
+test_missing_socket_closes_fd (test_lab_rpc_fd.GraniteSecondProcessRetrieveRpcTests.test_missing_socket_closes_fd) ... ok
+test_success_returns_result (test_lab_rpc_fd.GraniteSecondProcessRetrieveRpcTests.test_success_returns_result) ... ok
+test_timeout_closes_fd (test_lab_rpc_fd.GraniteSecondProcessRetrieveRpcTests.test_timeout_closes_fd) ... ok
+test_unserializable_request_closes_fd (test_lab_rpc_fd.GraniteSecondProcessRetrieveRpcTests.test_unserializable_request_closes_fd) ... ok
+test_bad_json_closes_fd (test_lab_rpc_fd.GraniteUserScenariosRpcTests.test_bad_json_closes_fd) ... ok
+test_missing_socket_closes_fd (test_lab_rpc_fd.GraniteUserScenariosRpcTests.test_missing_socket_closes_fd) ... ok
+test_success_returns_result (test_lab_rpc_fd.GraniteUserScenariosRpcTests.test_success_returns_result) ... ok
+test_timeout_closes_fd (test_lab_rpc_fd.GraniteUserScenariosRpcTests.test_timeout_closes_fd) ... ok
+test_unserializable_request_closes_fd (test_lab_rpc_fd.GraniteUserScenariosRpcTests.test_unserializable_request_closes_fd) ... ok
+test_bad_json_closes_fd (test_lab_rpc_fd.TwoHelperRetrieveRpcTests.test_bad_json_closes_fd) ... ok
+test_missing_socket_closes_fd (test_lab_rpc_fd.TwoHelperRetrieveRpcTests.test_missing_socket_closes_fd) ... ok
+test_success_returns_result (test_lab_rpc_fd.TwoHelperRetrieveRpcTests.test_success_returns_result) ... ok
+test_timeout_closes_fd (test_lab_rpc_fd.TwoHelperRetrieveRpcTests.test_timeout_closes_fd) ... ok
+test_unserializable_request_closes_fd (test_lab_rpc_fd.TwoHelperRetrieveRpcTests.test_unserializable_request_closes_fd) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 1.105s
+
+OK
+exit_code=0
