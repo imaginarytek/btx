@@ -1,0 +1,30 @@
+# after.log: ec7bc04d + fix.patch (commit c9ee901d389be4a04a2799f4d1ff06e69f5f82c8)
+host: macOS 26.6.2 (25G83) arm64
+xcode: Xcode 27.2 Build version 27B52 
+metal: Apple metal version 32023.922 (metalfe-32023.922.4)
+build: CMake + Ninja, RelWithDebInfo
+
+## test_btx --run_test=matmul_v4_lt_tests/metal_lt_alu_gemm_kernels_match_reference
+Running 1 test case...
+
+*** No errors detected
+exit=0
+traced Metal library loads:
+newLibraryWithSource ok len=2375
+newLibraryWithURL ok <build>/src/matmul_v4_lt_tensor_gemm.metallib
+
+## BTX_MATMUL_V4_LT_TENSOR_OPS=0 test_btx --run_test=matmul_v4_lt_tests/metal_matexpand_backend_matches_reference
+Running 1 test case...
+
+*** No errors detected
+exit=0
+
+## BTX_MATMUL_V4_LT_TENSOR_OPS=0 test_btx --run_test=matmul_v4_lt_tests/metal_lt_alu_gemm_kernels_match_reference
+Running 1 test case...
+
+*** No errors detected
+exit=0
+
+## Compile kGemmLibrarySource from src/metal/matmul_v4_lt_accel.mm
+lt.metal: ok
+

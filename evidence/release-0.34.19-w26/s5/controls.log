@@ -1,0 +1,87 @@
+# controls.log: existing Metal/LT tests on commit c9ee901d389be4a04a2799f4d1ff06e69f5f82c8
+
+## test_btx --run_test=matmul_v4_lt_tests
+Running 54 test cases...
+
+*** No errors detected
+exit=0
+  trace: newLibraryWithSource ok len=2375
+  trace: newLibraryWithURL ok <build>/src/matmul_accel_kernels.metallib
+  trace: newLibraryWithURL ok <build>/src/matmul_v4_lt_tensor_gemm.metallib
+
+## test_btx --run_test=matmul_v4_provider_contract_tests
+Running 5 test cases...
+
+*** No errors detected
+exit=0
+  trace: newLibraryWithSource ok len=2375
+  trace: newLibraryWithURL ok <build>/src/matmul_v4_lt_tensor_gemm.metallib
+
+## test_btx --run_test=matmul_v4_rc_vendor_accel_tests
+Running 10 test cases...
+
+*** No errors detected
+exit=0
+  trace: newLibraryWithSource ok len=14758
+  trace: newLibraryWithSource ok len=2375
+  trace: newLibraryWithURL ok <build>/src/matmul_v4_lt_tensor_gemm.metallib
+
+## test_btx --run_test=matmul_v4_backend_determinism_tests
+Running 11 test cases...
+test/matmul_v4_backend_determinism_tests.cpp:176: warning: in "matmul_v4_backend_determinism_tests/cross_backend_digest_determinism": SKIPPED-PENDING-HARDWARE: CUDA v4 determinism row not compiled into this binary (needs -DBTX_ENABLE_CUDA_EXPERIMENTAL=ON + matmul/accel_v4.h + IMMA hardware, Turing+). CUDA is NOT verified for v4 mining by this run — see doc/matmul-v4-gpu-backends.md (§B.6/§N.3-v).
+test/matmul_v4_backend_determinism_tests.cpp:176: warning: in "matmul_v4_backend_determinism_tests/cross_backend_digest_determinism": SKIPPED-PENDING-HARDWARE: HIP/ROCm v4 determinism row not compiled into this binary (needs -DBTX_ENABLE_HIP=ON + matmul/accel_v4.h + CDNA MFMA hardware). HIP is NOT verified for v4 mining by this run — see doc/matmul-v4-gpu-backends.md (§S.1/§N.3-v).
+test/matmul_v4_backend_determinism_tests.cpp:176: warning: in "matmul_v4_backend_determinism_tests/cross_backend_digest_determinism": SKIPPED-PENDING-HARDWARE: Ascend v4 determinism row not compiled into this binary (needs -DBTX_ENABLE_ASCEND=ON + CANN + Ascend 950 ExactGemm self-qual). See doc/btx-matmul-v4.4-ascend-950-cann-backend.md.
+
+*** No errors detected
+exit=0
+  trace: newLibraryWithURL ok <build>/src/matmul_accel_kernels.metallib
+  trace: newLibraryWithURL ok <build>/src/matmul_v4_accel_kernels_metal4.metallib
+  trace: newLibraryWithURL ok <build>/src/matmul_v4_accel_kernels.metallib
+  trace: newLibraryWithURL ok <build>/src/matmul_v4_lt_tensor_gemm.metallib
+
+## test_btx --run_test=matmul_v4_bmx4_tests
+Running 36 test cases...
+
+*** No errors detected
+exit=0
+  trace: newLibraryWithURL ok <build>/src/matmul_v4_lt_tensor_gemm.metallib
+
+## test_btx --run_test=matmul_metal_tests
+Running 32 test cases...
+
+*** No errors detected
+exit=0
+  trace: newLibraryWithURL ok <build>/src/matmul_accel_kernels.metallib
+  trace: newLibraryWithURL ok <build>/src/oracle_accel_kernels.metallib
+
+## test_btx --run_test=matmul_backend_capabilities_tests
+Running 36 test cases...
+
+*** No errors detected
+exit=0
+  trace: newLibraryWithURL ok <build>/src/matmul_accel_kernels.metallib
+  trace: newLibraryWithURL ok <build>/src/oracle_accel_kernels.metallib
+
+## BTX_MATMUL_V4_LT_TENSOR_OPS=0 test_btx --run_test=matmul_v4_lt_tests
+Running 54 test cases...
+
+*** No errors detected
+exit=0
+
+## BTX_MATMUL_V4_LT_TENSOR_OPS=0 test_btx --run_test=matmul_v4_rc_vendor_accel_tests
+Running 10 test cases...
+
+*** No errors detected
+exit=0
+
+Default-environment totals: 7 suites, 184 cases, 0 failed suites.
+
+## Inline Metal sources in src/metal/*.mm
+src/metal/matmul_accel.mm KERNEL_SOURCE: invalid_cast_matches=0 default_compile_exit=0 metal3.0_compile_exit=0
+src/metal/matmul_v4_accel.mm KERNEL_SOURCE: invalid_cast_matches=0 default_compile_exit=0 metal3.0_compile_exit=0
+src/metal/matmul_v4_bmx4_accel.mm KERNEL_SOURCE: invalid_cast_matches=0 default_compile_exit=0 metal3.0_compile_exit=0
+src/metal/matmul_v4_lt_accel.mm kGemmLibrarySource: invalid_cast_matches=0 default_compile_exit=0 metal3.0_compile_exit=0
+src/metal/matmul_v4_rc_ozaki_accel.mm kRcFusedLibrarySource: invalid_cast_matches=0 default_compile_exit=0 metal3.0_compile_exit=0
+src/metal/nonce_accel.mm KERNEL_SOURCE: invalid_cast_matches=0 default_compile_exit=0 metal3.0_compile_exit=0
+src/metal/oracle_accel.mm KERNEL_SOURCE: invalid_cast_matches=0 default_compile_exit=0 metal3.0_compile_exit=0
+src/metal/matmul_v4_lt_tensor_gemm.mm, matmul_v4_rc_rowleaf_gpu.mm, matmul_v4_rc_fp3_lde_gpu.mm: runtime source is generated from the matching .metal file, which the build precompiles.

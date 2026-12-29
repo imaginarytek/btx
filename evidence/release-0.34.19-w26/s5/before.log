@@ -1,0 +1,38 @@
+# before.log: unpatched src/metal/matmul_v4_lt_accel.mm at ec7bc04d79827a78b0c962383f06f33d906d31b9, with only the new regression test added
+host: macOS 26.6.2 (25G83) arm64
+xcode: Xcode 27.2 Build version 27B52 
+metal: Apple metal version 32023.922 (metalfe-32023.922.4)
+build: CMake + Ninja, RelWithDebInfo
+
+## test_btx --run_test=matmul_v4_lt_tests/metal_lt_alu_gemm_kernels_match_reference
+Running 1 test case...
+test/matmul_v4_lt_tests.cpp:1269: fatal error: in "matmul_v4_lt_tests/metal_lt_alu_gemm_kernels_match_reference": Metal LT ALU kernels must compile and run
+
+*** 1 failure is detected in the test module "Bitcoin Core Test Suite"
+exit=201
+traced Metal library loads:
+newLibraryWithSource fail len=2375 error=program_source:27:26: error: expected '(' for function-style cast or type construction |                 : signed char(0); |                   ~~~~~~ ^ | program_source:31:26: error: expected '(' for function-style cast or type construction |                 : signed char(0); |                   ~~~~~~ ^ | 
+
+## BTX_MATMUL_V4_LT_TENSOR_OPS=0 test_btx --run_test=matmul_v4_lt_tests/metal_matexpand_backend_matches_reference
+Running 1 test case...
+test/matmul_v4_lt_tests.cpp:1236: fatal error: in "matmul_v4_lt_tests/metal_matexpand_backend_matches_reference": Metal build must execute and pass the exact LT GEMM self-test
+
+*** 1 failure is detected in the test module "Bitcoin Core Test Suite"
+exit=201
+
+## BTX_MATMUL_V4_LT_TENSOR_OPS=0 test_btx --run_test=matmul_v4_lt_tests/metal_lt_alu_gemm_kernels_match_reference
+Running 1 test case...
+test/matmul_v4_lt_tests.cpp:1269: fatal error: in "matmul_v4_lt_tests/metal_lt_alu_gemm_kernels_match_reference": Metal LT ALU kernels must compile and run
+
+*** 1 failure is detected in the test module "Bitcoin Core Test Suite"
+exit=201
+
+## Compile kGemmLibrarySource from src/metal/matmul_v4_lt_accel.mm
+lt.metal: fail
+program_source:27:26: error: expected '(' for function-style cast or type construction
+                : signed char(0);
+                  ~~~~~~ ^
+program_source:31:26: error: expected '(' for function-style cast or type construction
+                : signed char(0);
+                  ~~~~~~ ^
+
