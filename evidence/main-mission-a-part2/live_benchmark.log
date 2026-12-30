@@ -1,0 +1,230 @@
+[prep] mined 10 blocks in 24.12s
+[prep] mined 40 RC blocks (11..50) in 5.44s (blocks=50, headers=50)
+[prep] 3 serving nodes ready at height 50
+
+=== SCENARIO A: 3-Peer Live IBD Catch-Up (10 -> 50, cap=1, budget=1/min) ===
+[Scenario A | main    ] {"elapsed_s": 68.17, "final_blocks": 12, "final_headers": 12, "ibd_at_start": true, "blocks_synced": 2, "blocks_per_min": 1.8, "best_known_probes": 0, "post_best_known_probe_ticks": 2147, "initial_getheaders": 3, "initial_getheaders_heights": {"0": 10, "1": 11, "2": 11}, "sending_getheaders": 6, "headers_msgs_recv": 3, "headers_bytes_total": 21597, "headers_bytes_by_peer": {"0": 7321, "1": 7138, "2": 7138}, "root_retained_body_skips": 2145, "ibd_not_selected_skips": 0, "budget_defers": 2, "stalled_tower_drives": 0, "block_peers_count": 1, "block_peers": ["0"], "block_msgs_recv": 16, "timeouts": 0, "disconnects": 0, "misbehaving": 0, "retained_full": 0, "retained_evictions": 0}
+[Scenario A | pr1760  ] {"elapsed_s": 68.08, "final_blocks": 26, "final_headers": 26, "ibd_at_start": true, "blocks_synced": 16, "blocks_per_min": 14.1, "best_known_probes": 0, "post_best_known_probe_ticks": 2216, "initial_getheaders": 3, "initial_getheaders_heights": {"0": 10, "1": 11, "2": 12}, "sending_getheaders": 6, "headers_msgs_recv": 3, "headers_bytes_total": 21414, "headers_bytes_by_peer": {"0": 7321, "1": 7138, "2": 6955}, "root_retained_body_skips": 2211, "ibd_not_selected_skips": 0, "budget_defers": 3, "stalled_tower_drives": 0, "block_peers_count": 3, "block_peers": ["0", "1", "2"], "block_msgs_recv": 64, "timeouts": 0, "disconnects": 0, "misbehaving": 0, "retained_full": 0, "retained_evictions": 0}
+[Scenario A | combined] {"elapsed_s": 68.08, "final_blocks": 26, "final_headers": 26, "ibd_at_start": true, "blocks_synced": 16, "blocks_per_min": 14.1, "best_known_probes": 0, "post_best_known_probe_ticks": 0, "initial_getheaders": 3, "initial_getheaders_heights": {"0": 10, "1": 49, "2": 49}, "sending_getheaders": 6, "headers_msgs_recv": 3, "headers_bytes_total": 7689, "headers_bytes_by_peer": {"0": 7321, "1": 184, "2": 184}, "root_retained_body_skips": 109, "ibd_not_selected_skips": 1, "budget_defers": 2, "stalled_tower_drives": 3, "block_peers_count": 2, "block_peers": ["0", "2"], "block_msgs_recv": 64, "timeouts": 0, "disconnects": 0, "misbehaving": 0, "retained_full": 0, "retained_evictions": 0}
+
+=== SCENARIO B: Stalling Outbound Peer + Honest Peer Failover (10 -> 50) ===
+[Scenario B | pr1760  ] {"elapsed_s": 45.02, "final_blocks": 18, "final_headers": 18, "blocks_synced": 8, "staller_getheaders": 0, "staller_getdata": 0, "staller_getdata_items": 0, "best_known_probes": 0, "post_best_known_probe_ticks": 473, "initial_getheaders": 1, "initial_getheaders_heights": {"1": 10}, "sending_getheaders": 2, "headers_msgs_recv": 1, "headers_bytes_total": 7321, "headers_bytes_by_peer": {"1": 7321}, "root_retained_body_skips": 467, "ibd_not_selected_skips": 0, "budget_defers": 1, "stalled_tower_drives": 0, "block_peers_count": 1, "block_peers": ["1"], "block_msgs_recv": 16, "timeouts": 0, "disconnects": 0, "misbehaving": 0, "retained_full": 0, "retained_evictions": 0}
+[Scenario B | combined] {"elapsed_s": 45.09, "final_blocks": 18, "final_headers": 18, "blocks_synced": 8, "staller_getheaders": 0, "staller_getdata": 0, "staller_getdata_items": 0, "best_known_probes": 0, "post_best_known_probe_ticks": 0, "initial_getheaders": 1, "initial_getheaders_heights": {"1": 10}, "sending_getheaders": 2, "headers_msgs_recv": 1, "headers_bytes_total": 7321, "headers_bytes_by_peer": {"1": 7321}, "root_retained_body_skips": 42, "ibd_not_selected_skips": 1, "budget_defers": 1, "stalled_tower_drives": 2, "block_peers_count": 1, "block_peers": ["1"], "block_msgs_recv": 40, "timeouts": 0, "disconnects": 0, "misbehaving": 0, "retained_full": 0, "retained_evictions": 0}
+
+=== SCENARIO C: Fresh Live Tip Anti-DoS Check (btxd-combined) ===
+[Scenario C | combined] {"blocks": 51, "headers": 51, "initialblockdownload": false, "stalled_tower_drives": 0, "best_known_probes": 0, "root_retained_body_skips": 0, "staller_getheaders": 0, "staller_getdata": 0, "staller_getdata_items": 0}
+
+=== SUMMARY JSON ===
+{
+  "scenario_a": {
+    "main": {
+      "elapsed_s": 68.17,
+      "final_blocks": 12,
+      "final_headers": 12,
+      "ibd_at_start": true,
+      "blocks_synced": 2,
+      "blocks_per_min": 1.8,
+      "best_known_probes": 0,
+      "post_best_known_probe_ticks": 2147,
+      "initial_getheaders": 3,
+      "initial_getheaders_heights": {
+        "0": 10,
+        "1": 11,
+        "2": 11
+      },
+      "sending_getheaders": 6,
+      "headers_msgs_recv": 3,
+      "headers_bytes_total": 21597,
+      "headers_bytes_by_peer": {
+        "0": 7321,
+        "1": 7138,
+        "2": 7138
+      },
+      "root_retained_body_skips": 2145,
+      "ibd_not_selected_skips": 0,
+      "budget_defers": 2,
+      "stalled_tower_drives": 0,
+      "block_peers_count": 1,
+      "block_peers": [
+        "0"
+      ],
+      "block_msgs_recv": 16,
+      "timeouts": 0,
+      "disconnects": 0,
+      "misbehaving": 0,
+      "retained_full": 0,
+      "retained_evictions": 0
+    },
+    "pr1760": {
+      "elapsed_s": 68.08,
+      "final_blocks": 26,
+      "final_headers": 26,
+      "ibd_at_start": true,
+      "blocks_synced": 16,
+      "blocks_per_min": 14.1,
+      "best_known_probes": 0,
+      "post_best_known_probe_ticks": 2216,
+      "initial_getheaders": 3,
+      "initial_getheaders_heights": {
+        "0": 10,
+        "1": 11,
+        "2": 12
+      },
+      "sending_getheaders": 6,
+      "headers_msgs_recv": 3,
+      "headers_bytes_total": 21414,
+      "headers_bytes_by_peer": {
+        "0": 7321,
+        "1": 7138,
+        "2": 6955
+      },
+      "root_retained_body_skips": 2211,
+      "ibd_not_selected_skips": 0,
+      "budget_defers": 3,
+      "stalled_tower_drives": 0,
+      "block_peers_count": 3,
+      "block_peers": [
+        "0",
+        "1",
+        "2"
+      ],
+      "block_msgs_recv": 64,
+      "timeouts": 0,
+      "disconnects": 0,
+      "misbehaving": 0,
+      "retained_full": 0,
+      "retained_evictions": 0
+    },
+    "combined": {
+      "elapsed_s": 68.08,
+      "final_blocks": 26,
+      "final_headers": 26,
+      "ibd_at_start": true,
+      "blocks_synced": 16,
+      "blocks_per_min": 14.1,
+      "best_known_probes": 0,
+      "post_best_known_probe_ticks": 0,
+      "initial_getheaders": 3,
+      "initial_getheaders_heights": {
+        "0": 10,
+        "1": 49,
+        "2": 49
+      },
+      "sending_getheaders": 6,
+      "headers_msgs_recv": 3,
+      "headers_bytes_total": 7689,
+      "headers_bytes_by_peer": {
+        "0": 7321,
+        "1": 184,
+        "2": 184
+      },
+      "root_retained_body_skips": 109,
+      "ibd_not_selected_skips": 1,
+      "budget_defers": 2,
+      "stalled_tower_drives": 3,
+      "block_peers_count": 2,
+      "block_peers": [
+        "0",
+        "2"
+      ],
+      "block_msgs_recv": 64,
+      "timeouts": 0,
+      "disconnects": 0,
+      "misbehaving": 0,
+      "retained_full": 0,
+      "retained_evictions": 0
+    }
+  },
+  "scenario_b": {
+    "pr1760": {
+      "elapsed_s": 45.02,
+      "final_blocks": 18,
+      "final_headers": 18,
+      "blocks_synced": 8,
+      "staller_getheaders": 0,
+      "staller_getdata": 0,
+      "staller_getdata_items": 0,
+      "best_known_probes": 0,
+      "post_best_known_probe_ticks": 473,
+      "initial_getheaders": 1,
+      "initial_getheaders_heights": {
+        "1": 10
+      },
+      "sending_getheaders": 2,
+      "headers_msgs_recv": 1,
+      "headers_bytes_total": 7321,
+      "headers_bytes_by_peer": {
+        "1": 7321
+      },
+      "root_retained_body_skips": 467,
+      "ibd_not_selected_skips": 0,
+      "budget_defers": 1,
+      "stalled_tower_drives": 0,
+      "block_peers_count": 1,
+      "block_peers": [
+        "1"
+      ],
+      "block_msgs_recv": 16,
+      "timeouts": 0,
+      "disconnects": 0,
+      "misbehaving": 0,
+      "retained_full": 0,
+      "retained_evictions": 0
+    },
+    "combined": {
+      "elapsed_s": 45.09,
+      "final_blocks": 18,
+      "final_headers": 18,
+      "blocks_synced": 8,
+      "staller_getheaders": 0,
+      "staller_getdata": 0,
+      "staller_getdata_items": 0,
+      "best_known_probes": 0,
+      "post_best_known_probe_ticks": 0,
+      "initial_getheaders": 1,
+      "initial_getheaders_heights": {
+        "1": 10
+      },
+      "sending_getheaders": 2,
+      "headers_msgs_recv": 1,
+      "headers_bytes_total": 7321,
+      "headers_bytes_by_peer": {
+        "1": 7321
+      },
+      "root_retained_body_skips": 42,
+      "ibd_not_selected_skips": 1,
+      "budget_defers": 1,
+      "stalled_tower_drives": 2,
+      "block_peers_count": 1,
+      "block_peers": [
+        "1"
+      ],
+      "block_msgs_recv": 40,
+      "timeouts": 0,
+      "disconnects": 0,
+      "misbehaving": 0,
+      "retained_full": 0,
+      "retained_evictions": 0
+    }
+  },
+  "scenario_c": {
+    "combined": {
+      "blocks": 51,
+      "headers": 51,
+      "initialblockdownload": false,
+      "stalled_tower_drives": 0,
+      "best_known_probes": 0,
+      "root_retained_body_skips": 0,
+      "staller_getheaders": 0,
+      "staller_getdata": 0,
+      "staller_getdata_items": 0
+    }
+  }
+}
+
+=== SCENARIO B (v1 staller): Stalling Outbound Peer + Honest Inbound Peer Failover (10 -> 50) ===
+[Scenario B-v1 | pr1760  ] {"elapsed_s": 6.58, "first_progress_s": 0.28, "final_blocks": 18, "final_headers": 18, "blocks_synced": 8, "staller_getheaders": 1, "staller_getdata": 1, "staller_getdata_items": 16, "best_known_probes": 0, "post_best_known_probe_ticks": 234, "initial_getheaders": 2, "initial_getheaders_heights": {"0": 10, "1": 10}, "sending_getheaders": 4, "headers_msgs_recv": 2, "headers_bytes_total": 14642, "headers_bytes_by_peer": {"0": 7321, "1": 7321}, "root_retained_body_skips": 178, "ibd_not_selected_skips": 0, "budget_defers": 0, "stalled_tower_drives": 0, "block_peers_count": 1, "block_peers": ["1"], "block_msgs_recv": 16, "timeouts": 0, "disconnects": 0, "misbehaving": 0, "retained_full": 0, "retained_evictions": 0}
+[Scenario B-v1 | combined] {"elapsed_s": 6.54, "first_progress_s": 0.28, "final_blocks": 18, "final_headers": 18, "blocks_synced": 8, "staller_getheaders": 1, "staller_getdata": 1, "staller_getdata_items": 16, "best_known_probes": 0, "post_best_known_probe_ticks": 0, "initial_getheaders": 2, "initial_getheaders_heights": {"0": 10, "1": 49}, "sending_getheaders": 4, "headers_msgs_recv": 2, "headers_bytes_total": 7505, "headers_bytes_by_peer": {"0": 7321, "1": 184}, "root_retained_body_skips": 84, "ibd_not_selected_skips": 2, "budget_defers": 0, "stalled_tower_drives": 1, "block_peers_count": 1, "block_peers": ["1"], "block_msgs_recv": 40, "timeouts": 0, "disconnects": 0, "misbehaving": 0, "retained_full": 0, "retained_evictions": 0}
+
+=== SCENARIO C (v1 staller): Fresh Live Tip Anti-DoS Check (btxd-combined) ===
+[Scenario C-v1 | combined] {"blocks": 51, "headers": 51, "initialblockdownload": false, "stalled_tower_drives": 0, "best_known_probes": 0, "post_best_known_probe_ticks": 0, "root_retained_body_skips": 0, "headers_msgs_recv": 1, "headers_bytes_total": 2746, "staller_getheaders": 1, "staller_getdata": 1, "staller_getdata_items": 15}
