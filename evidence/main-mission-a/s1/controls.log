@@ -1,0 +1,345 @@
+=== CONTROLS (full peerman_tests binary) ===
+Running 160 test cases...
+[1;34;49mEntering test module "Bitcoin Core Test Suite"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(59): Entering test suite "peerman_tests"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(347): Entering test case "block_chunk_manifest_and_assembler_bounds"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(347): Leaving test case "block_chunk_manifest_and_assembler_bounds"; testing time: 164371us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(416): Entering test case "block_chunk_transfer_has_idle_and_absolute_deadlines"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(416): Leaving test case "block_chunk_transfer_has_idle_and_absolute_deadlines"; testing time: 123836us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(434): Entering test case "connections_desirable_service_flags"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(434): Leaving test case "connections_desirable_service_flags"; testing time: 172435us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(490): Entering test case "desirable_flags_do_not_block_on_cs_main"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(490): Leaving test case "desirable_flags_do_not_block_on_cs_main"; testing time: 127575us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(522): Entering test case "matmul_consensus_tier_desirable_service_flags"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(522): Leaving test case "matmul_consensus_tier_desirable_service_flags"; testing time: 122552us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(569): Entering test case "matmul_consensus_tier_sync_eligibility_tracks_activation"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(569): Leaving test case "matmul_consensus_tier_sync_eligibility_tracks_activation"; testing time: 124891us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(610): Entering test case "matmul_consensus_tier_preferred_state_reconciles_at_activation"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(610): Leaving test case "matmul_consensus_tier_preferred_state_reconciles_at_activation"; testing time: 124051us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(664): Entering test case "matmul_consensus_tier_connected_peer_loses_preference_at_activation"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(664): Leaving test case "matmul_consensus_tier_connected_peer_loses_preference_at_activation"; testing time: 146690us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(827): Entering test case "matmul_ineligible_outbound_peer_behind_tip_is_evicted"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(827): Leaving test case "matmul_ineligible_outbound_peer_behind_tip_is_evicted"; testing time: 152431us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(942): Entering test case "chain_sync_protects_peer_when_tip_has_auth_work_deficit"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(942): Leaving test case "chain_sync_protects_peer_when_tip_has_auth_work_deficit"; testing time: 142560us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(1035): Entering test case "matmul_consensus_tier_compact_block_boundary_policy"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(1035): Leaving test case "matmul_consensus_tier_compact_block_boundary_policy"; testing time: 366116us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(1299): Entering test case "trusted_mirror_authority_headers_advance_best_header"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(1299): Leaving test case "trusted_mirror_authority_headers_advance_best_header"; testing time: 195331us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(1502): Entering test case "trusted_mirror_divergent_tip_follows_authority_headers"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(1502): Leaving test case "trusted_mirror_divergent_tip_follows_authority_headers"; testing time: 477837us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(1776): Entering test case "parked_reorg_suppresses_only_parked_peer_downloads"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(1776): Leaving test case "parked_reorg_suppresses_only_parked_peer_downloads"; testing time: 211619us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(1905): Entering test case "getmmattest_skips_non_serving_peers"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(1905): Leaving test case "getmmattest_skips_non_serving_peers"; testing time: 240163us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(2089): Entering test case "getmmattest_pre_activation_tip_requests_child"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(2089): Leaving test case "getmmattest_pre_activation_tip_requests_child"; testing time: 224168us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(2209): Entering test case "getmmattest_consensus_verifier_pre_activation_tip_requests_child"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(2209): Leaving test case "getmmattest_consensus_verifier_pre_activation_tip_requests_child"; testing time: 212105us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(2325): Entering test case "getdata_unknown_block_sends_notfound"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(2325): Leaving test case "getdata_unknown_block_sends_notfound"; testing time: 129001us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(2359): Entering test case "getdata_unknown_type_does_not_stall_queue"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(2359): Leaving test case "getdata_unknown_type_does_not_stall_queue"; testing time: 122721us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(2407): Entering test case "catchup_requests_only_lowest_hole_and_fails_over_silent_peer"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(2407): Leaving test case "catchup_requests_only_lowest_hole_and_fails_over_silent_peer"; testing time: 202540us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(2533): Entering test case "catchup_direct_fetch_requests_only_lowest_hole"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(2533): Leaving test case "catchup_direct_fetch_requests_only_lowest_hole"; testing time: 184611us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(2639): Entering test case "long_catchup_uses_wide_download_window"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(2639): Leaving test case "long_catchup_uses_wide_download_window"; testing time: 533040us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(2734): Entering test case "catchup_later_peer_fetches_next_window_segment"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(2734): Leaving test case "catchup_later_peer_fetches_next_window_segment"; testing time: 674191us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(2873): Entering test case "signed_frontier_catchup_prefers_archive_not_miner"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(2873): Leaving test case "signed_frontier_catchup_prefers_archive_not_miner"; testing time: 533446us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(3056): Entering test case "signed_frontier_seed_does_not_lower_higher_best_known"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(3056): Leaving test case "signed_frontier_seed_does_not_lower_higher_best_known"; testing time: 271665us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(3201): Entering test case "have_data_unconnected_does_not_issue_descendant_getdata"
+[0;39;49mError: A fatal internal error occurred, see debug.log for details: Failed to read block.
+[1;34;49m./test/peerman_tests.cpp(3201): Leaving test case "have_data_unconnected_does_not_issue_descendant_getdata"; testing time: 312872us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(3324): Entering test case "getdata_headers_only_sends_notfound"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(3324): Leaving test case "getdata_headers_only_sends_notfound"; testing time: 135111us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(3386): Entering test case "broadcast_transaction_fails_closed_without_peerman"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(3386): Leaving test case "broadcast_transaction_fails_closed_without_peerman"; testing time: 126440us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(3402): Entering test case "unrequested_followed_tip_child_persists_without_gpu"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(3402): Leaving test case "unrequested_followed_tip_child_persists_without_gpu"; testing time: 294020us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(3618): Entering test case "ticketless_followed_chain_body_is_persisted_or_retained"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(3618): Leaving test case "ticketless_followed_chain_body_is_persisted_or_retained"; testing time: 363706us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(3747): Entering test case "ticketless_competing_sibling_does_not_censor_independent_netgroup"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(3747): Leaving test case "ticketless_competing_sibling_does_not_censor_independent_netgroup"; testing time: 138398us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(4046): Entering test case "handoff_peer_budget_miss_retains_tip_child_body"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(4046): Leaving test case "handoff_peer_budget_miss_retains_tip_child_body"; testing time: 378102us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(4212): Entering test case "competing_sibling_stays_header_only_on_trusted_mirror"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(4212): Leaving test case "competing_sibling_stays_header_only_on_trusted_mirror"; testing time: 259954us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(4409): Entering test case "catchup_grandchild_persists_on_trusted_mirror"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(4409): Leaving test case "catchup_grandchild_persists_on_trusted_mirror"; testing time: 284682us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(4544): Entering test case "catchup_grandchild_persists_without_gpu_on_signer"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(4544): Leaving test case "catchup_grandchild_persists_without_gpu_on_signer"; testing time: 251017us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(4751): Entering test case "second_tip_child_body_retained_while_occupier_holds_verify"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(4751): Leaving test case "second_tip_child_body_retained_while_occupier_holds_verify"; testing time: 406040us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(4898): Entering test case "encdr_pending_cap_retains_followed_chain_body"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(4898): Leaving test case "encdr_pending_cap_retains_followed_chain_body"; testing time: 133818us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(5035): Entering test case "rc_pending_cap_release_readmits_without_budget_wait"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(5035): Leaving test case "rc_pending_cap_release_readmits_without_budget_wait"; testing time: 520157us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(5303): Entering test case "budget_deferred_tip_child_retries_at_window_refill"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(5303): Leaving test case "budget_deferred_tip_child_retries_at_window_refill"; testing time: 5913956us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(5517): Entering test case "budget_deferred_unfollowed_tip_child_retries_at_window_refill"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(5517): Leaving test case "budget_deferred_unfollowed_tip_child_retries_at_window_refill"; testing time: 5902853us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(5748): Entering test case "budget_deferred_body_without_open_window_does_not_spin"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(5748): Leaving test case "budget_deferred_body_without_open_window_does_not_spin"; testing time: 5328867us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(5897): Entering test case "linear_tip_child_replays_when_authenticated_work_lags"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(5897): Leaving test case "linear_tip_child_replays_when_authenticated_work_lags"; testing time: 386108us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(6096): Entering test case "ticketless_followed_tip_child_converges_without_rcadmit"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(6096): Leaving test case "ticketless_followed_tip_child_converges_without_rcadmit"; testing time: 319038us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(6240): Entering test case "persisted_exact_replay_fork_releases_retained_capacity"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(6240): Leaving test case "persisted_exact_replay_fork_releases_retained_capacity"; testing time: 615783us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(6745): Entering test case "consensus_behind_competing_twin_headers_still_converges"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(6745): Leaving test case "consensus_behind_competing_twin_headers_still_converges"; testing time: 1141034us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(6750): Entering test case "retained_active_tip_child_precedes_suffix_under_competing_headers"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(6750): Leaving test case "retained_active_tip_child_precedes_suffix_under_competing_headers"; testing time: 1063259us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(6755): Entering test case "unsolicited_retained_tip_child_retries_without_rcadmit"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(6755): Leaving test case "unsolicited_retained_tip_child_retries_without_rcadmit"; testing time: 1094470us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(6955): Entering test case "ticketless_tip_child_not_held_after_source_disconnects"
+[0;39;49m[1;36;49mretained before disconnect=true connected=false[0;39;49m
+[1;34;49m./test/peerman_tests.cpp(6955): Leaving test case "ticketless_tip_child_not_held_after_source_disconnects"; testing time: 338411us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(6962): Entering test case "retained_tip_child_not_held_after_source_disconnects"
+[0;39;49m[1;36;49mretained before disconnect=true connected=false[0;39;49m
+[1;34;49m./test/peerman_tests.cpp(6962): Leaving test case "retained_tip_child_not_held_after_source_disconnects"; testing time: 284275us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(6970): Entering test case "verified_retained_tip_child_released_after_source_disconnects"
+[0;39;49m[1;36;49mretained before disconnect=true connected=false[0;39;49m
+[1;34;49m./test/peerman_tests.cpp(6970): Leaving test case "verified_retained_tip_child_released_after_source_disconnects"; testing time: 182435us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(6976): Entering test case "pre_v4_retained_tip_child_released_after_source_disconnects"
+[0;39;49m[1;36;49mretained before disconnect=true connected=false[0;39;49m
+[1;34;49m./test/peerman_tests.cpp(6976): Leaving test case "pre_v4_retained_tip_child_released_after_source_disconnects"; testing time: 141232us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(6988): Entering test case "no_worker_retained_tip_child_released_after_source_disconnects"
+[0;39;49m[1;36;49mretained before disconnect=true connected=false[0;39;49m
+[1;34;49m./test/peerman_tests.cpp(6988): Leaving test case "no_worker_retained_tip_child_released_after_source_disconnects"; testing time: 184800us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(6995): Entering test case "cpu_pending_active_tip_child_does_not_reserve_gpu_admission"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(6995): Leaving test case "cpu_pending_active_tip_child_does_not_reserve_gpu_admission"; testing time: 1016324us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(7000): Entering test case "cpu_pending_unique_frontier_does_not_occupy_gpu_slot"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(7000): Leaving test case "cpu_pending_unique_frontier_does_not_occupy_gpu_slot"; testing time: 972323us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(7005): Entering test case "active_tip_child_precedes_ready_acquisition_frontier"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(7005): Leaving test case "active_tip_child_precedes_ready_acquisition_frontier"; testing time: 933585us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(7010): Entering test case "retained_active_tip_child_precedes_ready_acquisition_frontier"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(7010): Leaving test case "retained_active_tip_child_precedes_ready_acquisition_frontier"; testing time: 1047434us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(7239): Entering test case "header_only_honest_tip_child_getdata_under_competing_headers"
+[0;39;49m[1;36;49mescape state tip=1 ext=3 child=2 pprev_tip=1 fail=0 pending=0 retained=0[0;39;49m
+[1;36;49mgetdata hashes (0):  inflight=4 heights=[1 2 3 4 ] queued_getdata=0[0;39;49m
+[1;34;49m./test/peerman_tests.cpp(7239): Leaving test case "header_only_honest_tip_child_getdata_under_competing_headers"; testing time: 968393us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(7244): Entering test case "header_only_tip_child_does_not_request_from_non_body_peer"
+[0;39;49m[1;36;49mescape state tip=1 ext=3 child=2 pprev_tip=1 fail=0 pending=0 retained=0[0;39;49m
+[1;36;49mgetdata hashes (0):  inflight=0 heights=[] queued_getdata=0[0;39;49m
+[1;34;49m./test/peerman_tests.cpp(7244): Leaving test case "header_only_tip_child_does_not_request_from_non_body_peer"; testing time: 808127us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(7252): Entering test case "encdr_competing_sibling_does_not_steal_miner_gpu"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(7252): Leaving test case "encdr_competing_sibling_does_not_steal_miner_gpu"; testing time: 135276us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(7413): Entering test case "local_signer_fetches_header_only_lost_twin_after_headers_pull_ahead"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(7413): Leaving test case "local_signer_fetches_header_only_lost_twin_after_headers_pull_ahead"; testing time: 456874us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(7600): Entering test case "local_signer_fetches_ancestor_lost_twin_after_tip_moved"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(7600): Leaving test case "local_signer_fetches_ancestor_lost_twin_after_tip_moved"; testing time: 583500us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(7794): Entering test case "local_signer_fetches_depth2_lost_twin_cousin"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(7794): Leaving test case "local_signer_fetches_depth2_lost_twin_cousin"; testing time: 715817us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(7971): Entering test case "local_signer_exactreplays_followed_tip_child_for_ibd"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(7971): Leaving test case "local_signer_exactreplays_followed_tip_child_for_ibd"; testing time: 341230us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(8118): Entering test case "signer_free_consensus_exactreplays_followed_tip_child"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(8118): Leaving test case "signer_free_consensus_exactreplays_followed_tip_child"; testing time: 281800us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(8272): Entering test case "signer_free_consensus_readmits_persisted_have_data_child"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(8272): Leaving test case "signer_free_consensus_readmits_persisted_have_data_child"; testing time: 307598us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(8418): Entering test case "signer_free_consensus_getdata_followed_child_despite_header_only_skip"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(8418): Leaving test case "signer_free_consensus_getdata_followed_child_despite_header_only_skip"; testing time: 418642us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(8609): Entering test case "followed_tip_child_progress_lane_charges_one_per_minute_window"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(8609): Leaving test case "followed_tip_child_progress_lane_charges_one_per_minute_window"; testing time: 429915us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(8754): Entering test case "followed_tip_child_progress_lane_scales_with_catchup_backlog"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(8754): Leaving test case "followed_tip_child_progress_lane_scales_with_catchup_backlog"; testing time: 1863050us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(8910): Entering test case "unfollowed_phase1_catchup_scales_after_verified_tip_progress"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(8910): Leaving test case "unfollowed_phase1_catchup_scales_after_verified_tip_progress"; testing time: 3123598us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9061): Entering test case "unfollowed_phase1_forged_headers_stay_capped_without_verified_progress"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9061): Leaving test case "unfollowed_phase1_forged_headers_stay_capped_without_verified_progress"; testing time: 3361962us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9203): Entering test case "unfollowed_phase1_stale_tip_failed_exactreplay_stays_capped"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9203): Leaving test case "unfollowed_phase1_stale_tip_failed_exactreplay_stays_capped"; testing time: 5855492us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9375): Entering test case "duplicate_header_no_progress_flood_disconnects_inbound_peer"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9375): Leaving test case "duplicate_header_no_progress_flood_disconnects_inbound_peer"; testing time: 256240us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9451): Entering test case "getmmattest_not_validated_does_not_starve_canonical_serve"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9451): Leaving test case "getmmattest_not_validated_does_not_starve_canonical_serve"; testing time: 226671us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9837): Entering test case "getmmattest_pending_validation_polling_all_peer_roles"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9837): Leaving test case "getmmattest_pending_validation_polling_all_peer_roles"; testing time: 1367366us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9845): Entering test case "getmmattest_pending_polls_survive_wall_clock_rollback"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9845): Leaving test case "getmmattest_pending_polls_survive_wall_clock_rollback"; testing time: 434372us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9850): Entering test case "getmmattest_pending_probe_flood_is_banned"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9850): Leaving test case "getmmattest_pending_probe_flood_is_banned"; testing time: 240044us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9855): Entering test case "getmmattest_unknown_probe_flood_is_banned"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9855): Leaving test case "getmmattest_unknown_probe_flood_is_banned"; testing time: 235110us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9860): Entering test case "getmmattest_not_serving_probe_flood_is_banned"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9860): Leaving test case "getmmattest_not_serving_probe_flood_is_banned"; testing time: 228291us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9865): Entering test case "getmmattest_pending_preserves_failed_block_strikes"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9865): Leaving test case "getmmattest_pending_preserves_failed_block_strikes"; testing time: 239481us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9870): Entering test case "getmmattest_pre_activation_refusal_still_penalized"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9870): Leaving test case "getmmattest_pre_activation_refusal_still_penalized"; testing time: 233314us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9875): Entering test case "getmmattest_successful_serve_resets_strikes"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9875): Leaving test case "getmmattest_successful_serve_resets_strikes"; testing time: 230855us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9880): Entering test case "getmmattest_inbound_attestation_does_not_refill_ingress"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9880): Leaving test case "getmmattest_inbound_attestation_does_not_refill_ingress"; testing time: 232808us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9891): Entering test case "getmmattest_lost_twin_complete_bodies_requests_fork_child"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(9891): Leaving test case "getmmattest_lost_twin_complete_bodies_requests_fork_child"; testing time: 318699us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(10017): Entering test case "archive_block_serve_helpers_and_gates_unchanged"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(10017): Leaving test case "archive_block_serve_helpers_and_gates_unchanged"; testing time: 125405us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(10057): Entering test case "archive_getdata_worker_serves_block_without_double_send"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(10057): Leaving test case "archive_getdata_worker_serves_block_without_double_send"; testing time: 127478us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(10198): Entering test case "signer_serve_zero_pushes_new_attestations_refuses_getmmattest"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(10198): Leaving test case "signer_serve_zero_pushes_new_attestations_refuses_getmmattest"; testing time: 420163us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(10355): Entering test case "exact_replay_persist_path_pushes_mmattest"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(10355): Leaving test case "exact_replay_persist_path_pushes_mmattest"; testing time: 388349us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(10495): Entering test case "getmmattest_historical_scan_ignored_then_banned"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(10495): Leaving test case "getmmattest_historical_scan_ignored_then_banned"; testing time: 383776us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(10713): Entering test case "utxomanifest_oversized_is_rejected_before_parse"
+[0;39;49m[1;36;49mutxomanifest handler elapsed_ms=0[0;39;49m
+[1;34;49m./test/peerman_tests.cpp(10713): Leaving test case "utxomanifest_oversized_is_rejected_before_parse"; testing time: 560507us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(10774): Entering test case "mmattest_shared_netgroup_budget_miss_spares_honest_peer"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(10774): Leaving test case "mmattest_shared_netgroup_budget_miss_spares_honest_peer"; testing time: 265152us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(10999): Entering test case "stale_tip_with_inflight_and_forty_peers_sends_getheaders"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(10999): Leaving test case "stale_tip_with_inflight_and_forty_peers_sends_getheaders"; testing time: 219384us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(11093): Entering test case "sixty_two_preferred_peers_null_best_known_probe_fires"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(11093): Leaving test case "sixty_two_preferred_peers_null_best_known_probe_fires"; testing time: 154308us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(11146): Entering test case "pindex_last_common_behind_tip_advances_and_does_not_rerequest"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(11146): Leaving test case "pindex_last_common_behind_tip_advances_and_does_not_rerequest"; testing time: 158496us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(11217): Entering test case "live_shape_199300_converges_toward_199328"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(11217): Leaving test case "live_shape_199300_converges_toward_199328"; testing time: 424068us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(11312): Entering test case "authority_mode_serves_getheaders_to_inbound_non_authority"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(11312): Leaving test case "authority_mode_serves_getheaders_to_inbound_non_authority"; testing time: 171327us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(11395): Entering test case "best_header_below_tip_rerequests_headers_and_converges"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(11395): Leaving test case "best_header_below_tip_rerequests_headers_and_converges"; testing time: 206253us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(11482): Entering test case "heavier_competing_fork_probes_and_getdata_past_short_reorg"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(11482): Leaving test case "heavier_competing_fork_probes_and_getdata_past_short_reorg"; testing time: 429307us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(11577): Entering test case "heavier_competing_fork_n_plus_72_getdata_fork_child"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(11577): Leaving test case "heavier_competing_fork_n_plus_72_getdata_fork_child"; testing time: 1292750us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(11664): Entering test case "deep_competing_tower_does_not_seed_or_pin_last_common"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(11664): Leaving test case "deep_competing_tower_does_not_seed_or_pin_last_common"; testing time: 2519519us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(11783): Entering test case "deep_competing_tower_root_fetch_allows_parallel_failover"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(11783): Leaving test case "deep_competing_tower_root_fetch_allows_parallel_failover"; testing time: 2607915us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(11883): Entering test case "missing_acquisition_frontier_getdata_is_root_not_descendants"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(11883): Leaving test case "missing_acquisition_frontier_getdata_is_root_not_descendants"; testing time: 2552579us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12158): Entering test case "review_missing_frontier_does_not_block_other_registered_tower"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12158): Leaving test case "review_missing_frontier_does_not_block_other_registered_tower"; testing time: 2902150us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12164): Entering test case "missing_tip_child_does_not_block_other_registered_tower"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12164): Leaving test case "missing_tip_child_does_not_block_other_registered_tower"; testing time: 2920023us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12170): Entering test case "review_unavailable_tip_child_does_not_block_other_registered_tower"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12170): Leaving test case "review_unavailable_tip_child_does_not_block_other_registered_tower"; testing time: 2923665us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12176): Entering test case "review_unavailable_tip_child_does_not_starve_unique_frontier"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12176): Leaving test case "review_unavailable_tip_child_does_not_starve_unique_frontier"; testing time: 2604450us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12278): Entering test case "competing_tower_getheaders_locator_starts_at_known_competing_tip"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12278): Leaving test case "competing_tower_getheaders_locator_starts_at_known_competing_tip"; testing time: 2706275us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12566): Entering test case "unavailable_fork_cannot_hide_ready_recovery"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12566): Leaving test case "unavailable_fork_cannot_hide_ready_recovery"; testing time: 865505us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12658): Entering test case "ready_acquisition_fork_replays_while_heaviest_body_missing"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12658): Leaving test case "ready_acquisition_fork_replays_while_heaviest_body_missing"; testing time: 1446291us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12663): Entering test case "incoming_acquisition_fork_replays_while_heaviest_body_missing"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12663): Leaving test case "incoming_acquisition_fork_replays_while_heaviest_body_missing"; testing time: 1563248us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12668): Entering test case "nearby_acquisition_fork_replays_while_deep_frontier_ready"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12668): Leaving test case "nearby_acquisition_fork_replays_while_deep_frontier_ready"; testing time: 1430393us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12673): Entering test case "incoming_nearby_acquisition_fork_precedes_ready_deep_frontier"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12673): Leaving test case "incoming_nearby_acquisition_fork_precedes_ready_deep_frontier"; testing time: 1384374us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12678): Entering test case "acquisition_replay_priority_bounds_background_wait"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12678): Leaving test case "acquisition_replay_priority_bounds_background_wait"; testing time: 712617us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12959): Entering test case "review_persisted_child_progress_while_competing_frontier_missing"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12959): Leaving test case "review_persisted_child_progress_while_competing_frontier_missing"; testing time: 731797us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12964): Entering test case "persisted_active_tip_child_precedes_ready_acquisition_frontier"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12964): Leaving test case "persisted_active_tip_child_precedes_ready_acquisition_frontier"; testing time: 714067us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12969): Entering test case "fresh_tip_fetches_only_connecting_body_of_deep_heavier_fork"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(12969): Leaving test case "fresh_tip_fetches_only_connecting_body_of_deep_heavier_fork"; testing time: 2722614us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(13069): Entering test case "header_tower_seeds_best_known_without_duplicate_headers"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(13069): Leaving test case "header_tower_seeds_best_known_without_duplicate_headers"; testing time: 1370601us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(13176): Entering test case "parked_heavier_header_tower_still_getdata"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(13176): Leaving test case "parked_heavier_header_tower_still_getdata"; testing time: 649556us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(13286): Entering test case "best_header_follows_headers_only_suffix_not_pinned_to_tip"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(13286): Leaving test case "best_header_follows_headers_only_suffix_not_pinned_to_tip"; testing time: 506241us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(13328): Entering test case "best_header_follows_heavier_disconnected_fork_not_pinned_to_tip"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(13328): Leaving test case "best_header_follows_heavier_disconnected_fork_not_pinned_to_tip"; testing time: 625253us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(13441): Entering test case "must_probe_getheaders_without_sync_slot_or_network"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(13441): Leaving test case "must_probe_getheaders_without_sync_slot_or_network"; testing time: 187027us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(13534): Entering test case "invalidateblock_moves_best_header_off_dead_branch_and_getheaders_resumes"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(13534): Leaving test case "invalidateblock_moves_best_header_off_dead_branch_and_getheaders_resumes"; testing time: 254094us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(13618): Entering test case "initial_headers_sync_prefers_checkpoint_height_peer"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(13618): Leaving test case "initial_headers_sync_prefers_checkpoint_height_peer"; testing time: 179303us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(13685): Entering test case "initial_headers_sync_deprioritizes_low_work_failure"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(13685): Leaving test case "initial_headers_sync_deprioritizes_low_work_failure"; testing time: 178603us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(13745): Entering test case "low_work_presync_failure_does_not_immediately_retry"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(13745): Leaving test case "low_work_presync_failure_does_not_immediately_retry"; testing time: 194364us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(13812): Entering test case "recalculate_best_header_runs_when_unconfigured"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(13812): Leaving test case "recalculate_best_header_runs_when_unconfigured"; testing time: 218820us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(13841): Entering test case "silent_getdata_peer_rerequested_from_other_and_tip_advances"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(13841): Leaving test case "silent_getdata_peer_rerequested_from_other_and_tip_advances"; testing time: 294453us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(14054): Entering test case "inflight_payload_bytes_grant_expiry_grace"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(14054): Leaving test case "inflight_payload_bytes_grant_expiry_grace"; testing time: 204285us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(14208): Entering test case "chatter_does_not_grant_inflight_expiry_grace"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(14208): Leaving test case "chatter_does_not_grant_inflight_expiry_grace"; testing time: 218359us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(14325): Entering test case "direct_fetch_proven_source_requests_lowest_holes"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(14325): Leaving test case "direct_fetch_proven_source_requests_lowest_holes"; testing time: 258247us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(14443): Entering test case "header_only_peer_skipped_once_another_served_a_body"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(14443): Leaving test case "header_only_peer_skipped_once_another_served_a_body"; testing time: 206286us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(14580): Entering test case "background_headers_refresh_learns_quiet_competing_chain"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(14580): Leaving test case "background_headers_refresh_learns_quiet_competing_chain"; testing time: 487418us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(14686): Entering test case "background_headers_refresh_lagging_fork_survives_ordinary_probes"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(14686): Leaving test case "background_headers_refresh_lagging_fork_survives_ordinary_probes"; testing time: 259257us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(14749): Entering test case "trusted_authority_refresh_anchors_competing_discovery"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(14749): Leaving test case "trusted_authority_refresh_anchors_competing_discovery"; testing time: 1247966us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(14869): Entering test case "background_headers_discovery_crosses_lower_work_lead_cap"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(14869): Leaving test case "background_headers_discovery_crosses_lower_work_lead_cap"; testing time: 25595574us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(15037): Entering test case "background_headers_refresh_global_limit_and_fairness"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(15037): Leaving test case "background_headers_refresh_global_limit_and_fairness"; testing time: 166070us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(15101): Entering test case "best_known_probe_is_rate_limited_and_skips_height_zero"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(15101): Leaving test case "best_known_probe_is_rate_limited_and_skips_height_zero"; testing time: 151513us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(15203): Entering test case "non_ibd_direct_tip_extension_getheaders_without_requeue"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(15203): Leaving test case "non_ibd_direct_tip_extension_getheaders_without_requeue"; testing time: 142384us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(15272): Entering test case "matmul_deferred_recovery_does_not_block_scheduler"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(15272): Leaving test case "matmul_deferred_recovery_does_not_block_scheduler"; testing time: 4825321us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(15359): Entering test case "mutated_or_compact_invalid_body_does_not_suppress_fetch"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(15359): Leaving test case "mutated_or_compact_invalid_body_does_not_suppress_fetch"; testing time: 127648us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(15433): Entering test case "disconnected_retained_tip_child_replays_only_with_slot_and_budget"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(15433): Leaving test case "disconnected_retained_tip_child_replays_only_with_slot_and_budget"; testing time: 379071us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(15617): Entering test case "replayed_unknown_attestation_getheaders_is_deduped"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(15617): Leaving test case "replayed_unknown_attestation_getheaders_is_deduped"; testing time: 126883us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(15944): Entering test case "getmmattest_serves_heard_after_pin"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(15944): Leaving test case "getmmattest_serves_heard_after_pin"; testing time: 359474us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(16017): Entering test case "getmmattest_heard_off_by_default"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(16017): Leaving test case "getmmattest_heard_off_by_default"; testing time: 364368us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(16059): Entering test case "getmmattest_heard_paced_per_requester"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(16059): Leaving test case "getmmattest_heard_paced_per_requester"; testing time: 400124us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(16147): Entering test case "getmmattest_heard_flood_keeps_pin_first"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(16147): Leaving test case "getmmattest_heard_flood_keeps_pin_first"; testing time: 463639us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(16208): Entering test case "getmmattest_heard_active_chain_and_live_only"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(16208): Leaving test case "getmmattest_heard_active_chain_and_live_only"; testing time: 719117us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(16326): Entering test case "mmattest_unpinned_unknown_header_not_served"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(16326): Leaving test case "mmattest_unpinned_unknown_header_not_served"; testing time: 477261us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(16380): Entering test case "getmmatpq_never_serves_heard"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(16380): Leaving test case "getmmatpq_never_serves_heard"; testing time: 371114us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(16422): Entering test case "getmmattest_heard_only_spends_serve_token"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(16422): Leaving test case "getmmattest_heard_only_spends_serve_token"; testing time: 376295us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(16516): Entering test case "getmmattest_heard_fills_answer_to_four"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(16516): Leaving test case "getmmattest_heard_fills_answer_to_four"; testing time: 374042us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(16663): Entering test case "dropped_historical_holes_stay_fetch_suppressed_past_one_window"
+[0;39;49m[1;36;49mafter one delivery each, holes released for GETDATA: none[0;39;49m
+[1;34;49m./test/peerman_tests.cpp(16663): Leaving test case "dropped_historical_holes_stay_fetch_suppressed_past_one_window"; testing time: 108479778us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(16907): Entering test case "dropped_deep_holes_stay_fetch_suppressed_across_tip_moves"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(16907): Leaving test case "dropped_deep_holes_stay_fetch_suppressed_across_tip_moves"; testing time: 1596728us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(17240): Entering test case "oversized_loose_tx_is_not_decoded"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(17240): Leaving test case "oversized_loose_tx_is_not_decoded"; testing time: 514161us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(17279): Entering test case "oversized_addr_count_is_checked_before_decoding"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(17279): Leaving test case "oversized_addr_count_is_checked_before_decoding"; testing time: 108244us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(17339): Entering test case "unexpected_blocktxn_is_not_decoded"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(17339): Leaving test case "unexpected_blocktxn_is_not_decoded"; testing time: 104780us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(17373): Entering test case "shielded_relay_verify_budget_is_one_per_second"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(17373): Leaving test case "shielded_relay_verify_budget_is_one_per_second"; testing time: 85625us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(59): Leaving test suite "peerman_tests"; testing time: 252834907us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(17393): Entering test suite "peerman_trusted_mirror_bootstrap_tests"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(17411): Entering test case "fresh_mirror_deadlock_empty_archive_consensus_headers_and_raise_only_bestknown"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(17411): Leaving test case "fresh_mirror_deadlock_empty_archive_consensus_headers_and_raise_only_bestknown"; testing time: 250189us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(17620): Entering test case "block_connected_terminate_skips_reorged_away_body"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(17620): Leaving test case "block_connected_terminate_skips_reorged_away_body"; testing time: 92634us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(17393): Leaving test suite "peerman_trusted_mirror_bootstrap_tests"; testing time: 342964us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(17659): Entering test suite "peerman_first_body_and_reorg_tests"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(17661): Entering test case "fast_relay_uses_supplied_body_before_disk_availability"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(17661): Leaving test case "fast_relay_uses_supplied_body_before_disk_availability"; testing time: 102572us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(17782): Entering test case "invalidateblock_notifies_peerman_without_caller_chain_lock"
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(17782): Leaving test case "invalidateblock_notifies_peerman_without_caller_chain_lock"; testing time: 1840636us
+[0;39;49m[1;34;49m./test/peerman_tests.cpp(17659): Leaving test suite "peerman_first_body_and_reorg_tests"; testing time: 1943283us
+[0;39;49m[1;34;49mLeaving test module "Bitcoin Core Test Suite"; testing time: 255121334us
+[0;39;49m
+[1;32;49m*** No errors detected
+[0;39;49m

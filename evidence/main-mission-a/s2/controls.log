@@ -1,0 +1,195 @@
+=== [1] Compile-checking patched service.cpp and transport.cpp with exact compile_commands.json flags ===
+In file included from /home/antigravity/btx-daily-run/worktrees/ma-s2/src/commercial/book.h:5,
+                 from /home/antigravity/btx-daily-run/worktrees/ma-s2/src/computenet/service.cpp:3:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h: In member function ‘bool btx::p2p::Bucket::Charge(uint64_t, int64_t)’:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:55:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   55 |         if(bytes>tokens)return false;tokens-=bytes;return true;
+      |         ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:55:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   55 |         if(bytes>tokens)return false;tokens-=bytes;return true;
+      |                                      ^~~~~~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h: In member function ‘void btx::p2p::Core::SaveCatalog(btx::p2p::Service, const std::map<std::__cxx11::basic_string<char>, btx::p2p::Record>&, const std::filesystem::__cxx11::path&, const std::string&)’:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:118:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  118 |             if(fd<0)throw std::runtime_error("catalog temporary path unavailable");::close(fd);
+      |             ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:118:84: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  118 |             if(fd<0)throw std::runtime_error("catalog temporary path unavailable");::close(fd);
+      |                                                                                    ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:132:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  132 |             if(fd<0)throw std::runtime_error("catalog directory unavailable");int rc2=::fsync(fd);::close(fd);if(rc2)throw std::runtime_error("directory fsync failed");
+      |             ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:132:79: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  132 |             if(fd<0)throw std::runtime_error("catalog directory unavailable");int rc2=::fsync(fd);::close(fd);if(rc2)throw std::runtime_error("directory fsync failed");
+      |                                                                               ^~~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h: In member function ‘std::vector<btx::p2p::Record> btx::p2p::Core::Page(btx::p2p::Service, const std::string&, std::size_t, int64_t) const’:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:285:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  285 |         for(auto i=m->second.upper_bound(after);i!=m->second.end()&&out.size()<limit;++i)if(i->second.expires>now_epoch)out.push_back(i->second);return out;
+      |         ^~~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:285:146: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  285 |         for(auto i=m->second.upper_bound(after);i!=m->second.end()&&out.size()<limit;++i)if(i->second.expires>now_epoch)out.push_back(i->second);return out;
+      |                                                                                                                                                  ^~~~~~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h: In member function ‘bool btx::p2p::Core::LearnRoute(btx::p2p::Service, const std::string&, const std::string&, int64_t, int64_t)’:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:301:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  301 |         if(hops.size()>=4)return false;hops.push_back({hop,expires});return true;
+      |         ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:301:40: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  301 |         if(hops.size()>=4)return false;hops.push_back({hop,expires});return true;
+      |                                        ^~~~
+In file included from /home/antigravity/btx-daily-run/worktrees/ma-s2/src/computenet/transport.h:6,
+                 from /home/antigravity/btx-daily-run/worktrees/ma-s2/src/computenet/transport.cpp:2:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h: In member function ‘bool btx::p2p::Bucket::Charge(uint64_t, int64_t)’:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:55:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   55 |         if(bytes>tokens)return false;tokens-=bytes;return true;
+      |         ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:55:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   55 |         if(bytes>tokens)return false;tokens-=bytes;return true;
+      |                                      ^~~~~~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h: In member function ‘void btx::p2p::Core::SaveCatalog(btx::p2p::Service, const std::map<std::__cxx11::basic_string<char>, btx::p2p::Record>&, const std::filesystem::__cxx11::path&, const std::string&)’:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:118:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  118 |             if(fd<0)throw std::runtime_error("catalog temporary path unavailable");::close(fd);
+      |             ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:118:84: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  118 |             if(fd<0)throw std::runtime_error("catalog temporary path unavailable");::close(fd);
+      |                                                                                    ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:132:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  132 |             if(fd<0)throw std::runtime_error("catalog directory unavailable");int rc2=::fsync(fd);::close(fd);if(rc2)throw std::runtime_error("directory fsync failed");
+      |             ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:132:79: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  132 |             if(fd<0)throw std::runtime_error("catalog directory unavailable");int rc2=::fsync(fd);::close(fd);if(rc2)throw std::runtime_error("directory fsync failed");
+      |                                                                               ^~~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h: In member function ‘std::vector<btx::p2p::Record> btx::p2p::Core::Page(btx::p2p::Service, const std::string&, std::size_t, int64_t) const’:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:285:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  285 |         for(auto i=m->second.upper_bound(after);i!=m->second.end()&&out.size()<limit;++i)if(i->second.expires>now_epoch)out.push_back(i->second);return out;
+      |         ^~~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:285:146: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  285 |         for(auto i=m->second.upper_bound(after);i!=m->second.end()&&out.size()<limit;++i)if(i->second.expires>now_epoch)out.push_back(i->second);return out;
+      |                                                                                                                                                  ^~~~~~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h: In member function ‘bool btx::p2p::Core::LearnRoute(btx::p2p::Service, const std::string&, const std::string&, int64_t, int64_t)’:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:301:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  301 |         if(hops.size()>=4)return false;hops.push_back({hop,expires});return true;
+      |         ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:301:40: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  301 |         if(hops.size()>=4)return false;hops.push_back({hop,expires});return true;
+      |                                        ^~~~
+PASS: service.cpp and transport.cpp compiled cleanly
+=== [2] Building and running contrib/shared_p2p/tests/core_test.cpp ===
+In file included from /home/antigravity/btx-daily-run/worktrees/ma-s2/contrib/shared_p2p/tests/core_test.cpp:1:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h: In member function ‘bool btx::p2p::Bucket::Charge(uint64_t, int64_t)’:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:55:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   55 |         if(bytes>tokens)return false;tokens-=bytes;return true;
+      |         ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:55:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   55 |         if(bytes>tokens)return false;tokens-=bytes;return true;
+      |                                      ^~~~~~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h: In member function ‘void btx::p2p::Core::SaveCatalog(btx::p2p::Service, const std::map<std::__cxx11::basic_string<char>, btx::p2p::Record>&, const std::filesystem::__cxx11::path&, const std::string&)’:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:118:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  118 |             if(fd<0)throw std::runtime_error("catalog temporary path unavailable");::close(fd);
+      |             ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:118:84: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  118 |             if(fd<0)throw std::runtime_error("catalog temporary path unavailable");::close(fd);
+      |                                                                                    ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:132:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  132 |             if(fd<0)throw std::runtime_error("catalog directory unavailable");int rc2=::fsync(fd);::close(fd);if(rc2)throw std::runtime_error("directory fsync failed");
+      |             ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:132:79: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  132 |             if(fd<0)throw std::runtime_error("catalog directory unavailable");int rc2=::fsync(fd);::close(fd);if(rc2)throw std::runtime_error("directory fsync failed");
+      |                                                                               ^~~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h: In member function ‘std::vector<btx::p2p::Record> btx::p2p::Core::Page(btx::p2p::Service, const std::string&, std::size_t, int64_t) const’:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:285:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  285 |         for(auto i=m->second.upper_bound(after);i!=m->second.end()&&out.size()<limit;++i)if(i->second.expires>now_epoch)out.push_back(i->second);return out;
+      |         ^~~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:285:146: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  285 |         for(auto i=m->second.upper_bound(after);i!=m->second.end()&&out.size()<limit;++i)if(i->second.expires>now_epoch)out.push_back(i->second);return out;
+      |                                                                                                                                                  ^~~~~~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h: In member function ‘bool btx::p2p::Core::LearnRoute(btx::p2p::Service, const std::string&, const std::string&, int64_t, int64_t)’:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:301:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  301 |         if(hops.size()>=4)return false;hops.push_back({hop,expires});return true;
+      |         ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:301:40: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  301 |         if(hops.size()>=4)return false;hops.push_back({hop,expires});return true;
+      |                                        ^~~~
+shared-core service isolation, replay, budgets and expiry passed
+=== [3] Building and running src/computenet/tests/transport_tests.cpp ===
+In file included from /home/antigravity/btx-daily-run/worktrees/ma-s2/src/computenet/transport.h:6,
+                 from /home/antigravity/btx-daily-run/worktrees/ma-s2/src/computenet/tests/transport_tests.cpp:3:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h: In member function ‘bool btx::p2p::Bucket::Charge(uint64_t, int64_t)’:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:55:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   55 |         if(bytes>tokens)return false;tokens-=bytes;return true;
+      |         ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:55:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   55 |         if(bytes>tokens)return false;tokens-=bytes;return true;
+      |                                      ^~~~~~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h: In member function ‘void btx::p2p::Core::SaveCatalog(btx::p2p::Service, const std::map<std::__cxx11::basic_string<char>, btx::p2p::Record>&, const std::filesystem::__cxx11::path&, const std::string&)’:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:118:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  118 |             if(fd<0)throw std::runtime_error("catalog temporary path unavailable");::close(fd);
+      |             ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:118:84: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  118 |             if(fd<0)throw std::runtime_error("catalog temporary path unavailable");::close(fd);
+      |                                                                                    ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:132:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  132 |             if(fd<0)throw std::runtime_error("catalog directory unavailable");int rc2=::fsync(fd);::close(fd);if(rc2)throw std::runtime_error("directory fsync failed");
+      |             ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:132:79: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  132 |             if(fd<0)throw std::runtime_error("catalog directory unavailable");int rc2=::fsync(fd);::close(fd);if(rc2)throw std::runtime_error("directory fsync failed");
+      |                                                                               ^~~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h: In member function ‘std::vector<btx::p2p::Record> btx::p2p::Core::Page(btx::p2p::Service, const std::string&, std::size_t, int64_t) const’:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:285:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  285 |         for(auto i=m->second.upper_bound(after);i!=m->second.end()&&out.size()<limit;++i)if(i->second.expires>now_epoch)out.push_back(i->second);return out;
+      |         ^~~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:285:146: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  285 |         for(auto i=m->second.upper_bound(after);i!=m->second.end()&&out.size()<limit;++i)if(i->second.expires>now_epoch)out.push_back(i->second);return out;
+      |                                                                                                                                                  ^~~~~~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h: In member function ‘bool btx::p2p::Core::LearnRoute(btx::p2p::Service, const std::string&, const std::string&, int64_t, int64_t)’:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:301:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  301 |         if(hops.size()>=4)return false;hops.push_back({hop,expires});return true;
+      |         ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:301:40: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  301 |         if(hops.size()>=4)return false;hops.push_back({hop,expires});return true;
+      |                                        ^~~~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/computenet/tests/transport_tests.cpp: In lambda function:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/computenet/tests/transport_tests.cpp:200:13: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  200 |             for (const auto& frame : transport.Drain(2)) if (frame.command == "cnget") hello2 = true; return hello1 && hello2; }, "greeting processing did not finish");
+      |             ^~~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/computenet/tests/transport_tests.cpp:200:103: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  200 |             for (const auto& frame : transport.Drain(2)) if (frame.command == "cnget") hello2 = true; return hello1 && hello2; }, "greeting processing did not finish");
+      |                                                                                                       ^~~~~~
+PASS native public/private transport checks=101 delivery=in-process CryptoCore=PublicTest physical_hosts=1 deployment_qualified=false
+=== [4] Building and running src/computenet/tests/service_tests.cpp ===
+In file included from /home/antigravity/btx-daily-run/worktrees/ma-s2/src/commercial/book.h:5,
+                 from /home/antigravity/btx-daily-run/worktrees/ma-s2/src/computenet/tests/service_tests.cpp:4:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h: In member function ‘bool btx::p2p::Bucket::Charge(uint64_t, int64_t)’:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:55:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   55 |         if(bytes>tokens)return false;tokens-=bytes;return true;
+      |         ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:55:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   55 |         if(bytes>tokens)return false;tokens-=bytes;return true;
+      |                                      ^~~~~~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h: In member function ‘void btx::p2p::Core::SaveCatalog(btx::p2p::Service, const std::map<std::__cxx11::basic_string<char>, btx::p2p::Record>&, const std::filesystem::__cxx11::path&, const std::string&)’:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:118:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  118 |             if(fd<0)throw std::runtime_error("catalog temporary path unavailable");::close(fd);
+      |             ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:118:84: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  118 |             if(fd<0)throw std::runtime_error("catalog temporary path unavailable");::close(fd);
+      |                                                                                    ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:132:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  132 |             if(fd<0)throw std::runtime_error("catalog directory unavailable");int rc2=::fsync(fd);::close(fd);if(rc2)throw std::runtime_error("directory fsync failed");
+      |             ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:132:79: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  132 |             if(fd<0)throw std::runtime_error("catalog directory unavailable");int rc2=::fsync(fd);::close(fd);if(rc2)throw std::runtime_error("directory fsync failed");
+      |                                                                               ^~~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h: In member function ‘std::vector<btx::p2p::Record> btx::p2p::Core::Page(btx::p2p::Service, const std::string&, std::size_t, int64_t) const’:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:285:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  285 |         for(auto i=m->second.upper_bound(after);i!=m->second.end()&&out.size()<limit;++i)if(i->second.expires>now_epoch)out.push_back(i->second);return out;
+      |         ^~~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:285:146: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  285 |         for(auto i=m->second.upper_bound(after);i!=m->second.end()&&out.size()<limit;++i)if(i->second.expires>now_epoch)out.push_back(i->second);return out;
+      |                                                                                                                                                  ^~~~~~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h: In member function ‘bool btx::p2p::Core::LearnRoute(btx::p2p::Service, const std::string&, const std::string&, int64_t, int64_t)’:
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:301:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  301 |         if(hops.size()>=4)return false;hops.push_back({hop,expires});return true;
+      |         ^~
+/home/antigravity/btx-daily-run/worktrees/ma-s2/src/shared_p2p/core.h:301:40: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  301 |         if(hops.size()>=4)return false;hops.push_back({hop,expires});return true;
+      |                                        ^~~~
+{"suite":"computenet_service_native","status":"PASS","active_ms":135,"usage_receipts":1,"lost_ack_retry_verified":true,"physical_stop_confirmed":true,"restart_verified":true,"recovery_prefix_model_verified":true,"obligations":1,"funded_payment":false,"cryptocore_mode":"public_test"}
+ALL_CONTROLS_PASS=1

@@ -1,0 +1,12 @@
+=== [BUG1] Supervisor-detected worker fault (RESOURCE_GOVERNOR_REVOKED after accepted usage) ===
+  lease.state=CLOSED accepted_atoms=961 fault_count=0 fault_code=<none> book(completed=1, faulted=0, cancelled=0)
+  rebuilt_after_restart(completed=1, faulted=0, cancelled=0)
+  RESULT: FAIL
+=== [BUG2] btx::p2p::Core::Charge per-peer ComputeNet token leak on global reject ===
+  rejected_on_global=1 victim_retry_after_global_refill=0 victim_peer_rejected=1 bystander_global_intact=1
+  RESULT: FAIL
+=== [BUG3] Transport::PeerClosed route failover to surviving authenticated peer ===
+  sessions_before_close=2 failover_delivered_to_peer1=0 leaked_to_unauth_peer3=0
+  RESULT: FAIL
+=== SUMMARY: bug1=FAIL bug2=FAIL bug3=FAIL ===
+EXIT_CODE=1
