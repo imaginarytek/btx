@@ -25,6 +25,7 @@
 #include <sys/socket.h>
 #include <sys/un.h>
 #include <unistd.h>
+#include <modelnet/win_posix_io.h>
 
 namespace modelnet {
 namespace {
@@ -667,7 +668,7 @@ int RunCapabilityDaemon(const fs::path& modeldir, fs::path socket, std::atomic<b
     if (socket.empty()) socket = modeldir / "capabilityd.sock";
     std::string err;
     std::string p = fs::PathToString(socket);
-    ::unlink(p.c_str());
+    ModelUnlink(p.c_str());
     const SOCKET fd = ::socket(AF_UNIX, SOCK_STREAM, 0);
     if (fd == INVALID_SOCKET) return 2;
     Sock listener{fd};
@@ -762,7 +763,7 @@ int RunCapabilityDaemon(const fs::path& modeldir, fs::path socket, std::atomic<b
     }
     // Release the native socket before removing its filesystem entry.
     listener = Sock{INVALID_SOCKET};
-    ::unlink(p.c_str());
+    ModelUnlink(p.c_str());
     (void)err;
     return 0;
 }

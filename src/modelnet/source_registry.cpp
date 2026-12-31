@@ -27,6 +27,7 @@
 #include <netinet/tcp.h>
 #include <sys/socket.h>
 #include <unistd.h>
+#include <modelnet/win_posix_io.h>
 
 #include <algorithm>
 #include <cerrno>
@@ -450,14 +451,14 @@ bool HttpsExchangeOnce(const std::string& url, uint64_t offset, uint64_t length,
         const int cr = ::connect(fd, ai->ai_addr, ai->ai_addrlen);
         if (cr != 0 && errno != EINPROGRESS && errno != EINTR) {
             last = "connect";
-            ::close(fd);
+            ModelCloseSock(fd);
             fd = -1;
             continue;
         }
         std::string werr;
         if (!WaitFd(fd, POLLOUT, RemainingMs(deadline), werr)) {
             last = werr.empty() ? "timeout" : werr;
-            ::close(fd);
+            ModelCloseSock(fd);
             fd = -1;
             continue;
         }
@@ -466,7 +467,7 @@ bool HttpsExchangeOnce(const std::string& url, uint64_t offset, uint64_t length,
         getsockopt(fd, SOL_SOCKET, SO_ERROR, &soerr, &slen);
         if (soerr != 0) {
             last = "connect";
-            ::close(fd);
+            ModelCloseSock(fd);
             fd = -1;
             continue;
         }
@@ -482,7 +483,7 @@ bool HttpsExchangeOnce(const std::string& url, uint64_t offset, uint64_t length,
 
     SSL_CTX* ctx = SSL_CTX_new(TLS_client_method());
     if (!ctx) {
-        ::close(fd);
+        ModelCloseSock(fd);
         err = "ssl ctx";
         return false;
     }
@@ -494,7 +495,7 @@ bool HttpsExchangeOnce(const std::string& url, uint64_t offset, uint64_t length,
         SSL_set1_host(ssl, u.host.c_str()) != 1 || SSL_connect(ssl) != 1) {
         if (ssl) SSL_free(ssl);
         SSL_CTX_free(ctx);
-        ::close(fd);
+        ModelCloseSock(fd);
         err = "https handshake failed";
         return false;
     }
@@ -502,7 +503,7 @@ bool HttpsExchangeOnce(const std::string& url, uint64_t offset, uint64_t length,
     if (SSL_write(ssl, req.data(), static_cast<int>(req.size())) <= 0) {
         SSL_free(ssl);
         SSL_CTX_free(ctx);
-        ::close(fd);
+        ModelCloseSock(fd);
         err = "https write failed";
         return false;
     }
@@ -513,7 +514,7 @@ bool HttpsExchangeOnce(const std::string& url, uint64_t offset, uint64_t length,
         if (std::chrono::steady_clock::now() >= deadline) {
             SSL_free(ssl);
             SSL_CTX_free(ctx);
-            ::close(fd);
+            ModelCloseSock(fd);
             err = "timeout";
             return false;
         }
@@ -523,7 +524,7 @@ bool HttpsExchangeOnce(const std::string& url, uint64_t offset, uint64_t length,
         if (raw_resp.size() > (32ull << 20)) {
             SSL_free(ssl);
             SSL_CTX_free(ctx);
-            ::close(fd);
+            ModelCloseSock(fd);
             err = "response too large";
             return false;
         }
@@ -531,7 +532,7 @@ bool HttpsExchangeOnce(const std::string& url, uint64_t offset, uint64_t length,
     SSL_shutdown(ssl);
     SSL_free(ssl);
     SSL_CTX_free(ctx);
-    ::close(fd);
+    ModelCloseSock(fd);
 
     return ParseRegistryHttpResponse(raw_resp, resp, err);
 }

@@ -18,6 +18,7 @@
 // ProbeRuntimeAdapters / CpuFixtureSmoke remain in capability_exec.cpp.
 
 #include <modelnet/capability.h>
+#include <modelnet/win_posix_io.h>
 
 #include <crypto/sha384.h>
 #include <span.h>
@@ -427,7 +428,7 @@ bool WriteTempSafeTensors(Span<const unsigned char> verified, fs::path& dir, std
         fs::remove_all(dir, ec);
         return false;
     }
-    const int fd = ::open(st.c_str(), O_CREAT | O_EXCL | O_NOFOLLOW | O_WRONLY, 0600);
+    const int fd = ModelOpen(st.c_str(), O_CREAT | O_EXCL | O_NOFOLLOW | O_WRONLY, 0600);
     if (fd < 0) {
         err = (errno == ELOOP) ? "symlink" : "write temp safetensors";
         fs::remove_all(dir, ec);
@@ -435,17 +436,17 @@ bool WriteTempSafeTensors(Span<const unsigned char> verified, fs::path& dir, std
     }
     size_t off = 0;
     while (off < verified.size()) {
-        const ssize_t n = ::write(fd, verified.data() + off, verified.size() - off);
+        const int n = ModelWrite(fd, verified.data() + off, static_cast<unsigned int>(verified.size() - off));
         if (n < 0 && errno == EINTR) continue;
         if (n <= 0) {
             err = "write temp safetensors";
-            ::close(fd);
+            ModelCloseFile(fd);
             fs::remove_all(dir, ec);
             return false;
         }
         off += static_cast<size_t>(n);
     }
-    if (::close(fd) != 0) {
+    if (ModelCloseFile(fd) != 0) {
         err = "write temp safetensors";
         fs::remove_all(dir, ec);
         return false;

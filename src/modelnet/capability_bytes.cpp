@@ -17,6 +17,7 @@
 #include <limits>
 #include <string>
 #include <unistd.h>
+#include <modelnet/win_posix_io.h>
 #include <set>
 #include <utility>
 
@@ -486,7 +487,7 @@ bool MaterializeCompleteFile(const std::vector<std::vector<unsigned char>>& piec
             return false;
         }
     }
-    const int fd = ::open(dest.c_str(), O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0444);
+    const int fd = ModelOpen(dest.c_str(), O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0444);
     if (fd < 0) {
         err_code = "OVERWRITE_REFUSED";
         err = "exclusive dest";
@@ -496,8 +497,8 @@ bool MaterializeCompleteFile(const std::vector<std::vector<unsigned char>>& piec
     for (const auto& p : pieces) {
         const ssize_t n = ::pwrite(fd, p.data(), p.size(), off);
         if (n < 0 || static_cast<size_t>(n) != p.size()) {
-            ::close(fd);
-            ::unlink(dest.c_str());
+            ModelCloseFile(fd);
+            ModelUnlink(dest.c_str());
             err_code = "IO_ERROR";
             err = "pwrite";
             return false;
@@ -505,38 +506,38 @@ bool MaterializeCompleteFile(const std::vector<std::vector<unsigned char>>& piec
         off += static_cast<off_t>(p.size());
     }
     if (::fsync(fd) != 0) {
-        ::close(fd);
-        ::unlink(dest.c_str());
+        ModelCloseFile(fd);
+        ModelUnlink(dest.c_str());
         err_code = "IO_ERROR";
         err = "fsync";
         return false;
     }
-    if (::close(fd) != 0) {
-        ::unlink(dest.c_str());
+    if (ModelCloseFile(fd) != 0) {
+        ModelUnlink(dest.c_str());
         err_code = "IO_ERROR";
         err = "close payload";
         return false;
     }
     const std::string sidecar = dest + ".gen";
     const std::string metadata = GenerationHex(gen) + "\n" + std::to_string(pieces.size()) + "\n";
-    const int sidecar_fd = ::open(sidecar.c_str(), O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0666);
+    const int sidecar_fd = ModelOpen(sidecar.c_str(), O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0666);
     if (sidecar_fd < 0) {
-        ::unlink(dest.c_str());
+        ModelUnlink(dest.c_str());
         err_code = "IO_ERROR";
         err = "generation sidecar";
         return false;
     }
     size_t written = 0;
     while (written < metadata.size()) {
-        const ssize_t count = ::write(sidecar_fd, metadata.data() + written, metadata.size() - written);
+        const int count = ModelWrite(sidecar_fd, metadata.data() + written, static_cast<unsigned int>(metadata.size() - written));
         if (count < 0 && errno == EINTR) continue;
         if (count <= 0) break;
         written += static_cast<size_t>(count);
     }
-    const bool closed = ::close(sidecar_fd) == 0;
+    const bool closed = ModelCloseFile(sidecar_fd) == 0;
     if (written != metadata.size() || !closed) {
-        ::unlink(sidecar.c_str());
-        ::unlink(dest.c_str());
+        ModelUnlink(sidecar.c_str());
+        ModelUnlink(dest.c_str());
         err_code = "IO_ERROR";
         err = "generation sidecar";
         return false;

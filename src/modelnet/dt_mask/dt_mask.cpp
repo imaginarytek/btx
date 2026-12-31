@@ -34,8 +34,8 @@ bool ReduceToInt64(btx::I128 num, btx::I128 den, int64_t& out_num, int64_t& out_
 {
     if (den == 0) return false;
     const btx::I128 g = Gcd128(num, den);
-    num /= g;
-    den /= g;
+    num = num / g;
+    den = den / g;
     if (den < 0) {
         num = -num;
         den = -den;

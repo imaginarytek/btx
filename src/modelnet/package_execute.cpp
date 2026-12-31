@@ -16,6 +16,7 @@
 #include <fcntl.h>
 #include <fstream>
 #include <unistd.h>
+#include <modelnet/win_posix_io.h>
 
 #include <algorithm>
 #include <atomic>
@@ -156,28 +157,28 @@ bool ExclusiveNofollowWrite(const fs::path& root, const std::string& dest_path, 
         return Fail(err_code, err, "SYMLINK_REFUSED", "dest is a symlink");
     }
     if (!EnsureParentsNoFollow(root, dest, err_code, err)) return false;
-    const int fd = ::open(dest.c_str(), O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0644);
+    const int fd = ModelOpen(dest.c_str(), O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0644);
     if (fd < 0) {
         return Fail(err_code, err, (errno == EEXIST) ? "OVERWRITE_REFUSED" : "IO_ERROR",
                     (errno == EEXIST) ? "overwrite refused" : "open failed");
     }
     size_t written = 0;
     while (written < bytes.size()) {
-        const ssize_t n = ::write(fd, bytes.data() + written, bytes.size() - written);
+        const int n = ModelWrite(fd, bytes.data() + written, static_cast<unsigned int>(bytes.size() - written));
         if (n < 0) {
             if (errno == EINTR) continue;
-            ::close(fd);
-            ::unlink(dest.c_str());
+            ModelCloseFile(fd);
+            ModelUnlink(dest.c_str());
             return Fail(err_code, err, "IO_ERROR", "write failed");
         }
         if (n == 0) {
-            ::close(fd);
-            ::unlink(dest.c_str());
+            ModelCloseFile(fd);
+            ModelUnlink(dest.c_str());
             return Fail(err_code, err, "IO_ERROR", "write failed");
         }
         written += static_cast<size_t>(n);
     }
-    ::close(fd);
+    ModelCloseFile(fd);
     return true;
 }
 
@@ -393,7 +394,7 @@ bool ExecuteBtxAcquisition(const ExecuteAcquisitionRequest& req, AcquisitionRece
         }
         std::string again;
         if (!Sha384Path(dest_s, again, rerr) || again != StoredDigestFor(req, f.relative_path)) {
-            ::unlink(dest.c_str());
+            ModelUnlink(dest.c_str());
             release_on_fail();
             return Fail(err_code, err, "MODEL_BYTES_UNVERIFIED", "post-write hash");
         }

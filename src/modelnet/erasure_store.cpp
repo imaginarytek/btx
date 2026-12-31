@@ -321,13 +321,19 @@ bool RepairStripeFromFiles(const ErasureManifest& man, const std::vector<std::st
     std::vector<std::vector<unsigned char>> data_out;
     if (!RepairCanonicalFromShards(man, shards, positions, data_out, err, stripe_index)) return false;
     const std::string tmp_path = dest_path + ".tmp";
+#ifdef _WIN32
+    ::_unlink(tmp_path.c_str());
+#else
     ::unlink(tmp_path.c_str());
+#endif
     if (!io.Submit(err)) return false;
     int flags = O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW;
 #ifdef _WIN32
     flags |= _O_BINARY;
-#endif
+    const int fd = ::_open(tmp_path.c_str(), flags, _S_IREAD | _S_IWRITE);
+#else
     const int fd = ::open(tmp_path.c_str(), flags, 0644);
+#endif
     if (fd < 0) {
         io.Complete();
         err = "dest open";
@@ -336,22 +342,38 @@ bool RepairStripeFromFiles(const ErasureManifest& man, const std::vector<std::st
     bool ok = true;
     for (const auto& d : data_out) {
         if (d.empty()) continue;
+#ifdef _WIN32
+        const int n = ::_write(fd, d.data(), static_cast<unsigned int>(d.size()));
+#else
         const ssize_t n = ::write(fd, d.data(), d.size());
+#endif
         if (n < 0 || static_cast<size_t>(n) != d.size()) {
             ok = false;
             break;
         }
     }
     if (ok && ::fsync(fd) != 0) ok = false;
+#ifdef _WIN32
+    if (::_close(fd) != 0) ok = false;
+#else
     if (::close(fd) != 0) ok = false;
+#endif
     io.Complete();
     if (!ok) {
+#ifdef _WIN32
+        ::_unlink(tmp_path.c_str());
+#else
         ::unlink(tmp_path.c_str());
+#endif
         err = "dest write";
         return false;
     }
     if (::rename(tmp_path.c_str(), dest_path.c_str()) != 0) {
+#ifdef _WIN32
+        ::_unlink(tmp_path.c_str());
+#else
         ::unlink(tmp_path.c_str());
+#endif
         err = "dest rename";
         return false;
     }
