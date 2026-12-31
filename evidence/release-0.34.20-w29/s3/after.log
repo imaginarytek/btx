@@ -1,0 +1,24 @@
+slot: s3 windows portability
+tree: /tmp/btx-wt-503b
+base: e03d47993a3b3e38a37db5a40d70c6adff0cb41a
+build: RelWithDebInfo
+binary: /tmp/btx-503b-build/bin/test_btx
+binary mtime machine-local: 2026-12-31T01:26:22-0800
+binary mtime Brisbane: 2026-12-31 19:26 AEST
+command: /tmp/btx-503b-build/bin/test_btx --run_test=resource_governor_tests --log_level=test_suite
+exit: 0
+Windows was not run
+
+Running 74 test cases...
+Entering test case "gov_e2e_battery_sysfs"
+gov_e2e_battery_sysfs: not linux
+Leaving test case "gov_e2e_battery_sysfs"
+Entering test case "gov_sample_host_signals_tolerates_malformed_json"
+Leaving test case "gov_sample_host_signals_tolerates_malformed_json"; testing time: 1443us
+Leaving test suite "resource_governor_tests"; testing time: 922058us
+*** No errors detected
+
+patched lines:
+    BOOST_REQUIRE_EQUAL(test::SetEnv("BTX_GOV_SIGNALS_FILE", path_str.c_str()), 0);
+    BOOST_CHECK_NO_THROW((void)SampleHostSignals());
+    BOOST_CHECK_EQUAL(test::UnsetEnv("BTX_GOV_SIGNALS_FILE"), 0);

@@ -1,0 +1,37 @@
+=== BEFORE: live tip e03d4799 unfixed, reviewed regression test ===
+HEAD e03d47993a3b3e38a37db5a40d70c6adff0cb41a
+test_file checkout from be3a9fc0; wallet/sign still unfixed
+2026-12-31T09:24:30Z
+2026-12-31T09:24:34.188000Z TestFramework (INFO): PRNG seed is: 1739945476642027981
+2026-12-31T09:24:34.189000Z TestFramework (INFO): Initializing test directory /var/folders/bk/tfnwp0_s16x7q640h3lzyb940000gn/T/bitcoin_func_test_u1b0srya
+2026-12-31T09:24:49.770000Z TestFramework (INFO): Height lock: cltv_multi_pq
+2026-12-31T09:24:49.994000Z TestFramework (INFO): - an ordinary coin is used, the locked one is not
+2026-12-31T09:24:50.193000Z TestFramework (INFO): - one block early it is still left out
+2026-12-31T09:24:50.323000Z TestFramework (INFO): Height lock: refund beside multisig
+2026-12-31T09:24:50.509000Z TestFramework (INFO): - an ordinary coin is used, the locked one is not
+2026-12-31T09:24:50.689000Z TestFramework (INFO): - one block early it is still left out
+2026-12-31T09:24:50.821000Z TestFramework (INFO): Height lock: seed-descriptor HTLC stays out after the refund matures
+2026-12-31T09:24:50.930000Z TestFramework (INFO): - an ordinary coin is used, the locked HTLC is not
+2026-12-31T09:24:51.111000Z TestFramework (INFO): - one block early it is still left out
+2026-12-31T09:24:51.182000Z TestFramework (ERROR): Unexpected exception
+Traceback (most recent call last):
+  File "/Users/lume/btx-daily-run/worktrees/matured-htlc-coin-selection-503b/test/functional/test_framework/test_framework.py", line 153, in main
+    self.run_test()
+  File "/Users/lume/btx-daily-run/worktrees/matured-htlc-coin-selection-503b/test/functional/wallet_p2mr_coin_selection.py", line 273, in run_test
+    self.test_height_locks()
+  File "/Users/lume/btx-daily-run/worktrees/matured-htlc-coin-selection-503b/test/functional/wallet_p2mr_coin_selection.py", line 150, in test_height_locks
+    assert_equal((matured["solvable"], matured["spendable"]), (True, False))
+  File "/Users/lume/btx-daily-run/worktrees/matured-htlc-coin-selection-503b/test/functional/test_framework/util.py", line 81, in assert_equal
+    raise AssertionError("not(%s)" % " == ".join(str(arg) for arg in (thing1, thing2) + args))
+AssertionError: not((True, True) == (True, False))
+2026-12-31T09:24:51.471000Z TestFramework (INFO): Not stopping nodes as test failed. The dangling processes will be cleaned up later.
+2026-12-31T09:24:51.471000Z TestFramework (WARNING): Not cleaning up dir /var/folders/bk/tfnwp0_s16x7q640h3lzyb940000gn/T/bitcoin_func_test_u1b0srya
+2026-12-31T09:24:51.471000Z TestFramework (ERROR): Test failed. Test logging available at /var/folders/bk/tfnwp0_s16x7q640h3lzyb940000gn/T/bitcoin_func_test_u1b0srya/test_framework.log
+2026-12-31T09:24:51.471000Z TestFramework (ERROR): 
+2026-12-31T09:24:51.471000Z TestFramework (ERROR): Hint: Call /Users/lume/btx-daily-run/worktrees/matured-htlc-coin-selection-503b/test/functional/combine_logs.py '/var/folders/bk/tfnwp0_s16x7q640h3lzyb940000gn/T/bitcoin_func_test_u1b0srya' to consolidate all logs
+2026-12-31T09:24:51.471000Z TestFramework (ERROR): 
+2026-12-31T09:24:51.471000Z TestFramework (ERROR): If this failure happened unexpectedly or intermittently, please file a bug and provide a link or upload of the combined log.
+2026-12-31T09:24:51.471000Z TestFramework (ERROR): https://github.com/btxchain/btx/issues
+2026-12-31T09:24:51.471000Z TestFramework (ERROR): 
+[node 0] Cleaning up leftover process
+EXIT:1
