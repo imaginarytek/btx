@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: twoSidedMakerPanel: execute rejection clears Confirm button and does not cancel dead ID on subsequent wallet change
+ok 1 - twoSidedMakerPanel: execute rejection clears Confirm button and does not cancel dead ID on subsequent wallet change
+  ---
+  duration_ms: 11.390354
+  type: 'test'
+  ...
+# Subtest: twoSidedMakerPanel: clicking Review twice produces only 1 Confirm button
+ok 2 - twoSidedMakerPanel: clicking Review twice produces only 1 Confirm button
+  ---
+  duration_ms: 2.480141
+  type: 'test'
+  ...
+# Subtest: twoSidedMakerPanel: changing wallet while prepare is pending cancels stale prepared ID and appends no Confirm button
+ok 3 - twoSidedMakerPanel: changing wallet while prepare is pending cancels stale prepared ID and appends no Confirm button
+  ---
+  duration_ms: 4.292858
+  type: 'test'
+  ...
+# Subtest: operationDialog: closing dialog while bridge.prepare is pending calls bridge.cancel(id) and never calls bridge.execute
+ok 4 - operationDialog: closing dialog while bridge.prepare is pending calls bridge.cancel(id) and never calls bridge.execute
+  ---
+  duration_ms: 4.286687
+  type: 'test'
+  ...
+# Subtest: operationDialog: changing bridge.epoch while bridge.prepare is pending calls bridge.cancel(id) and never calls bridge.execute
+ok 5 - operationDialog: changing bridge.epoch while bridge.prepare is pending calls bridge.cancel(id) and never calls bridge.execute
+  ---
+  duration_ms: 2.226489
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 150.416235

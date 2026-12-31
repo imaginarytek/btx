@@ -1,0 +1,23 @@
+=== contrib/modelnet/test_git_remote_btx_state_errors.py ===
+PASS
+EXIT=0
+=== contrib/modelnet/test_git_remote_btx.py ===
+PASS
+EXIT=0
+=== contrib/modelnet/test_git_remote_btx_clone.py ===
+........
+----------------------------------------------------------------------
+Ran 8 tests in 4.510s
+
+OK
+EXIT=0
+=== contrib/modelnet/test_git_remote_btx_concurrent.py ===
+PASS
+EXIT=0
+=== contrib/modelnet/test_git_remote_btx_partial_save.py ===
+PASS
+EXIT=0
+=== contrib/modelnet/test_git_lfs_btx.py ===
+PASS
+EXIT=0
+OVERALL_EXIT=0

@@ -1,0 +1,80 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/w28-s4/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 4 items
+
+contrib/swapnet/tests/test_evm_withdraw_rbf.py::EvmWithdrawRbfTests::test_withdraw_rbf_replaces_early_incoming_evm_withdraw_in_claim_broadcast FAILED [ 25%]
+contrib/swapnet/tests/test_evm_withdraw_rbf.py::EvmWithdrawRbfTests::test_withdraw_rbf_rejects_active_stage_without_withdraw_op PASSED [ 50%]
+contrib/swapnet/tests/test_evm_withdraw_rbf.py::EvmWithdrawRbfTests::test_withdraw_rbf_rejects_all_terminal_stages 
+contrib/swapnet/tests/test_evm_withdraw_rbf.py::EvmWithdrawRbfTests::test_withdraw_rbf_rejects_all_terminal_stages PASSED [ 75%]
+contrib/swapnet/tests/test_embedded_startup_failures.py::test_startup_failure_closes_store FAILED [100%]
+
+=================================== FAILURES ===================================
+_ EvmWithdrawRbfTests.test_withdraw_rbf_replaces_early_incoming_evm_withdraw_in_claim_broadcast _
+
+self = <test_evm_withdraw_rbf.EvmWithdrawRbfTests testMethod=test_withdraw_rbf_replaces_early_incoming_evm_withdraw_in_claim_broadcast>
+
+    def test_withdraw_rbf_replaces_early_incoming_evm_withdraw_in_claim_broadcast(self):
+        coord, ops, broadcasts = self._fixture(stage='claim_broadcast', last_action=None)
+>       res = bump(coord, {}, 'sid1', 'withdraw', '4000000000000000')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+contrib/swapnet/tests/test_evm_withdraw_rbf.py:166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contrib/swapnet/swapnet/fee_bump.py:79: in bump
+    return _bump_withdraw(coordinator,swap_id,rev,s,agr,new_fee_atoms)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+contrib/swapnet/swapnet/fee_bump.py:28: in _bump_withdraw
+    require(s['stage'] == 'withdrawing', 'WITHDRAW_SCOPE', 'Swap has no active withdrawal to replace')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'WITHDRAW_SCOPE'
+message = 'Swap has no active withdrawal to replace'
+
+    def require(condition, code, message):
+        if not condition:
+>           raise SwapError(code, message)
+E           swapnet.errors.SwapError: WITHDRAW_SCOPE: Swap has no active withdrawal to replace
+
+contrib/swapnet/swapnet/errors.py:11: SwapError
+______________________ test_startup_failure_closes_store _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-antigravity/pytest-51/test_startup_failure_closes_st0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7e7fba3050>
+
+    def test_startup_failure_closes_store(tmp_path, monkeypatch):
+        import sqlite3
+    
+        monkeypatch.setattr(embedded, 'discover_bitcoin', lambda *args: None)
+        host = open_host(tmp_path)
+        host.close()
+    
+        key = tmp_path / 'swapnet' / 'vault.key'
+        key.write_bytes(b'wrong length')
+    
+        opened = []
+    
+        class TrackingStore(Store):
+            def __init__(self, path):
+                super().__init__(path)
+                self.closed_count = 0
+                opened.append(self)
+    
+            def close(self):
+                self.closed_count += 1
+                super().close()
+    
+        monkeypatch.setattr(embedded, 'Store', TrackingStore)
+        with pytest.raises(SwapError) as raised:
+            open_host(tmp_path)
+        assert raised.value.code == 'VAULT_FORMAT'
+        assert len(opened) == 1
+>       assert opened[0].closed_count == 1
+E       assert 0 == 1
+E        +  where 0 = <test_embedded_startup_failures.test_startup_failure_closes_store.<locals>.TrackingStore object at 0x7f7e7fba3a40>.closed_count
+
+contrib/swapnet/tests/test_embedded_startup_failures.py:328: AssertionError
+================ 2 failed, 2 passed, 4 subtests passed in 2.37s ================

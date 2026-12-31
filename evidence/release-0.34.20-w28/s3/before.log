@@ -1,0 +1,49 @@
+Running 2 test cases...
+[1;34;49mEntering test module "Bitcoin Core Test Suite"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(328): Entering test suite "bcp1_tests"
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(330): Test case "bcp1_tests/vector_manifest_profile_and_sizes" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(346): Test case "bcp1_tests/derive_path_branch_deposit_change" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(433): Test case "bcp1_tests/package_roundtrip" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(465): Test case "bcp1_tests/decode_rejects_automatic_spend_fields_recursively" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(521): Test case "bcp1_tests/corrupt_mldsa_signature_rejected" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(561): Test case "bcp1_tests/leaf_pubkey_mismatch_rejected" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(585): Test case "bcp1_tests/trailing_hashtype_byte_follows_consensus" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(608): Test case "bcp1_tests/wrong_prevout_rejected" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(651): Test case "bcp1_tests/wrong_amount_rejected" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(700): Test case "bcp1_tests/missing_prevout_or_amount_rejected" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(734): Test case "bcp1_tests/wrong_network_rejected" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(766): Test case "bcp1_tests/public_bip32_child_unsupported_for_mldsa" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(801): Test case "bcp1_tests/watchonly_refuses_dumpprivkey_and_wallet_sign" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(887): Test case "bcp1_tests/importdepositpool_watchonly" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(972): Test case "bcp1_tests/importdepositpool_result_matches_help" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(1024): Test case "bcp1_tests/finalizeexternalsign_rejects_corrupt_signature" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(1066): Test case "bcp1_tests/structure_rejects_duplicate_noncanonical_p2mr_wrong_change" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(1138): Test case "bcp1_tests/decode_change_vout_not_wrapped" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(1198): Test case "bcp1_tests/change_entry_and_totals_are_checked" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(1304): Test case "bcp1_tests/negative_spent_input_vector" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(1324): Test case "bcp1_tests/p2mr_script_digest_and_txid_vectors" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(1356): Test case "bcp1_tests/kmip_and_pkcs11_fail_closed" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(1391): Test case "bcp1_tests/readiness_without_chain_is_not_synced" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(1397): Test case "bcp1_tests/deposit_events_json_and_zmq_map" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(1448): Test case "bcp1_tests/two_leaf_address_mismatch_pool_refused" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(1485): Test case "bcp1_tests/finalizeexternalsign_accepts_valid_software_signature" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(1533): Test case "bcp1_tests/reorg_observation_cache_keeps_wallet_txs_only" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(1595): Test case "bcp1_tests/reorg_observation_cache_caps_and_evicts_oldest" is skipped because disabled
+[0;39;49m[1;33;49msrc/wallet/test/bcp1_tests.cpp(1643): Test case "bcp1_tests/deposit_spender_states" is skipped because disabled
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1714): Entering test case "insert_signature_atomic_on_failure_and_self_span"
+[0;39;49msrc/wallet/test/bcp1_tests.cpp(1742): [1;31;49merror: in "bcp1_tests/insert_signature_atomic_on_failure_and_self_span": check pkg_unfilled.inputs[0].pubkey == orig_pubkey has failed[0;39;49m
+src/wallet/test/bcp1_tests.cpp(1751): [1;31;49merror: in "bcp1_tests/insert_signature_atomic_on_failure_and_self_span": check pkg_wrong_key.inputs[0].pubkey == orig_pubkey has failed[0;39;49m
+src/wallet/test/bcp1_tests.cpp(1766): [1;31;49merror: in "bcp1_tests/insert_signature_atomic_on_failure_and_self_span": check pkg_signed.inputs[0].signature == valid_sig has failed[0;39;49m
+src/wallet/test/bcp1_tests.cpp(1767): [1;31;49merror: in "bcp1_tests/insert_signature_atomic_on_failure_and_self_span": CORRUPT_SIGNATURE[0;39;49m
+src/wallet/test/bcp1_tests.cpp(1770): [1;31;49merror: in "bcp1_tests/insert_signature_atomic_on_failure_and_self_span": check pkg_signed.inputs[0].pubkey == orig_pubkey has failed[0;39;49m
+src/wallet/test/bcp1_tests.cpp(1771): [1;31;49merror: in "bcp1_tests/insert_signature_atomic_on_failure_and_self_span": check pkg_signed.inputs[0].signature == valid_sig has failed[0;39;49m
+src/wallet/test/bcp1_tests.cpp(1772): [1;31;49merror: in "bcp1_tests/insert_signature_atomic_on_failure_and_self_span": CORRUPT_SIGNATURE[0;39;49m
+[1;34;49msrc/wallet/test/bcp1_tests.cpp(1714): Leaving test case "insert_signature_atomic_on_failure_and_self_span"; testing time: 160124us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1775): Entering test case "buildhtlcclaim_null_options_treated_as_unset"
+[0;39;49msrc/wallet/test/bcp1_tests.cpp(1811): [4;31;49mfatal error: in "bcp1_tests/buildhtlcclaim_null_options_treated_as_unset": buildhtlcclaim threw non-JSONRPC exception on null option: JSON value of type null is not of expected type bool[0;39;49m
+[1;34;49msrc/wallet/test/bcp1_tests.cpp(1775): Leaving test case "buildhtlcclaim_null_options_treated_as_unset"; testing time: 130269us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(328): Leaving test suite "bcp1_tests"; testing time: 290622us
+[0;39;49m[1;34;49mLeaving test module "Bitcoin Core Test Suite"; testing time: 290692us
+[0;39;49m
+[1;31;49m*** 8 failures are detected in the test module "Bitcoin Core Test Suite"
+[0;39;49m

@@ -1,0 +1,21 @@
+   Compiling btx-atlas-core v0.1.0 (/home/antigravity/btx-daily-run/worktrees/w28-s1/gui/atlas/crates/atlas-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.81s
+     Running unittests src/lib.rs (gui/atlas/target/debug/build/btx-atlas-core/84a1275b7e501009/out/atlas_core-84a1275b7e501009)
+
+running 1 test
+test links::tests::swapnet_invitations_allow_pq_sizes_while_other_uris_stay_capped ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 59 filtered out; finished in 0.01s
+
+     Running tests/rpc_contract.rs (gui/atlas/target/debug/build/btx-atlas-core/2abf7e871390e203/out/rpc_contract-2abf7e871390e203)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+
+     Running tests/swapnet_review.rs (gui/atlas/target/debug/build/btx-atlas-core/1aa62ca44f32cfb2/out/swapnet_review-1aa62ca44f32cfb2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+

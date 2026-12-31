@@ -1,0 +1,56 @@
+Running 22 test cases...
+[1;34;49mEntering test module "Bitcoin Core Test Suite"
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(23): Entering test suite "modelnet_event_tests"
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(42): Entering test case "event_restart_persists_sequence"
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(42): Leaving test case "event_restart_persists_sequence"; testing time: 646642us
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(80): Entering test case "event_failed_append_is_not_kept"
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(80): Leaving test case "event_failed_append_is_not_kept"; testing time: 476301us
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(118): Entering test case "event_append_after_torn_line_is_kept"
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(118): Leaving test case "event_append_after_torn_line_is_kept"; testing time: 2315us
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(141): Entering test case "event_write_failure_leaves_no_torn_line"
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(141): Leaving test case "event_write_failure_leaves_no_torn_line"; testing time: 1178180us
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(183): Entering test case "event_dedupe_same_object_sequence_transition"
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(183): Leaving test case "event_dedupe_same_object_sequence_transition"; testing time: 445758us
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(203): Entering test case "event_reorg_correction_keeps_original"
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(203): Leaving test case "event_reorg_correction_keeps_original"; testing time: 247958us
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(230): Entering test case "event_compact_keeps_last_n"
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(230): Leaving test case "event_compact_keeps_last_n"; testing time: 1564897us
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(247): Entering test case "event_malicious_description_is_stored_not_executed"
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(247): Leaving test case "event_malicious_description_is_stored_not_executed"; testing time: 2514us
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(274): Entering test case "event_from_feed_normalizes_types"
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(274): Leaving test case "event_from_feed_normalizes_types"; testing time: 1730us
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(290): Entering test case "event_from_bounty_event"
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(290): Leaving test case "event_from_bounty_event"; testing time: 1984us
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(311): Entering test case "event_journal_and_bounty_float_or_overflow_int_does_not_throw"
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(311): Leaving test case "event_journal_and_bounty_float_or_overflow_int_does_not_throw"; testing time: 1903us
+[0;39;49m[1;34;49msrc/test/modelnet_event_tests.cpp(23): Leaving test suite "modelnet_event_tests"; testing time: 4570933us
+[0;39;49m[1;34;49msrc/test/modelnet_store2_tests.cpp(34): Entering test suite "modelnet_store2_tests"
+[0;39;49m[1;34;49msrc/test/modelnet_store2_tests.cpp(115): Entering test case "store2_01_local_adapter_equals_modelstore"
+[0;39;49m[1;34;49msrc/test/modelnet_store2_tests.cpp(115): Leaving test case "store2_01_local_adapter_equals_modelstore"; testing time: 1515478us
+[0;39;49m[1;34;49msrc/test/modelnet_store2_tests.cpp(149): Entering test case "store2_02_tiered_miss_fills_local"
+[0;39;49m[1;34;49msrc/test/modelnet_store2_tests.cpp(149): Leaving test case "store2_02_tiered_miss_fills_local"; testing time: 1021206us
+[0;39;49m[1;34;49msrc/test/modelnet_store2_tests.cpp(182): Entering test case "store2_03_never_serve_unverified"
+[0;39;49m[1;34;49msrc/test/modelnet_store2_tests.cpp(182): Leaving test case "store2_03_never_serve_unverified"; testing time: 1955127us
+[0;39;49m[1;34;49msrc/test/modelnet_store2_tests.cpp(241): Entering test case "store2_04_restart_residency"
+[0;39;49m[1;34;49msrc/test/modelnet_store2_tests.cpp(241): Leaving test case "store2_04_restart_residency"; testing time: 23443us
+[0;39;49m[1;34;49msrc/test/modelnet_store2_tests.cpp(296): Entering test case "store2_residency_float_or_overflow_entry_is_skipped"
+[0;39;49m[1;34;49msrc/test/modelnet_store2_tests.cpp(296): Leaving test case "store2_residency_float_or_overflow_entry_is_skipped"; testing time: 2027us
+[0;39;49m[1;34;49msrc/test/modelnet_store2_tests.cpp(34): Leaving test suite "modelnet_store2_tests"; testing time: 4517490us
+[0;39;49m[1;34;49msrc/test/modelnet_store_write_tests.cpp(36): Entering test suite "modelnet_store_write_tests"
+[0;39;49m[1;34;49msrc/test/modelnet_store_write_tests.cpp(66): Entering test case "helper_json_store_cut_short_keeps_the_old_file"
+[0;39;49m[1;34;49msrc/test/modelnet_store_write_tests.cpp(66): Leaving test case "helper_json_store_cut_short_keeps_the_old_file"; testing time: 4064us
+[0;39;49m[1;34;49msrc/test/modelnet_store_write_tests.cpp(139): Entering test case "unreadable_helper_stores_are_kept"
+[0;39;49m[1;34;49msrc/test/modelnet_store_write_tests.cpp(139): Leaving test case "unreadable_helper_stores_are_kept"; testing time: 10844us
+[0;39;49m[1;34;49msrc/test/modelnet_store_write_tests.cpp(281): Entering test case "catalog_write_cut_short_keeps_catalog_json"
+[0;39;49m[1;34;49msrc/test/modelnet_store_write_tests.cpp(281): Leaving test case "catalog_write_cut_short_keeps_catalog_json"; testing time: 13424us
+[0;39;49m[1;34;49msrc/test/modelnet_store_write_tests.cpp(305): Entering test case "feed_and_search_index_cut_short_keep_the_old_file"
+[0;39;49m[1;34;49msrc/test/modelnet_store_write_tests.cpp(305): Leaving test case "feed_and_search_index_cut_short_keep_the_old_file"; testing time: 5519us
+[0;39;49m[1;34;49msrc/test/modelnet_store_write_tests.cpp(376): Entering test case "model_identity_label_is_bounded"
+[0;39;49m[1;34;49msrc/test/modelnet_store_write_tests.cpp(376): Leaving test case "model_identity_label_is_bounded"; testing time: 2822us
+[0;39;49m[1;34;49msrc/test/modelnet_store_write_tests.cpp(403): Entering test case "materialize_file_handles_uncreatable_parent_and_copy_failure_without_throwing"
+[0;39;49m[1;34;49msrc/test/modelnet_store_write_tests.cpp(403): Leaving test case "materialize_file_handles_uncreatable_parent_and_copy_failure_without_throwing"; testing time: 22705us
+[0;39;49m[1;34;49msrc/test/modelnet_store_write_tests.cpp(36): Leaving test suite "modelnet_store_write_tests"; testing time: 59535us
+[0;39;49m[1;34;49mLeaving test module "Bitcoin Core Test Suite"; testing time: 9148006us
+[0;39;49m
+[1;32;49m*** No errors detected
+[0;39;49m

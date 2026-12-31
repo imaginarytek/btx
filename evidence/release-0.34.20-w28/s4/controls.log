@@ -1,0 +1,47 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/w28-s4/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 36 items
+
+contrib/swapnet/tests/test_evm_withdraw_rbf.py::EvmWithdrawRbfTests::test_refunded_btx_leg_bumps_the_incoming_eth_claim_withdraw PASSED [  2%]
+contrib/swapnet/tests/test_evm_withdraw_rbf.py::EvmWithdrawRbfTests::test_withdraw_rbf_rejects_active_stage_without_withdraw_op PASSED [  5%]
+contrib/swapnet/tests/test_evm_withdraw_rbf.py::EvmWithdrawRbfTests::test_withdraw_rbf_rejects_all_terminal_stages 
+contrib/swapnet/tests/test_evm_withdraw_rbf.py::EvmWithdrawRbfTests::test_withdraw_rbf_rejects_all_terminal_stages PASSED [  8%]
+contrib/swapnet/tests/test_evm_withdraw_rbf.py::EvmWithdrawRbfTests::test_withdraw_rbf_rejects_exceeding_withdrawal_gas_reserve PASSED [ 11%]
+contrib/swapnet/tests/test_evm_withdraw_rbf.py::EvmWithdrawRbfTests::test_withdraw_rbf_rejects_non_withdrawing_stage PASSED [ 13%]
+contrib/swapnet/tests/test_evm_withdraw_rbf.py::EvmWithdrawRbfTests::test_withdraw_rbf_replaces_early_incoming_evm_withdraw_in_claim_broadcast PASSED [ 16%]
+contrib/swapnet/tests/test_evm_withdraw_rbf.py::EvmWithdrawRbfTests::test_withdraw_rbf_replaces_same_nonce_within_half_cap PASSED [ 19%]
+contrib/swapnet/tests/test_evm_claim_withdraw_independent.py::EvmClaimIndependentWithdrawTests::test_finalized_eth_claim_withdraws_while_waiting_for_counterparty_btx_claim PASSED [ 22%]
+contrib/swapnet/tests/test_evm_claim_withdraw_independent.py::EvmClaimIndependentWithdrawTests::test_refunded_btx_leg_still_withdraws_claimed_eth_before_terminal PASSED [ 25%]
+contrib/swapnet/tests/test_embedded_startup_failures.py::test_explicit_bitcoin_outage_keeps_saved_policy_and_no_fallback PASSED [ 27%]
+contrib/swapnet/tests/test_embedded_startup_failures.py::test_discovery_timeout_is_reported_and_clears_on_restart PASSED [ 30%]
+contrib/swapnet/tests/test_embedded_startup_failures.py::test_unreadable_default_cookie_is_absent_not_a_startup_failure[linux] PASSED [ 33%]
+contrib/swapnet/tests/test_embedded_startup_failures.py::test_unreadable_default_cookie_is_absent_not_a_startup_failure[win32] PASSED [ 36%]
+contrib/swapnet/tests/test_embedded_startup_failures.py::test_unresolvable_home_skips_discovery PASSED [ 38%]
+contrib/swapnet/tests/test_embedded_startup_failures.py::test_bad_wrapping_key_fails_startup_without_replacing_it PASSED [ 41%]
+contrib/swapnet/tests/test_embedded_startup_failures.py::test_explicit_bitcoin_setup_resolves_only_its_startup_warning PASSED [ 44%]
+contrib/swapnet/tests/test_embedded_startup_failures.py::test_saved_bitcoin_policy_reattaches_when_core_comes_back PASSED [ 47%]
+contrib/swapnet/tests/test_embedded_startup_failures.py::test_discovered_bitcoin_reattaches_when_core_comes_back PASSED [ 50%]
+contrib/swapnet/tests/test_embedded_startup_failures.py::test_reattach_is_rate_limited PASSED [ 52%]
+contrib/swapnet/tests/test_embedded_startup_failures.py::test_startup_failure_closes_store PASSED [ 55%]
+contrib/swapnet/tests/test_fee_bump_broadcast_retry.py::test_refund_bump_broadcast_failure_retry_and_restart PASSED [ 58%]
+contrib/swapnet/tests/test_fee_bump_broadcast_retry.py::test_refund_bump_ambiguous_timeout_reconciles_without_rebroadcast PASSED [ 61%]
+contrib/swapnet/tests/test_fee_bump_broadcast_retry.py::test_claim_bump_broadcast_failure_retry_and_restart PASSED [ 63%]
+contrib/swapnet/tests/test_fee_bump_broadcast_retry.py::test_controls_initial_prepared_and_higher_fee_and_policy_gates PASSED [ 66%]
+contrib/swapnet/tests/test_fee_bump_broadcast_retry.py::test_refund_bump_refused_after_claiming_the_counterparty_leg PASSED [ 69%]
+contrib/swapnet/tests/test_utxo_claim_rbf.py::test_unconfirmed_claim_can_be_replaced_within_the_signed_cap[btc] PASSED [ 72%]
+contrib/swapnet/tests/test_utxo_claim_rbf.py::test_unconfirmed_claim_can_be_replaced_within_the_signed_cap[ltc] PASSED [ 75%]
+contrib/swapnet/tests/test_utxo_claim_rbf.py::test_confirmed_refund_cannot_be_replaced_by_a_claim[btc] PASSED [ 77%]
+contrib/swapnet/tests/test_utxo_claim_rbf.py::test_confirmed_refund_cannot_be_replaced_by_a_claim[ltc] PASSED [ 80%]
+contrib/swapnet/tests/test_utxo_claim_rbf.py::test_unconfirmed_refund_can_still_lose_to_a_late_claim_replacement[btc] PASSED [ 83%]
+contrib/swapnet/tests/test_utxo_claim_rbf.py::test_unconfirmed_refund_can_still_lose_to_a_late_claim_replacement[ltc] PASSED [ 86%]
+contrib/swapnet/tests/test_btx_claim_rbf_presign.py::BtxClaimRbfPresignTests::test_initial_presign_does_not_bypass_guards_unless_late_allowed PASSED [ 88%]
+contrib/swapnet/tests/test_btx_claim_rbf_presign.py::BtxClaimRbfPresignTests::test_replacing_after_eviction_allows_late_claim_when_caller_says_secret_is_public PASSED [ 91%]
+contrib/swapnet/tests/test_btx_claim_rbf_presign.py::BtxClaimRbfPresignTests::test_replacing_allows_late_claim_only_after_the_preimage_is_visible PASSED [ 94%]
+contrib/swapnet/tests/test_btx_claim_rbf_presign.py::BtxClaimRbfPresignTests::test_replacing_passes_mempool_spent_flag_without_a_first_late_reveal PASSED [ 97%]
+contrib/swapnet/tests/test_btx_claim_rbf_presign.py::BtxClaimRbfPresignTests::test_replacing_refuses_a_confirmed_refund PASSED [100%]
+
+==================== 36 passed, 4 subtests passed in 18.14s ====================

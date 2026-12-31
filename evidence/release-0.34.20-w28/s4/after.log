@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/w28-s4/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 4 items
+
+contrib/swapnet/tests/test_evm_withdraw_rbf.py::EvmWithdrawRbfTests::test_withdraw_rbf_replaces_early_incoming_evm_withdraw_in_claim_broadcast PASSED [ 25%]
+contrib/swapnet/tests/test_evm_withdraw_rbf.py::EvmWithdrawRbfTests::test_withdraw_rbf_rejects_active_stage_without_withdraw_op PASSED [ 50%]
+contrib/swapnet/tests/test_evm_withdraw_rbf.py::EvmWithdrawRbfTests::test_withdraw_rbf_rejects_all_terminal_stages 
+contrib/swapnet/tests/test_evm_withdraw_rbf.py::EvmWithdrawRbfTests::test_withdraw_rbf_rejects_all_terminal_stages PASSED [ 75%]
+contrib/swapnet/tests/test_embedded_startup_failures.py::test_startup_failure_closes_store PASSED [100%]
+
+===================== 4 passed, 4 subtests passed in 1.18s =====================

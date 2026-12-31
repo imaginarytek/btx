@@ -1,0 +1,72 @@
+Running 31 test cases...
+[1;34;49mEntering test module "Bitcoin Core Test Suite"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(328): Entering test suite "bcp1_tests"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(330): Entering test case "vector_manifest_profile_and_sizes"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(330): Leaving test case "vector_manifest_profile_and_sizes"; testing time: 169763us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(346): Entering test case "derive_path_branch_deposit_change"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(346): Leaving test case "derive_path_branch_deposit_change"; testing time: 142772us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(433): Entering test case "package_roundtrip"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(433): Leaving test case "package_roundtrip"; testing time: 131782us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(465): Entering test case "decode_rejects_automatic_spend_fields_recursively"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(465): Leaving test case "decode_rejects_automatic_spend_fields_recursively"; testing time: 144201us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(521): Entering test case "corrupt_mldsa_signature_rejected"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(521): Leaving test case "corrupt_mldsa_signature_rejected"; testing time: 133187us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(561): Entering test case "leaf_pubkey_mismatch_rejected"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(561): Leaving test case "leaf_pubkey_mismatch_rejected"; testing time: 139831us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(585): Entering test case "trailing_hashtype_byte_follows_consensus"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(585): Leaving test case "trailing_hashtype_byte_follows_consensus"; testing time: 136879us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(608): Entering test case "wrong_prevout_rejected"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(608): Leaving test case "wrong_prevout_rejected"; testing time: 136068us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(651): Entering test case "wrong_amount_rejected"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(651): Leaving test case "wrong_amount_rejected"; testing time: 142017us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(700): Entering test case "missing_prevout_or_amount_rejected"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(700): Leaving test case "missing_prevout_or_amount_rejected"; testing time: 134977us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(734): Entering test case "wrong_network_rejected"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(734): Leaving test case "wrong_network_rejected"; testing time: 130958us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(766): Entering test case "public_bip32_child_unsupported_for_mldsa"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(766): Leaving test case "public_bip32_child_unsupported_for_mldsa"; testing time: 141851us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(801): Entering test case "watchonly_refuses_dumpprivkey_and_wallet_sign"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(801): Leaving test case "watchonly_refuses_dumpprivkey_and_wallet_sign"; testing time: 130355us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(887): Entering test case "importdepositpool_watchonly"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(887): Leaving test case "importdepositpool_watchonly"; testing time: 134862us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(972): Entering test case "importdepositpool_result_matches_help"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(972): Leaving test case "importdepositpool_result_matches_help"; testing time: 130685us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1024): Entering test case "finalizeexternalsign_rejects_corrupt_signature"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1024): Leaving test case "finalizeexternalsign_rejects_corrupt_signature"; testing time: 134695us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1066): Entering test case "structure_rejects_duplicate_noncanonical_p2mr_wrong_change"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1066): Leaving test case "structure_rejects_duplicate_noncanonical_p2mr_wrong_change"; testing time: 135056us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1138): Entering test case "decode_change_vout_not_wrapped"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1138): Leaving test case "decode_change_vout_not_wrapped"; testing time: 133452us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1198): Entering test case "change_entry_and_totals_are_checked"
+[0;39;49m[1;36;49mas_output=false[0;39;49m
+[1;36;49mas_output=true[0;39;49m
+[1;34;49msrc/wallet/test/bcp1_tests.cpp(1198): Leaving test case "change_entry_and_totals_are_checked"; testing time: 135172us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1304): Entering test case "negative_spent_input_vector"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1304): Leaving test case "negative_spent_input_vector"; testing time: 133381us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1324): Entering test case "p2mr_script_digest_and_txid_vectors"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1324): Leaving test case "p2mr_script_digest_and_txid_vectors"; testing time: 129280us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1356): Entering test case "kmip_and_pkcs11_fail_closed"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1356): Leaving test case "kmip_and_pkcs11_fail_closed"; testing time: 133501us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1391): Entering test case "readiness_without_chain_is_not_synced"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1391): Leaving test case "readiness_without_chain_is_not_synced"; testing time: 129571us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1397): Entering test case "deposit_events_json_and_zmq_map"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1397): Leaving test case "deposit_events_json_and_zmq_map"; testing time: 129874us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1448): Entering test case "two_leaf_address_mismatch_pool_refused"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1448): Leaving test case "two_leaf_address_mismatch_pool_refused"; testing time: 361841us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1485): Entering test case "finalizeexternalsign_accepts_valid_software_signature"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1485): Leaving test case "finalizeexternalsign_accepts_valid_software_signature"; testing time: 132873us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1533): Entering test case "reorg_observation_cache_keeps_wallet_txs_only"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1533): Leaving test case "reorg_observation_cache_keeps_wallet_txs_only"; testing time: 589370us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1595): Entering test case "reorg_observation_cache_caps_and_evicts_oldest"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1595): Leaving test case "reorg_observation_cache_caps_and_evicts_oldest"; testing time: 150822us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1643): Entering test case "deposit_spender_states"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1643): Leaving test case "deposit_spender_states"; testing time: 132110us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1714): Entering test case "insert_signature_atomic_on_failure_and_self_span"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1714): Leaving test case "insert_signature_atomic_on_failure_and_self_span"; testing time: 134930us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1775): Entering test case "buildhtlcclaim_null_options_treated_as_unset"
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(1775): Leaving test case "buildhtlcclaim_null_options_treated_as_unset"; testing time: 127793us
+[0;39;49m[1;34;49msrc/wallet/test/bcp1_tests.cpp(328): Leaving test suite "bcp1_tests"; testing time: 4905042us
+[0;39;49m[1;34;49mLeaving test module "Bitcoin Core Test Suite"; testing time: 4905070us
+[0;39;49m
+[1;32;49m*** No errors detected
+[0;39;49m
