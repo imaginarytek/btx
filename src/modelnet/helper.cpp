@@ -100,6 +100,10 @@
 #include <sys/un.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#ifdef _WIN32
+#include <io.h>
+#include <process.h>
+#endif
 
 #include <algorithm>
 #include <atomic>
@@ -137,6 +141,33 @@
 namespace modelnet {
 
 namespace {
+
+int CloseSock(int fd)
+{
+#ifdef _WIN32
+    return closesocket(static_cast<SOCKET>(fd));
+#else
+    return close(fd);
+#endif
+}
+
+int ClosePipeFd(int fd)
+{
+#ifdef _WIN32
+    return _close(fd);
+#else
+    return close(fd);
+#endif
+}
+
+int UnlinkPath(const char* path)
+{
+#ifdef _WIN32
+    return _unlink(path);
+#else
+    return ::unlink(path);
+#endif
+}
 
 bool StickyWorldWritableDir(const fs::path& dir)
 {
@@ -431,15 +462,15 @@ bool RunCudaLoader(const fs::path& loader, const fs::path& dir, UniValue& out, s
     }
     const pid_t pid = fork();
     if (pid < 0) {
-        close(pipefd[0]);
-        close(pipefd[1]);
+        ClosePipeFd(pipefd[0]);
+        ClosePipeFd(pipefd[1]);
         err = "fork";
         return false;
     }
     if (pid == 0) {
-        close(pipefd[0]);
+        ClosePipeFd(pipefd[0]);
         if (dup2(pipefd[1], STDOUT_FILENO) < 0) _exit(127);
-        close(pipefd[1]);
+        ClosePipeFd(pipefd[1]);
         CloseWorkerDescriptors();
         const std::string loader_s = fs::PathToString(loader);
         const std::string dir_s = fs::PathToString(dir);
@@ -452,7 +483,7 @@ bool RunCudaLoader(const fs::path& loader, const fs::path& dir, UniValue& out, s
         }
         _exit(127);
     }
-    close(pipefd[1]);
+    ClosePipeFd(pipefd[1]);
     std::string stdout_s;
     char buf[4096];
     ssize_t nread = 0;
@@ -461,7 +492,7 @@ bool RunCudaLoader(const fs::path& loader, const fs::path& dir, UniValue& out, s
         if (stdout_s.find('\n') != std::string::npos) break;
         if (stdout_s.size() > 1024 * 1024) break;
     }
-    close(pipefd[0]);
+    ClosePipeFd(pipefd[0]);
     const size_t nl = stdout_s.find('\n');
     const std::string line = nl == std::string::npos ? stdout_s : stdout_s.substr(0, nl);
     if (!out.read(line) || !out.isObject()) {
@@ -573,15 +604,15 @@ bool MaybeRunInferCmd(const fs::path& checkout, UniValue& result, std::string& e
     }
     const pid_t pid = fork();
     if (pid < 0) {
-        close(pipefd[0]);
-        close(pipefd[1]);
+        ClosePipeFd(pipefd[0]);
+        ClosePipeFd(pipefd[1]);
         err = "infer fork";
         return false;
     }
     if (pid == 0) {
-        close(pipefd[0]);
+        ClosePipeFd(pipefd[0]);
         if (dup2(pipefd[1], STDOUT_FILENO) < 0) _exit(127);
-        close(pipefd[1]);
+        ClosePipeFd(pipefd[1]);
         CloseWorkerDescriptors();
         const std::string exe = cmd;
         const std::string dir_s = fs::PathToString(checkout);
@@ -589,7 +620,7 @@ bool MaybeRunInferCmd(const fs::path& checkout, UniValue& result, std::string& e
         execv(exe.c_str(), const_cast<char* const*>(argv));
         _exit(127);
     }
-    close(pipefd[1]);
+    ClosePipeFd(pipefd[1]);
     std::string stdout_s;
     char buf[4096];
     ssize_t nread = 0;
@@ -597,7 +628,7 @@ bool MaybeRunInferCmd(const fs::path& checkout, UniValue& result, std::string& e
         stdout_s.append(buf, static_cast<size_t>(nread));
         if (stdout_s.size() > 256 * 1024) break;
     }
-    close(pipefd[0]);
+    ClosePipeFd(pipefd[0]);
     int st = 0;
     waitpid(pid, &st, 0);
     const size_t nl = stdout_s.find('\n');
@@ -645,8 +676,8 @@ bool RunGenerateAdapter(const fs::path& exe, const fs::path& dir, const std::str
         return false;
     }
     if (pipe(outpipe) != 0) {
-        close(inpipe[0]);
-        close(inpipe[1]);
+        ClosePipeFd(inpipe[0]);
+        ClosePipeFd(inpipe[1]);
         err = "generate pipe";
         return false;
     }
@@ -657,10 +688,10 @@ bool RunGenerateAdapter(const fs::path& exe, const fs::path& dir, const std::str
 #endif
     const pid_t pid = fork();
     if (pid < 0) {
-        close(inpipe[0]);
-        close(inpipe[1]);
-        close(outpipe[0]);
-        close(outpipe[1]);
+        ClosePipeFd(inpipe[0]);
+        ClosePipeFd(inpipe[1]);
+        ClosePipeFd(outpipe[0]);
+        ClosePipeFd(outpipe[1]);
         err = "generate fork";
         return false;
     }
@@ -674,12 +705,12 @@ bool RunGenerateAdapter(const fs::path& exe, const fs::path& dir, const std::str
         // Failure leaves the child in the helper's group; the timeout then
         // signals the pid directly. Do not skip exec.
         setpgid(0, 0);
-        close(inpipe[1]);
-        close(outpipe[0]);
+        ClosePipeFd(inpipe[1]);
+        ClosePipeFd(outpipe[0]);
         if (dup2(inpipe[0], STDIN_FILENO) < 0) _exit(127);
         if (dup2(outpipe[1], STDOUT_FILENO) < 0) _exit(127);
-        if (inpipe[0] != STDIN_FILENO) close(inpipe[0]);
-        if (outpipe[1] != STDOUT_FILENO) close(outpipe[1]);
+        if (inpipe[0] != STDIN_FILENO) ClosePipeFd(inpipe[0]);
+        if (outpipe[1] != STDOUT_FILENO) ClosePipeFd(outpipe[1]);
         CloseWorkerDescriptors();
         const std::string exe_s = fs::PathToString(exe);
         const std::string dir_s = fs::PathToString(dir);
@@ -689,9 +720,9 @@ bool RunGenerateAdapter(const fs::path& exe, const fs::path& dir, const std::str
         _exit(127);
     }
     setpgid(pid, pid);
-    close(inpipe[0]);
+    ClosePipeFd(inpipe[0]);
     inpipe[0] = -1;
-    close(outpipe[1]);
+    ClosePipeFd(outpipe[1]);
     outpipe[1] = -1;
 
     // The 1 MiB stdout cap still stops an adapter that streams without a newline.
@@ -712,11 +743,11 @@ bool RunGenerateAdapter(const fs::path& exe, const fs::path& dir, const std::str
     set_nonblock(outpipe[0]);
     auto close_parent = [&]() {
         if (inpipe[1] >= 0) {
-            close(inpipe[1]);
+            ClosePipeFd(inpipe[1]);
             inpipe[1] = -1;
         }
         if (outpipe[0] >= 0) {
-            close(outpipe[0]);
+            ClosePipeFd(outpipe[0]);
             outpipe[0] = -1;
         }
     };
@@ -809,7 +840,7 @@ bool RunGenerateAdapter(const fs::path& exe, const fs::path& dir, const std::str
         if (n == 0) continue;
         off += static_cast<size_t>(n);
     }
-    close(inpipe[1]);
+    ClosePipeFd(inpipe[1]);
     inpipe[1] = -1;
 
     std::string stdout_s;
@@ -847,7 +878,7 @@ bool RunGenerateAdapter(const fs::path& exe, const fs::path& dir, const std::str
             break;
         }
     }
-    close(outpipe[0]);
+    ClosePipeFd(outpipe[0]);
     outpipe[0] = -1;
     // No complete line: the child is still inside the deadline or already over
     // a limit. Kill and reap now. Waiting out the rest of the window would
@@ -898,20 +929,20 @@ bool RunLlamaGenerate(const fs::path& exe, const fs::path& gguf, const std::stri
     }
     const pid_t pid = fork();
     if (pid < 0) {
-        close(outpipe[0]);
-        close(outpipe[1]);
+        ClosePipeFd(outpipe[0]);
+        ClosePipeFd(outpipe[1]);
         err = "llama fork";
         return false;
     }
     if (pid == 0) {
-        close(outpipe[0]);
+        ClosePipeFd(outpipe[0]);
         if (dup2(outpipe[1], STDOUT_FILENO) < 0) _exit(127);
         const int nullfd = open("/dev/null", O_WRONLY);
         if (nullfd >= 0) {
             dup2(nullfd, STDERR_FILENO);
-            close(nullfd);
+            ClosePipeFd(nullfd);
         }
-        close(outpipe[1]);
+        ClosePipeFd(outpipe[1]);
         CloseWorkerDescriptors();
         const std::string exe_s = fs::PathToString(exe);
         const std::string m_s = fs::PathToString(gguf);
@@ -922,7 +953,7 @@ bool RunLlamaGenerate(const fs::path& exe, const fs::path& gguf, const std::stri
         execv(exe_s.c_str(), const_cast<char* const*>(argv));
         _exit(127);
     }
-    close(outpipe[1]);
+    ClosePipeFd(outpipe[1]);
     std::string stdout_s;
     char buf[4096];
     ssize_t nread = 0;
@@ -930,7 +961,7 @@ bool RunLlamaGenerate(const fs::path& exe, const fs::path& gguf, const std::stri
         stdout_s.append(buf, static_cast<size_t>(nread));
         if (stdout_s.size() > 1024 * 1024) break;
     }
-    close(outpipe[0]);
+    ClosePipeFd(outpipe[0]);
     int st = 0;
     waitpid(pid, &st, 0);
     if (!WIFEXITED(st) || WEXITSTATUS(st) != 0) {
@@ -1733,12 +1764,12 @@ int ListenTcp(const std::string& bind, std::string& err)
             addr.sin6_addr = in6addr_any;
         } else if (inet_pton(AF_INET6, host.c_str(), &addr.sin6_addr) != 1) {
             err = "bind host";
-            close(fd);
+            CloseSock(fd);
             return -1;
         }
         if (::bind(fd, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) != 0 || listen(fd, 16) != 0) {
             err = "bind/listen failed";
-            close(fd);
+            CloseSock(fd);
             return -1;
         }
     } else {
@@ -1749,12 +1780,12 @@ int ListenTcp(const std::string& bind, std::string& err)
             addr.sin_addr.s_addr = INADDR_ANY;
         } else if (inet_pton(AF_INET, host.c_str(), &addr.sin_addr) != 1) {
             err = "bind host";
-            close(fd);
+            CloseSock(fd);
             return -1;
         }
         if (::bind(fd, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) != 0 || listen(fd, 16) != 0) {
             err = "bind/listen failed";
-            close(fd);
+            CloseSock(fd);
             return -1;
         }
     }
@@ -1798,7 +1829,7 @@ int ListenUnix(fs::path& path, std::string& err)
         err = "unix dir not private";
         return -1;
     }
-    ::unlink(p.c_str());
+    UnlinkPath(p.c_str());
     const int fd = ::socket(AF_UNIX, SOCK_STREAM, 0);
     if (fd < 0) {
         err = std::string("unix socket: ") + std::strerror(errno);
@@ -1808,13 +1839,13 @@ int ListenUnix(fs::path& path, std::string& err)
     addr.sun_family = AF_UNIX;
     if (p.size() >= sizeof(addr.sun_path)) {
         err = "unix path too long";
-        close(fd);
+        CloseSock(fd);
         return -1;
     }
     std::strncpy(addr.sun_path, p.c_str(), sizeof(addr.sun_path) - 1);
     if (::bind(fd, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) != 0) {
         err = "unix bind/listen failed";
-        close(fd);
+        CloseSock(fd);
         return -1;
     }
     // fchmod() on a bound AF_UNIX socket does not reach the path: Linux
@@ -1822,8 +1853,8 @@ int ListenUnix(fs::path& path, std::string& err)
     // mode on the path; the 0700 parent stays the access check.
     if (::chmod(p.c_str(), 0600) != 0 || listen(fd, 16) != 0) {
         err = "unix socket mode";
-        close(fd);
-        ::unlink(p.c_str());
+        CloseSock(fd);
+        UnlinkPath(p.c_str());
         return -1;
     }
     return fd;
@@ -1949,7 +1980,7 @@ struct Pq1Session {
             ssl = nullptr;
         }
         if (fd >= 0) {
-            close(fd);
+            CloseSock(fd);
             fd = -1;
         }
         transferred = 0;
@@ -7981,7 +8012,11 @@ bool DispatchHelperRpc(ModelCatalog& cat, const UniValue& request, UniValue& res
         result.pushKV("active_transfers", g_runtime.active_transfers);
         result.pushKV("helper_managed_by_btxd", false);
         result.pushKV("helper_state", "READY");
+#ifdef _WIN32
+        result.pushKV("helper_pid", static_cast<int>(_getpid()));
+#else
         result.pushKV("helper_pid", static_cast<int>(getpid()));
+#endif
         result.pushKV("helper_restart_count", 0);
         result.pushKV("propagation", PolicyToJson(cat.Policy()));
         result.pushKV("capabilities", CapabilitiesObject());
@@ -13535,7 +13570,7 @@ bool CallUnixRpc(const fs::path& socket_path, const std::string& method, const U
     const std::string p = fs::PathToString(UnixRpcListenPath(socket_path));
     if (p.size() >= sizeof(addr.sun_path)) {
         err = "unix path too long";
-        close(fd);
+        CloseSock(fd);
         return false;
     }
     std::strncpy(addr.sun_path, p.c_str(), sizeof(addr.sun_path) - 1);
@@ -13544,7 +13579,7 @@ bool CallUnixRpc(const fs::path& socket_path, const std::string& method, const U
         const int flags = fcntl(fd, F_GETFL, 0);
         if (flags < 0 || fcntl(fd, F_SETFL, flags | O_NONBLOCK) != 0) {
             err = "unix nonblocking";
-            close(fd);
+            CloseSock(fd);
             return false;
         }
     }
@@ -13558,12 +13593,12 @@ bool CallUnixRpc(const fs::path& socket_path, const std::string& method, const U
     }
     if (!ready) {
         err = "helper unix connect failed (btx-modeld not running)";
-        close(fd);
+        CloseSock(fd);
         return false;
     }
     if ((expected_peer_pid > 0 && !UnixConnectedPeerMatchesPid(fd, expected_peer_pid, err)) ||
         (check_peer && !UnixConnectedPeerIsSelf(fd, err))) {
-        close(fd);
+        CloseSock(fd);
         return false;
     }
     UniValue req(UniValue::VOBJ);
@@ -13579,7 +13614,7 @@ bool CallUnixRpc(const fs::path& socket_path, const std::string& method, const U
             const auto left = std::chrono::duration_cast<std::chrono::milliseconds>(
                 deadline - std::chrono::steady_clock::now());
             if (left.count() <= 0 || !WaitFd(fd, true, static_cast<int>(left.count()), stop, err)) {
-                close(fd);
+                CloseSock(fd);
                 return false;
             }
             const ssize_t n = ::send(fd, wire.data() + sent, wire.size() - sent, 0);
@@ -13587,19 +13622,19 @@ bool CallUnixRpc(const fs::path& socket_path, const std::string& method, const U
                 sent += static_cast<size_t>(n);
             } else if (n == 0 || (errno != EINTR && errno != EAGAIN && errno != EWOULDBLOCK)) {
                 err = "unix write";
-                close(fd);
+                CloseSock(fd);
                 return false;
             }
         }
     } else if (::send(fd, wire.data(), wire.size(), 0) < 0) {
         err = "unix write";
-        close(fd);
+        CloseSock(fd);
         return false;
     }
     ::shutdown(fd, SHUT_WR);
     const int timeout_ms = reply_timeout_ms > 0 ? reply_timeout_ms : UnixRpcReplyTimeoutMs(method);
     const std::string raw = RecvUntil(fd, MAX_UNIX_RPC_REPLY, stop, timeout_ms);
-    close(fd);
+    CloseSock(fd);
     UniValue reply;
     if (!reply.read(raw) || !reply.isObject()) {
         err = "helper reply json";
@@ -13623,16 +13658,16 @@ int ConnectTcpTimed(const addrinfo* ai, int timeout_ms)
     if (fd < 0) return -1;
     const int flags = fcntl(fd, F_GETFL, 0);
     if (flags < 0) {
-        close(fd);
+        CloseSock(fd);
         return -1;
     }
     if (fcntl(fd, F_SETFL, flags | O_NONBLOCK) != 0) {
-        close(fd);
+        CloseSock(fd);
         return -1;
     }
     const int rc = ::connect(fd, ai->ai_addr, ai->ai_addrlen);
     if (rc != 0 && errno != EINPROGRESS) {
-        close(fd);
+        CloseSock(fd);
         return -1;
     }
     if (rc != 0) {
@@ -13641,13 +13676,13 @@ int ConnectTcpTimed(const addrinfo* ai, int timeout_ms)
         pfd.events = POLLOUT;
         const int pr = poll(&pfd, 1, timeout_ms);
         if (pr <= 0) {
-            close(fd);
+            CloseSock(fd);
             return -1;
         }
         int soerr = 0;
         socklen_t elen = sizeof(soerr);
         if (getsockopt(fd, SOL_SOCKET, SO_ERROR, &soerr, &elen) != 0 || soerr != 0) {
-            close(fd);
+            CloseSock(fd);
             return -1;
         }
     }
@@ -13716,7 +13751,7 @@ void HandleUnixFd(int cfd, ModelCatalog& cat, std::atomic<bool>* stop)
     }
     const std::string out = reply.write() + "\n";
     ::send(cfd, out.data(), out.size(), 0);
-    close(cfd);
+    CloseSock(cfd);
 }
 
 /** Where a served PQ1 connection is, for a hand-over of its worker. */
@@ -13749,7 +13784,7 @@ void HandlePq1Fd(int cfd, ModelCatalog& cat, Pq1Context& pq, std::atomic<bool>* 
     SetPq1SocketOpts(cfd, true);
     SSL* ssl = SSL_new(static_cast<SSL_CTX*>(pq.SslCtx()));
     if (!ssl) {
-        close(cfd);
+        CloseSock(cfd);
         return;
     }
     SSL_set_fd(ssl, cfd);
@@ -13759,7 +13794,7 @@ void HandlePq1Fd(int cfd, ModelCatalog& cat, Pq1Context& pq, std::atomic<bool>* 
         // A handshake this side cut short is not the peer's failure.
         if (!(stop && stop->load())) CountUnauthAndBump(netgroup);
         SSL_free(ssl);
-        close(cfd);
+        CloseSock(cfd);
         return;
     }
     NegotiatedPq1 n;
@@ -13768,7 +13803,7 @@ void HandlePq1Fd(int cfd, ModelCatalog& cat, Pq1Context& pq, std::atomic<bool>* 
         CountUnauthAndBump(netgroup);
         SSL_shutdown(ssl);
         SSL_free(ssl);
-        close(cfd);
+        CloseSock(cfd);
         return;
     }
     Digest48 pin;
@@ -13776,13 +13811,13 @@ void HandlePq1Fd(int cfd, ModelCatalog& cat, Pq1Context& pq, std::atomic<bool>* 
         CountUnauthAndBump(netgroup);
         SSL_shutdown(ssl);
         SSL_free(ssl);
-        close(cfd);
+        CloseSock(cfd);
         return;
     }
     if (!pq.AuthorizeSession(ssl, "", err)) {
         CountUnauthAndBump(netgroup);
         SSL_free(ssl);
-        close(cfd);
+        CloseSock(cfd);
         return;
     }
     (void)pinfile;
@@ -14001,7 +14036,7 @@ void HandlePq1Fd(int cfd, ModelCatalog& cat, Pq1Context& pq, std::atomic<bool>* 
                         break;
                     }
                 }
-                close(dfd);
+                CloseSock(dfd);
             }
             nresp.relay_conn.reset();
             {
@@ -14013,7 +14048,7 @@ void HandlePq1Fd(int cfd, ModelCatalog& cat, Pq1Context& pq, std::atomic<bool>* 
     }
     SSL_shutdown(ssl);
     SSL_free(ssl);
-    close(cfd);
+    CloseSock(cfd);
 }
 
 struct WorkerJob {
@@ -14680,7 +14715,7 @@ int RunModelDaemon(HelperConfig cfg, std::atomic<bool>* stop)
             // Readable with nothing to peek: the peer has closed, or the socket failed.
             if ((readable && ::recv(it->fd, &b, 1, MSG_PEEK) <= 0) ||
                 now - it->accepted >= std::chrono::milliseconds(PQ1_HANDSHAKE_MS)) {
-                close(it->fd);
+                CloseSock(it->fd);
                 GlobalConnLimits().ReleaseInbound(it->netgroup);
                 it = pq1_jobs.erase(it);
                 continue;
@@ -14745,7 +14780,7 @@ int RunModelDaemon(HelperConfig cfg, std::atomic<bool>* stop)
         if (!donor) return false;
         for (auto it = pq1_jobs.rbegin(); it != pq1_jobs.rend(); ++it) {
             if (it->netgroup != *donor) continue;
-            close(it->fd);
+            CloseSock(it->fd);
             GlobalConnLimits().ReleaseInbound(it->netgroup);
             pq1_jobs.erase(std::next(it).base());
             return true;
@@ -14924,7 +14959,7 @@ int RunModelDaemon(HelperConfig cfg, std::atomic<bool>* stop)
                 WorkerJob job;
                 job.fd = c;
                 job.unix_rpc = true;
-                if (!enqueue_unix(job)) close(c);
+                if (!enqueue_unix(job)) CloseSock(c);
             }
         }
         if (tcp_fd >= 0 && (fds[1].revents & POLLIN)) {
@@ -14934,11 +14969,11 @@ int RunModelDaemon(HelperConfig cfg, std::atomic<bool>* stop)
             if (c >= 0) {
                 const uint32_t ng = Ipv4Netgroup(reinterpret_cast<sockaddr*>(&peer), plen);
                 if (UnauthCount(ng) >= PQ1_UNAUTH_HANDSHAKE_LIMIT) {
-                    close(c);
+                    CloseSock(c);
                     continue;
                 }
                 if (!GlobalConnLimits().TryInbound(ng) && !(pq1_make_room(ng) && GlobalConnLimits().TryInbound(ng))) {
-                    close(c);
+                    CloseSock(c);
                     continue;
                 }
                 WorkerJob job;
@@ -14957,7 +14992,7 @@ int RunModelDaemon(HelperConfig cfg, std::atomic<bool>* stop)
                 job.accepted = std::chrono::steady_clock::now();
                 if (!enqueue_pq1(job)) {
                     GlobalConnLimits().ReleaseInbound(ng);
-                    close(c);
+                    CloseSock(c);
                 }
             }
         }
@@ -14979,10 +15014,10 @@ int RunModelDaemon(HelperConfig cfg, std::atomic<bool>* stop)
     g_native_lan_enabled.store(false);
     JoinRetrieveJobs();
     g_socks5_interrupt.reset();
-    close(unix_fd);
-    if (tcp_fd >= 0) close(tcp_fd);
+    CloseSock(unix_fd);
+    if (tcp_fd >= 0) CloseSock(tcp_fd);
     ReleaseModelPortMap(g_swarm.nat);
-    ::unlink(fs::PathToString(cfg.rpc_socket).c_str());
+    UnlinkPath(fs::PathToString(cfg.rpc_socket).c_str());
     return 0;
 }
 

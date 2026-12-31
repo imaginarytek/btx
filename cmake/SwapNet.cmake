@@ -29,6 +29,17 @@ target_include_directories(btx_swapnet_engine PRIVATE "${PROJECT_SOURCE_DIR}/src
 target_link_libraries(btx_swapnet_engine PUBLIC Python3::Python)
 target_compile_features(btx_swapnet_engine PUBLIC cxx_std_20)
 set_target_properties(btx_swapnet_engine PROPERTIES POSITION_INDEPENDENT_CODE ON)
+if(WIN32)
+  # Private SwapNet uses the same POSIX socket shims as the model plane.
+  target_include_directories(btx_swapnet_engine BEFORE PRIVATE
+    "${PROJECT_SOURCE_DIR}/src/compat/mingw")
+  target_compile_definitions(btx_swapnet_engine PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+  if(MSVC)
+    target_include_directories(btx_swapnet_engine BEFORE PRIVATE
+      "${PROJECT_SOURCE_DIR}/src/compat/msvc")
+  endif()
+  target_link_libraries(btx_swapnet_engine PUBLIC ws2_32)
+endif()
 if(BTX_WITH_CRYPTOCORE AND BTX_CRYPTOCORE_PLATFORM_SERVICES)
   target_sources(btx_swapnet_engine PRIVATE
     "${PROJECT_SOURCE_DIR}/src/swapnet/private_router.cpp"

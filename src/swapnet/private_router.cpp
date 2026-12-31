@@ -2,6 +2,9 @@
 #include <swapnet/private_router.h>
 #include <swapnet/pq_session.h>
 #include <univalue.h>
+#ifdef _WIN32
+#include <compat/mingw/posix_extra.h>
+#endif
 #include <arpa/inet.h>
 #include <algorithm>
 #include <atomic>
@@ -16,7 +19,9 @@
 #include <mutex>
 #include <netinet/in.h>
 #include <poll.h>
+#ifndef _WIN32
 #include <pthread.h>
+#endif
 #include <signal.h>
 #include <set>
 #include <stdexcept>
@@ -28,10 +33,17 @@ namespace swapnet {
 namespace {
 constexpr std::size_t kMaxPendingHandshakes = 8;
 void check(bool ok,const char* message) { if(!ok) throw std::runtime_error(message); }
+void close_socket(int fd) {
+#ifdef _WIN32
+    closesocket(static_cast<SOCKET>(fd));
+#else
+    close(fd);
+#endif
+}
 struct Socket {
     int fd{-1};
     explicit Socket(int value=-1):fd(value){}
-    ~Socket(){if(fd>=0)close(fd);}
+    ~Socket(){if(fd>=0)close_socket(fd);}
     Socket(const Socket&)=delete;
     Socket& operator=(const Socket&)=delete;
 };
@@ -105,7 +117,7 @@ struct PrivateRouter::Impl {
         std::list<std::unique_ptr<HandshakeAttempt>> pending;
         std::optional<ReadySession> ready;
         explicit Peer(PrivateEndpoint e):endpoint(std::move(e)){}
-        ~Peer(){if(listener>=0)close(listener);}
+        ~Peer(){if(listener>=0)close_socket(listener);}
     };
     std::string network,local,settlement_policy;
     std::map<PeerId,std::unique_ptr<Peer>> peers;
@@ -283,13 +295,15 @@ struct PrivateRouter::Impl {
                             peer.pending.push_back(std::move(attempt));
                             try{
                                 raw->worker=std::thread([this,&peer,raw,fd]{
+#ifndef _WIN32
                                     sigset_t blocked;sigemptyset(&blocked);sigaddset(&blocked,SIGPIPE);
                                     if(pthread_sigmask(SIG_BLOCK,&blocked,nullptr)!=0){
                                         {std::lock_guard lock(mutex);++rejected;raw->fd=-1;}
-                                        close(fd);
+                                        close_socket(fd);
                                         raw->done.store(true,std::memory_order_release);
                                         return;
                                     }
+#endif
                                     bool transferred=false;
                                     try{
                                         nonblocking(fd);
@@ -316,7 +330,7 @@ struct PrivateRouter::Impl {
                                         ++rejected;
                                         raw->fd=-1;
                                     }
-                                    if(!transferred)close(fd);
+                                    if(!transferred)close_socket(fd);
                                     raw->done.store(true,std::memory_order_release);
                                 });
                                 launched=true;
@@ -328,7 +342,7 @@ struct PrivateRouter::Impl {
                             ++rejected;
                         }
                     }
-                    if(!launched)close(fd);
+                    if(!launched)close_socket(fd);
                 }
             }
         }
@@ -341,8 +355,10 @@ struct PrivateRouter::Impl {
         // delivering SIGPIPE to the daemon even outside its normal init path.
         // This worker owns no signal-driven behavior; pending SIGPIPE vanishes
         // with the thread and the process-wide disposition is not changed.
+#ifndef _WIN32
         sigset_t blocked;sigemptyset(&blocked);sigaddset(&blocked,SIGPIPE);
         if(pthread_sigmask(SIG_BLOCK,&blocked,nullptr)!=0){std::lock_guard lock(mutex);++rejected;return;}
+#endif
         while(!stop){
             if(peer.endpoint.listen){
                 try{
@@ -424,7 +440,7 @@ void PrivateRouter::Stop(){
         }
     }
     for(auto& [id,peer]:m->peers){(void)id;if(peer->worker.joinable())peer->worker.join();}
-    std::lock_guard lock(m->mutex);for(auto& [id,peer]:m->peers){(void)id;if(peer->listener>=0){close(peer->listener);peer->listener=-1;}peer->admitted=false;peer->out.clear();}
+    std::lock_guard lock(m->mutex);for(auto& [id,peer]:m->peers){(void)id;if(peer->listener>=0){close_socket(peer->listener);peer->listener=-1;}peer->admitted=false;peer->out.clear();}
     m->in.clear();m->started=false;
 }
 bool PrivateRouter::Send(PeerId peer,const std::string& command,const std::string& payload){

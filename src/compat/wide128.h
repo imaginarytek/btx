@@ -68,6 +68,16 @@ public:
     }
     Unsigned128& operator+=(Unsigned128 b) { return *this = *this + b; }
     Unsigned128& operator-=(Unsigned128 b) { return *this = *this - b; }
+    Unsigned128& operator*=(Unsigned128 b) { return *this = *this * b; }
+    Unsigned128& operator/=(Unsigned128 b) { return *this = *this / b; }
+    Unsigned128& operator%=(Unsigned128 b) { return *this = *this % b; }
+    friend constexpr Unsigned128 operator~(Unsigned128 a)
+    {
+        Unsigned128 r;
+        r.lo = ~a.lo;
+        r.hi = ~a.hi;
+        return r;
+    }
 
     friend Unsigned128 operator*(Unsigned128 a, Unsigned128 b)
     {
@@ -202,6 +212,9 @@ public:
     friend constexpr Signed128 operator-(Signed128 a, Signed128 b) { return a + (-b); }
     Signed128& operator+=(Signed128 b) { return *this = *this + b; }
     Signed128& operator-=(Signed128 b) { return *this = *this - b; }
+    Signed128& operator*=(Signed128 b) { return *this = *this * b; }
+    Signed128& operator/=(Signed128 b) { return *this = *this / b; }
+    Signed128& operator%=(Signed128 b) { return *this = *this % b; }
     friend Signed128 operator*(Signed128 a, Signed128 b)
     {
         return Signed128(Unsigned128Bits(a) * Unsigned128Bits(b));

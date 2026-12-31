@@ -38,6 +38,7 @@
 #include <sys/select.h>
 #include <sys/socket.h>
 #include <unistd.h>
+#include <modelnet/win_posix_io.h>
 
 namespace modelnet {
 
@@ -3564,11 +3565,11 @@ int RunHcpDaemon(HcpConfig cfg, const std::string& bind, const fs::path& socket,
     addr.sin_family = AF_INET;
     addr.sin_port = htons(port);
     if (inet_pton(AF_INET, host.c_str(), &addr.sin_addr) != 1) {
-        close(fd);
+        ModelCloseSock(fd);
         return 2;
     }
     if (::bind(fd, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) != 0) {
-        close(fd);
+        ModelCloseSock(fd);
         return 2;
     }
     listen(fd, 16);
@@ -3680,7 +3681,7 @@ int RunHcpDaemon(HcpConfig cfg, const std::string& bind, const fs::path& socket,
             }
         }
         if (drop_client) {
-            close(cfd);
+            ModelCloseSock(cfd);
             continue;
         }
         HcpHttpResponse resp;
@@ -3747,9 +3748,9 @@ int RunHcpDaemon(HcpConfig cfg, const std::string& bind, const fs::path& socket,
             if (wn == 0) break;
             sent += static_cast<size_t>(wn);
         }
-        close(cfd);
+        ModelCloseSock(cfd);
     }
-    close(fd);
+    ModelCloseSock(fd);
     return 0;
 }
 

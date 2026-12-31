@@ -27,6 +27,9 @@
 #include <chrono>
 #include <sys/stat.h>
 #include <unistd.h>
+#ifdef _WIN32
+#include <io.h>
+#endif
 
 namespace modelnet {
 
@@ -883,15 +886,24 @@ bool ModelStore::MaterializeFile(const Digest48& artifact, uint32_t file_index, 
         err = S_ISLNK(st.st_mode) ? "symlink" : "temp exists";
         return false;
     }
+#ifdef _WIN32
+    const int fd = ::_open(tmp_s.c_str(), _O_CREAT | _O_EXCL | _O_WRONLY | _O_BINARY, _S_IREAD | _S_IWRITE);
+#else
     const int fd = ::open(tmp_s.c_str(), O_CREAT | O_EXCL | O_NOFOLLOW | O_WRONLY, 0600);
+#endif
     if (fd < 0) {
         err = (errno == ELOOP) ? "symlink" : "open dest";
         return false;
     }
     auto fail_tmp = [&](const char* why) {
         err = why;
+#ifdef _WIN32
+        ::_close(fd);
+        ::_unlink(tmp_s.c_str());
+#else
         ::close(fd);
         ::unlink(tmp_s.c_str());
+#endif
         return false;
     };
     CSHA384 hasher;
@@ -900,53 +912,90 @@ bool ModelStore::MaterializeFile(const Digest48& artifact, uint32_t file_index, 
     for (uint64_t i = 0; i < n; ++i) {
         std::vector<unsigned char> bytes;
         if (!GetPiece(artifact, file_index, static_cast<uint32_t>(i), bytes, err)) {
+#ifdef _WIN32
+            ::_close(fd);
+            ::_unlink(tmp_s.c_str());
+#else
             ::close(fd);
             ::unlink(tmp_s.c_str());
+#endif
             return false;
         }
         if (bytes.empty()) return fail_tmp("empty piece");
         hasher.Write(bytes.data(), bytes.size());
         size_t off = 0;
         while (off < bytes.size()) {
+#ifdef _WIN32
+            const int w = ::_write(fd, bytes.data() + off, static_cast<unsigned int>(bytes.size() - off));
+#else
             const ssize_t w = ::write(fd, bytes.data() + off, bytes.size() - off);
+#endif
             if (w < 0 && errno == EINTR) continue;
             if (w <= 0) return fail_tmp("write dest");
             off += static_cast<size_t>(w);
         }
         written += bytes.size();
     }
+#ifdef _WIN32
+    if (::_close(fd) != 0) {
+        err = "write dest";
+        ::_unlink(tmp_s.c_str());
+        return false;
+    }
+#else
     if (::close(fd) != 0) {
         err = "write dest";
         ::unlink(tmp_s.c_str());
         return false;
     }
+#endif
     Digest48 got;
     hasher.Finalize(got.data.data());
     if (written != file_size) {
         err = "materialize size mismatch";
+#ifdef _WIN32
+        ::_unlink(tmp_s.c_str());
+#else
         ::unlink(tmp_s.c_str());
+#endif
         return false;
     }
     if (got != expected_sha384) {
         err = "file sha384 mismatch";
+#ifdef _WIN32
+        ::_unlink(tmp_s.c_str());
+#else
         ::unlink(tmp_s.c_str());
+#endif
         return false;
     }
     if (::lstat(tmp_s.c_str(), &st) != 0 || !S_ISREG(st.st_mode) || S_ISLNK(st.st_mode)) {
         err = "symlink";
+#ifdef _WIN32
+        ::_unlink(tmp_s.c_str());
+#else
         ::unlink(tmp_s.c_str());
+#endif
         return false;
     }
     struct stat dst {};
     if (::lstat(fs::PathToString(dest).c_str(), &dst) == 0 && S_ISLNK(dst.st_mode)) {
         err = "dest is a symlink";
+#ifdef _WIN32
+        ::_unlink(tmp_s.c_str());
+#else
         ::unlink(tmp_s.c_str());
+#endif
         return false;
     }
     fs::rename(tmp, dest, ec);
     if (ec) {
         err = "rename dest";
+#ifdef _WIN32
+        ::_unlink(tmp_s.c_str());
+#else
         ::unlink(tmp_s.c_str());
+#endif
         return false;
     }
     return true;

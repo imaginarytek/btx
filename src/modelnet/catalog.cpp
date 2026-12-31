@@ -25,6 +25,9 @@
 #include <fcntl.h>
 #include <fstream>
 #include <unistd.h>
+#ifdef _WIN32
+#include <io.h>
+#endif
 #include <limits>
 #include <random>
 #include <set>
@@ -111,10 +114,18 @@ bool WriteImportJournal(const fs::path& dir, const std::string& token, const std
     out << "phase=" << phase << "\nartifact=" << artifact << "\nstaging=" << staging << "\nretired=" << token << "\n";
     out.close();
     if (!out) return false;
+#ifdef _WIN32
+    const int fd = ::_open(fs::PathToString(path).c_str(), _O_RDONLY | _O_BINARY);
+#else
     const int fd = ::open(fs::PathToString(path).c_str(), O_RDONLY);
+#endif
     if (fd < 0) return false;
     const int synced = ::fsync(fd);
+#ifdef _WIN32
+    ::_close(fd);
+#else
     ::close(fd);
+#endif
     return synced == 0;
 }
 
@@ -871,14 +882,22 @@ bool ModelCatalog::PersistLocked(std::string& err)
         return false;
     }
     {
+#ifdef _WIN32
+        const int fd = ::_open(fs::PathToString(tmp).c_str(), _O_RDONLY | _O_BINARY);
+#else
         const int fd = ::open(fs::PathToString(tmp).c_str(), O_RDONLY);
+#endif
         if (fd < 0) {
             fs::remove(tmp, ec);
             err = "catalog write failed";
             return false;
         }
         const int synced = ::fsync(fd);
+#ifdef _WIN32
+        ::_close(fd);
+#else
         ::close(fd);
+#endif
         if (synced != 0) {
             fs::remove(tmp, ec);
             err = "catalog write failed";
@@ -890,11 +909,13 @@ bool ModelCatalog::PersistLocked(std::string& err)
         err = "catalog rename failed";
         return false;
     }
+#ifndef _WIN32
     const int dirfd = ::open(fs::PathToString(m_dir).c_str(), O_RDONLY | O_DIRECTORY);
     if (dirfd >= 0) {
         (void)::fsync(dirfd);
         ::close(dirfd);
     }
+#endif
     return true;
 }
 

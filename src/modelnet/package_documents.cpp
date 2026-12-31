@@ -23,6 +23,7 @@
 #include <system_error>
 #include <unistd.h>
 #include <vector>
+#include <modelnet/win_posix_io.h>
 
 namespace modelnet {
 namespace {
@@ -830,16 +831,16 @@ bool ExtractPackageDocuments(const UniValue& core, const std::string& dest_dir, 
         // Documents are hash-checked UTF-8 bytes; CRT newline translation changes them.
         flags |= _O_BINARY;
 #endif
-        const int fd = ::open(cur.c_str(), flags, 0644);
+        const int fd = ModelOpen(cur.c_str(), flags, 0644);
         if (fd < 0) {
             err_code = (errno == EEXIST) ? "OVERWRITE_REFUSED" : "IO_ERROR";
             err = (errno == EEXIST) ? "overwrite refused" : "extract open failed";
             return false;
         }
-        const ssize_t n = ::write(fd, doc.text.data(), doc.text.size());
-        ::close(fd);
+        const auto n = ModelWrite(fd, doc.text.data(), doc.text.size());
+        ModelCloseFile(fd);
         if (n < 0 || static_cast<size_t>(n) != doc.text.size()) {
-            ::unlink(cur.c_str());
+            ModelUnlink(cur.c_str());
             err_code = "IO_ERROR";
             err = "extract write failed";
             return false;

@@ -148,7 +148,13 @@ HsmProvider::HsmProvider(const Provider& p,const Key& authority,const SignedHsmQ
  std::filesystem::path modulepath(q.record.module_file);check(modulepath.filename()==q.record.provider_name+".so","HSM provider filename must match pinned provider name");
  if(!q.record.token_module_file.empty()){auto driver=read_module(q.record.token_module_file);check(hex(p.hash(Digest::Sha256,driver))==q.record.token_module_sha256,"HSM PKCS11 driver digest mismatch");}
  impl_->ctx=OSSL_LIB_CTX_new();if(!impl_->ctx)fail(ErrorCode::CryptoFailure,"HSM context allocation");
- if(OSSL_PROVIDER_set_default_search_path(impl_->ctx,modulepath.parent_path().c_str())!=1)fail(ErrorCode::ProviderUnavailable,"HSM provider search binding failed");
+#ifdef _WIN32
+ const std::u8string module_dir_u8=modulepath.parent_path().u8string();
+ const std::string module_dir(module_dir_u8.begin(), module_dir_u8.end());
+#else
+ const std::string module_dir=modulepath.parent_path().string();
+#endif
+ if(OSSL_PROVIDER_set_default_search_path(impl_->ctx,module_dir.c_str())!=1)fail(ErrorCode::ProviderUnavailable,"HSM provider search binding failed");
  OSSL_PARAM parameters[]={OSSL_PARAM_construct_utf8_string("pkcs11-module-path",const_cast<char*>(q.record.token_module_file.c_str()),0),OSSL_PARAM_construct_end()};
  impl_->provider=OSSL_PROVIDER_load_ex(impl_->ctx,q.record.provider_name.c_str(),q.record.token_module_file.empty()?nullptr:parameters);
  impl_->base=OSSL_PROVIDER_load(impl_->ctx,"base");
