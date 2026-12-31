@@ -1,0 +1,17 @@
+Running 2 test cases...
+Entering test module "Bitcoin Core Test Suite"
+/tmp/issue305_before/before_issue305_tests.cpp(13): Entering test suite "issue305_before_tests"
+/tmp/issue305_before/before_issue305_tests.cpp(15): Entering test case "matmul_assumevalid_does_not_skip_unverified_profile1_rc"
+/tmp/issue305_before/before_issue305_tests.cpp(71): error: in "issue305_before_tests/matmul_assumevalid_does_not_skip_unverified_profile1_rc": check !chainman.IsMatMulRecomputeAssumeValidTrusted(first, first->nHeight) has failed
+/tmp/issue305_before/before_issue305_tests.cpp(15): Leaving test case "matmul_assumevalid_does_not_skip_unverified_profile1_rc"; testing time: 1712853us
+/tmp/issue305_before/before_issue305_tests.cpp(77): Entering test case "verifydb_level4_repairs_cleared_profile1_rc_exact_replay"
+/tmp/issue305_before/before_issue305_tests.cpp(166): error: in "issue305_before_tests/verifydb_level4_repairs_cleared_profile1_rc_exact_replay": check (idx->nStatus & BLOCK_EXACT_REPLAY_VERIFIED) != 0 has failed
+/tmp/issue305_before/before_issue305_tests.cpp(166): error: in "issue305_before_tests/verifydb_level4_repairs_cleared_profile1_rc_exact_replay": check (idx->nStatus & BLOCK_EXACT_REPLAY_VERIFIED) != 0 has failed
+/tmp/issue305_before/before_issue305_tests.cpp(166): error: in "issue305_before_tests/verifydb_level4_repairs_cleared_profile1_rc_exact_replay": check (idx->nStatus & BLOCK_EXACT_REPLAY_VERIFIED) != 0 has failed
+/tmp/issue305_before/before_issue305_tests.cpp(166): error: in "issue305_before_tests/verifydb_level4_repairs_cleared_profile1_rc_exact_replay": check (idx->nStatus & BLOCK_EXACT_REPLAY_VERIFIED) != 0 has failed
+/tmp/issue305_before/before_issue305_tests.cpp(168): error: in "issue305_before_tests/verifydb_level4_repairs_cleared_profile1_rc_exact_replay": check tip->nAuthenticatedChainWork.GetHex() == tip->nChainWork.GetHex() has failed [00000000000000000000000000000000000000000000000000000000000000ca != 00000000000000000000000000000000000000000000000000000000000000d2]
+/tmp/issue305_before/before_issue305_tests.cpp(77): Leaving test case "verifydb_level4_repairs_cleared_profile1_rc_exact_replay"; testing time: 1711313us
+/tmp/issue305_before/before_issue305_tests.cpp(13): Leaving test suite "issue305_before_tests"; testing time: 3424283us
+Leaving test module "Bitcoin Core Test Suite"; testing time: 3424331us
+
+*** 6 failures are detected in the test module "Bitcoin Core Test Suite"

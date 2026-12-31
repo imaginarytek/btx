@@ -1,0 +1,543 @@
+Running 257 test cases...
+Entering test module "Bitcoin Core Test Suite"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(309): Entering test suite "validation_chainstate_tests"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(313): Entering test case "validation_chainstate_resize_caches"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(313): Leaving test case "validation_chainstate_resize_caches"; testing time: 155810us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(377): Entering test case "chainstate_update_tip"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(377): Leaving test case "chainstate_update_tip"; testing time: 103377420us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(457): Entering test case "chainstate_deep_reorg_rejection_prunes_candidate_branch"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(457): Leaving test case "chainstate_deep_reorg_rejection_prunes_candidate_branch"; testing time: 3639925us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(577): Entering test case "chainstate_authenticated_shallow_race_auto_unparks_with_data_and_survives_reload"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(577): Leaving test case "chainstate_authenticated_shallow_race_auto_unparks_with_data_and_survives_reload"; testing time: 1882796us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(681): Entering test case "chainstate_equal_authenticated_sibling_cannot_freeze_tip_growth"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(681): Leaving test case "chainstate_equal_authenticated_sibling_cannot_freeze_tip_growth"; testing time: 1837113us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(786): Entering test case "chainstate_current_authority_recovers_long_shallow_race_with_existing_data"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(786): Leaving test case "chainstate_current_authority_recovers_long_shallow_race_with_existing_data"; testing time: 2088056us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(947): Entering test case "chainstate_normalizes_park_roots_against_active_tip_and_policy"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(947): Leaving test case "chainstate_normalizes_park_roots_against_active_tip_and_policy"; testing time: 1549364us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(977): Entering test case "chainstate_reports_shared_recovery_phase"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(977): Leaving test case "chainstate_reports_shared_recovery_phase"; testing time: 1574618us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(1025): Entering test case "chainstate_shallow_reorg_hysteresis_defers_until_work_margin"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(1025): Leaving test case "chainstate_shallow_reorg_hysteresis_defers_until_work_margin"; testing time: 1859267us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(1201): Entering test case "chainstate_warn_profile_deep_reorg_follows_most_work"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(1201): Leaving test case "chainstate_warn_profile_deep_reorg_follows_most_work"; testing time: 1892571us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(1331): Entering test case "chainstate_deep_reorg_warning_reports_latest_event"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(1331): Leaving test case "chainstate_deep_reorg_warning_reports_latest_event"; testing time: 2015888us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(1436): Entering test case "chainstate_trusted_mirror_gate_evicted_candidate_survives_checkblockindex"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(1436): Leaving test case "chainstate_trusted_mirror_gate_evicted_candidate_survives_checkblockindex"; testing time: 1852428us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(1587): Entering test case "chainstate_unattested_heavier_tip_abandons_for_attested"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(1587): Leaving test case "chainstate_unattested_heavier_tip_abandons_for_attested"; testing time: 1775866us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(1706): Entering test case "chainstate_trusted_mirror_persists_unattested_tip_child_without_connecting"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(1706): Leaving test case "chainstate_trusted_mirror_persists_unattested_tip_child_without_connecting"; testing time: 1777009us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(1822): Entering test case "chainstate_trusted_mirror_connects_attested_sibling_not_heavier_unattested"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(1822): Leaving test case "chainstate_trusted_mirror_connects_attested_sibling_not_heavier_unattested"; testing time: 1760881us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(1936): Entering test case "chainstate_trusted_mirror_defers_unattested_twin_for_headers_only_attested_sibling"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(1936): Leaving test case "chainstate_trusted_mirror_defers_unattested_twin_for_headers_only_attested_sibling"; testing time: 1786840us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(2089): Entering test case "chainstate_signed_frontier_lag_detects_off_chain_quorum"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(2089): Leaving test case "chainstate_signed_frontier_lag_detects_off_chain_quorum"; testing time: 1627083us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(2149): Entering test case "chainstate_retryable_matmul_error_does_not_spin_activatebestchain"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(2149): Leaving test case "chainstate_retryable_matmul_error_does_not_spin_activatebestchain"; testing time: 1783640us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(2270): Entering test case "chainstate_shutdown_interrupt_does_not_spin_activatebestchain"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(2270): Leaving test case "chainstate_shutdown_interrupt_does_not_spin_activatebestchain"; testing time: 1809101us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(2377): Entering test case "chainstate_dual_quorum_sibling_follows_signed_frontier"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(2377): Leaving test case "chainstate_dual_quorum_sibling_follows_signed_frontier"; testing time: 1739614us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(2482): Entering test case "chainstate_attested_tip_suffix_catchup_is_unique_competing"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(2482): Leaving test case "chainstate_attested_tip_suffix_catchup_is_unique_competing"; testing time: 1886284us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(2574): Entering test case "chainstate_fmwc_yields_on_attested_suffix_with_header_only_hole"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(2574): Leaving test case "chainstate_fmwc_yields_on_attested_suffix_with_header_only_hole"; testing time: 3479387us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(2670): Entering test case "chainstate_trusted_mirror_rejoins_connectable_prefix_below_frontier_hole"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(2670): Leaving test case "chainstate_trusted_mirror_rejoins_connectable_prefix_below_frontier_hole"; testing time: 2618384us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(2835): Entering test case "chainstate_attested_tip_suffix_catchup_beats_short_reorg_competitor"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(2835): Leaving test case "chainstate_attested_tip_suffix_catchup_beats_short_reorg_competitor"; testing time: 1781616us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(2968): Entering test case "chainstate_already_active_unattested_recovers_unique_attested_after_reload"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(2968): Leaving test case "chainstate_already_active_unattested_recovers_unique_attested_after_reload"; testing time: 1758943us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(3078): Entering test case "chainstate_consensus_does_not_skip_unattested_when_height_attested"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(3078): Leaving test case "chainstate_consensus_does_not_skip_unattested_when_height_attested"; testing time: 1761658us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(3213): Entering test case "chainstate_consensus_pin_without_signer_does_not_findunique"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(3213): Leaving test case "chainstate_consensus_pin_without_signer_does_not_findunique"; testing time: 1565936us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(3324): Entering test case "chainstate_consensus_does_not_persist_trusted_replay_from_pin"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(3324): Leaving test case "chainstate_consensus_does_not_persist_trusted_replay_from_pin"; testing time: 1547070us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(3451): Entering test case "chainstate_signer_progress_child_when_best_header_is_competing_fork"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(3451): Leaving test case "chainstate_signer_progress_child_when_best_header_is_competing_fork"; testing time: 1691419us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(3607): Entering test case "chainstate_signer_does_not_abandon_attested_tip_for_dual_quorum_twin"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(3607): Leaving test case "chainstate_signer_does_not_abandon_attested_tip_for_dual_quorum_twin"; testing time: 1744820us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(3714): Entering test case "chainstate_consensus_signer_ignores_lower_work_signed_frontier"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(3714): Leaving test case "chainstate_consensus_signer_ignores_lower_work_signed_frontier"; testing time: 1837656us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(3818): Entering test case "chainstate_consensus_signer_rejoins_signed_frontier_from_losing_twin"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(3818): Leaving test case "chainstate_consensus_signer_rejoins_signed_frontier_from_losing_twin"; testing time: 2069807us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(3827): Entering test case "chainstate_shallow_heavier_twin_auto_recovers_without_operator"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(3827): Leaving test case "chainstate_shallow_heavier_twin_auto_recovers_without_operator"; testing time: 1857830us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(3959): Entering test case "chainstate_deep_heavier_twin_stays_parked"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(3959): Leaving test case "chainstate_deep_heavier_twin_stays_parked"; testing time: 1987625us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(4097): Entering test case "chainstate_bounded_policy_keeps_rejected_trusted_prefix_parked"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(4097): Leaving test case "chainstate_bounded_policy_keeps_rejected_trusted_prefix_parked"; testing time: 2132266us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(4375): Entering test case "chainstate_trusted_follow_rejoins_signed_frontier_from_self_signed_twin"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(4375): Leaving test case "chainstate_trusted_follow_rejoins_signed_frontier_from_self_signed_twin"; testing time: 2041500us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(4385): Entering test case "chainstate_trusted_mirror_rejoins_deep_signed_frontier"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(4385): Leaving test case "chainstate_trusted_mirror_rejoins_deep_signed_frontier"; testing time: 2251972us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(4520): Entering test case "chainstate_trusted_mirror_connects_frontier_suffix_without_per_block_quorum"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(4520): Leaving test case "chainstate_trusted_mirror_connects_frontier_suffix_without_per_block_quorum"; testing time: 1990578us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(4632): Entering test case "chainstate_recalculate_best_header_follows_unattested_tip_suffix"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(4632): Leaving test case "chainstate_recalculate_best_header_follows_unattested_tip_suffix"; testing time: 1784326us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(4717): Entering test case "chainstate_trusted_mirror_frontier_coverage_fail_closed"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(4717): Leaving test case "chainstate_trusted_mirror_frontier_coverage_fail_closed"; testing time: 1879800us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(4845): Entering test case "chainstate_trusted_mirror_covered_connecttip_skips_exact_replay"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(4845): Leaving test case "chainstate_trusted_mirror_covered_connecttip_skips_exact_replay"; testing time: 1715900us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(4929): Entering test case "chainstate_exact_replay_drops_cs_main_for_recompute"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(4929): Leaving test case "chainstate_exact_replay_drops_cs_main_for_recompute"; testing time: 1534730us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(5004): Entering test case "chainstate_cadence_hold_production_origin_selection"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(5004): Leaving test case "chainstate_cadence_hold_production_origin_selection"; testing time: 1565852us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(5199): Entering test case "chainstate_consensus_gold_standard_ignores_cleared_attestations"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(5199): Leaving test case "chainstate_consensus_gold_standard_ignores_cleared_attestations"; testing time: 2619043us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(5506): Entering test case "validation_epoch_clears_poisoned_valid_marks"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(5506): Leaving test case "validation_epoch_clears_poisoned_valid_marks"; testing time: 1836834us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(5570): Entering test case "validation_epoch_rerejects_genuinely_invalid"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(5570): Leaving test case "validation_epoch_rerejects_genuinely_invalid"; testing time: 1541997us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(5620): Entering test case "validation_epoch_defers_retryable_exactreplay_failures"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(5620): Leaving test case "validation_epoch_defers_retryable_exactreplay_failures"; testing time: 1550522us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(5673): Entering test case "validation_epoch_heals_poisoned_fork_shape"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(5673): Leaving test case "validation_epoch_heals_poisoned_fork_shape"; testing time: 2035537us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(5738): Entering test case "validation_epoch_ignores_headers_only_attacker_for_best_work"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(5738): Leaving test case "validation_epoch_ignores_headers_only_attacker_for_best_work"; testing time: 1936174us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(5808): Entering test case "validation_epoch_defers_when_no_data_backed_lineage"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(5808): Leaving test case "validation_epoch_defers_when_no_data_backed_lineage"; testing time: 1588741us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(5843): Entering test case "validation_epoch_does_not_unpark_protected_branch"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(5843): Leaving test case "validation_epoch_does_not_unpark_protected_branch"; testing time: 1905893us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(5918): Entering test case "validation_epoch_resume_skips_watermarked_heights"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(5918): Leaving test case "validation_epoch_resume_skips_watermarked_heights"; testing time: 1550648us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(5958): Entering test case "validation_epoch_resumes_after_checkpoint_abort"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(5958): Leaving test case "validation_epoch_resumes_after_checkpoint_abort"; testing time: 1670433us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6007): Entering test case "validation_epoch_ignores_stale_watermark_from_prior_epoch"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6007): Leaving test case "validation_epoch_ignores_stale_watermark_from_prior_epoch"; testing time: 1556845us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6048): Entering test case "validation_epoch_preserves_pre0345_invalidateblock"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6048): Leaving test case "validation_epoch_preserves_pre0345_invalidateblock"; testing time: 1704233us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6089): Entering test case "rb16_acquisition_escape_valve"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6089): Leaving test case "rb16_acquisition_escape_valve"; testing time: 2005147us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6396): Entering test case "acceptblock_exact_replay_failure_retires_header_tower"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6396): Leaving test case "acceptblock_exact_replay_failure_retires_header_tower"; testing time: 1657135us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6465): Entering test case "acceptblock_mutated_body_keeps_header_tower_retryable"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6465): Leaving test case "acceptblock_mutated_body_keeps_header_tower_retryable"; testing time: 1589730us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6488): Entering test case "invalid_branch_cleanup_preserves_retryable_errors_and_other_header_targets"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6488): Leaving test case "invalid_branch_cleanup_preserves_retryable_errors_and_other_header_targets"; testing time: 1580131us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6508): Entering test case "invalid_branch_cleanup_recalculates_failed_extending_header"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6508): Leaving test case "invalid_branch_cleanup_recalculates_failed_extending_header"; testing time: 1604951us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6526): Entering test case "invalid_branch_cleanup_manual_reconsider_preserves_replay_success"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6526): Leaving test case "invalid_branch_cleanup_manual_reconsider_preserves_replay_success"; testing time: 1746800us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6572): Entering test case "phase1_only_header_does_not_become_best_header_at_security_height"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6572): Leaving test case "phase1_only_header_does_not_become_best_header_at_security_height"; testing time: 1572423us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6667): Entering test case "matmul_assumevalid_does_not_skip_unverified_profile1_rc"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6667): Leaving test case "matmul_assumevalid_does_not_skip_unverified_profile1_rc"; testing time: 1613446us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6729): Entering test case "matmul_authenticated_prefix_heal_trusted_mirror_backfills_frontier"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6729): Leaving test case "matmul_authenticated_prefix_heal_trusted_mirror_backfills_frontier"; testing time: 1602386us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6812): Entering test case "matmul_authenticated_prefix_heal_consensus_and_verifydb"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(6812): Leaving test case "matmul_authenticated_prefix_heal_consensus_and_verifydb"; testing time: 1713508us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/validation_chainstate_tests.cpp(309): Leaving test suite "validation_chainstate_tests"; testing time: 220457292us
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(86): Entering test suite "matmul_chainwork_auth_tests"
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(90): Entering test case "forged_header_flood_adds_zero_authenticated_work"
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(90): Leaving test case "forged_header_flood_adds_zero_authenticated_work"; testing time: 8849us
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(130): Entering test case "valid_body_promotes_deterministically"
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(130): Leaving test case "valid_body_promotes_deterministically"; testing time: 1737us
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(160): Entering test case "out_of_order_body_does_not_authenticate_across_gap"
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(160): Leaving test case "out_of_order_body_does_not_authenticate_across_gap"; testing time: 1499us
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(192): Entering test case "invalid_body_never_promotes"
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(192): Leaving test case "invalid_body_never_promotes"; testing time: 1567us
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(216): Entering test case "restart_recompute_is_deterministic"
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(216): Leaving test case "restart_recompute_is_deterministic"; testing time: 1700us
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(246): Entering test case "authenticated_chain_selected_over_longer_forged_chain"
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(246): Leaving test case "authenticated_chain_selected_over_longer_forged_chain"; testing time: 1866us
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(295): Entering test case "pre_fork_heights_are_byte_identical"
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(295): Leaving test case "pre_fork_heights_are_byte_identical"; testing time: 1625us
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(317): Entering test case "trust_adjusted_work_identity_and_bounded_credit"
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(317): Leaving test case "trust_adjusted_work_identity_and_bounded_credit"; testing time: 1975us
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(383): Entering test case "chain_sync_eviction_must_compare_adjusted_to_adjusted"
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(383): Leaving test case "chain_sync_eviction_must_compare_adjusted_to_adjusted"; testing time: 3890us
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(408): Entering test case "one_unverified_rc_header_can_displace_authenticated_tip_for_chase"
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(408): Leaving test case "one_unverified_rc_header_can_displace_authenticated_tip_for_chase"; testing time: 2046us
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(433): Entering test case "bounded_allowance_rescues_losing_same_height_tip"
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(433): Leaving test case "bounded_allowance_rescues_losing_same_height_tip"; testing time: 1980us
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(475): Entering test case "prefer_trust_adjusted_header_rejects_forged_long_chain"
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(475): Leaving test case "prefer_trust_adjusted_header_rejects_forged_long_chain"; testing time: 2820us
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(530): Entering test case "prefer_trust_adjusted_header_chooses_shallow_capped_tip"
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(530): Leaving test case "prefer_trust_adjusted_header_chooses_shallow_capped_tip"; testing time: 1907us
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(572): Entering test case "allowance_bound_does_not_outrank_park_depth_authenticated"
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(572): Leaving test case "allowance_bound_does_not_outrank_park_depth_authenticated"; testing time: 1930us
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(632): Entering test case "claimed_work_exceeds_tip_while_trust_adjusted_does_not"
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(632): Leaving test case "claimed_work_exceeds_tip_while_trust_adjusted_does_not"; testing time: 1863us
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(686): Entering test case "authenticated_propagation_visits_only_affected_subtree"
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(686): Leaving test case "authenticated_propagation_visits_only_affected_subtree"; testing time: 16367us
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(764): Entering test case "trusted_replay_requires_current_authority_provenance"
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(764): Leaving test case "trusted_replay_requires_current_authority_provenance"; testing time: 1639us
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(791): Entering test case "trusted_replay_provenance_demotion_recomputes_descendants"
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(791): Leaving test case "trusted_replay_provenance_demotion_recomputes_descendants"; testing time: 1756us
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(835): Entering test case "exact_replay_bit_promotes_authenticated_work"
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(835): Leaving test case "exact_replay_bit_promotes_authenticated_work"; testing time: 1673us
+../worktrees/live-build-0.34.19/src/test/matmul_chainwork_auth_tests.cpp(86): Leaving test suite "matmul_chainwork_auth_tests"; testing time: 60349us
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(42): Entering test suite "blockmanager_tests"
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(44): Entering test case "matmul_replay_authority_context_clean_migration"
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(44): Leaving test case "matmul_replay_authority_context_clean_migration"; testing time: 1543us
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(62): Entering test case "matmul_replay_authority_context_matching_preserves_exact"
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(62): Leaving test case "matmul_replay_authority_context_matching_preserves_exact"; testing time: 1790us
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(84): Entering test case "matmul_replay_authority_context_mismatch_clears_exact_replay"
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(84): Leaving test case "matmul_replay_authority_context_mismatch_clears_exact_replay"; testing time: 1745us
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(108): Entering test case "matmul_replay_authority_context_mismatch_without_authority_migrates"
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(108): Leaving test case "matmul_replay_authority_context_mismatch_without_authority_migrates"; testing time: 1559us
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(125): Entering test case "matmul_replay_authority_context_mismatch_clears_trusted_only"
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(125): Leaving test case "matmul_replay_authority_context_mismatch_clears_trusted_only"; testing time: 1844us
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(144): Entering test case "matmul_replay_authority_context_full_reindex_seeds_database"
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(144): Leaving test case "matmul_replay_authority_context_full_reindex_seeds_database"; testing time: 30993us
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(168): Entering test case "matmul_replay_authority_context_binds_profile_and_height"
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(168): Leaving test case "matmul_replay_authority_context_binds_profile_and_height"; testing time: 1808us
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(225): Entering test case "matmul_replay_authority_context_binds_rc_scale_schedule"
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(225): Leaving test case "matmul_replay_authority_context_binds_rc_scale_schedule"; testing time: 3809us
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(261): Entering test case "matmul_replay_episode_shape_fingerprint_tracks_resolved_shape"
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(261): Leaving test case "matmul_replay_episode_shape_fingerprint_tracks_resolved_shape"; testing time: 1705us
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(315): Entering test case "matmul_replay_authority_context_binds_encdr_stall_recovery"
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(315): Leaving test case "matmul_replay_authority_context_binds_encdr_stall_recovery"; testing time: 1752us
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(346): Entering test case "blockmanager_find_block_pos"
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(346): Leaving test case "blockmanager_find_block_pos"; testing time: 26098us
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(378): Entering test case "blockmanager_scan_unlink_already_pruned_files"
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(378): Leaving test case "blockmanager_scan_unlink_already_pruned_files"; testing time: 1593089us
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(419): Entering test case "blockmanager_block_data_availability"
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(419): Leaving test case "blockmanager_block_data_availability"; testing time: 1536113us
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(458): Entering test case "blockmanager_readblock_hash_mismatch"
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(458): Leaving test case "blockmanager_readblock_hash_mismatch"; testing time: 121961us
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(468): Entering test case "blockmanager_flush_block_file"
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(468): Leaving test case "blockmanager_flush_block_file"; testing time: 23827us
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(557): Entering test case "blocktreedb_corrupt_metadata_fails_closed"
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(557): Leaving test case "blocktreedb_corrupt_metadata_fails_closed"; testing time: 1914us
+../worktrees/live-build-0.34.19/src/test/blockmanager_tests.cpp(42): Leaving test suite "blockmanager_tests"; testing time: 3352411us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(59): Entering test suite "peerman_tests"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(347): Entering test case "block_chunk_manifest_and_assembler_bounds"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(347): Leaving test case "block_chunk_manifest_and_assembler_bounds"; testing time: 143869us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(416): Entering test case "block_chunk_transfer_has_idle_and_absolute_deadlines"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(416): Leaving test case "block_chunk_transfer_has_idle_and_absolute_deadlines"; testing time: 121852us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(434): Entering test case "connections_desirable_service_flags"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(434): Leaving test case "connections_desirable_service_flags"; testing time: 146347us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(490): Entering test case "desirable_flags_do_not_block_on_cs_main"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(490): Leaving test case "desirable_flags_do_not_block_on_cs_main"; testing time: 124806us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(522): Entering test case "matmul_consensus_tier_desirable_service_flags"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(522): Leaving test case "matmul_consensus_tier_desirable_service_flags"; testing time: 123292us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(569): Entering test case "matmul_consensus_tier_sync_eligibility_tracks_activation"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(569): Leaving test case "matmul_consensus_tier_sync_eligibility_tracks_activation"; testing time: 129837us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(610): Entering test case "matmul_consensus_tier_preferred_state_reconciles_at_activation"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(610): Leaving test case "matmul_consensus_tier_preferred_state_reconciles_at_activation"; testing time: 138921us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(664): Entering test case "matmul_consensus_tier_connected_peer_loses_preference_at_activation"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(664): Leaving test case "matmul_consensus_tier_connected_peer_loses_preference_at_activation"; testing time: 146220us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(827): Entering test case "matmul_ineligible_outbound_peer_behind_tip_is_evicted"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(827): Leaving test case "matmul_ineligible_outbound_peer_behind_tip_is_evicted"; testing time: 136379us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(942): Entering test case "chain_sync_protects_peer_when_tip_has_auth_work_deficit"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(942): Leaving test case "chain_sync_protects_peer_when_tip_has_auth_work_deficit"; testing time: 133825us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(1035): Entering test case "matmul_consensus_tier_compact_block_boundary_policy"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(1035): Leaving test case "matmul_consensus_tier_compact_block_boundary_policy"; testing time: 321739us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(1299): Entering test case "trusted_mirror_authority_headers_advance_best_header"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(1299): Leaving test case "trusted_mirror_authority_headers_advance_best_header"; testing time: 176363us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(1502): Entering test case "trusted_mirror_divergent_tip_follows_authority_headers"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(1502): Leaving test case "trusted_mirror_divergent_tip_follows_authority_headers"; testing time: 450011us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(1776): Entering test case "parked_reorg_suppresses_only_parked_peer_downloads"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(1776): Leaving test case "parked_reorg_suppresses_only_parked_peer_downloads"; testing time: 173458us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(1905): Entering test case "getmmattest_skips_non_serving_peers"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(1905): Leaving test case "getmmattest_skips_non_serving_peers"; testing time: 257046us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(2089): Entering test case "getmmattest_pre_activation_tip_requests_child"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(2089): Leaving test case "getmmattest_pre_activation_tip_requests_child"; testing time: 231303us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(2209): Entering test case "getmmattest_consensus_verifier_pre_activation_tip_requests_child"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(2209): Leaving test case "getmmattest_consensus_verifier_pre_activation_tip_requests_child"; testing time: 181115us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(2325): Entering test case "getdata_unknown_block_sends_notfound"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(2325): Leaving test case "getdata_unknown_block_sends_notfound"; testing time: 126273us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(2359): Entering test case "getdata_unknown_type_does_not_stall_queue"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(2359): Leaving test case "getdata_unknown_type_does_not_stall_queue"; testing time: 127304us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(2407): Entering test case "catchup_requests_only_lowest_hole_and_fails_over_silent_peer"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(2407): Leaving test case "catchup_requests_only_lowest_hole_and_fails_over_silent_peer"; testing time: 196889us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(2533): Entering test case "catchup_direct_fetch_requests_only_lowest_hole"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(2533): Leaving test case "catchup_direct_fetch_requests_only_lowest_hole"; testing time: 181985us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(2639): Entering test case "long_catchup_uses_wide_download_window"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(2639): Leaving test case "long_catchup_uses_wide_download_window"; testing time: 491733us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(2734): Entering test case "catchup_later_peer_fetches_next_window_segment"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(2734): Leaving test case "catchup_later_peer_fetches_next_window_segment"; testing time: 635920us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(2873): Entering test case "signed_frontier_catchup_prefers_archive_not_miner"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(2873): Leaving test case "signed_frontier_catchup_prefers_archive_not_miner"; testing time: 531590us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(3056): Entering test case "signed_frontier_seed_does_not_lower_higher_best_known"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(3056): Leaving test case "signed_frontier_seed_does_not_lower_higher_best_known"; testing time: 265232us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(3201): Entering test case "have_data_unconnected_does_not_issue_descendant_getdata"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(3201): Leaving test case "have_data_unconnected_does_not_issue_descendant_getdata"; testing time: 336445us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(3324): Entering test case "getdata_headers_only_sends_notfound"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(3324): Leaving test case "getdata_headers_only_sends_notfound"; testing time: 139971us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(3386): Entering test case "broadcast_transaction_fails_closed_without_peerman"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(3386): Leaving test case "broadcast_transaction_fails_closed_without_peerman"; testing time: 125314us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(3402): Entering test case "unrequested_followed_tip_child_persists_without_gpu"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(3402): Leaving test case "unrequested_followed_tip_child_persists_without_gpu"; testing time: 273093us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(3618): Entering test case "ticketless_followed_chain_body_is_persisted_or_retained"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(3618): Leaving test case "ticketless_followed_chain_body_is_persisted_or_retained"; testing time: 401409us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(3747): Entering test case "ticketless_competing_sibling_does_not_censor_independent_netgroup"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(3747): Leaving test case "ticketless_competing_sibling_does_not_censor_independent_netgroup"; testing time: 151827us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(4046): Entering test case "handoff_peer_budget_miss_retains_tip_child_body"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(4046): Leaving test case "handoff_peer_budget_miss_retains_tip_child_body"; testing time: 341787us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(4212): Entering test case "competing_sibling_stays_header_only_on_trusted_mirror"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(4212): Leaving test case "competing_sibling_stays_header_only_on_trusted_mirror"; testing time: 253547us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(4409): Entering test case "catchup_grandchild_persists_on_trusted_mirror"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(4409): Leaving test case "catchup_grandchild_persists_on_trusted_mirror"; testing time: 313461us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(4544): Entering test case "catchup_grandchild_persists_without_gpu_on_signer"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(4544): Leaving test case "catchup_grandchild_persists_without_gpu_on_signer"; testing time: 261357us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(4751): Entering test case "second_tip_child_body_retained_while_occupier_holds_verify"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(4751): Leaving test case "second_tip_child_body_retained_while_occupier_holds_verify"; testing time: 372472us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(4898): Entering test case "encdr_pending_cap_retains_followed_chain_body"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(4898): Leaving test case "encdr_pending_cap_retains_followed_chain_body"; testing time: 127590us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(5035): Entering test case "rc_pending_cap_release_readmits_without_budget_wait"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(5035): Leaving test case "rc_pending_cap_release_readmits_without_budget_wait"; testing time: 535867us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(5303): Entering test case "budget_deferred_tip_child_retries_at_window_refill"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(5303): Leaving test case "budget_deferred_tip_child_retries_at_window_refill"; testing time: 5907218us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(5517): Entering test case "budget_deferred_unfollowed_tip_child_retries_at_window_refill"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(5517): Leaving test case "budget_deferred_unfollowed_tip_child_retries_at_window_refill"; testing time: 5905443us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(5748): Entering test case "budget_deferred_body_without_open_window_does_not_spin"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(5748): Leaving test case "budget_deferred_body_without_open_window_does_not_spin"; testing time: 5265628us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(5897): Entering test case "linear_tip_child_replays_when_authenticated_work_lags"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(5897): Leaving test case "linear_tip_child_replays_when_authenticated_work_lags"; testing time: 393680us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(6096): Entering test case "ticketless_followed_tip_child_converges_without_rcadmit"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(6096): Leaving test case "ticketless_followed_tip_child_converges_without_rcadmit"; testing time: 344998us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(6240): Entering test case "persisted_exact_replay_fork_releases_retained_capacity"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(6240): Leaving test case "persisted_exact_replay_fork_releases_retained_capacity"; testing time: 610880us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(6745): Entering test case "consensus_behind_competing_twin_headers_still_converges"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(6745): Leaving test case "consensus_behind_competing_twin_headers_still_converges"; testing time: 1097093us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(6750): Entering test case "retained_active_tip_child_precedes_suffix_under_competing_headers"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(6750): Leaving test case "retained_active_tip_child_precedes_suffix_under_competing_headers"; testing time: 1001206us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(6755): Entering test case "unsolicited_retained_tip_child_retries_without_rcadmit"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(6755): Leaving test case "unsolicited_retained_tip_child_retries_without_rcadmit"; testing time: 950662us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(6955): Entering test case "ticketless_tip_child_not_held_after_source_disconnects"
+retained before disconnect=true connected=false
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(6955): Leaving test case "ticketless_tip_child_not_held_after_source_disconnects"; testing time: 363948us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(6962): Entering test case "retained_tip_child_not_held_after_source_disconnects"
+retained before disconnect=true connected=false
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(6962): Leaving test case "retained_tip_child_not_held_after_source_disconnects"; testing time: 308400us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(6970): Entering test case "verified_retained_tip_child_released_after_source_disconnects"
+retained before disconnect=true connected=false
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(6970): Leaving test case "verified_retained_tip_child_released_after_source_disconnects"; testing time: 182486us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(6976): Entering test case "pre_v4_retained_tip_child_released_after_source_disconnects"
+retained before disconnect=true connected=false
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(6976): Leaving test case "pre_v4_retained_tip_child_released_after_source_disconnects"; testing time: 136539us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(6988): Entering test case "no_worker_retained_tip_child_released_after_source_disconnects"
+retained before disconnect=true connected=false
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(6988): Leaving test case "no_worker_retained_tip_child_released_after_source_disconnects"; testing time: 188386us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(6995): Entering test case "cpu_pending_active_tip_child_does_not_reserve_gpu_admission"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(6995): Leaving test case "cpu_pending_active_tip_child_does_not_reserve_gpu_admission"; testing time: 975459us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(7000): Entering test case "cpu_pending_unique_frontier_does_not_occupy_gpu_slot"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(7000): Leaving test case "cpu_pending_unique_frontier_does_not_occupy_gpu_slot"; testing time: 1037715us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(7005): Entering test case "active_tip_child_precedes_ready_acquisition_frontier"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(7005): Leaving test case "active_tip_child_precedes_ready_acquisition_frontier"; testing time: 994938us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(7010): Entering test case "retained_active_tip_child_precedes_ready_acquisition_frontier"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(7010): Leaving test case "retained_active_tip_child_precedes_ready_acquisition_frontier"; testing time: 1167149us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(7239): Entering test case "header_only_honest_tip_child_getdata_under_competing_headers"
+escape state tip=1 ext=3 child=2 pprev_tip=1 fail=0 pending=0 retained=0
+getdata hashes (0):  inflight=4 heights=[1 2 3 4 ] queued_getdata=0
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(7239): Leaving test case "header_only_honest_tip_child_getdata_under_competing_headers"; testing time: 898458us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(7244): Entering test case "header_only_tip_child_does_not_request_from_non_body_peer"
+escape state tip=1 ext=3 child=2 pprev_tip=1 fail=0 pending=0 retained=0
+getdata hashes (0):  inflight=0 heights=[] queued_getdata=0
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(7244): Leaving test case "header_only_tip_child_does_not_request_from_non_body_peer"; testing time: 823385us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(7252): Entering test case "encdr_competing_sibling_does_not_steal_miner_gpu"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(7252): Leaving test case "encdr_competing_sibling_does_not_steal_miner_gpu"; testing time: 135060us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(7413): Entering test case "local_signer_fetches_header_only_lost_twin_after_headers_pull_ahead"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(7413): Leaving test case "local_signer_fetches_header_only_lost_twin_after_headers_pull_ahead"; testing time: 417413us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(7600): Entering test case "local_signer_fetches_ancestor_lost_twin_after_tip_moved"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(7600): Leaving test case "local_signer_fetches_ancestor_lost_twin_after_tip_moved"; testing time: 571525us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(7794): Entering test case "local_signer_fetches_depth2_lost_twin_cousin"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(7794): Leaving test case "local_signer_fetches_depth2_lost_twin_cousin"; testing time: 665674us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(7971): Entering test case "local_signer_exactreplays_followed_tip_child_for_ibd"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(7971): Leaving test case "local_signer_exactreplays_followed_tip_child_for_ibd"; testing time: 362261us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(8118): Entering test case "signer_free_consensus_exactreplays_followed_tip_child"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(8118): Leaving test case "signer_free_consensus_exactreplays_followed_tip_child"; testing time: 344705us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(8272): Entering test case "signer_free_consensus_readmits_persisted_have_data_child"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(8272): Leaving test case "signer_free_consensus_readmits_persisted_have_data_child"; testing time: 345696us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(8418): Entering test case "signer_free_consensus_getdata_followed_child_despite_header_only_skip"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(8418): Leaving test case "signer_free_consensus_getdata_followed_child_despite_header_only_skip"; testing time: 520400us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(8609): Entering test case "followed_tip_child_progress_lane_charges_one_per_minute_window"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(8609): Leaving test case "followed_tip_child_progress_lane_charges_one_per_minute_window"; testing time: 607226us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(8754): Entering test case "followed_tip_child_progress_lane_scales_with_catchup_backlog"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(8754): Leaving test case "followed_tip_child_progress_lane_scales_with_catchup_backlog"; testing time: 2324020us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(8910): Entering test case "duplicate_header_no_progress_flood_disconnects_inbound_peer"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(8910): Leaving test case "duplicate_header_no_progress_flood_disconnects_inbound_peer"; testing time: 307786us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(8986): Entering test case "getmmattest_not_validated_does_not_starve_canonical_serve"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(8986): Leaving test case "getmmattest_not_validated_does_not_starve_canonical_serve"; testing time: 331734us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9372): Entering test case "getmmattest_pending_validation_polling_all_peer_roles"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9372): Leaving test case "getmmattest_pending_validation_polling_all_peer_roles"; testing time: 1465299us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9380): Entering test case "getmmattest_pending_polls_survive_wall_clock_rollback"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9380): Leaving test case "getmmattest_pending_polls_survive_wall_clock_rollback"; testing time: 446793us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9385): Entering test case "getmmattest_pending_probe_flood_is_banned"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9385): Leaving test case "getmmattest_pending_probe_flood_is_banned"; testing time: 238871us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9390): Entering test case "getmmattest_unknown_probe_flood_is_banned"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9390): Leaving test case "getmmattest_unknown_probe_flood_is_banned"; testing time: 242929us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9395): Entering test case "getmmattest_not_serving_probe_flood_is_banned"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9395): Leaving test case "getmmattest_not_serving_probe_flood_is_banned"; testing time: 237471us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9400): Entering test case "getmmattest_pending_preserves_failed_block_strikes"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9400): Leaving test case "getmmattest_pending_preserves_failed_block_strikes"; testing time: 239488us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9405): Entering test case "getmmattest_pre_activation_refusal_still_penalized"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9405): Leaving test case "getmmattest_pre_activation_refusal_still_penalized"; testing time: 242109us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9410): Entering test case "getmmattest_successful_serve_resets_strikes"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9410): Leaving test case "getmmattest_successful_serve_resets_strikes"; testing time: 236318us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9415): Entering test case "getmmattest_inbound_attestation_does_not_refill_ingress"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9415): Leaving test case "getmmattest_inbound_attestation_does_not_refill_ingress"; testing time: 240295us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9426): Entering test case "getmmattest_lost_twin_complete_bodies_requests_fork_child"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9426): Leaving test case "getmmattest_lost_twin_complete_bodies_requests_fork_child"; testing time: 332518us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9552): Entering test case "archive_block_serve_helpers_and_gates_unchanged"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9552): Leaving test case "archive_block_serve_helpers_and_gates_unchanged"; testing time: 129882us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9592): Entering test case "archive_getdata_worker_serves_block_without_double_send"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9592): Leaving test case "archive_getdata_worker_serves_block_without_double_send"; testing time: 127944us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9733): Entering test case "signer_serve_zero_pushes_new_attestations_refuses_getmmattest"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9733): Leaving test case "signer_serve_zero_pushes_new_attestations_refuses_getmmattest"; testing time: 433423us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9890): Entering test case "exact_replay_persist_path_pushes_mmattest"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(9890): Leaving test case "exact_replay_persist_path_pushes_mmattest"; testing time: 448160us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(10030): Entering test case "getmmattest_historical_scan_ignored_then_banned"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(10030): Leaving test case "getmmattest_historical_scan_ignored_then_banned"; testing time: 375460us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(10248): Entering test case "utxomanifest_oversized_is_rejected_before_parse"
+utxomanifest handler elapsed_ms=0
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(10248): Leaving test case "utxomanifest_oversized_is_rejected_before_parse"; testing time: 668720us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(10309): Entering test case "mmattest_shared_netgroup_budget_miss_spares_honest_peer"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(10309): Leaving test case "mmattest_shared_netgroup_budget_miss_spares_honest_peer"; testing time: 278449us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(10534): Entering test case "stale_tip_with_inflight_and_forty_peers_sends_getheaders"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(10534): Leaving test case "stale_tip_with_inflight_and_forty_peers_sends_getheaders"; testing time: 221268us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(10628): Entering test case "sixty_two_preferred_peers_null_best_known_probe_fires"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(10628): Leaving test case "sixty_two_preferred_peers_null_best_known_probe_fires"; testing time: 167068us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(10681): Entering test case "pindex_last_common_behind_tip_advances_and_does_not_rerequest"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(10681): Leaving test case "pindex_last_common_behind_tip_advances_and_does_not_rerequest"; testing time: 155538us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(10752): Entering test case "live_shape_199300_converges_toward_199328"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(10752): Leaving test case "live_shape_199300_converges_toward_199328"; testing time: 409572us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(10847): Entering test case "authority_mode_serves_getheaders_to_inbound_non_authority"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(10847): Leaving test case "authority_mode_serves_getheaders_to_inbound_non_authority"; testing time: 165272us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(10930): Entering test case "best_header_below_tip_rerequests_headers_and_converges"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(10930): Leaving test case "best_header_below_tip_rerequests_headers_and_converges"; testing time: 185167us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(11017): Entering test case "heavier_competing_fork_probes_and_getdata_past_short_reorg"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(11017): Leaving test case "heavier_competing_fork_probes_and_getdata_past_short_reorg"; testing time: 392091us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(11112): Entering test case "heavier_competing_fork_n_plus_72_getdata_fork_child"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(11112): Leaving test case "heavier_competing_fork_n_plus_72_getdata_fork_child"; testing time: 1212121us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(11199): Entering test case "deep_competing_tower_does_not_seed_or_pin_last_common"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(11199): Leaving test case "deep_competing_tower_does_not_seed_or_pin_last_common"; testing time: 2334ms
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(11318): Entering test case "deep_competing_tower_root_fetch_allows_parallel_failover"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(11318): Leaving test case "deep_competing_tower_root_fetch_allows_parallel_failover"; testing time: 2332537us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(11418): Entering test case "missing_acquisition_frontier_getdata_is_root_not_descendants"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(11418): Leaving test case "missing_acquisition_frontier_getdata_is_root_not_descendants"; testing time: 2319633us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(11693): Entering test case "review_missing_frontier_does_not_block_other_registered_tower"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(11693): Leaving test case "review_missing_frontier_does_not_block_other_registered_tower"; testing time: 2669508us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(11699): Entering test case "missing_tip_child_does_not_block_other_registered_tower"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(11699): Leaving test case "missing_tip_child_does_not_block_other_registered_tower"; testing time: 2627024us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(11705): Entering test case "review_unavailable_tip_child_does_not_block_other_registered_tower"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(11705): Leaving test case "review_unavailable_tip_child_does_not_block_other_registered_tower"; testing time: 2699043us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(11711): Entering test case "review_unavailable_tip_child_does_not_starve_unique_frontier"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(11711): Leaving test case "review_unavailable_tip_child_does_not_starve_unique_frontier"; testing time: 2396055us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(11813): Entering test case "competing_tower_getheaders_locator_starts_at_known_competing_tip"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(11813): Leaving test case "competing_tower_getheaders_locator_starts_at_known_competing_tip"; testing time: 2356998us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12101): Entering test case "unavailable_fork_cannot_hide_ready_recovery"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12101): Leaving test case "unavailable_fork_cannot_hide_ready_recovery"; testing time: 829089us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12193): Entering test case "ready_acquisition_fork_replays_while_heaviest_body_missing"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12193): Leaving test case "ready_acquisition_fork_replays_while_heaviest_body_missing"; testing time: 1444142us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12198): Entering test case "incoming_acquisition_fork_replays_while_heaviest_body_missing"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12198): Leaving test case "incoming_acquisition_fork_replays_while_heaviest_body_missing"; testing time: 1368340us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12203): Entering test case "nearby_acquisition_fork_replays_while_deep_frontier_ready"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12203): Leaving test case "nearby_acquisition_fork_replays_while_deep_frontier_ready"; testing time: 1343322us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12208): Entering test case "incoming_nearby_acquisition_fork_precedes_ready_deep_frontier"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12208): Leaving test case "incoming_nearby_acquisition_fork_precedes_ready_deep_frontier"; testing time: 1412700us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12213): Entering test case "acquisition_replay_priority_bounds_background_wait"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12213): Leaving test case "acquisition_replay_priority_bounds_background_wait"; testing time: 715900us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12494): Entering test case "review_persisted_child_progress_while_competing_frontier_missing"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12494): Leaving test case "review_persisted_child_progress_while_competing_frontier_missing"; testing time: 705283us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12499): Entering test case "persisted_active_tip_child_precedes_ready_acquisition_frontier"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12499): Leaving test case "persisted_active_tip_child_precedes_ready_acquisition_frontier"; testing time: 659679us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12504): Entering test case "fresh_tip_fetches_only_connecting_body_of_deep_heavier_fork"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12504): Leaving test case "fresh_tip_fetches_only_connecting_body_of_deep_heavier_fork"; testing time: 2434912us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12604): Entering test case "header_tower_seeds_best_known_without_duplicate_headers"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12604): Leaving test case "header_tower_seeds_best_known_without_duplicate_headers"; testing time: 1085904us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12711): Entering test case "parked_heavier_header_tower_still_getdata"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12711): Leaving test case "parked_heavier_header_tower_still_getdata"; testing time: 376249us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12821): Entering test case "best_header_follows_headers_only_suffix_not_pinned_to_tip"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12821): Leaving test case "best_header_follows_headers_only_suffix_not_pinned_to_tip"; testing time: 321949us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12863): Entering test case "best_header_follows_heavier_disconnected_fork_not_pinned_to_tip"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12863): Leaving test case "best_header_follows_heavier_disconnected_fork_not_pinned_to_tip"; testing time: 403696us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12976): Entering test case "must_probe_getheaders_without_sync_slot_or_network"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(12976): Leaving test case "must_probe_getheaders_without_sync_slot_or_network"; testing time: 128818us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(13069): Entering test case "invalidateblock_moves_best_header_off_dead_branch_and_getheaders_resumes"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(13069): Leaving test case "invalidateblock_moves_best_header_off_dead_branch_and_getheaders_resumes"; testing time: 171256us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(13153): Entering test case "initial_headers_sync_prefers_checkpoint_height_peer"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(13153): Leaving test case "initial_headers_sync_prefers_checkpoint_height_peer"; testing time: 128441us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(13220): Entering test case "initial_headers_sync_deprioritizes_low_work_failure"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(13220): Leaving test case "initial_headers_sync_deprioritizes_low_work_failure"; testing time: 133477us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(13280): Entering test case "low_work_presync_failure_does_not_immediately_retry"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(13280): Leaving test case "low_work_presync_failure_does_not_immediately_retry"; testing time: 125657us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(13347): Entering test case "recalculate_best_header_runs_when_unconfigured"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(13347): Leaving test case "recalculate_best_header_runs_when_unconfigured"; testing time: 133326us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(13376): Entering test case "silent_getdata_peer_rerequested_from_other_and_tip_advances"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(13376): Leaving test case "silent_getdata_peer_rerequested_from_other_and_tip_advances"; testing time: 191468us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(13589): Entering test case "inflight_payload_bytes_grant_expiry_grace"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(13589): Leaving test case "inflight_payload_bytes_grant_expiry_grace"; testing time: 132429us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(13743): Entering test case "chatter_does_not_grant_inflight_expiry_grace"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(13743): Leaving test case "chatter_does_not_grant_inflight_expiry_grace"; testing time: 138786us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(13860): Entering test case "direct_fetch_proven_source_requests_lowest_holes"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(13860): Leaving test case "direct_fetch_proven_source_requests_lowest_holes"; testing time: 167799us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(13978): Entering test case "header_only_peer_skipped_once_another_served_a_body"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(13978): Leaving test case "header_only_peer_skipped_once_another_served_a_body"; testing time: 148587us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(14115): Entering test case "background_headers_refresh_learns_quiet_competing_chain"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(14115): Leaving test case "background_headers_refresh_learns_quiet_competing_chain"; testing time: 318962us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(14221): Entering test case "background_headers_refresh_lagging_fork_survives_ordinary_probes"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(14221): Leaving test case "background_headers_refresh_lagging_fork_survives_ordinary_probes"; testing time: 241056us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(14284): Entering test case "trusted_authority_refresh_anchors_competing_discovery"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(14284): Leaving test case "trusted_authority_refresh_anchors_competing_discovery"; testing time: 1109444us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(14404): Entering test case "background_headers_discovery_crosses_lower_work_lead_cap"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(14404): Leaving test case "background_headers_discovery_crosses_lower_work_lead_cap"; testing time: 23372258us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(14572): Entering test case "background_headers_refresh_global_limit_and_fairness"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(14572): Leaving test case "background_headers_refresh_global_limit_and_fairness"; testing time: 158190us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(14636): Entering test case "best_known_probe_is_rate_limited_and_skips_height_zero"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(14636): Leaving test case "best_known_probe_is_rate_limited_and_skips_height_zero"; testing time: 141038us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(14738): Entering test case "non_ibd_direct_tip_extension_getheaders_without_requeue"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(14738): Leaving test case "non_ibd_direct_tip_extension_getheaders_without_requeue"; testing time: 135433us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(14807): Entering test case "matmul_deferred_recovery_does_not_block_scheduler"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(14807): Leaving test case "matmul_deferred_recovery_does_not_block_scheduler"; testing time: 4831355us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(14894): Entering test case "mutated_or_compact_invalid_body_does_not_suppress_fetch"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(14894): Leaving test case "mutated_or_compact_invalid_body_does_not_suppress_fetch"; testing time: 150498us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(14968): Entering test case "disconnected_retained_tip_child_replays_only_with_slot_and_budget"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(14968): Leaving test case "disconnected_retained_tip_child_replays_only_with_slot_and_budget"; testing time: 358755us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(15152): Entering test case "replayed_unknown_attestation_getheaders_is_deduped"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(15152): Leaving test case "replayed_unknown_attestation_getheaders_is_deduped"; testing time: 139548us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(15479): Entering test case "getmmattest_serves_heard_after_pin"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(15479): Leaving test case "getmmattest_serves_heard_after_pin"; testing time: 358335us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(15552): Entering test case "getmmattest_heard_off_by_default"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(15552): Leaving test case "getmmattest_heard_off_by_default"; testing time: 358469us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(15594): Entering test case "getmmattest_heard_paced_per_requester"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(15594): Leaving test case "getmmattest_heard_paced_per_requester"; testing time: 365122us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(15682): Entering test case "getmmattest_heard_flood_keeps_pin_first"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(15682): Leaving test case "getmmattest_heard_flood_keeps_pin_first"; testing time: 456574us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(15743): Entering test case "getmmattest_heard_active_chain_and_live_only"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(15743): Leaving test case "getmmattest_heard_active_chain_and_live_only"; testing time: 694135us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(15861): Entering test case "mmattest_unpinned_unknown_header_not_served"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(15861): Leaving test case "mmattest_unpinned_unknown_header_not_served"; testing time: 470789us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(15915): Entering test case "getmmatpq_never_serves_heard"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(15915): Leaving test case "getmmatpq_never_serves_heard"; testing time: 377337us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(15957): Entering test case "getmmattest_heard_only_spends_serve_token"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(15957): Leaving test case "getmmattest_heard_only_spends_serve_token"; testing time: 395359us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(16051): Entering test case "getmmattest_heard_fills_answer_to_four"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(16051): Leaving test case "getmmattest_heard_fills_answer_to_four"; testing time: 380464us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(16198): Entering test case "dropped_historical_holes_stay_fetch_suppressed_past_one_window"
+after one delivery each, holes released for GETDATA: none
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(16198): Leaving test case "dropped_historical_holes_stay_fetch_suppressed_past_one_window"; testing time: 113319379us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(16442): Entering test case "dropped_deep_holes_stay_fetch_suppressed_across_tip_moves"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(16442): Leaving test case "dropped_deep_holes_stay_fetch_suppressed_across_tip_moves"; testing time: 1580030us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(16775): Entering test case "oversized_loose_tx_is_not_decoded"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(16775): Leaving test case "oversized_loose_tx_is_not_decoded"; testing time: 485575us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(16814): Entering test case "oversized_addr_count_is_checked_before_decoding"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(16814): Leaving test case "oversized_addr_count_is_checked_before_decoding"; testing time: 128012us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(16874): Entering test case "unexpected_blocktxn_is_not_decoded"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(16874): Leaving test case "unexpected_blocktxn_is_not_decoded"; testing time: 128079us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(16908): Entering test case "shielded_relay_verify_budget_is_one_per_second"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(16908): Leaving test case "shielded_relay_verify_budget_is_one_per_second"; testing time: 125076us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(59): Leaving test suite "peerman_tests"; testing time: 239131806us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(16928): Entering test suite "peerman_trusted_mirror_bootstrap_tests"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(16946): Entering test case "fresh_mirror_deadlock_empty_archive_consensus_headers_and_raise_only_bestknown"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(16946): Leaving test case "fresh_mirror_deadlock_empty_archive_consensus_headers_and_raise_only_bestknown"; testing time: 243395us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(17155): Entering test case "block_connected_terminate_skips_reorged_away_body"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(17155): Leaving test case "block_connected_terminate_skips_reorged_away_body"; testing time: 126465us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(16928): Leaving test suite "peerman_trusted_mirror_bootstrap_tests"; testing time: 369965us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(17194): Entering test suite "peerman_first_body_and_reorg_tests"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(17196): Entering test case "fast_relay_uses_supplied_body_before_disk_availability"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(17196): Leaving test case "fast_relay_uses_supplied_body_before_disk_availability"; testing time: 139793us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(17317): Entering test case "invalidateblock_notifies_peerman_without_caller_chain_lock"
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(17317): Leaving test case "invalidateblock_notifies_peerman_without_caller_chain_lock"; testing time: 276232us
+/home/antigravity/btx-daily-run/worktrees/ma-s5/src/test/peerman_tests.cpp(17194): Leaving test suite "peerman_first_body_and_reorg_tests"; testing time: 416130us
+Leaving test module "Bitcoin Core Test Suite"; testing time: 463788137us
+Error: A fatal internal error occurred, see debug.log for details: Failed to read block.
+
+*** No errors detected
