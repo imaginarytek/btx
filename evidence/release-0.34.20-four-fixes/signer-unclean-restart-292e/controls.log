@@ -1,0 +1,68 @@
+slot: signer unclean restart
+mode: controls
+commit: 0b774f87ed60eabd8a0b36d45c789b6d8ead9240
+tree: /tmp/btx-signer-restart-292e
+build: RelWithDebInfo WITH_MODELNET=OFF ENABLE_WALLET=OFF
+binary: /tmp/btx-signer-restart-292e/build/bin/btxd
+binary sha256: e86bb2b858d42844f3584b0887500daf177bbb5685776f610304afe6cdbe2ba6
+command: python3 /tmp/btx-signer-restart-292e-repro.py --mode controls --configfile /tmp/btx-signer-restart-292e/build/test/config.ini --tmpdir /tmp/btx-signer-restart-292e-controls-tmp --nocleanup --loglevel=debug
+env: BTX_MATMUL_BACKEND=cpu BTX_MATMUL_V4_BACKEND=cpu BTX_MATMUL_REQUIRE_BACKEND=cpu
+run Brisbane: 2026-12-31 21:15 AEST
+exit: 0
+result: indexed competing twin stayed unattested; clean-stop replacement attested; -reindex skipped missing-index release
+===== test_framework.log =====
+2026-12-31T11:15:30.539000Z TestFramework (INFO): PRNG seed is: 5494216024640156908
+2026-12-31T11:15:30.541000Z TestFramework (DEBUG): Setting up network thread
+2026-12-31T11:15:30.541000Z TestFramework (INFO): Initializing test directory /tmp/btx-signer-restart-292e-controls-tmp
+2026-12-31T11:15:30.552000Z TestFramework.node0 (DEBUG): bitcoind started, waiting for RPC to come up
+2026-12-31T11:15:30.554000Z TestFramework.node1 (DEBUG): bitcoind started, waiting for RPC to come up
+2026-12-31T11:15:31.577000Z TestFramework.node0 (DEBUG): RPC successfully started
+2026-12-31T11:15:31.835000Z TestFramework.node1 (DEBUG): RPC successfully started
+2026-12-31T11:15:31.942000Z TestFramework (INFO): mode=controls btxd=/tmp/btx-signer-restart-292e/build/bin/btxd
+2026-12-31T11:15:31.942000Z TestFramework.node1 (DEBUG): TestNode.generate() dispatches `generate` call to `generatetoaddress`
+2026-12-31T11:15:32.476000Z TestFramework (INFO): control: indexed competing twin stays unattested while X is the tip
+2026-12-31T11:15:32.479000Z TestFramework.node1 (DEBUG): TestNode.generate() dispatches `generate` call to `generatetoaddress`
+2026-12-31T11:15:33.683000Z TestFramework.node1 (DEBUG): TestNode.generate() dispatches `generate` call to `generatetoaddress`
+2026-12-31T11:15:33.761000Z TestFramework (INFO): submit twin Y=1bffa1803267b82d86a78f12aee5c7cfaaaa7875900303d77283c186cde6ea4b result='inconclusive' signer_tip=05ab748cd60ce7ffee5052674e2d7ff0b6ad1a8c0e2dd1e4a9ccb258aa9f4912 x=05ab748cd60ce7ffee5052674e2d7ff0b6ad1a8c0e2dd1e4a9ccb258aa9f4912
+2026-12-31T11:15:33.765000Z TestFramework (INFO): twin Y attested while X occupies? False last_error=
+2026-12-31T11:15:33.884000Z TestFramework (INFO): control: clean stop, replace X with Y, restart, Y is attested
+2026-12-31T11:15:33.884000Z TestFramework.node0 (DEBUG): Stopping node
+2026-12-31T11:15:34.088000Z TestFramework.node0 (DEBUG): Node stopped
+2026-12-31T11:15:34.090000Z TestFramework.node1 (DEBUG): TestNode.generate() dispatches `generate` call to `generatetoaddress`
+2026-12-31T11:15:34.214000Z TestFramework.node1 (DEBUG): TestNode.generate() dispatches `generate` call to `generatetoaddress`
+2026-12-31T11:15:34.312000Z TestFramework.node0 (DEBUG): bitcoind started, waiting for RPC to come up
+2026-12-31T11:15:35.072000Z TestFramework.node0 (DEBUG): RPC successfully started
+2026-12-31T11:15:35.154000Z TestFramework (INFO): clean-stop replacement Y2=c3f9800af830618117fc2e74fb680df05b6f404b578da59bb8b847a6fd911aad attested
+2026-12-31T11:15:35.154000Z TestFramework (INFO): control: -reindex restart does not log a missing-index release
+2026-12-31T11:15:35.155000Z TestFramework.node0 (DEBUG): Stopping node
+2026-12-31T11:15:35.307000Z TestFramework.node0 (DEBUG): Node stopped
+2026-12-31T11:15:35.312000Z TestFramework.node0 (DEBUG): bitcoind started, waiting for RPC to come up
+2026-12-31T11:15:36.329000Z TestFramework.node0 (DEBUG): RPC successfully started
+2026-12-31T11:15:36.337000Z TestFramework (INFO): reindex control passed
+2026-12-31T11:15:36.337000Z TestFramework (DEBUG): Closing down network thread
+2026-12-31T11:15:36.387000Z TestFramework (INFO): Stopping nodes
+2026-12-31T11:15:36.387000Z TestFramework.node0 (DEBUG): Stopping node
+2026-12-31T11:15:36.388000Z TestFramework.node1 (DEBUG): Stopping node
+2026-12-31T11:15:36.542000Z TestFramework.node0 (DEBUG): Node stopped
+2026-12-31T11:15:36.596000Z TestFramework.node1 (DEBUG): Node stopped
+2026-12-31T11:15:36.596000Z TestFramework (WARNING): Not cleaning up dir /tmp/btx-signer-restart-292e-controls-tmp
+2026-12-31T11:15:36.596000Z TestFramework (INFO): Tests successful
+===== signer debug.log excerpts =====
+686:2026-12-31T11:15:32.607634Z [msghand] [validation.cpp:16563] [bool ChainstateManager::AcceptBlockHeader(const CBlockHeader&, BlockValidationState&, CBlockIndex**, bool, bool)] Saw new header hash=05ab748cd60ce7ffee5052674e2d7ff0b6ad1a8c0e2dd1e4a9ccb258aa9f4912 height=9
+740:2026-12-31T11:15:32.618744Z [msghand] [net_processing.cpp:13859] [void {anonymous}::PeerManagerImpl::MaybeLogAttestationServe(const char*, const uint256&, int32_t, NodeId)] [net] getmmattest peer=0 block=05ab748cd60ce7ffee5052674e2d7ff0b6ad1a8c0e2dd1e4a9ccb258aa9f4912 height=9 reason=cached
+765:2026-12-31T11:15:33.760017Z [httpworker.0] [validation.cpp:16563] [bool ChainstateManager::AcceptBlockHeader(const CBlockHeader&, BlockValidationState&, CBlockIndex**, bool, bool)] Saw new header hash=1bffa1803267b82d86a78f12aee5c7cfaaaa7875900303d77283c186cde6ea4b height=9
+1199:2026-12-31T11:15:35.122503Z [mmverify] [node/matmul_trusted_attestations.cpp:1851] [bool node::matmul_trusted::NotifyActiveChainBlockDisconnected(int32_t, const uint256&)] matmul: released local mint slot at height 9 after active-chain disconnect of 05ab748cd60ce7ffee5052674e2d7ff0b6ad1a8c0e2dd1e4a9ccb258aa9f4912
+1213:2026-12-31T11:15:35.122880Z [mmverify] [validation.cpp:9323] [void UpdateTipLog(const ChainstateManager&, const CCoinsViewCache&, const CBlockIndex*, const std::string&, const std::string&, const std::string&)] UpdateTip: new best=c3f9800af830618117fc2e74fb680df05b6f404b578da59bb8b847a6fd911aad height=9 version=0x20000000 log2_work=3.459432 tx=10 date='2026-12-31T11:15:34Z' progress=1.000000 cache=0.3MiB(2txo) signed_frontier=9 behind=1 on_active_chain=false
+1408:2026-12-31T11:15:35.433818Z [init] [common/args.cpp:1038] [void ArgsManager::logArgsPrefix(const std::string&, const std::string&, const std::map<std::__cxx11::basic_string<char>, std::vector<UniValue> >&) const] Command-line arg: reindex=""
+1549:2026-12-31T11:15:35.699095Z [initload] [validation.cpp:16561] [bool ChainstateManager::AcceptBlockHeader(const CBlockHeader&, BlockValidationState&, CBlockIndex**, bool, bool)] [validation] Saw new header hash=05ab748cd60ce7ffee5052674e2d7ff0b6ad1a8c0e2dd1e4a9ccb258aa9f4912 height=9
+1550:2026-12-31T11:15:35.699942Z [initload] [validation.cpp:16561] [bool ChainstateManager::AcceptBlockHeader(const CBlockHeader&, BlockValidationState&, CBlockIndex**, bool, bool)] [validation] Saw new header hash=1bffa1803267b82d86a78f12aee5c7cfaaaa7875900303d77283c186cde6ea4b height=9
+1554:2026-12-31T11:15:35.716798Z [initload] [node/blockstorage.cpp:2123] [void node::ImportBlocks(ChainstateManager&, std::span<const fs::path>)] Reindexing finished
+1569:2026-12-31T11:15:35.728620Z [initload] [validation.cpp:12995] [void ChainstateManager::NotifySignedFrontierStatus()] signed frontier height=10 hash=3eff1a2c1e019bf9512aea77c1e59eba3229e719fff9154d102445dae245332d on_active_chain=true behind=9 on_chain_attested_height=1
+1592:2026-12-31T11:15:35.736601Z [initload] [validation.cpp:12995] [void ChainstateManager::NotifySignedFrontierStatus()] signed frontier height=10 hash=3eff1a2c1e019bf9512aea77c1e59eba3229e719fff9154d102445dae245332d on_active_chain=true behind=8 on_chain_attested_height=2
+1613:2026-12-31T11:15:35.744601Z [initload] [validation.cpp:12995] [void ChainstateManager::NotifySignedFrontierStatus()] signed frontier height=10 hash=3eff1a2c1e019bf9512aea77c1e59eba3229e719fff9154d102445dae245332d on_active_chain=true behind=7 on_chain_attested_height=3
+1634:2026-12-31T11:15:35.752597Z [initload] [validation.cpp:12995] [void ChainstateManager::NotifySignedFrontierStatus()] signed frontier height=10 hash=3eff1a2c1e019bf9512aea77c1e59eba3229e719fff9154d102445dae245332d on_active_chain=true behind=6 on_chain_attested_height=4
+1655:2026-12-31T11:15:35.760605Z [initload] [validation.cpp:12995] [void ChainstateManager::NotifySignedFrontierStatus()] signed frontier height=10 hash=3eff1a2c1e019bf9512aea77c1e59eba3229e719fff9154d102445dae245332d on_active_chain=true behind=5 on_chain_attested_height=5
+1690:2026-12-31T11:15:35.768596Z [initload] [validation.cpp:12995] [void ChainstateManager::NotifySignedFrontierStatus()] signed frontier height=10 hash=3eff1a2c1e019bf9512aea77c1e59eba3229e719fff9154d102445dae245332d on_active_chain=true behind=4 on_chain_attested_height=6
+1713:2026-12-31T11:15:35.771214Z [initload] [validation.cpp:12995] [void ChainstateManager::NotifySignedFrontierStatus()] signed frontier height=10 hash=3eff1a2c1e019bf9512aea77c1e59eba3229e719fff9154d102445dae245332d on_active_chain=true behind=3 on_chain_attested_height=7
+1734:2026-12-31T11:15:35.776591Z [initload] [validation.cpp:12995] [void ChainstateManager::NotifySignedFrontierStatus()] signed frontier height=10 hash=3eff1a2c1e019bf9512aea77c1e59eba3229e719fff9154d102445dae245332d on_active_chain=true behind=2 on_chain_attested_height=8
+1754:2026-12-31T11:15:35.784584Z [initload] [validation.cpp:9323] [void UpdateTipLog(const ChainstateManager&, const CCoinsViewCache&, const CBlockIndex*, const std::string&, const std::string&, const std::string&)] UpdateTip: new best=c3f9800af830618117fc2e74fb680df05b6f404b578da59bb8b847a6fd911aad height=9 version=0x20000000 log2_work=3.459432 tx=10 date='2026-12-31T11:15:34Z' progress=1.000000 cache=0.3MiB(10txo) signed_frontier=10 behind=1 on_active_chain=true

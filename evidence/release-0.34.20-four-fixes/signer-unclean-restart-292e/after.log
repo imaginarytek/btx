@@ -1,0 +1,68 @@
+slot: signer unclean restart
+mode: after
+commit: 0b774f87ed60eabd8a0b36d45c789b6d8ead9240
+tree: /tmp/btx-signer-restart-292e
+build: RelWithDebInfo WITH_MODELNET=OFF ENABLE_WALLET=OFF
+binary: /tmp/btx-signer-restart-292e/build/bin/btxd
+binary sha256: e86bb2b858d42844f3584b0887500daf177bbb5685776f610304afe6cdbe2ba6
+binary mtime Brisbane: 2026-12-31 21:13 AEST
+command: python3 /tmp/btx-signer-restart-292e-repro.py --mode after --configfile /tmp/btx-signer-restart-292e/build/test/config.ini --tmpdir /tmp/btx-signer-restart-292e-after-tmp --nocleanup --loglevel=debug
+env: BTX_MATMUL_BACKEND=cpu BTX_MATMUL_V4_BACKEND=cpu BTX_MATMUL_REQUIRE_BACKEND=cpu
+run Brisbane: 2026-12-31 21:15 AEST
+exit: 0
+result: replacement Y attested after unclean restart
+===== test_framework.log =====
+2026-12-31T11:15:10.186000Z TestFramework (INFO): PRNG seed is: 629751464585159639
+2026-12-31T11:15:10.186000Z TestFramework (DEBUG): Setting up network thread
+2026-12-31T11:15:10.186000Z TestFramework (INFO): Initializing test directory /tmp/btx-signer-restart-292e-after-tmp
+2026-12-31T11:15:10.188000Z TestFramework.node0 (DEBUG): bitcoind started, waiting for RPC to come up
+2026-12-31T11:15:10.189000Z TestFramework.node1 (DEBUG): bitcoind started, waiting for RPC to come up
+2026-12-31T11:15:11.471000Z TestFramework.node0 (DEBUG): RPC successfully started
+2026-12-31T11:15:11.477000Z TestFramework.node1 (DEBUG): RPC successfully started
+2026-12-31T11:15:11.541000Z TestFramework (INFO): mode=after btxd=/tmp/btx-signer-restart-292e/build/bin/btxd
+2026-12-31T11:15:11.541000Z TestFramework.node1 (DEBUG): TestNode.generate() dispatches `generate` call to `generatetoaddress`
+2026-12-31T11:15:12.017000Z TestFramework (INFO): flushed prefix height=8 tip=5f3ee7b46cb3d22f0714d673ef6e3cf6e6b1a456277dcc0c31dfd20b2180a444
+2026-12-31T11:15:12.018000Z TestFramework (INFO): sign X, kill the signer, replace X with Y, restart
+2026-12-31T11:15:12.018000Z TestFramework.node1 (DEBUG): TestNode.generate() dispatches `generate` call to `generatetoaddress`
+2026-12-31T11:15:13.098000Z TestFramework (INFO): X=ea75055277290b0c9538162b1f00d39160dc1d92f85aac41fb163bd65ea50bf4 height=9 signer_tip=ea75055277290b0c9538162b1f00d39160dc1d92f85aac41fb163bd65ea50bf4 miner_tip=ea75055277290b0c9538162b1f00d39160dc1d92f85aac41fb163bd65ea50bf4
+2026-12-31T11:15:13.149000Z TestFramework.node0 (DEBUG): Node stopped
+2026-12-31T11:15:13.158000Z TestFramework.node1 (DEBUG): TestNode.generate() dispatches `generate` call to `generatetoaddress`
+2026-12-31T11:15:13.290000Z TestFramework.node1 (DEBUG): TestNode.generate() dispatches `generate` call to `generatetoaddress`
+2026-12-31T11:15:13.367000Z TestFramework (INFO): Y=9492d00abe05ff3a968a806b293ed16ea1ba6d3e3db3f19249c39072a7ac1d1f miner_tip=7c8f767686173087c080b59fff25d88de75e01602cbd83ada00937f30b6de690 miner_height=10
+2026-12-31T11:15:13.367000Z TestFramework.utils (DEBUG): Deleting leftover cookie file
+2026-12-31T11:15:13.368000Z TestFramework.node0 (DEBUG): bitcoind started, waiting for RPC to come up
+2026-12-31T11:15:14.131000Z TestFramework.node0 (DEBUG): RPC successfully started
+2026-12-31T11:15:14.133000Z TestFramework (INFO): after restart, signer knows X? False signer_height=8 signer_tip=5f3ee7b46cb3d22f0714d673ef6e3cf6e6b1a456277dcc0c31dfd20b2180a444 flushed_height=8
+2026-12-31T11:15:14.133000Z TestFramework (INFO): X was missing from the signer index after the unclean stop
+2026-12-31T11:15:15.201000Z TestFramework (INFO): Y attested after restart? True last_error=
+2026-12-31T11:15:15.205000Z TestFramework (DEBUG): Closing down network thread
+2026-12-31T11:15:15.255000Z TestFramework (INFO): Stopping nodes
+2026-12-31T11:15:15.255000Z TestFramework.node0 (DEBUG): Stopping node
+2026-12-31T11:15:15.260000Z TestFramework.node1 (DEBUG): Stopping node
+2026-12-31T11:15:15.412000Z TestFramework.node0 (DEBUG): Node stopped
+2026-12-31T11:15:15.412000Z TestFramework.node1 (DEBUG): Node stopped
+2026-12-31T11:15:15.412000Z TestFramework (WARNING): Not cleaning up dir /tmp/btx-signer-restart-292e-after-tmp
+2026-12-31T11:15:15.413000Z TestFramework (INFO): Tests successful
+===== signer debug.log excerpts =====
+135:2026-12-31T11:15:10.475577Z [init] [node/blockstorage.cpp:1289] [bool node::BlockManager::LoadBlockIndexDB(const std::optional<uint256>&, const std::optional<AssumeutxoData>&)] LoadBlockIndexDB: last block file info: CBlockFileInfo(blocks=0, size=0, heights=0...0, time=1970-01-01...1970-01-01)
+547:2026-12-31T11:15:11.905495Z [mmverify] [net.cpp:4672] [void CConnman::PushMessage(CNode*, CSerializedNetMsg&&)] [net] sending mmattest (209 bytes) peer=0
+602:2026-12-31T11:15:11.921453Z [mmverify] [net.cpp:4672] [void CConnman::PushMessage(CNode*, CSerializedNetMsg&&)] [net] sending mmattest (209 bytes) peer=0
+652:2026-12-31T11:15:12.002739Z [mmverify] [net.cpp:4672] [void CConnman::PushMessage(CNode*, CSerializedNetMsg&&)] [net] sending mmattest (209 bytes) peer=0
+654:2026-12-31T11:15:12.003637Z [msghand] [net.cpp:4672] [void CConnman::PushMessage(CNode*, CSerializedNetMsg&&)] [net] sending mmattest (209 bytes) peer=0
+658:2026-12-31T11:15:12.004334Z [msghand] [net.cpp:4672] [void CConnman::PushMessage(CNode*, CSerializedNetMsg&&)] [net] sending mmattest (209 bytes) peer=0
+750:2026-12-31T11:15:12.093492Z [mmverify] [net.cpp:4672] [void CConnman::PushMessage(CNode*, CSerializedNetMsg&&)] [net] sending mmattest (209 bytes) peer=0
+752:2026-12-31T11:15:12.094163Z [msghand] [net.cpp:4672] [void CConnman::PushMessage(CNode*, CSerializedNetMsg&&)] [net] sending mmattest (209 bytes) peer=0
+754:2026-12-31T11:15:12.095219Z [msghand] [net.cpp:4672] [void CConnman::PushMessage(CNode*, CSerializedNetMsg&&)] [net] sending mmattest (209 bytes) peer=0
+755:2026-12-31T11:15:12.095260Z [msghand] [net_processing.cpp:13859] [void {anonymous}::PeerManagerImpl::MaybeLogAttestationServe(const char*, const uint256&, int32_t, NodeId)] [net] getmmattest peer=0 block=ea75055277290b0c9538162b1f00d39160dc1d92f85aac41fb163bd65ea50bf4 height=9 reason=cached
+759:2026-12-31T11:15:12.095947Z [msghand] [net.cpp:4672] [void CConnman::PushMessage(CNode*, CSerializedNetMsg&&)] [net] sending mmattest (209 bytes) peer=0
+787:2026-12-31T11:15:13.488224Z [init] [node/matmul_trusted_attestations.cpp:729] [bool node::matmul_trusted::{anonymous}::LoadDurableAttestations(const std::shared_ptr<matmul::trusted::AttestationStore>&, std::string&)] Verified 4 durable MatMul attestation block record(s)
+906:2026-12-31T11:15:13.646040Z [init] [node/blockstorage.cpp:1289] [bool node::BlockManager::LoadBlockIndexDB(const std::optional<uint256>&, const std::optional<AssumeutxoData>&)] LoadBlockIndexDB: last block file info: CBlockFileInfo(blocks=9, size=68870, heights=0...8, time=2011-02-02...2026-12-31)
+913:2026-12-31T11:15:13.649699Z [init] [validation.cpp:17170] [bool Chainstate::LoadChainTip()] Loaded best chain: hashBestChain=5f3ee7b46cb3d22f0714d673ef6e3cf6e6b1a456277dcc0c31dfd20b2180a444 height=8 date=2026-12-31T11:15:14Z progress=1.000000
+930:2026-12-31T11:15:13.650556Z [init] [node/matmul_trusted_attestations.cpp:1851] [bool node::matmul_trusted::NotifyActiveChainBlockDisconnected(int32_t, const uint256&)] matmul: released local mint slot at height 9 after active-chain disconnect of ea75055277290b0c9538162b1f00d39160dc1d92f85aac41fb163bd65ea50bf4
+931:2026-12-31T11:15:13.650686Z [init] [node/matmul_trusted_attestations.cpp:1938] [size_t node::matmul_trusted::ReleaseLocalVotesOutsideBlockIndex(const std::function<bool(const uint256&)>&)] matmul: released 1 local vote(s) for blocks missing from the block index after restart
+942:2026-12-31T11:15:13.657982Z [init] [validation.cpp:23112] [bool ChainstateManager::EnsureShieldedStateInitialized()] EnsureShieldedStateInitialized: persisted shielded tip height=9 hash=ea75055277290b0c9538162b1f00d39160dc1d92f85aac41fb163bd65ea50bf4 is not in the block index (active tip height=8 hash=5f3ee7b46cb3d22f0714d673ef6e3cf6e6b1a456277dcc0c31dfd20b2180a444); performing single-pass fused rebuild from chain
+1037:2026-12-31T11:15:14.173099Z [msghand] [validation.cpp:16563] [bool ChainstateManager::AcceptBlockHeader(const CBlockHeader&, BlockValidationState&, CBlockIndex**, bool, bool)] Saw new header hash=9492d00abe05ff3a968a806b293ed16ea1ba6d3e3db3f19249c39072a7ac1d1f height=9
+1088:2026-12-31T11:15:14.180719Z [mmverify] [validation.cpp:9323] [void UpdateTipLog(const ChainstateManager&, const CCoinsViewCache&, const CBlockIndex*, const std::string&, const std::string&, const std::string&)] UpdateTip: new best=9492d00abe05ff3a968a806b293ed16ea1ba6d3e3db3f19249c39072a7ac1d1f height=9 version=0x20000000 log2_work=3.459432 tx=10 date='2026-12-31T11:15:14Z' progress=1.000000 cache=0.3MiB(1txo) signed_frontier=9 behind=1 on_active_chain=false
+1106:2026-12-31T11:15:14.185050Z [mmverify] [net.cpp:4672] [void CConnman::PushMessage(CNode*, CSerializedNetMsg&&)] [net] sending mmattest (209 bytes) peer=0
+1154:2026-12-31T11:15:14.692482Z [mmverify] [net.cpp:4672] [void CConnman::PushMessage(CNode*, CSerializedNetMsg&&)] [net] sending mmattest (209 bytes) peer=0
+1179:2026-12-31T11:15:15.368042Z [init] [init.cpp:401] [void Shutdown(node::NodeContext&)] Shutdown: In progress...
