@@ -1,0 +1,247 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/w27-s2/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 9 items
+
+contrib/swapnet/tests/test_refused_connection_recovery.py::test_offline_refund_finalizes_via_read_tx_without_txindex FAILED [ 11%]
+contrib/swapnet/tests/test_refused_connection_recovery.py::test_offline_refund_finalizes_when_rbf_replacement_confirms FAILED [ 22%]
+contrib/swapnet/tests/test_refused_connection_recovery.py::test_offline_refund_rejects_noncanonical_blockhash FAILED [ 33%]
+contrib/swapnet/tests/test_evm_withdraw_recovery_rbf.py::test_ensure_withdrawal_replays_prepared_retry_rbf_while_earlier_sibling_in_mempool FAILED [ 44%]
+contrib/swapnet/tests/test_evm_withdraw_recovery_rbf.py::test_ensure_withdrawal_retry_rbf_enforces_nonce_and_budget_fences[kwargs0-NONCE_HELD] PASSED [ 55%]
+contrib/swapnet/tests/test_evm_withdraw_recovery_rbf.py::test_ensure_withdrawal_retry_rbf_enforces_nonce_and_budget_fences[kwargs1-NONCE_HELD] PASSED [ 66%]
+contrib/swapnet/tests/test_evm_withdraw_recovery_rbf.py::test_ensure_withdrawal_retry_rbf_enforces_nonce_and_budget_fences[kwargs2-NONCE_HELD] PASSED [ 77%]
+contrib/swapnet/tests/test_evm_withdraw_recovery_rbf.py::test_ensure_withdrawal_retry_rbf_enforces_nonce_and_budget_fences[kwargs3-WITHDRAW_SCOPE] FAILED [ 88%]
+contrib/swapnet/tests/test_evm_vault.py::test_evm_adapter_observe_marks_mismatched_present_swap_conflicting FAILED [100%]
+
+=================================== FAILURES ===================================
+__________ test_offline_refund_finalizes_via_read_tx_without_txindex ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-antigravity/pytest-44/test_offline_refund_finalizes_0')
+
+    def test_offline_refund_finalizes_via_read_tx_without_txindex(tmp_path):
+        with funded_pair(tmp_path / 'pair') as p, refused_client(tmp_path) as client:
+            c = wire(p, client)
+            c.tick()
+            assert p.state('alice')['stage'] == 'refund_broadcast'
+            retry = c._retry.get(p.sid)
+            if retry:
+                p.time.n = max(p.time.n, retry[1])
+            p.a.mine(2)
+            refund = next(o for o in p.nodes['alice'][1].operations(p.sid, private=True) if o['kind'] == 'refund')
+            local = c.drivers[A]
+            base_rpc = local.rpc
+    
+            def no_txindex_rpc(method, *args):
+                if method == 'getrawtransaction':
+                    raise SwapError('CHAIN_RPC', 'No such mempool or blockchain transaction. Use -txindex')
+                if method == 'getblockheader':
+                    assert args == ('blk-canonical',)
+                    return {'confirmations': 2}
+                return base_rpc(method, *args)
+    
+            local.rpc = no_txindex_rpc
+            local._read_tx = lambda txid: (
+                {'txid': txid, 'confirmations': 2, 'blockhash': 'blk-canonical'}
+                if txid == refund['txid']
+                else (_ for _ in ()).throw(SwapError('CHAIN_RPC', 'Not found'))
+            )
+            c.tick()
+>           assert p.state('alice')['stage'] == 'refunded'
+E           AssertionError: assert 'refund_broadcast' == 'refunded'
+E             
+E             - refunded
+E             + refund_broadcast
+
+contrib/swapnet/tests/test_refused_connection_recovery.py:291: AssertionError
+_________ test_offline_refund_finalizes_when_rbf_replacement_confirms __________
+
+tmp_path = PosixPath('/tmp/pytest-of-antigravity/pytest-44/test_offline_refund_finalizes_1')
+
+    def test_offline_refund_finalizes_when_rbf_replacement_confirms(tmp_path):
+        with funded_pair(tmp_path / 'pair') as p, refused_client(tmp_path) as client:
+            c = wire(p, client)
+            c.tick()
+            assert p.state('alice')['stage'] == 'refund_broadcast'
+            retry = c._retry.get(p.sid)
+            if retry:
+                p.time.n = max(p.time.n, retry[1])
+            p.a.mine(2)
+            s = p.state('alice')
+            orig_refund = next(o for o in p.nodes['alice'][1].operations(p.sid, private=True) if o['kind'] == 'refund')
+            rbf_txid = '77' * 32
+            p.nodes['alice'][1].prepare(
+                p.sid, A, 'refund', rbf_txid, '02000000',
+                {'reference': s['refs']['a'], 'replacement_of': orig_refund['txid'], 'fee_atoms': '2000'},
+            )
+            local = c.drivers[A]
+            base_rpc = local.rpc
+    
+            def rbf_rpc(method, *args):
+                if method == 'getrawtransaction':
+                    raise SwapError('CHAIN_RPC', 'No such mempool or blockchain transaction. Use -txindex')
+                if method == 'getblockheader':
+                    assert args == ('blk-rbf',)
+                    return {'confirmations': 2}
+                return base_rpc(method, *args)
+    
+            local.rpc = rbf_rpc
+            local._read_tx = lambda txid: (
+                {'txid': rbf_txid, 'confirmations': 2, 'blockhash': 'blk-rbf'}
+                if txid == rbf_txid
+                else (_ for _ in ()).throw(SwapError('CHAIN_RPC', 'Replaced transaction not found'))
+            )
+            c.tick()
+>           assert p.state('alice')['stage'] == 'refunded'
+E           AssertionError: assert 'refund_broadcast' == 'refunded'
+E             
+E             - refunded
+E             + refund_broadcast
+
+contrib/swapnet/tests/test_refused_connection_recovery.py:328: AssertionError
+______________ test_offline_refund_rejects_noncanonical_blockhash ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-antigravity/pytest-44/test_offline_refund_rejects_no0')
+
+    def test_offline_refund_rejects_noncanonical_blockhash(tmp_path):
+        with funded_pair(tmp_path / 'pair') as p, refused_client(tmp_path) as client:
+            c = wire(p, client)
+            c.tick()
+            assert p.state('alice')['stage'] == 'refund_broadcast'
+            retry = c._retry.get(p.sid)
+            if retry:
+                p.time.n = max(p.time.n, retry[1])
+            p.a.mine(2)
+            refund = next(o for o in p.nodes['alice'][1].operations(p.sid, private=True) if o['kind'] == 'refund')
+            local = c.drivers[A]
+            base_rpc = local.rpc
+    
+            def orphan_rpc(method, *args):
+                if method == 'getrawtransaction':
+                    return {'txid': refund['txid'], 'confirmations': 2, 'blockhash': 'blk-orphan'}
+                if method == 'getblockheader':
+                    assert args == ('blk-orphan',)
+                    return {'confirmations': -1}
+                return base_rpc(method, *args)
+    
+            local.rpc = orphan_rpc
+            local._read_tx = lambda txid: {'txid': txid, 'confirmations': 2, 'blockhash': 'blk-orphan'}
+            c.tick()
+>           assert p.state('alice')['stage'] == 'refund_broadcast'
+E           AssertionError: assert 'refunded' == 'refund_broadcast'
+E             
+E             - refund_broadcast
+E             + refunded
+
+contrib/swapnet/tests/test_refused_connection_recovery.py:355: AssertionError
+_ test_ensure_withdrawal_replays_prepared_retry_rbf_while_earlier_sibling_in_mempool _
+
+    def test_ensure_withdrawal_replays_prepared_retry_rbf_while_earlier_sibling_in_mempool():
+        agr, driver, broadcasts = _retry_rbf_driver(
+            pending_nonce=9, latest_nonce=8, finalized_nonce=8, sibling_in_mempool=True,
+        )
+>       assert driver.ensure_withdrawal('sid1', agr.short_leg, {'public': BENEFICIARY, 'handle': 'h'}, refund=False) is False
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+contrib/swapnet/tests/test_evm_withdraw_recovery_rbf.py:263: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contrib/swapnet/swapnet/evm_driver.py:178: in ensure_withdrawal
+    remaining,nonce,finalized,latest=self._withdrawal_retry_budget(
+contrib/swapnet/swapnet/evm_driver.py:264: in _withdrawal_retry_budget
+    require(nonce>original['metadata']['nonce'] and all(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'NONCE_HELD'
+message = 'Withdrawal signer has unresolved transactions'
+
+    def require(condition, code, message):
+        if not condition:
+>           raise SwapError(code, message)
+E           swapnet.errors.SwapError: NONCE_HELD: Withdrawal signer has unresolved transactions
+
+contrib/swapnet/swapnet/errors.py:11: SwapError
+_ test_ensure_withdrawal_retry_rbf_enforces_nonce_and_budget_fences[kwargs3-WITHDRAW_SCOPE] _
+
+kwargs = {'pending_nonce': 9, 'latest_nonce': 8, 'finalized_nonce': 8, 'sibling_in_mempool': True, ...}
+expected_code = 'WITHDRAW_SCOPE'
+
+    @pytest.mark.parametrize('kwargs,expected_code', [
+        ({'pending_nonce': 9, 'latest_nonce': 8, 'finalized_nonce': 8, 'sibling_in_mempool': False}, 'NONCE_HELD'),
+        ({'pending_nonce': 10, 'latest_nonce': 8, 'finalized_nonce': 8, 'sibling_in_mempool': True}, 'NONCE_HELD'),
+        ({'pending_nonce': 9, 'latest_nonce': 9, 'finalized_nonce': 8, 'sibling_in_mempool': True}, 'NONCE_HELD'),
+        ({'pending_nonce': 9, 'latest_nonce': 8, 'finalized_nonce': 8, 'sibling_in_mempool': True,
+          'retry_fee_atoms': '3000000000000001'}, 'WITHDRAW_SCOPE'),
+    ])
+    def test_ensure_withdrawal_retry_rbf_enforces_nonce_and_budget_fences(kwargs, expected_code):
+        agr, driver, broadcasts = _retry_rbf_driver(**kwargs)
+        with pytest.raises(SwapError) as cm:
+            driver.ensure_withdrawal('sid1', agr.short_leg, {'public': BENEFICIARY, 'handle': 'h'}, refund=False)
+>       assert cm.value.code == expected_code
+E       AssertionError: assert 'NONCE_HELD' == 'WITHDRAW_SCOPE'
+E         
+E         - WITHDRAW_SCOPE
+E         + NONCE_HELD
+
+contrib/swapnet/tests/test_evm_withdraw_recovery_rbf.py:278: AssertionError
+______ test_evm_adapter_observe_marks_mismatched_present_swap_conflicting ______
+
+    def test_evm_adapter_observe_marks_mismatched_present_swap_conflicting():
+        genesis = '11' * 32
+        contract = '0x' + '99' * 20
+        runtime = b'\x60\x00'
+        runtime_hash = keccak256(runtime).hex()
+        swap_id = '22' * 32
+        expected = {
+            'hashlock': '33' * 32,
+            'token': '0x' + '00' * 20,
+            'refund_to': '0x' + '44' * 20,
+            'claim_to': '0x' + '55' * 20,
+            'amount': 10**18,
+            'refund_at': 1_800_000_000,
+        }
+        current = {}
+    
+        def encode_swap(hashlock_hex, token, refund_to, claim_to, amount, refund_at, state):
+            return '0x' + (
+                bytes.fromhex(hashlock_hex)
+                + abi_word(address_bytes(token))
+                + abi_word(address_bytes(refund_to))
+                + abi_word(address_bytes(claim_to))
+                + abi_word(amount)
+                + abi_word(refund_at)
+                + abi_word(state)
+            ).hex()
+    
+        def rpc(method, *args):
+            if method == 'eth_chainId':
+                return '0x1'
+            if method == 'eth_syncing':
+                return False
+            if method == 'eth_getBlockByNumber':
+                if args[0] == '0x0':
+                    return {'number': '0x0', 'hash': '0x' + genesis}
+                return {'number': '0x10', 'hash': '0x' + 'aa' * 32}
+            if method == 'eth_getCode':
+                return '0x' + runtime.hex()
+            if method == 'eth_call':
+                return current['result']
+            raise AssertionError(method)
+    
+        adapter = EVMAdapter(rpc, genesis, 1, contract, runtime_hash)
+    
+        # Present swap with mismatched amount must be flagged as conflicting.
+        current['result'] = encode_swap(
+            expected['hashlock'], expected['token'], expected['refund_to'],
+            expected['claim_to'], expected['amount'] - 1, expected['refund_at'], 1,
+        )
+        obs_conflict = adapter.observe(swap_id, expected, 1000)
+        assert obs_conflict.present is True
+        assert obs_conflict.exact_terms is False
+>       assert obs_conflict.conflicting is True
+E       assert False is True
+E        +  where False = LegObservation(present=True, exact_terms=False, canonical=True, confirmations=1, finalized=True, claimed=False, refunded=False, conflicting=False, observed_at=1000, spend_pending=False).conflicting
+
+contrib/swapnet/tests/test_evm_vault.py:107: AssertionError
+========================= 6 failed, 3 passed in 2.58s ==========================

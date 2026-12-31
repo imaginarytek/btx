@@ -1,0 +1,60 @@
+test_curl_helpers_pass_api_version_as_header_flag (publish_github_release_test.PublishGitHubReleaseTest.test_curl_helpers_pass_api_version_as_header_flag) ... 
+  test_curl_helpers_pass_api_version_as_header_flag (publish_github_release_test.PublishGitHubReleaseTest.test_curl_helpers_pass_api_version_as_header_flag) (helper='get_release') ... FAIL
+  test_curl_helpers_pass_api_version_as_header_flag (publish_github_release_test.PublishGitHubReleaseTest.test_curl_helpers_pass_api_version_as_header_flag) (helper='resolve_repository_commit') ... FAIL
+  test_curl_helpers_pass_api_version_as_header_flag (publish_github_release_test.PublishGitHubReleaseTest.test_curl_helpers_pass_api_version_as_header_flag) (helper='delete_asset') ... FAIL
+test_build_publish_command_draft_excludes_publish_and_public_validation (cut_release_test.CutReleaseTest.test_build_publish_command_draft_excludes_publish_and_public_validation) ... FAIL
+test_build_publish_command_draft_excludes_publish_and_public_validation (cut_local_release_test.CutLocalReleaseTest.test_build_publish_command_draft_excludes_publish_and_public_validation) ... FAIL
+
+======================================================================
+FAIL: test_curl_helpers_pass_api_version_as_header_flag (publish_github_release_test.PublishGitHubReleaseTest.test_curl_helpers_pass_api_version_as_header_flag) (helper='get_release')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/w27-s3/test/util/publish_github_release_test.py", line 921, in test_curl_helpers_pass_api_version_as_header_flag
+    self.assertEqual(
+AssertionError: 'Accept: application/vnd.github+json' != '-H'
+- Accept: application/vnd.github+json
++ -H
+ : get_release missing -H before 'X-GitHub-Api-Version: 2022-11-28': ['curl', '--config', '-', '-sS', '-X', 'GET', '-H', 'Accept: application/vnd.github+json', 'X-GitHub-Api-Version: 2022-11-28', '-w', '\n%{http_code}', 'https://api.github.com/repos/example/btx/releases/tags/v29.2']
+
+======================================================================
+FAIL: test_curl_helpers_pass_api_version_as_header_flag (publish_github_release_test.PublishGitHubReleaseTest.test_curl_helpers_pass_api_version_as_header_flag) (helper='resolve_repository_commit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/w27-s3/test/util/publish_github_release_test.py", line 921, in test_curl_helpers_pass_api_version_as_header_flag
+    self.assertEqual(
+AssertionError: 'Accept: application/vnd.github+json' != '-H'
+- Accept: application/vnd.github+json
++ -H
+ : resolve_repository_commit missing -H before 'X-GitHub-Api-Version: 2022-11-28': ['curl', '--config', '-', '-sS', '-X', 'GET', '-H', 'Accept: application/vnd.github+json', 'X-GitHub-Api-Version: 2022-11-28', '-w', '\n%{http_code}', 'https://api.github.com/repos/example/btx/commits/v29.2']
+
+======================================================================
+FAIL: test_curl_helpers_pass_api_version_as_header_flag (publish_github_release_test.PublishGitHubReleaseTest.test_curl_helpers_pass_api_version_as_header_flag) (helper='delete_asset')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/w27-s3/test/util/publish_github_release_test.py", line 921, in test_curl_helpers_pass_api_version_as_header_flag
+    self.assertEqual(
+AssertionError: 'Accept: application/vnd.github+json' != '-H'
+- Accept: application/vnd.github+json
++ -H
+ : delete_asset missing -H before 'X-GitHub-Api-Version: 2022-11-28': ['curl', '--config', '-', '-sS', '--fail', '-X', 'DELETE', '-H', 'Accept: application/vnd.github+json', 'X-GitHub-Api-Version: 2022-11-28', 'https://api.github.com/repos/example/btx/releases/assets/7']
+
+======================================================================
+FAIL: test_build_publish_command_draft_excludes_publish_and_public_validation (cut_release_test.CutReleaseTest.test_build_publish_command_draft_excludes_publish_and_public_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/w27-s3/test/util/cut_release_test.py", line 423, in test_build_publish_command_draft_excludes_publish_and_public_validation
+    self.assertNotIn("--publish", live_draft_cmd)
+AssertionError: '--publish' unexpectedly found in ['/home/antigravity/.venvs/btx/bin/python3', '/tmp/btx-node/scripts/release/publish_github_release.py', '--repo', 'btxchain/btx', '--tag', 'v29.2', '--bundle-dir', '/tmp/bundle', '--gpg', 'gpg', '--draft', '--publish']
+
+======================================================================
+FAIL: test_build_publish_command_draft_excludes_publish_and_public_validation (cut_local_release_test.CutLocalReleaseTest.test_build_publish_command_draft_excludes_publish_and_public_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/w27-s3/test/util/cut_local_release_test.py", line 414, in test_build_publish_command_draft_excludes_publish_and_public_validation
+    self.assertNotIn("--publish", live_draft_cmd)
+AssertionError: '--publish' unexpectedly found in ['/home/antigravity/.venvs/btx/bin/python3', '/tmp/btx-node/scripts/release/publish_github_release.py', '--repo', 'btxchain/btx', '--tag', 'v0.34.18', '--bundle-dir', '/tmp/bundle', '--gpg', 'gpg', '--draft', '--publish']
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.029s
+
+FAILED (failures=5)

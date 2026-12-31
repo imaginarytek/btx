@@ -1,0 +1,8 @@
+test_curl_helpers_pass_api_version_as_header_flag (publish_github_release_test.PublishGitHubReleaseTest.test_curl_helpers_pass_api_version_as_header_flag) ... ok
+test_build_publish_command_draft_excludes_publish_and_public_validation (cut_release_test.CutReleaseTest.test_build_publish_command_draft_excludes_publish_and_public_validation) ... ok
+test_build_publish_command_draft_excludes_publish_and_public_validation (cut_local_release_test.CutLocalReleaseTest.test_build_publish_command_draft_excludes_publish_and_public_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.033s
+
+OK

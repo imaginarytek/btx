@@ -1,0 +1,73 @@
+Running 33 test cases...
+Entering test module "Bitcoin Core Test Suite"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(30): Entering test suite "modelnet_watch_tests"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(166): Entering test case "watch_match_publisher_collection_model_query"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(166): Leaving test case "watch_match_publisher_collection_model_query"; testing time: 4134us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(208): Entering test case "watch_model_requires_verified_enough"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(208): Leaving test case "watch_model_requires_verified_enough"; testing time: 2035us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(265): Entering test case "watch_free_download_queues_not_spend"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(265): Leaving test case "watch_free_download_queues_not_spend"; testing time: 3534us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(287): Entering test case "watch_actions_queue_is_bounded"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(287): Leaving test case "watch_actions_queue_is_bounded"; testing time: 9798us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(319): Entering test case "watch_helper_peek_does_not_execute_or_drain"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(319): Leaving test case "watch_helper_peek_does_not_execute_or_drain"; testing time: 3748us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(357): Entering test case "unwatch_drops_the_actions_the_watch_queued"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(357): Leaving test case "unwatch_drops_the_actions_the_watch_queued"; testing time: 4251us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(410): Entering test case "watch_persist_restart"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(410): Leaving test case "watch_persist_restart"; testing time: 2525us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(435): Entering test case "unreadable_watch_files_are_kept"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(435): Leaving test case "unreadable_watch_files_are_kept"; testing time: 2584us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(478): Entering test case "watch_files_with_a_wrong_type_are_kept"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(478): Leaving test case "watch_files_with_a_wrong_type_are_kept"; testing time: 4061us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(516): Entering test case "watch_longpoll_timeout"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(516): Leaving test case "watch_longpoll_timeout"; testing time: 121435us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(542): Entering test case "events_cursor_continues_after_the_last_event_returned"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(542): Leaving test case "events_cursor_continues_after_the_last_event_returned"; testing time: 254462us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(595): Entering test case "compacted_events_stay_deduplicated_and_report_a_gap"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(595): Leaving test case "compacted_events_stay_deduplicated_and_report_a_gap"; testing time: 6045us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(642): Entering test case "watch_rpc_roundtrip"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(642): Leaving test case "watch_rpc_roundtrip"; testing time: 3653us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(671): Entering test case "channel_sequence_rollback_and_update_event"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(671): Leaving test case "channel_sequence_rollback_and_update_event"; testing time: 7524us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(729): Entering test case "channel_rejects_file_uri"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(729): Leaving test case "channel_rejects_file_uri"; testing time: 1436us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(742): Entering test case "observemodelchannel_unsigned_rejected"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(742): Leaving test case "observemodelchannel_unsigned_rejected"; testing time: 4220us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(790): Entering test case "observemodelchannel_signed_rpc_roundtrip"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(790): Leaving test case "observemodelchannel_signed_rpc_roundtrip"; testing time: 9006us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(871): Entering test case "observemodelchannel_file_uri_rejected"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(871): Leaving test case "observemodelchannel_file_uri_rejected"; testing time: 3217us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(902): Entering test case "prepare_funding_action_is_unsigned"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(902): Leaving test case "prepare_funding_action_is_unsigned"; testing time: 1510us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(920): Entering test case "fund_with_mandate_action_is_unsigned"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(920): Leaving test case "fund_with_mandate_action_is_unsigned"; testing time: 1606us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(942): Entering test case "drain_actions_drops_fund_when_mandate_revoked_or_missing"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(942): Leaving test case "drain_actions_drops_fund_when_mandate_revoked_or_missing"; testing time: 4310us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1035): Entering test case "model_watches_are_bounded"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1035): Leaving test case "model_watches_are_bounded"; testing time: 8515746us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1099): Entering test case "remaining_watch_collection_query_get_unwatch_helper"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1099): Leaving test case "remaining_watch_collection_query_get_unwatch_helper"; testing time: 7061us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1170): Entering test case "mirror_keep_latest_keeps_one_watch_per_selector"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1170): Leaving test case "mirror_keep_latest_keeps_one_watch_per_selector"; testing time: 6208us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1304): Entering test case "failed_watch_creation_preserves_live_state_actions_and_retry"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1304): Leaving test case "failed_watch_creation_preserves_live_state_actions_and_retry"; testing time: 4040us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1309): Entering test case "failed_watch_replacement_preserves_live_state_actions_and_retry"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1309): Leaving test case "failed_watch_replacement_preserves_live_state_actions_and_retry"; testing time: 4142us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1423): Entering test case "rejected_channel_creation_allows_identical_retry"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1423): Leaving test case "rejected_channel_creation_allows_identical_retry"; testing time: 8951us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1428): Entering test case "rejected_channel_replacement_allows_identical_retry"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1428): Leaving test case "rejected_channel_replacement_allows_identical_retry"; testing time: 10793us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1433): Entering test case "getmodelwatchactions_rejects_malformed_drain"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1433): Leaving test case "getmodelwatchactions_rejects_malformed_drain"; testing time: 2017us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1463): Entering test case "watchmodelcollection_rejects_malformed_keep_n"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1463): Leaving test case "watchmodelcollection_rejects_malformed_keep_n"; testing time: 1946us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1494): Entering test case "getmodelevents_rejects_malformed_cursor_and_limit"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1494): Leaving test case "getmodelevents_rejects_malformed_cursor_and_limit"; testing time: 2600us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1538): Entering test case "waitformodelevent_rejects_malformed_timeout_and_positional_args"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1538): Leaving test case "waitformodelevent_rejects_malformed_timeout_and_positional_args"; testing time: 1959us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1574): Entering test case "observemodelchannel_rejects_malformed_fields"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1574): Leaving test case "observemodelchannel_rejects_malformed_fields"; testing time: 1916us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(30): Leaving test suite "modelnet_watch_tests"; testing time: 9024308us
+Leaving test module "Bitcoin Core Test Suite"; testing time: 9024331us
+
+*** No errors detected

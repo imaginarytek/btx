@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/w27-s2/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 9 items
+
+contrib/swapnet/tests/test_refused_connection_recovery.py::test_offline_refund_finalizes_via_read_tx_without_txindex PASSED [ 11%]
+contrib/swapnet/tests/test_refused_connection_recovery.py::test_offline_refund_finalizes_when_rbf_replacement_confirms PASSED [ 22%]
+contrib/swapnet/tests/test_refused_connection_recovery.py::test_offline_refund_rejects_noncanonical_blockhash PASSED [ 33%]
+contrib/swapnet/tests/test_evm_withdraw_recovery_rbf.py::test_ensure_withdrawal_replays_prepared_retry_rbf_while_earlier_sibling_in_mempool PASSED [ 44%]
+contrib/swapnet/tests/test_evm_withdraw_recovery_rbf.py::test_ensure_withdrawal_retry_rbf_enforces_nonce_and_budget_fences[kwargs0-NONCE_HELD] PASSED [ 55%]
+contrib/swapnet/tests/test_evm_withdraw_recovery_rbf.py::test_ensure_withdrawal_retry_rbf_enforces_nonce_and_budget_fences[kwargs1-NONCE_HELD] PASSED [ 66%]
+contrib/swapnet/tests/test_evm_withdraw_recovery_rbf.py::test_ensure_withdrawal_retry_rbf_enforces_nonce_and_budget_fences[kwargs2-NONCE_HELD] PASSED [ 77%]
+contrib/swapnet/tests/test_evm_withdraw_recovery_rbf.py::test_ensure_withdrawal_retry_rbf_enforces_nonce_and_budget_fences[kwargs3-WITHDRAW_SCOPE] PASSED [ 88%]
+contrib/swapnet/tests/test_evm_vault.py::test_evm_adapter_observe_marks_mismatched_present_swap_conflicting PASSED [100%]
+
+============================== 9 passed in 2.88s ===============================

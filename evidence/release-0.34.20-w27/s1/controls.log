@@ -1,0 +1,114 @@
+Running 51 test cases...
+[1;34;49mEntering test module "Bitcoin Core Test Suite"
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_address_tests.cpp(16): Entering test suite "shielded_wallet_address_tests"
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_address_tests.cpp(18): Entering test case "shielded_address_roundtrip"
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_address_tests.cpp(18): Leaving test case "shielded_address_roundtrip"; testing time: 4967us
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_address_tests.cpp(40): Entering test case "shielded_address_legacy_roundtrip"
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_address_tests.cpp(40): Leaving test case "shielded_address_legacy_roundtrip"; testing time: 2421us
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_address_tests.cpp(56): Entering test case "shielded_address_decode_rejects_invalid"
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_address_tests.cpp(56): Leaving test case "shielded_address_decode_rejects_invalid"; testing time: 2424us
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_address_tests.cpp(70): Entering test case "shielded_address_ordering_distinguishes_all_identity_fields"
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_address_tests.cpp(70): Leaving test case "shielded_address_ordering_distinguishes_all_identity_fields"; testing time: 2490us
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_address_tests.cpp(16): Leaving test suite "shielded_wallet_address_tests"; testing time: 12643us
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(20): Entering test suite "shielded_wallet_privacy_tests"
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(22): Entering test case "shared_ring_seed_ignores_build_nonce_before_activation"
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(22): Leaving test case "shared_ring_seed_ignores_build_nonce_before_activation"; testing time: 3017us
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(44): Entering test case "shared_ring_seed_binds_build_nonce_after_activation"
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(44): Leaving test case "shared_ring_seed_binds_build_nonce_after_activation"; testing time: 2305us
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(66): Entering test case "decoy_tip_exclusion_window_is_disabled_at_activation"
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(66): Leaving test case "decoy_tip_exclusion_window_is_disabled_at_activation"; testing time: 2774us
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(73): Entering test case "shielded_dust_threshold_activates_at_disable_height"
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(73): Leaving test case "shielded_dust_threshold_activates_at_disable_height"; testing time: 2924us
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(84): Entering test case "exact_balance_shielded_change_reserve_is_best_effort"
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(84): Leaving test case "exact_balance_shielded_change_reserve_is_best_effort"; testing time: 2383us
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(115): Entering test case "shielded_minimum_privacy_tree_size_activates_at_disable_height"
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(115): Leaving test case "shielded_minimum_privacy_tree_size_activates_at_disable_height"; testing time: 2516us
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(128): Entering test case "shielded_rpc_sensitive_fields_require_redaction_after_activation"
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(128): Leaving test case "shielded_rpc_sensitive_fields_require_redaction_after_activation"; testing time: 2589us
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(139): Entering test case "direct_public_flow_v2_send_is_disabled_at_activation"
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(139): Leaving test case "direct_public_flow_v2_send_is_disabled_at_activation"; testing time: 2348us
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(149): Entering test case "shielded_fee_bucket_rounding_activates_at_fork"
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(149): Leaving test case "shielded_fee_bucket_rounding_activates_at_fork"; testing time: 2344us
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(161): Entering test case "shielded_historical_ring_exclusion_limit_activates_at_fork"
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(161): Leaving test case "shielded_historical_ring_exclusion_limit_activates_at_fork"; testing time: 2146us
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(172): Entering test case "shielded_historical_ring_exclusion_cache_deduplicates_and_trims"
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(172): Leaving test case "shielded_historical_ring_exclusion_cache_deduplicates_and_trims"; testing time: 2378us
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(187): Entering test case "shielded_historical_ring_exclusions_reduce_sequential_overlap"
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(187): Leaving test case "shielded_historical_ring_exclusions_reduce_sequential_overlap"; testing time: 2649us
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(238): Entering test case "shielded_output_order_is_randomized_after_activation"
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(238): Leaving test case "shielded_output_order_is_randomized_after_activation"; testing time: 2212us
+[0;39;49m[1;34;49m../worktrees/live-build-0.34.19/src/test/shielded_wallet_privacy_tests.cpp(20): Leaving test suite "shielded_wallet_privacy_tests"; testing time: 33418us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(371): Entering test suite "shielded_wallet_chunk_discovery_tests"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(373): Entering test case "v2_scan_discovers_owned_outputs_across_multiple_local_keysets"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(373): Leaving test case "v2_scan_discovers_owned_outputs_across_multiple_local_keysets"; testing time: 2630646us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(409): Entering test case "large_owned_user_note_remains_spendable_after_scan"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(409): Leaving test case "large_owned_user_note_remains_spendable_after_scan"; testing time: 2392630us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(429): Entering test case "revoked_address_is_rejected_after_postfork_privacy_boundary"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(429): Leaving test case "revoked_address_is_rejected_after_postfork_privacy_boundary"; testing time: 2167786us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(451): Entering test case "address_that_cannot_be_saved_is_not_handed_out"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(451): Leaving test case "address_that_cannot_be_saved_is_not_handed_out"; testing time: 2218815us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(472): Entering test case "viewing_key_that_cannot_be_saved_is_not_kept"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(472): Leaving test case "viewing_key_that_cannot_be_saved_is_not_kept"; testing time: 2199563us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(496): Entering test case "sent_revocation_is_kept_until_it_can_be_saved"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(496): Leaving test case "sent_revocation_is_kept_until_it_can_be_saved"; testing time: 2269400us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(515): Entering test case "block_scan_discovers_owned_egress_output_only_when_chunks_are_canonical"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(515): Leaving test case "block_scan_discovers_owned_egress_output_only_when_chunks_are_canonical"; testing time: 2563342us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(568): Entering test case "mempool_scan_skips_egress_outputs_when_chunk_commitment_is_tampered"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(568): Leaving test case "mempool_scan_skips_egress_outputs_when_chunk_commitment_is_tampered"; testing time: 2381092us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(597): Entering test case "mempool_scan_caches_egress_chunk_summaries_for_canonical_bundle"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(597): Leaving test case "mempool_scan_caches_egress_chunk_summaries_for_canonical_bundle"; testing time: 2705510us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(766): Entering test case "unencrypted_wallet_runtime_paths_skip_master_seed_noise"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(766): Leaving test case "unencrypted_wallet_runtime_paths_skip_master_seed_noise"; testing time: 2255048us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(802): Entering test case "wallet_builds_receipt_backed_egress_batch_and_caches_chunk_views"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(802): Leaving test case "wallet_builds_receipt_backed_egress_batch_and_caches_chunk_views"; testing time: 2759338us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(882): Entering test case "imported_viewing_key_tracks_live_v2_send_after_prior_rescan"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(882): Leaving test case "imported_viewing_key_tracks_live_v2_send_after_prior_rescan"; testing time: 2687818us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(939): Entering test case "imported_viewing_key_survives_wallet_mempool_to_block_callbacks"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(939): Leaving test case "imported_viewing_key_survives_wallet_mempool_to_block_callbacks"; testing time: 2437596us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(981): Entering test case "locked_scan_owned_note_rehydrates_to_spendable_on_unlock"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(981): Leaving test case "locked_scan_owned_note_rehydrates_to_spendable_on_unlock"; testing time: 2438181us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1024): Entering test case "interface_unlock_rehydrates_shielded_state"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1024): Leaving test case "interface_unlock_rehydrates_shielded_state"; testing time: 2452008us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1057): Entering test case "wallet_lock_wipes_shielded_spending_keys_until_unlock"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1057): Leaving test case "wallet_lock_wipes_shielded_spending_keys_until_unlock"; testing time: 3203492us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1123): Entering test case "locked_wallet_cannot_sign_recovery_exit_until_unlock"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1123): Leaving test case "locked_wallet_cannot_sign_recovery_exit_until_unlock"; testing time: 2775591us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1159): Entering test case "unreadable_encrypted_shielded_state_cache_is_rebuilt_on_unlock"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1159): Leaving test case "unreadable_encrypted_shielded_state_cache_is_rebuilt_on_unlock"; testing time: 2198839us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1205): Entering test case "unreadable_encrypted_shielded_state_salvages_generated_address"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1205): Leaving test case "unreadable_encrypted_shielded_state_salvages_generated_address"; testing time: 2471236us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1303): Entering test case "locked_scan_plaintext_state_is_tree_only_record"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1303): Leaving test case "locked_scan_plaintext_state_is_tree_only_record"; testing time: 2424018us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1398): Entering test case "owned_legacy_note_is_counted_as_spendable_but_cannot_build_ordinary_v2_send"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1398): Leaving test case "owned_legacy_note_is_counted_as_spendable_but_cannot_build_ordinary_v2_send"; testing time: 4791477us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1517): Entering test case "scanned_spend_path_recovery_output_rehydrates_to_ordinary_spend_shape"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1517): Leaving test case "scanned_spend_path_recovery_output_rehydrates_to_ordinary_spend_shape"; testing time: 9874390us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1676): Entering test case "block_scan_deduplicates_v2_send_commitments_across_transactions"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1676): Leaving test case "block_scan_deduplicates_v2_send_commitments_across_transactions"; testing time: 2527054us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1701): Entering test case "block_scan_rejects_v2_send_credit_when_smile_account_mismatches_note"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1701): Leaving test case "block_scan_rejects_v2_send_credit_when_smile_account_mismatches_note"; testing time: 2506688us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1733): Entering test case "block_scan_keeps_owned_operator_notes_out_of_spendable_balance"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1733): Leaving test case "block_scan_keeps_owned_operator_notes_out_of_spendable_balance"; testing time: 2368398us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1764): Entering test case "wallet_caches_reserve_outputs_from_built_ingress_batch"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1764): Leaving test case "wallet_caches_reserve_outputs_from_built_ingress_batch"; testing time: 7559236us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1875): Entering test case "shielded_coin_serialization_roundtrip_preserves_optional_account_leaf_hint"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1875): Leaving test case "shielded_coin_serialization_roundtrip_preserves_optional_account_leaf_hint"; testing time: 2243028us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1935): Entering test case "wallet_built_spend_path_recovery_tx_is_mempool_valid"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(1935): Leaving test case "wallet_built_spend_path_recovery_tx_is_mempool_valid"; testing time: 35357235us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(2061): Entering test case "view_rebuilds_from_note_anchor_after_cache_is_cleared"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(2061): Leaving test case "view_rebuilds_from_note_anchor_after_cache_is_cleared"; testing time: 4093121us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(2117): Entering test case "rehydrate_drops_gap_keys_that_never_received_a_note"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(2117): Leaving test case "rehydrate_drops_gap_keys_that_never_received_a_note"; testing time: 2680109us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(2152): Entering test case "rehydrate_keeps_spending_index_that_received_a_note"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(2152): Leaving test case "rehydrate_keeps_spending_index_that_received_a_note"; testing time: 4019408us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(2204): Entering test case "create_v2_send_nullifier_collision_preserves_both_notes"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(2204): Leaving test case "create_v2_send_nullifier_collision_preserves_both_notes"; testing time: 2481257us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(2330): Entering test case "locked_mempool_note_rekeyed_on_unlock_is_removed_on_mempool_eviction"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(2330): Leaving test case "locked_mempool_note_rekeyed_on_unlock_is_removed_on_mempool_eviction"; testing time: 2291560us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(2371): Entering test case "address_lifecycle_chain_resolution_and_self_rotation_rejection"
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(2371): Leaving test case "address_lifecycle_chain_resolution_and_self_rotation_rejection"; testing time: 2276979us
+[0;39;49m[1;34;49m/home/antigravity/btx-daily-run/worktrees/w27-s1/src/test/shielded_wallet_chunk_discovery_tests.cpp(371): Leaving test suite "shielded_wallet_chunk_discovery_tests"; testing time: 134703789us
+[0;39;49m[1;34;49mLeaving test module "Bitcoin Core Test Suite"; testing time: 134750091us
+[0;39;49m
+[1;32;49m*** No errors detected
+[0;39;49m

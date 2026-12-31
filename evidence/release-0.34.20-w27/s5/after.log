@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: inspecting SafeTensors metadata disposes the active capture scene before replacing DOM
+ok 1 - inspecting SafeTensors metadata disposes the active capture scene before replacing DOM
+  ---
+  duration_ms: 41.950277
+  type: 'test'
+  ...
+# Subtest: stale async capture/header responses and post-cleanup resolutions are ignored
+ok 2 - stale async capture/header responses and post-cleanup resolutions are ignored
+  ---
+  duration_ms: 8.626572
+  type: 'test'
+  ...
+# Subtest: asset atoms retain full precision and reject noncanonical numbers
+ok 3 - asset atoms retain full precision and reject noncanonical numbers
+  ---
+  duration_ms: 1.926191
+  type: 'test'
+  ...
+# Subtest: opening an invitation is inert and bounded
+ok 4 - opening an invitation is inert and bounded
+  ---
+  duration_ms: 0.492293
+  type: 'test'
+  ...
+# Subtest: firm and indicative prices are not mislabeled as guaranteed balances
+ok 5 - firm and indicative prices are not mislabeled as guaranteed balances
+  ---
+  duration_ms: 0.7662
+  type: 'test'
+  ...
+# Subtest: native preparation sends one request object and does not execute
+ok 6 - native preparation sends one request object and does not execute
+  ---
+  duration_ms: 1.631199
+  type: 'test'
+  ...
+# Subtest: requester-bound quotes distinguish a provider refusal from waiting for a reply
+ok 7 - requester-bound quotes distinguish a provider refusal from waiting for a reply
+  ---
+  duration_ms: 17.886246
+  type: 'test'
+  ...
+# Subtest: offerRows isolates malformed offers, invalid expiries, bad tiers, and negative net receive
+ok 8 - offerRows isolates malformed offers, invalid expiries, bad tiers, and negative net receive
+  ---
+  duration_ms: 0.496794
+  type: 'test'
+  ...
+# Subtest: SwapNet Markets renders valid offers even when catalog includes malformed offers or tiers
+ok 9 - SwapNet Markets renders valid offers even when catalog includes malformed offers or tiers
+  ---
+  duration_ms: 5.432146
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 201.025852

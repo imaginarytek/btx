@@ -1,0 +1,45 @@
+Running 5 test cases...
+Entering test module "Bitcoin Core Test Suite"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(30): Entering test suite "modelnet_watch_tests"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(166): Test case "modelnet_watch_tests/watch_match_publisher_collection_model_query" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(208): Test case "modelnet_watch_tests/watch_model_requires_verified_enough" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(265): Test case "modelnet_watch_tests/watch_free_download_queues_not_spend" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(287): Test case "modelnet_watch_tests/watch_actions_queue_is_bounded" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(319): Test case "modelnet_watch_tests/watch_helper_peek_does_not_execute_or_drain" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(357): Test case "modelnet_watch_tests/unwatch_drops_the_actions_the_watch_queued" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(410): Test case "modelnet_watch_tests/watch_persist_restart" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(435): Test case "modelnet_watch_tests/unreadable_watch_files_are_kept" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(478): Test case "modelnet_watch_tests/watch_files_with_a_wrong_type_are_kept" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(516): Test case "modelnet_watch_tests/watch_longpoll_timeout" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(542): Test case "modelnet_watch_tests/events_cursor_continues_after_the_last_event_returned" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(595): Test case "modelnet_watch_tests/compacted_events_stay_deduplicated_and_report_a_gap" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(642): Test case "modelnet_watch_tests/watch_rpc_roundtrip" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(671): Test case "modelnet_watch_tests/channel_sequence_rollback_and_update_event" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(729): Test case "modelnet_watch_tests/channel_rejects_file_uri" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(742): Test case "modelnet_watch_tests/observemodelchannel_unsigned_rejected" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(790): Test case "modelnet_watch_tests/observemodelchannel_signed_rpc_roundtrip" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(871): Test case "modelnet_watch_tests/observemodelchannel_file_uri_rejected" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(902): Test case "modelnet_watch_tests/prepare_funding_action_is_unsigned" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(920): Test case "modelnet_watch_tests/fund_with_mandate_action_is_unsigned" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(942): Test case "modelnet_watch_tests/drain_actions_drops_fund_when_mandate_revoked_or_missing" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1035): Test case "modelnet_watch_tests/model_watches_are_bounded" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1099): Test case "modelnet_watch_tests/remaining_watch_collection_query_get_unwatch_helper" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1170): Test case "modelnet_watch_tests/mirror_keep_latest_keeps_one_watch_per_selector" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1304): Test case "modelnet_watch_tests/failed_watch_creation_preserves_live_state_actions_and_retry" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1309): Test case "modelnet_watch_tests/failed_watch_replacement_preserves_live_state_actions_and_retry" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1423): Test case "modelnet_watch_tests/rejected_channel_creation_allows_identical_retry" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1428): Test case "modelnet_watch_tests/rejected_channel_replacement_allows_identical_retry" is skipped because disabled
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1433): Entering test case "getmodelwatchactions_rejects_malformed_drain"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1433): Leaving test case "getmodelwatchactions_rejects_malformed_drain"; testing time: 2616us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1463): Entering test case "watchmodelcollection_rejects_malformed_keep_n"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1463): Leaving test case "watchmodelcollection_rejects_malformed_keep_n"; testing time: 2053us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1494): Entering test case "getmodelevents_rejects_malformed_cursor_and_limit"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1494): Leaving test case "getmodelevents_rejects_malformed_cursor_and_limit"; testing time: 1710us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1538): Entering test case "waitformodelevent_rejects_malformed_timeout_and_positional_args"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1538): Leaving test case "waitformodelevent_rejects_malformed_timeout_and_positional_args"; testing time: 1707us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1574): Entering test case "observemodelchannel_rejects_malformed_fields"
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(1574): Leaving test case "observemodelchannel_rejects_malformed_fields"; testing time: 1670us
+/home/antigravity/btx-daily-run/worktrees/w27-s6/src/test/modelnet_watch_tests.cpp(30): Leaving test suite "modelnet_watch_tests"; testing time: 10344us
+Leaving test module "Bitcoin Core Test Suite"; testing time: 10365us
+
+*** No errors detected

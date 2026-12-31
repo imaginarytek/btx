@@ -1,0 +1,128 @@
+TAP version 13
+# Subtest: inspecting SafeTensors metadata disposes the active capture scene before replacing DOM
+not ok 1 - inspecting SafeTensors metadata disposes the active capture scene before replacing DOM
+  ---
+  duration_ms: 69.360681
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/w27-s5/gui/atlas/tests/research-view.test.mjs:73:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    active Scene ResizeObserver must be disconnected
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w27-s5/gui/atlas/tests/research-view.test.mjs:95:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: stale async capture/header responses and post-cleanup resolutions are ignored
+not ok 2 - stale async capture/header responses and post-cleanup resolutions are ignored
+  ---
+  duration_ms: 16.272406
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/w27-s5/gui/atlas/tests/research-view.test.mjs:102:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    stale capture must not construct a Scene
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w27-s5/gui/atlas/tests/research-view.test.mjs:126:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: asset atoms retain full precision and reject noncanonical numbers
+ok 3 - asset atoms retain full precision and reject noncanonical numbers
+  ---
+  duration_ms: 1.955042
+  type: 'test'
+  ...
+# Subtest: opening an invitation is inert and bounded
+ok 4 - opening an invitation is inert and bounded
+  ---
+  duration_ms: 0.775762
+  type: 'test'
+  ...
+# Subtest: firm and indicative prices are not mislabeled as guaranteed balances
+ok 5 - firm and indicative prices are not mislabeled as guaranteed balances
+  ---
+  duration_ms: 0.798843
+  type: 'test'
+  ...
+# Subtest: native preparation sends one request object and does not execute
+ok 6 - native preparation sends one request object and does not execute
+  ---
+  duration_ms: 1.913414
+  type: 'test'
+  ...
+# Subtest: requester-bound quotes distinguish a provider refusal from waiting for a reply
+ok 7 - requester-bound quotes distinguish a provider refusal from waiting for a reply
+  ---
+  duration_ms: 15.581178
+  type: 'test'
+  ...
+# Subtest: offerRows isolates malformed offers, invalid expiries, bad tiers, and negative net receive
+not ok 8 - offerRows isolates malformed offers, invalid expiries, bad tiers, and negative net receive
+  ---
+  duration_ms: 0.548185
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/w27-s5/gui/atlas/tests/swapnet-market.test.mjs:71:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'body')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    file:///home/antigravity/btx-daily-run/worktrees/w27-s5/gui/atlas/web/core/swapnet-market.js:18:20
+    Array.flatMap (<anonymous>)
+    offerRows (file:///home/antigravity/btx-daily-run/worktrees/w27-s5/gui/atlas/web/core/swapnet-market.js:17:30)
+    TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w27-s5/gui/atlas/tests/swapnet-market.test.mjs:108:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SwapNet Markets renders valid offers even when catalog includes malformed offers or tiers
+not ok 9 - SwapNet Markets renders valid offers even when catalog includes malformed offers or tiers
+  ---
+  duration_ms: 11.33529
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/w27-s5/gui/atlas/tests/swapnet-market.test.mjs:117:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(root.textContent.includes('Provider: good-maker'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w27-s5/gui/atlas/tests/swapnet-market.test.mjs:140:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 5
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 233.992732
