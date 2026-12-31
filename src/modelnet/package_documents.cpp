@@ -837,7 +837,7 @@ bool ExtractPackageDocuments(const UniValue& core, const std::string& dest_dir, 
             err = (errno == EEXIST) ? "overwrite refused" : "extract open failed";
             return false;
         }
-        const int n = ModelWrite(fd, doc.text.data(), static_cast<unsigned int>(doc.text.size()));
+        const auto n = ModelWrite(fd, doc.text.data(), doc.text.size());
         ModelCloseFile(fd);
         if (n < 0 || static_cast<size_t>(n) != doc.text.size()) {
             ModelUnlink(cur.c_str());

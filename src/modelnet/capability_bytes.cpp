@@ -529,7 +529,7 @@ bool MaterializeCompleteFile(const std::vector<std::vector<unsigned char>>& piec
     }
     size_t written = 0;
     while (written < metadata.size()) {
-        const int count = ModelWrite(sidecar_fd, metadata.data() + written, static_cast<unsigned int>(metadata.size() - written));
+        const auto count = ModelWrite(sidecar_fd, metadata.data() + written, metadata.size() - written);
         if (count < 0 && errno == EINTR) continue;
         if (count <= 0) break;
         written += static_cast<size_t>(count);

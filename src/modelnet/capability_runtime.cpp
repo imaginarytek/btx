@@ -436,7 +436,7 @@ bool WriteTempSafeTensors(Span<const unsigned char> verified, fs::path& dir, std
     }
     size_t off = 0;
     while (off < verified.size()) {
-        const int n = ModelWrite(fd, verified.data() + off, static_cast<unsigned int>(verified.size() - off));
+        const auto n = ModelWrite(fd, verified.data() + off, verified.size() - off);
         if (n < 0 && errno == EINTR) continue;
         if (n <= 0) {
             err = "write temp safetensors";

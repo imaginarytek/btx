@@ -164,7 +164,7 @@ bool ExclusiveNofollowWrite(const fs::path& root, const std::string& dest_path, 
     }
     size_t written = 0;
     while (written < bytes.size()) {
-        const int n = ModelWrite(fd, bytes.data() + written, static_cast<unsigned int>(bytes.size() - written));
+        const auto n = ModelWrite(fd, bytes.data() + written, bytes.size() - written);
         if (n < 0) {
             if (errno == EINTR) continue;
             ModelCloseFile(fd);

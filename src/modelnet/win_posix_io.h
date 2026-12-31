@@ -6,9 +6,14 @@
 #define BITCOIN_MODELNET_WIN_POSIX_IO_H
 
 #include <fcntl.h>
+#include <cstddef>
 #ifdef _WIN32
 #include <io.h>
+#include <limits.h>
 #include <winsock2.h>
+#else
+#include <sys/types.h>
+#include <unistd.h>
 #endif
 
 namespace modelnet {
@@ -47,23 +52,31 @@ inline int ModelCloseSock(int fd)
 #endif
 }
 
-inline int ModelWrite(int fd, const void* buf, unsigned int n)
-{
 #ifdef _WIN32
-    return ::_write(fd, buf, n);
-#else
-    return static_cast<int>(::write(fd, buf, n));
-#endif
+inline int ModelWrite(int fd, const void* buf, size_t n)
+{
+    // _write takes unsigned int. Cap a single call so a larger request is a
+    // short write the caller can continue, not a truncated length.
+    const unsigned int chunk = n > static_cast<size_t>(UINT_MAX) ? UINT_MAX : static_cast<unsigned int>(n);
+    return ::_write(fd, buf, chunk);
 }
 
-inline int ModelRead(int fd, void* buf, unsigned int n)
+inline int ModelRead(int fd, void* buf, size_t n)
 {
-#ifdef _WIN32
-    return ::_read(fd, buf, n);
-#else
-    return static_cast<int>(::read(fd, buf, n));
-#endif
+    const unsigned int chunk = n > static_cast<size_t>(UINT_MAX) ? UINT_MAX : static_cast<unsigned int>(n);
+    return ::_read(fd, buf, chunk);
 }
+#else
+inline ssize_t ModelWrite(int fd, const void* buf, size_t n)
+{
+    return ::write(fd, buf, n);
+}
+
+inline ssize_t ModelRead(int fd, void* buf, size_t n)
+{
+    return ::read(fd, buf, n);
+}
+#endif
 
 inline int ModelUnlink(const char* path)
 {
