@@ -1868,6 +1868,80 @@ void NotifyActiveChainBlockConnected(int32_t height,
     EraseWithdrawnLocalVote(height, connected_hash);
 }
 
+size_t ReleaseLocalVotesOutsideBlockIndex(
+    const std::function<bool(const uint256&)>& in_block_index)
+{
+    if (!in_block_index) return 0;
+    // Copy first: in_block_index takes cs_main, which is ordered before g_mutex.
+    std::vector<std::pair<int32_t, uint256>> local_votes;
+    {
+        std::lock_guard lock{g_mutex};
+        local_votes.reserve(g_local_signed_hash_by_height.size());
+        for (const auto& [height, hash] : g_local_signed_hash_by_height) {
+            if (height < 0 || hash.IsNull()) continue;
+            local_votes.emplace_back(height, hash);
+        }
+    }
+    auto store{Store()};
+    if (store) {
+        const auto local_pq{store->LocalPqPubKey()};
+        if (local_pq.has_value()) {
+            std::map<int32_t, std::set<uint256>> quorum_hashes;
+            {
+                std::lock_guard lock{g_mutex};
+                quorum_hashes = g_quorum_hashes_by_height;
+            }
+            for (const auto& [height, hashes] : quorum_hashes) {
+                for (const auto& hash : hashes) {
+                    if (height < 0 || hash.IsNull()) continue;
+                    const bool already{
+                        std::any_of(local_votes.begin(), local_votes.end(),
+                                    [&](const auto& vote) {
+                                        return vote.first == height &&
+                                               vote.second == hash;
+                                    })};
+                    if (already) continue;
+                    for (const auto& attestation :
+                         store->GetPqAttestations(hash, height)) {
+                        if (attestation.signer == *local_pq) {
+                            local_votes.emplace_back(height, hash);
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    size_t released{0};
+    for (const auto& [height, hash] : local_votes) {
+        if (in_block_index(hash)) continue;
+        // Same occupancy release as a validated disconnect: mark the hash off
+        // the active chain, drop the local-signature hint, and withdraw the
+        // live local vote. A competing quorum whose hash is still indexed is
+        // left untouched.
+        (void)NotifyActiveChainBlockDisconnected(height, hash);
+        if (store) {
+            (void)store->WithdrawLocalVote(height, hash);
+        }
+        {
+            std::lock_guard lock{g_mutex};
+            const auto it{g_local_signed_hash_by_height.find(height)};
+            if (it != g_local_signed_hash_by_height.end() &&
+                it->second == hash) {
+                g_local_signed_hash_by_height.erase(it);
+            }
+        }
+        PersistWithdrawnLocalVote(height, hash);
+        ++released;
+    }
+    if (released != 0) {
+        LogPrintf("matmul: released %zu local vote(s) for blocks missing from "
+                  "the block index after restart\n",
+                  released);
+    }
+    return released;
+}
+
 size_t ClearMintedAttestations(int32_t from_height, int32_t to_height)
 {
     if (from_height > to_height) return 0;

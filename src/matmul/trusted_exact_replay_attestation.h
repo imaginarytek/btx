@@ -459,6 +459,15 @@ public:
                                             const uint256& disconnected_hash);
 
     /**
+     * Drop this process's own secp and PQ votes for `block_hash` at `height`.
+     * Used after restart when the mint slot was not restored: a disconnect
+     * analogue must still withdraw the live local vote so a replacement hash
+     * can be signed. Does not touch peer copies. Returns true if a local vote
+     * was removed.
+     */
+    bool WithdrawLocalVote(int32_t height, const uint256& block_hash);
+
+    /**
      * Inverse of disconnect: the hash is on the active chain again, so its
      * pin quorum may occupy the mint slot once more.
      */

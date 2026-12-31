@@ -1340,6 +1340,45 @@ bool AttestationStore::NotifyActiveChainBlockDisconnected(
     return true;
 }
 
+bool AttestationStore::WithdrawLocalVote(int32_t height,
+                                         const uint256& block_hash)
+{
+    if (height < 0 || block_hash.IsNull()) return false;
+    if (!m_config.local_signer.has_value() && !m_config.local_pq_pk.has_value()) {
+        return false;
+    }
+    std::lock_guard lock{m_mutex};
+    const auto bucket_it{m_buckets.find(BlockKey{height, block_hash})};
+    if (bucket_it == m_buckets.end()) return false;
+    bool withdrew{false};
+    if (m_config.local_signer.has_value()) {
+        const CPubKey local_pk{m_config.local_signer->GetPubKey()};
+        const auto sig_it{bucket_it->second.attestations.find(local_pk)};
+        if (sig_it != bucket_it->second.attestations.end()) {
+            bucket_it->second.attestations.erase(sig_it);
+            if (m_attestation_count > 0) --m_attestation_count;
+            withdrew = true;
+        }
+    }
+    if (m_config.local_pq_pk.has_value()) {
+        const auto pq_it{
+            bucket_it->second.pq_attestations.find(*m_config.local_pq_pk)};
+        if (pq_it != bucket_it->second.pq_attestations.end()) {
+            bucket_it->second.pq_attestations.erase(pq_it);
+            if (m_attestation_count > 0) --m_attestation_count;
+            withdrew = true;
+        }
+    }
+    if (withdrew) {
+        if (bucket_it->second.attestations.empty() &&
+            bucket_it->second.pq_attestations.empty()) {
+            m_buckets.erase(bucket_it);
+        }
+        m_changed.notify_all();
+    }
+    return withdrew;
+}
+
 void AttestationStore::SeedOffActiveChain(int32_t height,
                                           const uint256& block_hash)
 {

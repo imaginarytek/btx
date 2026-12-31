@@ -4801,6 +4801,112 @@ BOOST_AUTO_TEST_CASE(sign_authoritative_height_occupied_after_durable_reload)
                 same == matmul::trusted::AddResult::Accepted);
 }
 
+BOOST_AUTO_TEST_CASE(restart_missing_index_vote_does_not_occupy_replacement)
+{
+    RuntimeReset reset;
+    const CKey signer{NewKey()};
+    const uint256 chain{Hex256('9')};
+    const uint256 context{Hex256('a')};
+    const uint256 first{Hex256('b')};
+    const uint256 newer{Hex256('c')};
+    const uint256 twin{Hex256('d')};
+    const fs::path archive{
+        m_args.GetDataDirNet() / "matmul_attestations_missing_index_restart.dat"};
+
+    auto configure = [&] {
+        matmul::trusted::StoreConfig config;
+        config.chain_id = chain;
+        config.replay_authority_context = context;
+        config.trusted_signers = {signer.GetPubKey()};
+        config.threshold = 1;
+        config.local_signer = signer;
+        config.max_blocks = 1;
+        config.max_attestations = 1;
+        std::string error;
+        BOOST_REQUIRE(node::matmul_trusted::Configure(
+            std::move(config), /*trusted_mirror=*/false,
+            /*serve=*/true, std::chrono::milliseconds{50}, error));
+    };
+
+    configure();
+    std::string error;
+    BOOST_REQUIRE(node::matmul_trusted::OpenPersistence(archive, error));
+    BOOST_REQUIRE(node::matmul_trusted::SignAuthoritative(first, 10) ==
+                  matmul::trusted::AddResult::Accepted);
+    BOOST_REQUIRE(node::matmul_trusted::SignAuthoritative(newer, 11) ==
+                  matmul::trusted::AddResult::Accepted);
+    BOOST_REQUIRE(node::matmul_trusted::FlushPersistence(error));
+    node::matmul_trusted::ResetForTest();
+
+    configure();
+    error.clear();
+    BOOST_REQUIRE(node::matmul_trusted::OpenPersistence(archive, error));
+    BOOST_CHECK(node::matmul_trusted::HasCompetingQuorum(twin, 10));
+    BOOST_CHECK(node::matmul_trusted::HasLocalSignatureAtHeight(twin, 10));
+    BOOST_CHECK(node::matmul_trusted::SignAuthoritative(twin, 10) ==
+                matmul::trusted::AddResult::HeightOccupied);
+
+    // Unclean stop: the signed hash never landed in the block index.
+    BOOST_CHECK_EQUAL(
+        node::matmul_trusted::ReleaseLocalVotesOutsideBlockIndex(
+            [&](const uint256& hash) { return hash != first; }),
+        1);
+    BOOST_CHECK(!node::matmul_trusted::HasLocalSignatureAtHeight(twin, 10));
+    BOOST_CHECK(!node::matmul_trusted::HasCompetingQuorum(twin, 10));
+    BOOST_CHECK(node::matmul_trusted::SignAuthoritative(twin, 10) ==
+                matmul::trusted::AddResult::Accepted);
+}
+
+BOOST_AUTO_TEST_CASE(restart_indexed_competing_quorum_still_occupies)
+{
+    RuntimeReset reset;
+    const CKey local{NewKey()};
+    const CKey other{NewKey()};
+    const uint256 chain{Hex256('5')};
+    const uint256 context{Hex256('6')};
+    const uint256 occupied{Hex256('7')};
+    const uint256 twin{Hex256('8')};
+    const uint256 missing{Hex256('9')};
+    matmul::trusted::StoreConfig config;
+    config.chain_id = chain;
+    config.replay_authority_context = context;
+    config.trusted_signers = {local.GetPubKey(), other.GetPubKey()};
+    config.threshold = 1;
+    config.local_signer = local;
+    std::string error;
+    BOOST_REQUIRE(node::matmul_trusted::Configure(
+        std::move(config), /*trusted_mirror=*/false,
+        /*serve=*/true, std::chrono::milliseconds{10}, error));
+
+    matmul::trusted::ExactReplayStatement statement;
+    statement.chain_id = chain;
+    statement.block_hash = occupied;
+    statement.block_height = 20;
+    statement.replay_authority_context = context;
+    const auto foreign{matmul::trusted::SignStatement(statement, other)};
+    BOOST_REQUIRE(foreign.has_value());
+    BOOST_REQUIRE(node::matmul_trusted::Add(*foreign, occupied, 20) ==
+                  matmul::trusted::AddResult::Accepted);
+    BOOST_CHECK(node::matmul_trusted::HasCompetingQuorum(twin, 20));
+
+    BOOST_REQUIRE(node::matmul_trusted::SignAuthoritative(missing, 21) ==
+                  matmul::trusted::AddResult::Accepted);
+
+    // Only the local vote whose hash is missing from the index is released.
+    // The indexed competing attestation at height 20 still occupies.
+    BOOST_CHECK_EQUAL(
+        node::matmul_trusted::ReleaseLocalVotesOutsideBlockIndex(
+            [&](const uint256& hash) { return hash != missing; }),
+        1);
+    BOOST_CHECK(node::matmul_trusted::HasCompetingQuorum(twin, 20));
+    BOOST_CHECK(node::matmul_trusted::SignAuthoritative(twin, 20) ==
+                matmul::trusted::AddResult::HeightOccupied);
+    BOOST_CHECK(!node::matmul_trusted::HasLocalSignatureAtHeight(
+        Hex256('e'), 21));
+    BOOST_CHECK(node::matmul_trusted::SignAuthoritative(Hex256('e'), 21) ==
+                matmul::trusted::AddResult::Accepted);
+}
+
 BOOST_AUTO_TEST_CASE(competing_quorum_survives_hint_window_eviction)
 {
     RuntimeReset reset;
