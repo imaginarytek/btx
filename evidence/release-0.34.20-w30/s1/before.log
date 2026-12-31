@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /tmp/w30-base-e03d4799/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 5 items
+
+../../tmp/w30-base-e03d4799/contrib/swapnet/tests/test_evm_undeployed_contract.py::test_empty_code_is_undeployed_not_unrecognized_runtime FAILED [ 20%]
+../../tmp/w30-base-e03d4799/contrib/swapnet/tests/test_evm_undeployed_contract.py::test_foreign_runtime_stays_contract_code PASSED [ 40%]
+../../tmp/w30-base-e03d4799/contrib/swapnet/tests/test_evm_undeployed_contract.py::test_listswapassets_reports_the_undeployed_operator_message FAILED [ 60%]
+../../tmp/w30-base-e03d4799/contrib/swapnet/tests/test_evm_undeployed_contract.py::test_present_matching_runtime_is_not_undeployed PASSED [ 80%]
+../../tmp/w30-base-e03d4799/contrib/swapnet/tests/test_evm_undeployed_contract.py::test_listswapassets_present_runtime_is_not_reported_undeployed PASSED [100%]
+
+=================================== FAILURES ===================================
+____________ test_empty_code_is_undeployed_not_unrecognized_runtime ____________
+
+    def test_empty_code_is_undeployed_not_unrecognized_runtime():
+        rpc = Rpc("0x")
+        with pytest.raises(SwapError) as error:
+            adapter(rpc).check_chain()
+>       assert error.value.code == "CONTRACT_UNDEPLOYED"
+E       AssertionError: assert 'CONTRACT_CODE' == 'CONTRACT_UNDEPLOYED'
+E         
+E         - CONTRACT_UNDEPLOYED
+E         + CONTRACT_CODE
+
+/tmp/w30-base-e03d4799/contrib/swapnet/tests/test_evm_undeployed_contract.py:50: AssertionError
+_________ test_listswapassets_reports_the_undeployed_operator_message __________
+
+    def test_listswapassets_reports_the_undeployed_operator_message():
+        driver = EVMDriver(ASSET, Rpc("0x"), None, Mock(), CONTRACT, RUNTIME_HASH)
+        app = Mock(drivers={ASSET: driver})
+        row, = Application.rpc_listswapassets(app, None)["assets"]
+        assert row["ready"] is False
+>       assert row["reason"] == "CONTRACT_UNDEPLOYED"
+E       AssertionError: assert 'CONTRACT_CODE' == 'CONTRACT_UNDEPLOYED'
+E         
+E         - CONTRACT_UNDEPLOYED
+E         + CONTRACT_CODE
+
+/tmp/w30-base-e03d4799/contrib/swapnet/tests/test_evm_undeployed_contract.py:70: AssertionError
+========================= 2 failed, 3 passed in 0.32s ==========================

@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/w30-s1/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 5 items
+
+btx-daily-run/worktrees/w30-s1/contrib/swapnet/tests/test_evm_undeployed_contract.py::test_empty_code_is_undeployed_not_unrecognized_runtime PASSED [ 20%]
+btx-daily-run/worktrees/w30-s1/contrib/swapnet/tests/test_evm_undeployed_contract.py::test_foreign_runtime_stays_contract_code PASSED [ 40%]
+btx-daily-run/worktrees/w30-s1/contrib/swapnet/tests/test_evm_undeployed_contract.py::test_listswapassets_reports_the_undeployed_operator_message PASSED [ 60%]
+btx-daily-run/worktrees/w30-s1/contrib/swapnet/tests/test_evm_undeployed_contract.py::test_present_matching_runtime_is_not_undeployed PASSED [ 80%]
+btx-daily-run/worktrees/w30-s1/contrib/swapnet/tests/test_evm_undeployed_contract.py::test_listswapassets_present_runtime_is_not_reported_undeployed PASSED [100%]
+
+============================== 5 passed in 0.18s ===============================
