@@ -11,6 +11,7 @@
 
 #include <crypto/common.h>
 #include <crypto/sha256.h>
+#include <hash.h>
 #include <modelnet/community.h>
 #include <modelnet/crypto.h>
 #ifdef BTX_WITH_CRYPTOCORE
@@ -1938,6 +1939,8 @@ struct Pq1Session {
     std::string required_network;
     bool network_verified{false};
     bool checking_network{false};
+    /** Override TOFU pin key. Empty uses host:port. Inner relay circuits must not pin the relay address. */
+    std::string pin_key;
 
     ~Pq1Session() { Close(); }
 
@@ -2147,6 +2150,35 @@ struct Pq1Session {
         }
         transport_pin = pin.Hex();
         return HandshakeResult::OK;
+    }
+
+    /** Strict PQ1 client handshake on an already-connected circuit fd. */
+    bool AdoptConnected(Pq1Context& ctx, int adopted_fd, const std::string& h, uint16_t p, std::string& err)
+    {
+        Close();
+        pq = &ctx;
+        host = h;
+        port = p;
+        fd = adopted_fd;
+        if (!ctx.Ready()) {
+            err = "PQ1 not ready";
+            Close();
+            return false;
+        }
+        if (!GlobalConnLimits().TryOutbound()) {
+            err = "outbound connection ceiling";
+            Close();
+            return false;
+        }
+        outbound_held = true;
+        SetPq1SocketOpts(fd, true);
+        std::string try_err;
+        const std::string key = pin_key.empty() ? (h + ":" + std::to_string(p)) : pin_key;
+        const HandshakeResult result{Handshake(ctx, key, err, try_err)};
+        if (result == HandshakeResult::OK) return true;
+        if (err.empty()) err = try_err.empty() ? "PQ1 handshake failed" : try_err;
+        Close();
+        return false;
     }
 
     bool Ensure(std::string& err)
@@ -2519,6 +2551,7 @@ struct SwarmRuntime {
     std::string bind;
     bool relay{false};
     bool host{false};
+    bool public_host_reachable{false};
     std::atomic<uint64_t> bytes_served_while_partial{0};
     std::atomic<uint64_t> pex_received{0};
     std::atomic<uint64_t> pex_accepted{0};
@@ -2532,8 +2565,13 @@ struct SwarmRuntime {
     int providers_known{0};
     ReachabilityTracker reach;
     RelayTable relays;
+    RelayCircuitHub circuits;
     RoutingTable routes;
     ProviderCache providers;
+    std::string nat_relay_peer;
+    std::string nat_reservation_id;
+    std::string nat_relay_error;
+    bool nat_relay_healthy{false};
     NetworkEpoch net_epoch;
     std::mutex conn_mu;
     std::atomic<int> hole_punch_attempts{0};
@@ -4132,6 +4170,7 @@ bool HandleNativeRequest(ModelCatalog& cat, const NativeRequest& req, NativeResp
                                         ? body["service_id"].get_str() : "";
         rr.reservation_id = body.exists("reservation_id") && body["reservation_id"].isStr()
                                 ? body["reservation_id"].get_str() : "";
+        rr.reverse = body.exists("reverse") && body["reverse"].isBool() && body["reverse"].get_bool();
         std::string err;
         if (!ValidateRelayConnect(rr, g_swarm.relay, err)) {
             resp.status = 403;
@@ -4140,22 +4179,29 @@ bool HandleNativeRequest(ModelCatalog& cat, const NativeRequest& req, NativeResp
         }
         RelayReservation rsvp;
         std::shared_ptr<void> relay_conn;
+        std::string circuit_id;
         {
             std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
             if (!g_swarm.relays.Get(rr.reservation_id, rsvp)) {
                 err = "no reservation";
-            } else if (rsvp.relay_endpoint != rr.endpoint) {
+            } else if (!rsvp.reverse && rsvp.relay_endpoint != rr.endpoint) {
                 err = "endpoint mismatch";
             } else if (!rr.presented_service_id.empty() && rr.presented_service_id != rsvp.service_id) {
                 err = "identity mismatch";
-            } else if (!g_swarm.relays.AllowForward(rr.reservation_id, 0, ConnNowMs(), err)) {
+            } else if (!rsvp.reverse && !g_swarm.relays.AllowForward(rr.reservation_id, 0, ConnNowMs(), err)) {
+                // err already set
+            } else if (rsvp.reverse && !g_swarm.circuits.Create(rr.reservation_id, ConnNowMs(), circuit_id, err)) {
                 // err already set
             } else {
                 err.clear();
-                relay_conn = std::shared_ptr<void>(nullptr, [id = rr.reservation_id](void*) {
-                    std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
-                    g_swarm.relays.CloseConn(id);
-                });
+                if (!rsvp.reverse) {
+                    relay_conn = std::shared_ptr<void>(nullptr, [id = rr.reservation_id](void*) {
+                        std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
+                        g_swarm.relays.CloseConn(id);
+                    });
+                } else {
+                    (void)g_swarm.relays.Touch(rr.reservation_id, ConnNowMs());
+                }
             }
         }
         if (!err.empty()) {
@@ -4165,15 +4211,17 @@ bool HandleNativeRequest(ModelCatalog& cat, const NativeRequest& req, NativeResp
         }
         std::string host;
         uint16_t port = 0;
-        if (!SplitListenBind(rr.endpoint, host, port)) {
-            resp.status = 400;
-            resp.body = JsonError("BAD_ENDPOINT", "host:port");
-            return true;
-        }
-        if (S3HostBlockedAsMetadata(host)) {
-            resp.status = 403;
-            resp.body = JsonError("RELAY_REJECT", "relay dial target blocked");
-            return true;
+        if (!rsvp.reverse) {
+            if (!SplitListenBind(rr.endpoint, host, port)) {
+                resp.status = 400;
+                resp.body = JsonError("BAD_ENDPOINT", "host:port");
+                return true;
+            }
+            if (S3HostBlockedAsMetadata(host)) {
+                resp.status = 403;
+                resp.body = JsonError("RELAY_REJECT", "relay dial target blocked");
+                return true;
+            }
         }
         resp.status = 200;
         UniValue o(UniValue::VOBJ);
@@ -4182,6 +4230,16 @@ bool HandleNativeRequest(ModelCatalog& cat, const NativeRequest& req, NativeResp
         o.pushKV("inner_pq1", true);
         o.pushKV("relay_impersonation", false);
         resp.body = o.write();
+        if (rsvp.reverse) {
+            o.pushKV("reverse", true);
+            o.pushKV("circuit_id", circuit_id);
+            resp.body = o.write();
+            resp.splice_reverse = true;
+            resp.splice_circuit_id = circuit_id;
+            resp.splice_reservation_id = rr.reservation_id;
+            resp.relay_conn = std::move(relay_conn);
+            return true;
+        }
         resp.splice_tcp = true;
         resp.splice_host = host;
         resp.splice_port = port;
@@ -4241,15 +4299,17 @@ bool HandleNativeRequest(ModelCatalog& cat, const NativeRequest& req, NativeResp
             resp.body = JsonError("RESERVE_REJECT", "relay reservations require a transport peer");
             return true;
         }
+        const bool reverse = body.exists("mode") && body["mode"].isStr() && body["mode"].get_str() == "reverse";
         const std::string endpoint = body.exists("relay_endpoint") ? body["relay_endpoint"].get_str() : "";
         std::string host;
         uint16_t port = 0;
-        if (!SplitListenBind(endpoint, host, port) || port != DEFAULT_MODEL_PORT) {
+        if (!SplitListenBind(endpoint, host, port) || (!reverse && port != DEFAULT_MODEL_PORT)) {
             resp.status = 403;
-            resp.body = JsonError("RESERVE_REJECT", "relay_endpoint must be host:29447");
+            resp.body = JsonError("RESERVE_REJECT", reverse ? "relay_endpoint must be host:port"
+                                                            : "relay_endpoint must be host:29447");
             return true;
         }
-        if (!req.peer_addr.empty() && host != req.peer_addr) {
+        if (!reverse && !req.peer_addr.empty() && host != req.peer_addr) {
             resp.status = 403;
             resp.body = JsonError("RESERVE_REJECT", "relay_endpoint host must match transport peer");
             return true;
@@ -4257,10 +4317,12 @@ bool HandleNativeRequest(ModelCatalog& cat, const NativeRequest& req, NativeResp
         RelayReservation out;
         std::string err;
         std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
-        if (!g_swarm.relays.Reserve(req.transport_pin.empty() ? req.peer_addr : req.transport_pin,
-                                    req.peer_netgroup.empty() ? req.peer_addr : req.peer_netgroup,
-                                    endpoint,
-                                    ConnNowMs(), out, err)) {
+        const std::string service_id = req.transport_pin.empty() ? req.peer_addr : req.transport_pin;
+        const std::string netgroup = req.peer_netgroup.empty() ? req.peer_addr : req.peer_netgroup;
+        const bool reserved = reverse
+            ? g_swarm.relays.ReserveReverse(service_id, netgroup, endpoint, req.transport_pin, ConnNowMs(), out, err)
+            : g_swarm.relays.Reserve(service_id, netgroup, endpoint, ConnNowMs(), out, err);
+        if (!reserved) {
             resp.status = 403;
             resp.body = JsonError("RESERVE_REJECT", err);
             return true;
@@ -4271,7 +4333,51 @@ bool HandleNativeRequest(ModelCatalog& cat, const NativeRequest& req, NativeResp
         o.pushKV("expiry_ms", out.expiry_ms);
         o.pushKV("byte_ceiling", static_cast<int>(out.byte_ceiling));
         o.pushKV("inner_pq1", true);
+        o.pushKV("reverse", out.reverse);
         o.pushKV("automatic_spend_atoms", 0);
+        resp.body = o.write();
+        return true;
+    }
+    if (req.path == root + "ext/relay/poll" && req.method == "POST") {
+        UniValue body;
+        if (!body.read(req.body) || !body.isObject()) {
+            resp.status = 400;
+            resp.body = JsonError("BAD_JSON", "poll body");
+            return true;
+        }
+        if (!g_swarm.relay) {
+            resp.status = 403;
+            resp.body = JsonError("RELAY_DISABLED", "relay reservations require -modelrelay");
+            return true;
+        }
+        const std::string reservation_id = body.exists("reservation_id") && body["reservation_id"].isStr()
+                                               ? body["reservation_id"].get_str() : "";
+        RelayReservation rsvp;
+        std::string err;
+        std::vector<std::string> pending;
+        {
+            std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
+            if (!g_swarm.relays.Get(reservation_id, rsvp) || !rsvp.reverse) {
+                err = "no reverse reservation";
+            } else if (!rsvp.reserver_pin.empty() && !req.transport_pin.empty() && rsvp.reserver_pin != req.transport_pin) {
+                err = "reservation owner";
+            } else if (!g_swarm.relays.Touch(reservation_id, ConnNowMs())) {
+                err = "expired";
+            } else {
+                pending = g_swarm.circuits.PendingFor(reservation_id);
+            }
+        }
+        if (!err.empty()) {
+            resp.status = 403;
+            resp.body = JsonError("RELAY_REJECT", err);
+            return true;
+        }
+        UniValue arr(UniValue::VARR);
+        for (const auto& id : pending) arr.push_back(id);
+        UniValue o(UniValue::VOBJ);
+        o.pushKV("schema_version", 2);
+        o.pushKV("circuits", arr);
+        o.pushKV("inner_pq1", true);
         resp.body = o.write();
         return true;
     }
@@ -4372,6 +4478,40 @@ bool HandleNativeRequest(ModelCatalog& cat, const NativeRequest& req, NativeResp
         UniValue o(UniValue::VOBJ);
         o.pushKV("schema_version", 2);
         o.pushKV("records", arr);
+        o.pushKV("authoritative", false);
+        resp.body = o.write();
+        return true;
+    }
+    if (req.path == root + "ext/search/announce" && req.method == "POST") {
+        UniValue body;
+        if (!body.read(req.body) || !body.isObject()) {
+            resp.status = 400;
+            resp.body = JsonError("BAD_JSON", "search announce");
+            return true;
+        }
+        if (!body.exists("records") || !body["records"].isArray()) {
+            resp.status = 400;
+            resp.body = JsonError("INVALID_PARAMETER", "records");
+            return true;
+        }
+        EnsureSearchBound();
+        int accepted = 0;
+        std::string origin = req.peer_addr.empty() ? req.transport_pin : req.peer_addr;
+        for (const auto& recj : body["records"].getValues()) {
+            if (!recj.isObject()) continue;
+            ModelSearchRecord rec;
+            std::string ierr;
+            if (!SearchRecordFromJson(recj, rec, ierr)) continue;
+            if (!VerifySearchRecord(rec, ConnNowMs(), ierr)) continue;
+            std::lock_guard<std::mutex> lock(g_search_mu);
+            if (g_search_idx.Put(rec, ConnNowMs(), ierr, origin)) {
+                AfterIndexPut(rec, ConnNowMs());
+                ++accepted;
+            }
+        }
+        UniValue o(UniValue::VOBJ);
+        o.pushKV("schema_version", 2);
+        o.pushKV("accepted", accepted);
         o.pushKV("authoritative", false);
         resp.body = o.write();
         return true;
@@ -5051,7 +5191,12 @@ static bool RetrieveFreeFromPeerScoped(ModelCatalog& cat, Pq1Context& pq, const 
                                       const fs::path& pinfile, RetrieveProgress* progress,
                                       const std::vector<std::string>& extra_peers, bool automatic,
                                       std::optional<Digest48>* active_artifact,
-                                      std::optional<Digest48>* created_entry);
+                                      std::optional<Digest48>* created_entry,
+                                      Pq1Session* adopted = nullptr);
+
+static void RefreshProviderLookup(ModelCatalog& cat, Pq1Context& pq, const fs::path& pinfile, const Digest48& model_id);
+static bool OpenRelayCircuitSession(Pq1Context& pq, const fs::path& pinfile, const std::string& relay_ep,
+                                    const std::string& reservation_id, Pq1Session& inner, std::string& err);
 
 namespace {
 
@@ -5442,6 +5587,61 @@ void LaunchRetrieveWorker(const std::shared_ptr<RetrieveJob>& job, ModelCatalog&
                     return;
                 }
             }
+            if (!job->automatic) {
+                RefreshProviderLookup(cat, pq, pinfile, model_id);
+                std::vector<ProviderRecord> relay_recs;
+                {
+                    std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
+                    for (const auto& rec : g_swarm.providers.Get(model_id, ConnNowMs())) {
+                        if (rec.reachability_kind == "relay" && !rec.reservation_id.empty() && !rec.endpoints.empty()) {
+                            relay_recs.push_back(rec);
+                        }
+                    }
+                }
+                bool relay_ok = false;
+                for (const auto& rec : relay_recs) {
+                    const std::string key = rec.endpoints.front() + "/" + rec.reservation_id;
+                    if (failed_peers.count(key)) continue;
+                    Pq1Session inner;
+                    std::string rerr;
+                    if (!OpenRelayCircuitSession(pq, pinfile, rec.endpoints.front(), rec.reservation_id, inner, rerr)) {
+                        failed_peers.insert(key);
+                        last_err = rerr.empty() ? "RELAY_REQUIRED: relay circuit failed" : rerr;
+                        continue;
+                    }
+                    std::string host;
+                    uint16_t port = 0;
+                    (void)SplitHostPort(rec.endpoints.front(), host, port);
+                    if (RetrieveFreeFromPeerScoped(cat, pq, host, port, model_id, rerr, &job->cancel,
+                                                   pinfile, &job->progress, {}, job->automatic, &active_artifact,
+                                                   &created_entry, &inner)) {
+                        relay_ok = true;
+                        std::string seed_err;
+                        DemandSeedIfDownloadable(cat, model_id, seed_err);
+                        CatalogEntry got;
+                        UniValue r(UniValue::VOBJ);
+                        r.pushKV("schema_version", 2);
+                        r.pushKV("plan", "FREE");
+                        r.pushKV("status", "retrieved");
+                        r.pushKV("seeded", cat.Find(model_id, got) && got.seeded);
+                        r.pushKV("propagation", "demand");
+                        r.pushKV("model_id", model_id.Hex());
+                        r.pushKV("path", "relay");
+                        end_transfer();
+                        {
+                            std::lock_guard<std::mutex> lock(job->mu);
+                            job->last_err.clear();
+                            job->result = std::move(r);
+                            job->status = "done";
+                        }
+                        PersistRetrieveJobs();
+                        return;
+                    }
+                    failed_peers.insert(key);
+                    last_err = rerr;
+                }
+                (void)relay_ok;
+            }
             std::string peer;
             auto peers = current_peers();
             if (!next_peer.empty()) {
@@ -5456,6 +5656,12 @@ void LaunchRetrieveWorker(const std::shared_ptr<RetrieveJob>& job, ModelCatalog&
                 }
             }
             if (peer.empty()) {
+                if (last_err.empty()) {
+                    std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
+                    if (g_swarm.host && !g_swarm.public_host_reachable && !g_swarm.nat_relay_healthy) {
+                        last_err = "RELAY_REQUIRED: NAT host needs a reachable -modelrelay peer";
+                    }
+                }
                 failed(last_err.empty() ? "retrieve failed" : last_err);
                 return;
             }
@@ -6082,6 +6288,23 @@ bool ImportAndPublish(ModelCatalog& cat, const std::string& path, bool pin, bool
         "getmodeltransfers",
     }));
     result.pushKV("automatic_spend_atoms", 0);
+    {
+        std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
+        const bool need_relay = g_swarm.host && !g_runtime.public_host_reachable;
+        result.pushKV("nat_limited", !g_runtime.public_host_reachable);
+        result.pushKV("relay_required", need_relay && !g_swarm.nat_relay_healthy);
+        result.pushKV("relay_healthy", g_swarm.nat_relay_healthy);
+        if (need_relay && !g_swarm.nat_relay_healthy) {
+            result.pushKV("remote_acquire", "unavailable");
+            result.pushKV("relay_error", g_swarm.nat_relay_error.empty()
+                ? "RELAY_REQUIRED: NAT host needs a reachable -modelrelay peer"
+                : g_swarm.nat_relay_error);
+        } else if (g_swarm.nat_relay_healthy) {
+            result.pushKV("remote_acquire", "relay");
+        } else {
+            result.pushKV("remote_acquire", g_runtime.public_host_reachable ? "direct" : "local");
+        }
+    }
     PublishCatalogToCloud(cat, e, result);
     return true;
 }
@@ -7937,6 +8160,19 @@ bool DispatchHelperRpc(ModelCatalog& cat, const UniValue& request, UniValue& res
         result.pushKV("nat_limited", !g_runtime.public_host_reachable);
         result.pushKV("nat_status", ModelNatStatusName(g_swarm.nat.status));
         result.pushKV("relay_status", g_swarm.relay ? "optional" : "off");
+        {
+            std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
+            const bool need_relay = g_swarm.host && !g_runtime.public_host_reachable;
+            result.pushKV("relay_required", need_relay && !g_swarm.nat_relay_healthy);
+            result.pushKV("relay_healthy", g_swarm.nat_relay_healthy);
+            result.pushKV("relay_peer", g_swarm.nat_relay_peer);
+            result.pushKV("relay_reservation_id", g_swarm.nat_reservation_id);
+            if (need_relay && !g_swarm.nat_relay_healthy) {
+                result.pushKV("relay_error", g_swarm.nat_relay_error.empty()
+                    ? "RELAY_REQUIRED: NAT host needs a reachable -modelrelay peer"
+                    : g_swarm.nat_relay_error);
+            }
+        }
         result.pushKV("peers_connected", GlobalConnLimits().Inbound() + GlobalConnLimits().Outbound());
         result.pushKV("native_participation", NativeParticipationJson(cat));
         result.pushKV("providers_known", g_swarm.providers_known);
@@ -8067,8 +8303,53 @@ bool DispatchHelperRpc(ModelCatalog& cat, const UniValue& request, UniValue& res
         LookupBudget budget;
         budget.start_ms = ConnNowMs();
         std::vector<ProviderRecord> found;
-        std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
-        (void)LookupStep(g_swarm.routes, g_swarm.providers, id, budget, ConnNowMs(), found, err);
+        std::vector<RouteContact> contacts;
+        {
+            std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
+            (void)LookupStep(g_swarm.routes, g_swarm.providers, id, budget, ConnNowMs(), found, err);
+            if (found.empty()) contacts = g_swarm.routes.Closest(id, static_cast<size_t>(LOOKUP_PARALLEL));
+        }
+        if (found.empty()) {
+            for (const auto& ep : cat.Peers()) {
+                bool seen = false;
+                for (const auto& c : contacts) {
+                    if (c.endpoint == ep) { seen = true; break; }
+                }
+                if (seen) continue;
+                RouteContact rc;
+                rc.endpoint = ep;
+                contacts.push_back(rc);
+                if (static_cast<int>(contacts.size()) >= LOOKUP_MAX_QUERIES) break;
+            }
+        }
+        if (found.empty() && !contacts.empty()) {
+            Pq1Context pq;
+            std::string tls_err;
+            const fs::path pinfile = HelperDir(cat) / "tls" / "pins.json";
+            if (LoadPq1Identity(pq, HelperDir(cat), tls_err)) {
+                UniValue q(UniValue::VOBJ);
+                q.pushKV("resource", id.Hex());
+                for (const auto& c : contacts) {
+                    if (budget.queries >= budget.max_queries) break;
+                    if (budget.start_ms > 0 && ConnNowMs() - budget.start_ms > budget.max_ms) break;
+                    ++budget.queries;
+                    UniValue reply;
+                    bool timed = false;
+                    std::string perr;
+                    if (!QueryExtPeer(pq, pinfile, c.endpoint, "ext/providers/get", q, reply, timed, perr)) continue;
+                    if (!reply.exists("records") || !reply["records"].isArray()) continue;
+                    std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
+                    for (const auto& recj : reply["records"].getValues()) {
+                        ProviderRecord rec;
+                        std::string ierr;
+                        if (!ProviderRecordFromJson(recj, rec, ierr)) continue;
+                        (void)g_swarm.providers.Put(rec, ConnNowMs(), ierr, c.endpoint);
+                    }
+                }
+            }
+            std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
+            found = g_swarm.providers.Get(id, ConnNowMs());
+        }
         g_swarm.last_provider_lookup.store(static_cast<int>(ConnNowMs() / 1000));
         g_swarm.provider_records_found.store(static_cast<int>(found.size()));
         UniValue arr(UniValue::VARR);
@@ -12389,12 +12670,147 @@ bool LoadPq1Identity(Pq1Context& pq, const fs::path& modeldir, std::string& err)
     return pq.LoadSelfSignedMlDsa(cert_pem, key_pem, err);
 }
 
+static int ConnectCircuitTcp(const std::string& host, uint16_t port, std::string& err)
+{
+    addrinfo hints{};
+    hints.ai_socktype = SOCK_STREAM;
+    hints.ai_family = AF_UNSPEC;
+    addrinfo* res = nullptr;
+    if (getaddrinfo(host.c_str(), std::to_string(port).c_str(), &hints, &res) != 0 || !res) {
+        err = "relay resolve failed";
+        return -1;
+    }
+    int fd = -1;
+    for (addrinfo* ai = res; ai; ai = ai->ai_next) {
+        fd = ::socket(ai->ai_family, ai->ai_socktype, ai->ai_protocol);
+        if (fd < 0) continue;
+        if (::connect(fd, ai->ai_addr, ai->ai_addrlen) == 0) break;
+        close(fd);
+        fd = -1;
+    }
+    freeaddrinfo(res);
+    if (fd < 0) err = "relay circuit connect failed";
+    return fd;
+}
+
+static bool WriteCircuitAttach(int fd, const std::string& circuit_id, RelayCircuitRole role, std::string& err)
+{
+    const std::string line = FormatRelayCircuitAttach(circuit_id, role);
+    size_t off = 0;
+    while (off < line.size()) {
+        const ssize_t n = ::send(fd, line.data() + off, line.size() - off, 0);
+        if (n <= 0) {
+            err = "relay circuit attach write";
+            return false;
+        }
+        off += static_cast<size_t>(n);
+    }
+    return true;
+}
+
+static void RefreshProviderLookup(ModelCatalog& cat, Pq1Context& pq, const fs::path& pinfile, const Digest48& model_id)
+{
+    std::vector<std::string> peers = cat.Peers();
+    {
+        std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
+        if (!g_swarm.providers.Get(model_id, ConnNowMs()).empty()) return;
+        for (const auto& c : g_swarm.routes.Closest(model_id, static_cast<size_t>(LOOKUP_PARALLEL))) {
+            if (std::find(peers.begin(), peers.end(), c.endpoint) == peers.end()) peers.push_back(c.endpoint);
+        }
+    }
+    UniValue q(UniValue::VOBJ);
+    q.pushKV("resource", model_id.Hex());
+    int queries = 0;
+    for (const auto& ep : peers) {
+        if (queries >= LOOKUP_MAX_QUERIES) break;
+        ++queries;
+        UniValue reply;
+        bool timed = false;
+        std::string perr;
+        if (!QueryExtPeer(pq, pinfile, ep, "ext/providers/get", q, reply, timed, perr)) continue;
+        if (!reply.exists("records") || !reply["records"].isArray()) continue;
+        std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
+        for (const auto& recj : reply["records"].getValues()) {
+            ProviderRecord rec;
+            std::string ierr;
+            if (!ProviderRecordFromJson(recj, rec, ierr)) continue;
+            (void)g_swarm.providers.Put(rec, ConnNowMs(), ierr, ep);
+        }
+        std::string host;
+        uint16_t port = 0;
+        if (SplitHostPort(ep, host, port)) {
+            RouteContact rc;
+            rc.endpoint = ep;
+            rc.netgroup = host;
+            rc.last_ok_ms = ConnNowMs();
+            const uint256 hashed = Hash(ep);
+            std::memcpy(rc.id.data.data(), hashed.begin(), 32);
+            (void)g_swarm.routes.Insert(rc, perr);
+        }
+    }
+}
+
+static bool OpenRelayCircuitSession(Pq1Context& pq, const fs::path& pinfile, const std::string& relay_ep,
+                                    const std::string& reservation_id, Pq1Session& inner, std::string& err)
+{
+    std::string host;
+    uint16_t port = 0;
+    if (!SplitHostPort(relay_ep, host, port)) {
+        err = "RELAY_REQUIRED: relay endpoint";
+        return false;
+    }
+    Pq1Session control;
+    control.pinfile = pinfile;
+    control.allow_loopback = true;
+    control.operator_named = true;
+    if (!control.Connect(pq, host, port, err)) {
+        if (err.empty()) err = "RELAY_REQUIRED: relay connect failed";
+        return false;
+    }
+    NativeRequest req;
+    NativeResponse resp;
+    req.method = "POST";
+    req.path = std::string(MODEL_HTTP_ROOT) + "ext/relay/connect";
+    UniValue body(UniValue::VOBJ);
+    body.pushKV("reservation_id", reservation_id);
+    body.pushKV("endpoint", relay_ep);
+    body.pushKV("reverse", true);
+    req.body = body.write();
+    if (!control.Request(req, resp, err) || resp.status != 200) {
+        if (err.empty()) err = "RELAY_REQUIRED: relay connect refused";
+        return false;
+    }
+    UniValue reply;
+    if (!reply.read(resp.body) || !reply.exists("circuit_id") || !reply["circuit_id"].isStr()) {
+        err = "RELAY_REQUIRED: relay circuit missing";
+        return false;
+    }
+    const std::string circuit_id = reply["circuit_id"].get_str();
+    const int fd = ConnectCircuitTcp(host, port, err);
+    if (fd < 0) return false;
+    if (!WriteCircuitAttach(fd, circuit_id, RelayCircuitRole::CLIENT, err)) {
+        close(fd);
+        return false;
+    }
+    inner.pinfile = pinfile;
+    inner.allow_loopback = true;
+    inner.operator_named = true;
+    inner.handshake_ms = 15000;
+    inner.pin_key = "relay-circuit:" + reservation_id;
+    if (!inner.AdoptConnected(pq, fd, host, port, err)) {
+        if (err.empty()) err = "RELAY_REQUIRED: inner PQ1 failed";
+        return false;
+    }
+    return true;
+}
+
 static bool RetrieveFreeFromPeerScoped(ModelCatalog& cat, Pq1Context& pq, const std::string& host, uint16_t port,
                                       const Digest48& model_id, std::string& err, std::atomic<bool>* stop,
                                       const fs::path& pinfile, RetrieveProgress* progress,
                                       const std::vector<std::string>& extra_peers, bool automatic,
                                       std::optional<Digest48>* active_artifact,
-                                      std::optional<Digest48>* created_entry)
+                                      std::optional<Digest48>* created_entry,
+                                      Pq1Session* adopted)
 {
     {
         std::string admission_code;
@@ -12446,9 +12862,12 @@ static bool RetrieveFreeFromPeerScoped(ModelCatalog& cat, Pq1Context& pq, const 
             sess.required_network = g_native_network;
         }
     };
-    Pq1Session sess;
-    configure_session(sess, host, port);
-    if (!sess.Connect(pq, host, port, err)) return false;
+    Pq1Session local_sess;
+    Pq1Session& sess = adopted ? *adopted : local_sess;
+    if (!adopted) {
+        configure_session(sess, host, port);
+        if (!sess.Connect(pq, host, port, err)) return false;
+    }
     NativeRequest req;
     NativeResponse resp;
     req.method = "POST";
@@ -13616,6 +14035,8 @@ bool CallUnixRpc(const fs::path& socket_path, const std::string& method, const U
 
 namespace {
 
+bool TryHandleRelayCircuitFd(int cfd, std::atomic<bool>* stop);
+
 int ConnectTcpTimed(const addrinfo* ai, int timeout_ms)
 {
     if (!ai) return -1;
@@ -13746,6 +14167,7 @@ struct Pq1Served {
 void HandlePq1Fd(int cfd, ModelCatalog& cat, Pq1Context& pq, std::atomic<bool>* stop, const fs::path& pinfile,
                  uint32_t netgroup, const std::string& peer_addr, Pq1Served* served)
 {
+    if (g_swarm.relay && TryHandleRelayCircuitFd(cfd, stop)) return;
     SetPq1SocketOpts(cfd, true);
     SSL* ssl = SSL_new(static_cast<SSL_CTX*>(pq.SslCtx()));
     if (!ssl) {
@@ -13881,6 +14303,7 @@ void HandlePq1Fd(int cfd, ModelCatalog& cat, Pq1Context& pq, std::atomic<bool>* 
             }
             if (!stream_ok || sent != nresp.stream_file_size) break;
         }
+        if (nresp.splice_reverse) break;
         if (nresp.splice_tcp && pq.EnrolledRuntime()) break;
         if (nresp.splice_tcp && !nresp.splice_host.empty() && nresp.splice_port) {
             int dfd = -1;
@@ -14016,6 +14439,136 @@ void HandlePq1Fd(int cfd, ModelCatalog& cat, Pq1Context& pq, std::atomic<bool>* 
     close(cfd);
 }
 
+void SpliceRawRelay(int a, int b, const std::string& reservation_id, std::atomic<bool>* stop)
+{
+    const auto splice_start = std::chrono::steady_clock::now();
+    while (!stop || !stop->load()) {
+        if (std::chrono::duration_cast<std::chrono::milliseconds>(
+                std::chrono::steady_clock::now() - splice_start)
+                .count() >= PQ1_CONN_MAX_MS) {
+            break;
+        }
+        pollfd pf[2]{};
+        pf[0].fd = a;
+        pf[0].events = POLLIN;
+        pf[1].fd = b;
+        pf[1].events = POLLIN;
+        const int pr = poll(pf, 2, 1000);
+        if (pr < 0) {
+            if (errno == EINTR) continue;
+            break;
+        }
+        if (pr == 0) continue;
+        if ((pf[0].revents & (POLLERR | POLLNVAL | POLLHUP)) || (pf[1].revents & (POLLERR | POLLNVAL | POLLHUP))) {
+            // Drain remaining bytes once more below if POLLIN is also set.
+        }
+        auto forward = [&](int from, int to) {
+            uint64_t granted;
+            {
+                std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
+                granted = g_swarm.relays.ReserveForwardBytes(reservation_id, 16384, ConnNowMs());
+            }
+            if (granted == 0) return false;
+            unsigned char buf[16384];
+            const int n = ::recv(from, buf, static_cast<size_t>(granted), 0);
+            if (n <= 0) {
+                std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
+                (void)g_swarm.relays.FinishForwardBytes(reservation_id, granted, 0, ConnNowMs());
+                return false;
+            }
+            size_t sent = 0;
+            while (sent < static_cast<size_t>(n)) {
+                const ssize_t w = ::send(to, buf + sent, static_cast<size_t>(n) - sent, 0);
+                if (w > 0) {
+                    sent += static_cast<size_t>(w);
+                    continue;
+                }
+                if (w < 0 && errno == EINTR) continue;
+                break;
+            }
+            std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
+            (void)g_swarm.relays.FinishForwardBytes(reservation_id, granted, sent, ConnNowMs());
+            return sent == static_cast<size_t>(n);
+        };
+        if ((pf[0].revents & POLLIN) && !forward(a, b)) break;
+        if ((pf[1].revents & POLLIN) && !forward(b, a)) break;
+        if ((pf[0].revents & (POLLERR | POLLNVAL)) || (pf[1].revents & (POLLERR | POLLNVAL))) break;
+    }
+    close(a);
+    close(b);
+    std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
+    g_swarm.relays.CloseConn(reservation_id);
+}
+
+bool TryHandleRelayCircuitFd(int cfd, std::atomic<bool>* stop)
+{
+    pollfd wait{};
+    wait.fd = cfd;
+    wait.events = POLLIN;
+    const int wr = poll(&wait, 1, 2000);
+    if (wr <= 0) return false;
+    char peek[16]{};
+    const ssize_t n = ::recv(cfd, peek, sizeof(peek) - 1, MSG_PEEK);
+    if (n <= 0) return false;
+    if (std::string(peek, peek + n).rfind(RELAY_CIRCUIT_MAGIC, 0) != 0) return false;
+    std::string line;
+    while (line.find('\n') == std::string::npos && line.size() < 128) {
+        if (stop && stop->load()) {
+            close(cfd);
+            return true;
+        }
+        char ch = 0;
+        const ssize_t r = ::recv(cfd, &ch, 1, 0);
+        if (r < 0 && (errno == EAGAIN || errno == EWOULDBLOCK || errno == EINTR)) {
+            pollfd more{};
+            more.fd = cfd;
+            more.events = POLLIN;
+            if (poll(&more, 1, 2000) <= 0) {
+                close(cfd);
+                return true;
+            }
+            continue;
+        }
+        if (r <= 0) {
+            close(cfd);
+            return true;
+        }
+        line.push_back(ch);
+    }
+    RelayCircuitAttach att;
+    std::string err;
+    if (!ParseRelayCircuitAttach(line, att, err)) {
+        close(cfd);
+        return true;
+    }
+    int client_fd = -1, host_fd = -1;
+    std::string reservation_id;
+    bool ready = false;
+    {
+        std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
+        ready = g_swarm.circuits.Attach(att.circuit_id, att.role, cfd, client_fd, host_fd, reservation_id, err);
+        if (!ready && err.empty()) {
+            // Waiting for the other side. The hub owns cfd now.
+            return true;
+        }
+        if (!ready) {
+            close(cfd);
+            return true;
+        }
+        RelayReservation rsvp;
+        if (!g_swarm.relays.Get(reservation_id, rsvp) ||
+            !g_swarm.relays.AllowForward(reservation_id, 0, ConnNowMs(), err)) {
+            close(client_fd);
+            close(host_fd);
+            return true;
+        }
+    }
+    std::thread([client_fd, host_fd, reservation_id, stop] {
+        SpliceRawRelay(client_fd, host_fd, reservation_id, stop);
+    }).detach();
+    return true;
+}
+
 struct WorkerJob {
     int fd{-1};
     bool unix_rpc{false};
@@ -14078,6 +14631,7 @@ static void RefreshAutoStorage(HelperConfig& cfg, ModelCatalog* cat)
         g_runtime.watch_dir = watch;
     }
     g_runtime.public_host_reachable = cfg.public_host_reachable;
+    g_swarm.public_host_reachable = cfg.public_host_reachable;
     g_swarm.host = cfg.host;
     if (cfg.storage_mode == StorageMode::DISABLED) {
         cfg.quota_bytes = 0;
@@ -14635,12 +15189,14 @@ int RunModelDaemon(HelperConfig cfg, std::atomic<bool>* stop)
         const bool mapped = g_swarm.nat.status == ModelNatStatus::MAPPED;
         cfg.public_host_reachable = mapped;
         g_runtime.public_host_reachable = mapped;
+        g_swarm.public_host_reachable = mapped;
         g_swarm.reach.SetListen(cfg.bind);
         if (mapped) g_swarm.reach.SetMapped(g_swarm.nat.external);
         RefreshAdvertisedHost(&cat);
     } else {
         g_swarm.nat.status = ModelNatStatus::DISABLED;
         cfg.public_host_reachable = false;
+        g_swarm.public_host_reachable = false;
         RefreshAdvertisedHost(&cat);
     }
     const fs::path pinfile = cfg.modeldir / "tls" / "pins.json";
@@ -14868,6 +15424,188 @@ int RunModelDaemon(HelperConfig cfg, std::atomic<bool>* stop)
         }
     });
 
+    std::thread nat_relay_thr([&] {
+        uint64_t seq = 1;
+        while (!stop->load()) {
+            for (int i = 0; i < 4 && !stop->load(); ++i) {
+                std::this_thread::sleep_for(std::chrono::milliseconds(250));
+            }
+            if (stop->load()) break;
+            try {
+                const bool nat_host = cfg.host && !g_runtime.public_host_reachable;
+                if (!nat_host) continue;
+                const auto peers = cat.Peers();
+                if (peers.empty()) {
+                    std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
+                    g_swarm.nat_relay_healthy = false;
+                    g_swarm.nat_relay_error = "RELAY_REQUIRED: NAT host needs a reachable -modelrelay peer";
+                    continue;
+                }
+                bool reserved = false;
+                std::string last_err = "RELAY_REQUIRED: no configured peer accepted a reverse relay reservation";
+                std::string held_ep;
+                std::string held_id;
+                {
+                    std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
+                    if (g_swarm.nat_relay_healthy) {
+                        held_ep = g_swarm.nat_relay_peer;
+                        held_id = g_swarm.nat_reservation_id;
+                    }
+                }
+                std::vector<std::string> try_peers = peers;
+                if (!held_ep.empty()) {
+                    try_peers.erase(std::remove(try_peers.begin(), try_peers.end(), held_ep), try_peers.end());
+                    try_peers.insert(try_peers.begin(), held_ep);
+                }
+                for (const auto& ep : try_peers) {
+                    std::string host;
+                    uint16_t port = 0;
+                    if (!SplitHostPort(ep, host, port)) continue;
+                    Pq1Session sess;
+                    std::string err;
+                    sess.pinfile = pinfile;
+                    sess.allow_loopback = true;
+                    sess.operator_named = true;
+                    sess.stop = stop;
+                    if (!sess.Connect(pq, host, port, err)) {
+                        last_err = err.empty() ? last_err : err;
+                        continue;
+                    }
+                    std::string reservation_id;
+                    if (!held_id.empty() && ep == held_ep) {
+                        NativeRequest poll0;
+                        NativeResponse poll0r;
+                        poll0.method = "POST";
+                        poll0.path = std::string(MODEL_HTTP_ROOT) + "ext/relay/poll";
+                        UniValue pb0(UniValue::VOBJ);
+                        pb0.pushKV("reservation_id", held_id);
+                        poll0.body = pb0.write();
+                        if (sess.Request(poll0, poll0r, err) && poll0r.status == 200) {
+                            reservation_id = held_id;
+                        }
+                    }
+                    if (reservation_id.empty()) {
+                        NativeRequest req;
+                        NativeResponse resp;
+                        req.method = "POST";
+                        req.path = std::string(MODEL_HTTP_ROOT) + "ext/relay/reserve";
+                        UniValue body(UniValue::VOBJ);
+                        body.pushKV("mode", "reverse");
+                        body.pushKV("relay_endpoint", ep);
+                        req.body = body.write();
+                        if (!sess.Request(req, resp, err) || resp.status != 200) {
+                            last_err = "RELAY_REQUIRED: peer is not a reachable -modelrelay";
+                            continue;
+                        }
+                        UniValue reply;
+                        if (!reply.read(resp.body) || !reply.exists("reservation_id")) continue;
+                        reservation_id = reply["reservation_id"].get_str();
+                    }
+                    {
+                        std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
+                        g_swarm.nat_relay_peer = ep;
+                        g_swarm.nat_reservation_id = reservation_id;
+                        g_swarm.nat_relay_healthy = true;
+                        g_swarm.nat_relay_error.clear();
+                        g_swarm.reach.SetRelay(ep);
+                        g_swarm.reach.NoteRelayHealthy(true, ConnNowMs());
+                        RouteContact rc;
+                        rc.endpoint = ep;
+                        rc.netgroup = host;
+                        rc.last_ok_ms = ConnNowMs();
+                        std::string ierr;
+                        const uint256 hashed = Hash(ep);
+                        std::memcpy(rc.id.data.data(), hashed.begin(), 32);
+                        (void)g_swarm.routes.Insert(rc, ierr);
+                    }
+                    reserved = true;
+
+                    UniValue recs(UniValue::VARR);
+                    {
+                        std::lock_guard<std::mutex> lock(g_search_mu);
+                        for (const auto& rec : g_search_idx.All()) {
+                            if (!rec.sig.empty()) recs.push_back(SearchRecordToJson(rec));
+                        }
+                    }
+                    NativeRequest ann;
+                    NativeResponse annr;
+                    ann.method = "POST";
+                    ann.path = std::string(MODEL_HTTP_ROOT) + "ext/search/announce";
+                    UniValue ab(UniValue::VOBJ);
+                    ab.pushKV("records", recs);
+                    ann.body = ab.write();
+                    (void)sess.Request(ann, annr, err);
+
+                    std::vector<unsigned char> pk, sk;
+                    Digest48 sid;
+                    if (LoadOrCreateResearchIdentity(cfg.modeldir, pk, sk, sid, err)) {
+                        UniValue listed;
+                        cat.List(listed);
+                        if (listed.exists("models")) {
+                            for (const auto& m : listed["models"].getValues()) {
+                                if (!m.exists("model_id") || !m["model_id"].isStr()) continue;
+                                if (!(m.exists("seeded") && m["seeded"].isTrue())) continue;
+                                ProviderRecord pr;
+                                if (!Digest48::FromHex(m["model_id"].get_str(), pr.resource, err)) continue;
+                                pr.pubkey = pk;
+                                pr.endpoints = {ep};
+                                pr.reachability_kind = "relay";
+                                pr.reservation_id = reservation_id;
+                                pr.complete = true;
+                                pr.seq = seq;
+                                pr.expiry_ms = ConnNowMs() + PROVIDER_TTL_MS / 2;
+                                if (!SignProviderRecord(pr, Span<const unsigned char>{sk.data(), sk.size()}, err)) continue;
+                                NativeRequest put;
+                                NativeResponse putr;
+                                put.method = "POST";
+                                put.path = std::string(MODEL_HTTP_ROOT) + "ext/providers/put";
+                                put.body = ProviderRecordToJson(pr).write();
+                                (void)sess.Request(put, putr, err);
+                                std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
+                                (void)g_swarm.providers.Put(pr, ConnNowMs(), err, "local");
+                            }
+                        }
+                    }
+                    ++seq;
+
+                    NativeRequest poll;
+                    NativeResponse pollr;
+                    poll.method = "POST";
+                    poll.path = std::string(MODEL_HTTP_ROOT) + "ext/relay/poll";
+                    UniValue pb(UniValue::VOBJ);
+                    pb.pushKV("reservation_id", reservation_id);
+                    poll.body = pb.write();
+                    if (sess.Request(poll, pollr, err) && pollr.status == 200) {
+                        UniValue pj;
+                        if (pj.read(pollr.body) && pj.exists("circuits") && pj["circuits"].isArray()) {
+                            for (const auto& cid : pj["circuits"].getValues()) {
+                                if (!cid.isStr()) continue;
+                                const int cfd = ConnectCircuitTcp(host, port, err);
+                                if (cfd < 0) continue;
+                                if (!WriteCircuitAttach(cfd, cid.get_str(), RelayCircuitRole::HOST, err)) {
+                                    close(cfd);
+                                    continue;
+                                }
+                                std::thread([cfd, &cat, &pq, stop, pinfile] {
+                                    HandlePq1Fd(cfd, cat, pq, stop, pinfile, 0, "relay", nullptr);
+                                }).detach();
+                            }
+                        }
+                    }
+                    break;
+                }
+                if (!reserved) {
+                    std::lock_guard<std::mutex> lock(g_swarm.conn_mu);
+                    g_swarm.nat_relay_healthy = false;
+                    g_swarm.nat_relay_error = last_err;
+                    g_swarm.reach.NoteRelayHealthy(false, ConnNowMs());
+                }
+            } catch (const std::exception& e) {
+                LogPrintf("model nat relay tick: %s\n", e.what());
+            }
+        }
+    });
+
     auto last_quota = std::chrono::steady_clock::now();
     auto last_records_save = std::chrono::steady_clock::now();
     while (!stop->load()) {
@@ -14972,6 +15710,7 @@ int RunModelDaemon(HelperConfig cfg, std::atomic<bool>* stop)
     pq1_qcv.notify_all();
     if (watch_thr.joinable()) watch_thr.join();
     if (preserve_thr.joinable()) preserve_thr.join();
+    if (nat_relay_thr.joinable()) nat_relay_thr.join();
     for (auto& w : workers) w.join();
     FlushRecords(cat);
     (void)FlushGossipSearchIndex(cat, ConnNowMs(), /*force=*/true);

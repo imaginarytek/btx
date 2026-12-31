@@ -4,7 +4,7 @@ This source is **0.34.20**. v0.34.20 is the shipped release. `v0.34.19` is the p
 
 A model relay is **connectivity infrastructure only**.
 
-**This build.** `POST /ext/relay/reserve` and `POST /ext/relay/connect` are served when `-modelrelay` is on. A successful connect splices TCP. The helper does not send those posts itself and does not mark a relay healthy. `-modelrelay` defaults off.
+**This build.** `POST /ext/relay/reserve` and `POST /ext/relay/connect` are served when `-modelrelay` is on. A NAT host (`-modelhost` without proven public reachability) sends `mode: reverse` reserve to a configured `-modelpeer`, announces signed search records, and publishes relay provider records. A fetcher `POST /ext/relay/connect` with `reverse: true` opens a circuit; both sides attach with `BTXRELAY1` and the inner session stays strict PQ1. If a NAT host has no reachable `-modelrelay` peer, `getmodelnetworkinfo` and `hostmodel` report `RELAY_REQUIRED`. `-modelrelay` defaults off.
 
 It may: hold bounded reservations, forward opaque bytes, assist
 rendezvous and hole punch, and introduce providers.

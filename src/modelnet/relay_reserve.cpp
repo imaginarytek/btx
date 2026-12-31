@@ -9,6 +9,8 @@
 #include <random.h>
 #include <util/strencodings.h>
 
+#include <unistd.h>
+
 namespace modelnet {
 namespace {
 
@@ -33,6 +35,29 @@ bool RelayTable::Reserve(const std::string& service_id, const std::string& netgr
         return false;
     }
     if (IsForbiddenRelayEndpoint(relay_endpoint, err)) return false;
+    return ReserveCommon(service_id, netgroup, relay_endpoint, {}, false, now_ms, out, err);
+}
+
+bool RelayTable::ReserveReverse(const std::string& service_id, const std::string& netgroup,
+                                 const std::string& relay_endpoint, const std::string& reserver_pin,
+                                 int64_t now_ms, RelayReservation& out, std::string& err)
+{
+    if (relay_endpoint.empty()) {
+        err = "relay_endpoint";
+        return false;
+    }
+    return ReserveCommon(service_id, netgroup, relay_endpoint, reserver_pin, true, now_ms, out, err);
+}
+
+bool RelayTable::ReserveCommon(const std::string& service_id, const std::string& netgroup,
+                                const std::string& relay_endpoint, const std::string& reserver_pin,
+                                bool reverse, int64_t now_ms, RelayReservation& out, std::string& err)
+{
+    Expire(now_ms);
+    if (service_id.empty()) {
+        err = "service_id";
+        return false;
+    }
     int per_id = 0, per_ng = 0;
     for (const auto& r : m_rsvp) {
         if (r.service_id == service_id) ++per_id;
@@ -55,6 +80,8 @@ bool RelayTable::Reserve(const std::string& service_id, const std::string& netgr
     out.service_id = service_id;
     out.netgroup = netgroup;
     out.relay_endpoint = relay_endpoint;
+    out.reserver_pin = reserver_pin;
+    out.reverse = reverse;
     out.expiry_ms = now_ms + m_lim.ttl_ms;
     out.byte_ceiling = m_lim.byte_ceiling;
     out.conn_ceiling = m_lim.conn_ceiling;
@@ -156,6 +183,18 @@ void RelayTable::CloseConn(const std::string& reservation_id)
     }
 }
 
+bool RelayTable::Touch(const std::string& reservation_id, int64_t now_ms)
+{
+    Expire(now_ms);
+    for (auto& r : m_rsvp) {
+        if (r.reservation_id != reservation_id) continue;
+        if (r.expiry_ms <= now_ms) return false;
+        r.last_activity_ms = now_ms;
+        return true;
+    }
+    return false;
+}
+
 bool RelayTable::Has(const std::string& reservation_id) const
 {
     for (const auto& r : m_rsvp) {
@@ -237,6 +276,135 @@ PunchResult RecordPunchAttempt(PunchPlan& plan, bool direct_transport, bool pq1_
 bool PunchIdentityIndependentOfRelay()
 {
     return true;
+}
+
+bool ParseRelayCircuitAttach(const std::string& line, RelayCircuitAttach& out, std::string& err)
+{
+    out = {};
+    std::string s = line;
+    while (!s.empty() && (s.back() == '\n' || s.back() == '\r')) s.pop_back();
+    const std::string prefix = std::string(RELAY_CIRCUIT_MAGIC) + " ";
+    if (s.rfind(prefix, 0) != 0) {
+        err = "circuit magic";
+        return false;
+    }
+    const std::string rest = s.substr(prefix.size());
+    const auto sp = rest.find(' ');
+    if (sp == std::string::npos || sp == 0 || sp + 1 >= rest.size()) {
+        err = "circuit attach";
+        return false;
+    }
+    out.circuit_id = rest.substr(0, sp);
+    const std::string role = rest.substr(sp + 1);
+    if (out.circuit_id.size() > 64) {
+        err = "circuit id";
+        return false;
+    }
+    if (role == "client") out.role = RelayCircuitRole::CLIENT;
+    else if (role == "host") out.role = RelayCircuitRole::HOST;
+    else {
+        err = "circuit role";
+        return false;
+    }
+    return true;
+}
+
+std::string FormatRelayCircuitAttach(const std::string& circuit_id, RelayCircuitRole role)
+{
+    return std::string(RELAY_CIRCUIT_MAGIC) + " " + circuit_id + " " +
+           (role == RelayCircuitRole::HOST ? "host" : "client") + "\n";
+}
+
+bool RelayCircuitHub::Create(const std::string& reservation_id, int64_t now_ms, std::string& circuit_id, std::string& err)
+{
+    if (reservation_id.empty()) {
+        err = "reservation";
+        return false;
+    }
+    Expire(now_ms);
+    if (m_slots.size() >= 128) {
+        err = "circuit cap";
+        return false;
+    }
+    unsigned char b[8];
+    GetStrongRandBytes(Span<unsigned char>{b, sizeof(b)});
+    circuit_id = HexStr(Span<const unsigned char>{b, sizeof(b)});
+    Slot slot;
+    slot.reservation_id = reservation_id;
+    slot.created_ms = now_ms;
+    m_slots[circuit_id] = slot;
+    return true;
+}
+
+std::vector<std::string> RelayCircuitHub::PendingFor(const std::string& reservation_id) const
+{
+    std::vector<std::string> out;
+    for (const auto& kv : m_slots) {
+        if (kv.second.reservation_id == reservation_id && kv.second.host_fd < 0 && !kv.second.taken) {
+            out.push_back(kv.first);
+        }
+    }
+    return out;
+}
+
+bool RelayCircuitHub::Attach(const std::string& circuit_id, RelayCircuitRole role, int fd, int& client_fd, int& host_fd,
+                             std::string& reservation_id, std::string& err)
+{
+    client_fd = -1;
+    host_fd = -1;
+    err.clear();
+    auto it = m_slots.find(circuit_id);
+    if (it == m_slots.end()) {
+        err = "no circuit";
+        return false;
+    }
+    Slot& slot = it->second;
+    if (slot.taken) {
+        err = "circuit taken";
+        return false;
+    }
+    int& dest = role == RelayCircuitRole::HOST ? slot.host_fd : slot.client_fd;
+    if (dest >= 0) {
+        err = "circuit role taken";
+        return false;
+    }
+    dest = fd;
+    reservation_id = slot.reservation_id;
+    if (slot.client_fd >= 0 && slot.host_fd >= 0) {
+        client_fd = slot.client_fd;
+        host_fd = slot.host_fd;
+        slot.taken = true;
+        slot.client_fd = -1;
+        slot.host_fd = -1;
+        return true;
+    }
+    return false;
+}
+
+void RelayCircuitHub::Expire(int64_t now_ms, int64_t max_age_ms)
+{
+    for (auto it = m_slots.begin(); it != m_slots.end();) {
+        if (it->second.taken || now_ms - it->second.created_ms > max_age_ms) {
+            if (!it->second.taken) {
+                if (it->second.client_fd >= 0) close(it->second.client_fd);
+                if (it->second.host_fd >= 0) close(it->second.host_fd);
+            }
+            it = m_slots.erase(it);
+        } else {
+            ++it;
+        }
+    }
+}
+
+void RelayCircuitHub::Drop(const std::string& circuit_id)
+{
+    auto it = m_slots.find(circuit_id);
+    if (it == m_slots.end()) return;
+    if (!it->second.taken) {
+        if (it->second.client_fd >= 0) close(it->second.client_fd);
+        if (it->second.host_fd >= 0) close(it->second.host_fd);
+    }
+    m_slots.erase(it);
 }
 
 } // namespace modelnet

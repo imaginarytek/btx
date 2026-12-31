@@ -4,7 +4,7 @@ This source is **0.34.20**. v0.34.20 is the shipped release. `v0.34.19` is the p
 
 Distributed provider discovery for `btx://` resources. Not a generic DHT.
 
-**This build.** `POST /ext/providers/put` writes the local provider cache. `lookupmodelproviders` reads that cache. The helper does not fill the routing table and does not run iterative lookups, so `routing_table_size` stays 0.
+**This build.** `POST /ext/providers/put` writes the local provider cache. `lookupmodelproviders` reads that cache, then queries closest routing contacts and configured peers. A successful peer query inserts the contact, so `routing_table_size` can be nonzero. Relay provider records carry `reservation_id`.
 Not IPFS. Not monetary AddrMan.
 
 ## Record

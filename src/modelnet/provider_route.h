@@ -36,6 +36,7 @@ struct ProviderRecord {
     Digest48 service_id;
     std::vector<std::string> endpoints;
     std::string reachability_kind; // direct / mapped / relay
+    std::string reservation_id;
     bool complete{false};
     std::vector<PieceRange> ranges;
     uint64_t seq{0};
