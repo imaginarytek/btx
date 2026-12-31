@@ -109,6 +109,7 @@ struct RelayConnectRequest {
     std::string expected_service_id;
     std::string presented_service_id;
     std::string reservation_id;
+    bool reverse{false};
 };
 
 bool ValidateRelayConnect(const RelayConnectRequest& req, bool relay_enabled, std::string& err);

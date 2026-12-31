@@ -45,6 +45,9 @@ MODELD="$MODELD" "$ROOT/contrib/modelnet/e2e-resolve-8-4.sh" || die "e2e-resolve
 step "7/12 NAT congested + resume"
 MODELD="$MODELD" "$ROOT/contrib/modelnet/e2e-nat-congested.sh" || die "e2e-nat-congested"
 
+step "7b NAT host reverse relay"
+MODELD="$MODELD" "$ROOT/contrib/modelnet/e2e-nat-relay-host.sh" || die "e2e-nat-relay-host"
+
 step "8/12 DISC-04/05 introducer death failover"
 MODELD="$MODELD" "$ROOT/contrib/modelnet/e2e-disc-failure.sh" || die "e2e-disc-failure"
 

@@ -7,6 +7,8 @@
 #include <crypto/common.h>
 #include <modelnet/crypto.h>
 #include <modelnet/model_nat.h>
+#include <netbase.h>
+#include <netaddress.h>
 #include <util/strencodings.h>
 
 #include <algorithm>
@@ -99,6 +101,11 @@ std::vector<unsigned char> ProviderRecordPreimage(const ProviderRecord& r)
     const uint16_t nk = static_cast<uint16_t>(std::min(r.reachability_kind.size(), size_t{32}));
     PutU16(b, nk);
     b.insert(b.end(), r.reachability_kind.begin(), r.reachability_kind.begin() + nk);
+    if (!r.reservation_id.empty()) {
+        const uint16_t nr = static_cast<uint16_t>(std::min(r.reservation_id.size(), size_t{64}));
+        PutU16(b, nr);
+        b.insert(b.end(), r.reservation_id.begin(), r.reservation_id.begin() + nr);
+    }
     return b;
 }
 
@@ -159,6 +166,7 @@ UniValue ProviderRecordToJson(const ProviderRecord& r)
     for (const auto& e : r.endpoints) eps.push_back(e);
     o.pushKV("endpoints", eps);
     o.pushKV("reachability_kind", r.reachability_kind);
+    if (!r.reservation_id.empty()) o.pushKV("reservation_id", r.reservation_id);
     o.pushKV("complete", r.complete);
     o.pushKV("ranges", PieceRangesToJson(r.ranges));
     o.pushKV("seq", static_cast<int64_t>(r.seq));
@@ -192,14 +200,31 @@ bool ProviderRecordFromJson(const UniValue& o, ProviderRecord& r, std::string& e
                 return false;
             }
             std::string eerr;
-            if (IsForbiddenRelayEndpoint(e.get_str(), eerr)) {
+            if (IsForbiddenControlEndpoint(e.get_str(), eerr)) {
                 err = eerr.empty() ? "forbidden endpoint" : eerr;
+                return false;
+            }
+            std::string host;
+            uint16_t port = 0;
+            if (!SplitListenBind(e.get_str(), host, port)) {
+                err = "bad endpoint";
+                return false;
+            }
+            const CService numeric = LookupNumeric(host, port);
+            if (!numeric.IsValid()) {
+                err = "endpoint must be numeric host:port";
+                return false;
+            }
+            // Loopback is allowed so a local relay can be named. RFC1918 stays forbidden.
+            if (IsForbiddenRelayAddr(numeric) && !numeric.IsLocal()) {
+                err = "non-public relay target";
                 return false;
             }
             r.endpoints.push_back(e.get_str());
         }
     }
     if (o.exists("reachability_kind")) r.reachability_kind = o["reachability_kind"].get_str();
+    if (o.exists("reservation_id") && o["reservation_id"].isStr()) r.reservation_id = o["reservation_id"].get_str();
     if (o.exists("complete")) r.complete = o["complete"].get_bool();
     if (o.exists("ranges") && !ParsePieceRangesJson(o["ranges"], r.ranges, err)) return false;
     if (o.exists("seq")) r.seq = o["seq"].getInt<int64_t>();

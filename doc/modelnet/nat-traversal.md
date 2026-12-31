@@ -19,3 +19,5 @@ Rules:
 
 IPv6 global addresses are preferred when **dial-back** proves them.
 An interface having a `2000::/3` address is not sufficient.
+
+**This build.** A host that is not publicly reachable keeps `advertised_host` false. With `-modelhost` and a reachable `-modelrelay` peer it reserves a reverse circuit, announces search records to that relay, and accepts acquire over the inner PQ1 session. Without a reachable relay, network info reports `RELAY_REQUIRED`.

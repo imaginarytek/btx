@@ -22,6 +22,9 @@
 #include <unordered_set>
 #include <vector>
 
+#include <sys/socket.h>
+#include <unistd.h>
+
 BOOST_FIXTURE_TEST_SUITE(modelnet_conn_tests, BasicTestingSetup)
 
 namespace {
@@ -709,6 +712,72 @@ BOOST_AUTO_TEST_CASE(provider_cache_expires_before_peer_quota)
         auto other = SignedRecord(resource, 1, 500, "198.51.100.8:29447", true, pk, sk);
         BOOST_REQUIRE_MESSAGE(cache.Put(other, 200, err, "198.51.100.8:29447"), err);
     }
+}
+
+BOOST_AUTO_TEST_CASE(conn_nat_reverse_relay_circuit)
+{
+    using namespace modelnet;
+    std::string err;
+    RelayTable tab;
+    RelayReservation pub;
+    BOOST_CHECK(!tab.Reserve("svc", "ng", "127.0.0.1:29447", 1000, pub, err));
+    RelayReservation rev;
+    BOOST_REQUIRE_MESSAGE(tab.ReserveReverse("svc", "ng", "127.0.0.1:29447", "pin-a", 1000, rev, err), err);
+    BOOST_CHECK(rev.reverse);
+    BOOST_CHECK_EQUAL(rev.reserver_pin, "pin-a");
+    BOOST_CHECK(tab.Has(rev.reservation_id));
+    BOOST_CHECK(tab.Touch(rev.reservation_id, 1500));
+
+    RelayCircuitAttach att;
+    BOOST_REQUIRE(ParseRelayCircuitAttach(FormatRelayCircuitAttach("abcd", RelayCircuitRole::CLIENT), att, err));
+    BOOST_CHECK_EQUAL(att.circuit_id, "abcd");
+    BOOST_CHECK(att.role == RelayCircuitRole::CLIENT);
+    BOOST_CHECK(!ParseRelayCircuitAttach("BTXRELAY1 abcd", att, err));
+
+    RelayCircuitHub hub;
+    std::string circuit_id;
+    BOOST_REQUIRE_MESSAGE(hub.Create(rev.reservation_id, 2000, circuit_id, err), err);
+    BOOST_CHECK_EQUAL(hub.PendingFor(rev.reservation_id).size(), 1U);
+
+    int client_sv[2]{-1, -1};
+    int host_sv[2]{-1, -1};
+    BOOST_REQUIRE_EQUAL(socketpair(AF_UNIX, SOCK_STREAM, 0, client_sv), 0);
+    BOOST_REQUIRE_EQUAL(socketpair(AF_UNIX, SOCK_STREAM, 0, host_sv), 0);
+    int client_fd = -1, host_fd = -1;
+    std::string reservation_id;
+    BOOST_CHECK(!hub.Attach(circuit_id, RelayCircuitRole::CLIENT, client_sv[0], client_fd, host_fd, reservation_id, err));
+    BOOST_CHECK(err.empty());
+    BOOST_REQUIRE(hub.Attach(circuit_id, RelayCircuitRole::HOST, host_sv[0], client_fd, host_fd, reservation_id, err));
+    BOOST_CHECK_EQUAL(reservation_id, rev.reservation_id);
+    BOOST_CHECK_EQUAL(client_fd, client_sv[0]);
+    BOOST_CHECK_EQUAL(host_fd, host_sv[0]);
+    BOOST_CHECK(hub.PendingFor(rev.reservation_id).empty());
+    close(client_sv[0]);
+    close(client_sv[1]);
+    close(host_sv[0]);
+    close(host_sv[1]);
+
+    std::vector<unsigned char> pk, sk;
+    Digest48 resource;
+    resource.data[3] = 0x33;
+    BOOST_REQUIRE(GenerateMlDsa44(pk, sk, err));
+    ProviderRecord rec;
+    rec.resource = resource;
+    rec.pubkey = pk;
+    rec.endpoints = {"127.0.0.1:29447"};
+    rec.reachability_kind = "relay";
+    rec.reservation_id = rev.reservation_id;
+    rec.complete = true;
+    rec.seq = 1;
+    rec.expiry_ms = 5000;
+    BOOST_REQUIRE_MESSAGE(SignProviderRecord(rec, Span<const unsigned char>{sk.data(), sk.size()}, err), err);
+    BOOST_REQUIRE_MESSAGE(VerifyProviderRecord(rec, 2000, err), err);
+    ProviderRecord parsed;
+    BOOST_REQUIRE_MESSAGE(ProviderRecordFromJson(ProviderRecordToJson(rec), parsed, err), err);
+    BOOST_CHECK_EQUAL(parsed.reservation_id, rev.reservation_id);
+    BOOST_CHECK_EQUAL(parsed.reachability_kind, "relay");
+    rec.reservation_id = "tampered";
+    BOOST_CHECK(!VerifyProviderRecord(rec, 2000, err));
 }
 
 BOOST_AUTO_TEST_SUITE_END()

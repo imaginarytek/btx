@@ -373,7 +373,7 @@ bool ValidateRelayConnect(const RelayConnectRequest& req, bool relay_enabled, st
         err = "reservation required";
         return false;
     }
-    if (IsForbiddenRelayEndpoint(req.endpoint, err)) return false;
+    if (!req.reverse && IsForbiddenRelayEndpoint(req.endpoint, err)) return false;
     if (!req.expected_service_id.empty() && !req.presented_service_id.empty() &&
         req.expected_service_id != req.presented_service_id) {
         err = "identity mismatch";

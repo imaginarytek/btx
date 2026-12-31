@@ -101,6 +101,9 @@ struct NativeResponse {
     uint16_t splice_port{0};
     uint64_t splice_byte_ceiling{0};
     std::string splice_reservation_id;
+    /** Reverse circuit: do not dial the NAT host. Client attaches a second TCP. */
+    bool splice_reverse{false};
+    std::string splice_circuit_id;
     /**
      * Serve GET /files without buffering the whole object in RAM.
      * FormatHttpResponse emits headers + Content-Length=stream_file_size and
