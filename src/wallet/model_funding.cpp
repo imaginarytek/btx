@@ -31,6 +31,7 @@
 #include <wallet/scriptpubkeyman.h>
 #include <wallet/spend.h>
 #include <wallet/wallet.h>
+#include <wallet/walletdb.h>
 
 #include <algorithm>
 #include <initializer_list>
@@ -1087,6 +1088,352 @@ UniValue ObserveReleaseFunding(CWallet& wallet, const std::string& key_hash_hex,
     }
     std::vector<CWallet*> wallets{&wallet};
     return ObserveReleaseFunding(wallets, key_hash_hex, refund_height, scripts, {});
+}
+
+std::string ModelFundingNoticeId(const ModelFundingNotice& notice)
+{
+    return ToLower(notice.funding_txid) + ":" + std::to_string(notice.vout);
+}
+
+uint256 ModelFundingNoticeDigest(const ModelFundingNotice& notice)
+{
+    const std::string body = strprintf("%u\n%s\n%s\n%u\n%s\n%s\n%s\n%s\n%u\n%s\n",
+                                       notice.version,
+                                       ToLower(notice.release_id),
+                                       ToLower(notice.funding_txid),
+                                       notice.vout,
+                                       std::to_string(notice.amount_atoms),
+                                       ToLower(notice.key_hash),
+                                       notice.claimant,
+                                       notice.refund_pubkey,
+                                       notice.refund_height,
+                                       ToLower(notice.network_genesis));
+    static constexpr char DOMAIN[] = "BTX/ModelFundingNotice/v1";
+    uint256 digest;
+    CSHA256 hasher;
+    hasher.Write(reinterpret_cast<const unsigned char*>(DOMAIN), sizeof(DOMAIN) - 1);
+    hasher.Write(reinterpret_cast<const unsigned char*>(body.data()), body.size());
+    hasher.Finalize(digest.begin());
+    return digest;
+}
+
+UniValue ModelFundingNoticeToJson(const ModelFundingNotice& notice)
+{
+    UniValue o(UniValue::VOBJ);
+    o.pushKV("schema", "BTX/ModelFundingNotice/v1");
+    o.pushKV("version", static_cast<int64_t>(notice.version));
+    o.pushKV("release_id", ToLower(notice.release_id));
+    o.pushKV("funding_txid", ToLower(notice.funding_txid));
+    o.pushKV("vout", static_cast<int64_t>(notice.vout));
+    o.pushKV("amount_atoms", std::to_string(notice.amount_atoms));
+    o.pushKV("key_hash", ToLower(notice.key_hash));
+    o.pushKV("claimant", notice.claimant);
+    o.pushKV("refund_pubkey", notice.refund_pubkey);
+    o.pushKV("refund_height", static_cast<int64_t>(notice.refund_height));
+    o.pushKV("network_genesis", ToLower(notice.network_genesis));
+    if (!notice.signature.empty()) o.pushKV("signature", notice.signature);
+    o.pushKV("automatic_spend_atoms", "0");
+    return o;
+}
+
+bool ParseModelFundingNotice(const UniValue& obj, ModelFundingNotice& notice, std::string& err)
+{
+    notice = {};
+    if (!obj.isObject()) {
+        err = "funding notice must be an object";
+        return false;
+    }
+    if (obj.exists("schema") && obj["schema"].isStr() && obj["schema"].get_str() != "BTX/ModelFundingNotice/v1") {
+        err = "funding notice schema must be BTX/ModelFundingNotice/v1";
+        return false;
+    }
+    auto read_str = [&](const char* name, std::string& out, bool required) -> bool {
+        if (!obj.exists(name) || obj[name].isNull()) {
+            if (!required) return true;
+            err = std::string(name) + " required";
+            return false;
+        }
+        if (!obj[name].isStr()) {
+            err = std::string(name) + " must be a string";
+            return false;
+        }
+        out = obj[name].get_str();
+        return true;
+    };
+    if (obj.exists("version")) {
+        if (!obj["version"].isNum()) {
+            err = "version must be an integer";
+            return false;
+        }
+        const int64_t version = obj["version"].getInt<int64_t>();
+        if (version != 1) {
+            err = "funding notice version must be 1";
+            return false;
+        }
+        notice.version = 1;
+    }
+    if (!read_str("release_id", notice.release_id, true)) return false;
+    if (!read_str("funding_txid", notice.funding_txid, true)) return false;
+    if (!read_str("key_hash", notice.key_hash, true)) return false;
+    if (!read_str("claimant", notice.claimant, true)) return false;
+    if (!read_str("refund_pubkey", notice.refund_pubkey, true)) return false;
+    if (!read_str("network_genesis", notice.network_genesis, true)) return false;
+    if (!read_str("signature", notice.signature, false)) return false;
+    notice.release_id = ToLower(notice.release_id);
+    notice.funding_txid = ToLower(notice.funding_txid);
+    notice.key_hash = ToLower(notice.key_hash);
+    notice.network_genesis = ToLower(notice.network_genesis);
+    if (notice.release_id.size() != 96 || !IsHex(notice.release_id)) {
+        err = "release_id must be 48-byte hex";
+        return false;
+    }
+    if (notice.funding_txid.size() != 64 || !IsHex(notice.funding_txid)) {
+        err = "funding_txid must be 32-byte hex";
+        return false;
+    }
+    if (notice.key_hash.size() != 64 || !IsHex(notice.key_hash)) {
+        err = "key_hash must be 32-byte hex";
+        return false;
+    }
+    if (notice.network_genesis.size() != 64 || !IsHex(notice.network_genesis)) {
+        err = "network_genesis must be 32-byte hex";
+        return false;
+    }
+    if (!obj.exists("vout") || !obj["vout"].isNum()) {
+        err = "vout required";
+        return false;
+    }
+    const int64_t vout = obj["vout"].getInt<int64_t>();
+    if (vout < 0 || vout > static_cast<int64_t>(std::numeric_limits<uint32_t>::max())) {
+        err = "vout out of range";
+        return false;
+    }
+    notice.vout = static_cast<uint32_t>(vout);
+    if (!obj.exists("refund_height") || !obj["refund_height"].isNum()) {
+        err = "refund_height required";
+        return false;
+    }
+    const int64_t height = obj["refund_height"].getInt<int64_t>();
+    if (height <= 0 || height >= LOCKTIME_THRESHOLD) {
+        err = "refund_height must be a block height below 500000000";
+        return false;
+    }
+    notice.refund_height = static_cast<uint32_t>(height);
+    if (!obj.exists("amount_atoms")) {
+        err = "amount_atoms required";
+        return false;
+    }
+    if (!ParseFundingAtoms(obj["amount_atoms"], notice.amount_atoms, err)) return false;
+    if (!ValidateFundingAmount(notice.amount_atoms, err)) return false;
+    std::string claimant;
+    std::string refund;
+    if (!NormalizePqDescriptorKey(notice.claimant, claimant, err)) return false;
+    if (!NormalizePqDescriptorKey(notice.refund_pubkey, refund, err)) return false;
+    notice.claimant = claimant;
+    notice.refund_pubkey = refund;
+    return true;
+}
+
+static bool NoticePubKeyBytes(const std::string& normalized, std::vector<unsigned char>& out, std::string& err)
+{
+    if (normalized.rfind("pk_slh(", 0) == 0) {
+        const auto close = normalized.find(')');
+        if (close == std::string::npos) {
+            err = "PQ key";
+            return false;
+        }
+        out = ParseHex(normalized.substr(7, close - 7));
+        return out.size() == SLHDSA128S_PUBKEY_SIZE;
+    }
+    if (!IsHex(normalized)) {
+        err = "PQ key";
+        return false;
+    }
+    out = ParseHex(normalized);
+    return out.size() == MLDSA44_PUBKEY_SIZE || out.size() == SLHDSA128S_PUBKEY_SIZE;
+}
+
+static bool CanonicalizeNoticeKeys(ModelFundingNotice& notice, std::string& err)
+{
+    std::string claimant;
+    std::string refund;
+    if (!NormalizePqDescriptorKey(notice.claimant, claimant, err)) return false;
+    if (!NormalizePqDescriptorKey(notice.refund_pubkey, refund, err)) return false;
+    notice.claimant = claimant;
+    notice.refund_pubkey = refund;
+    notice.release_id = ToLower(notice.release_id);
+    notice.funding_txid = ToLower(notice.funding_txid);
+    notice.key_hash = ToLower(notice.key_hash);
+    notice.network_genesis = ToLower(notice.network_genesis);
+    return true;
+}
+
+bool SignModelFundingNotice(CWallet& wallet, ModelFundingNotice& notice, std::string& err)
+{
+    EnsureWalletIsUnlocked(wallet);
+    if (!CanonicalizeNoticeKeys(notice, err)) return false;
+    std::vector<unsigned char> pk;
+    if (!NoticePubKeyBytes(notice.refund_pubkey, pk, err)) return false;
+    const uint256 digest = ModelFundingNoticeDigest(notice);
+    LOCK(wallet.cs_wallet);
+    for (ScriptPubKeyMan* spk_man : wallet.GetAllScriptPubKeyMans()) {
+        auto* desc_man = dynamic_cast<DescriptorScriptPubKeyMan*>(spk_man);
+        if (desc_man == nullptr) continue;
+        std::unique_ptr<FlatSigningProvider> keys = desc_man->GetSigningProvider(Span<const unsigned char>{pk});
+        if (!keys) continue;
+        const CPQKey* key = keys->GetPQKey(pk);
+        if (key == nullptr) continue;
+        std::vector<unsigned char> sig;
+        if (!key->Sign(digest, sig)) {
+            err = "refund key could not sign the funding notice";
+            return false;
+        }
+        notice.signature = HexStr(sig);
+        return true;
+    }
+    err = "refund pubkey is not a key this wallet can sign";
+    return false;
+}
+
+bool VerifyModelFundingNotice(const ModelFundingNotice& notice, std::string& err)
+{
+    ModelFundingNotice canonical = notice;
+    if (!CanonicalizeNoticeKeys(canonical, err)) return false;
+    if (canonical.signature.empty() || !IsHex(canonical.signature)) {
+        err = "funding notice signature required";
+        return false;
+    }
+    std::vector<unsigned char> pk;
+    if (!NoticePubKeyBytes(canonical.refund_pubkey, pk, err)) return false;
+    const auto algo = GetPQAlgorithmByPubKeySize(pk.size());
+    if (!algo) {
+        err = "refund_pubkey is not a PQ key";
+        return false;
+    }
+    const auto sig = ParseHex(canonical.signature);
+    CPQPubKey pub(*algo, Span<const unsigned char>{pk});
+    if (!pub.Verify(ModelFundingNoticeDigest(canonical), Span<const unsigned char>{sig})) {
+        err = "funding notice signature is invalid";
+        return false;
+    }
+    return true;
+}
+
+bool StoreModelFundingNotice(CWallet& wallet, const ModelFundingNotice& notice, std::string& err)
+{
+    const std::string id = ModelFundingNoticeId(notice);
+    const std::string json = ModelFundingNoticeToJson(notice).write();
+    LOCK(wallet.cs_wallet);
+    size_t same_campaign = 0;
+    for (const auto& [existing_id, existing_json] : wallet.m_model_funding_notices) {
+        UniValue parsed;
+        if (!parsed.read(existing_json) || !parsed.isObject()) continue;
+        if (!parsed.exists("release_id") || !parsed["release_id"].isStr()) continue;
+        if (ToLower(parsed["release_id"].get_str()) != ToLower(notice.release_id)) continue;
+        if (existing_id == id) {
+            wallet.m_model_funding_notices[id] = json;
+            if (!WalletBatch(wallet.GetDatabase()).WriteModelFundingNotice(id, json)) {
+                err = "could not persist funding notice";
+                return false;
+            }
+            return true;
+        }
+        ++same_campaign;
+    }
+    if (same_campaign >= MAX_MODEL_FUNDING_NOTICES_PER_CAMPAIGN) {
+        err = "funding notice cap reached for this campaign";
+        return false;
+    }
+    wallet.m_model_funding_notices[id] = json;
+    if (!WalletBatch(wallet.GetDatabase()).WriteModelFundingNotice(id, json)) {
+        wallet.m_model_funding_notices.erase(id);
+        err = "could not persist funding notice";
+        return false;
+    }
+    return true;
+}
+
+bool LoadModelFundingNotice(CWallet& wallet, const std::string& notice_id, ModelFundingNotice& notice, std::string& err)
+{
+    LOCK(wallet.cs_wallet);
+    const auto it = wallet.m_model_funding_notices.find(notice_id);
+    if (it == wallet.m_model_funding_notices.end()) {
+        err = "funding notice not found";
+        return false;
+    }
+    UniValue parsed;
+    if (!parsed.read(it->second)) {
+        err = "stored funding notice is unreadable";
+        return false;
+    }
+    return ParseModelFundingNotice(parsed, notice, err);
+}
+
+std::vector<ModelFundingNotice> ListModelFundingNotices(CWallet& wallet, const std::string& release_id)
+{
+    std::vector<ModelFundingNotice> out;
+    LOCK(wallet.cs_wallet);
+    for (const auto& [id, json] : wallet.m_model_funding_notices) {
+        (void)id;
+        UniValue parsed;
+        if (!parsed.read(json)) continue;
+        ModelFundingNotice notice;
+        std::string err;
+        if (!ParseModelFundingNotice(parsed, notice, err)) continue;
+        if (!release_id.empty() && notice.release_id != ToLower(release_id)) continue;
+        out.push_back(std::move(notice));
+    }
+    return out;
+}
+
+bool FindModelFundingNoticeByTxid(CWallet& wallet, const std::string& funding_txid, ModelFundingNotice& notice)
+{
+    const std::string want = ToLower(funding_txid);
+    for (const auto& item : ListModelFundingNotices(wallet)) {
+        if (item.funding_txid == want) {
+            notice = item;
+            return true;
+        }
+    }
+    return false;
+}
+
+std::vector<COutPoint> ModelFundingNoticeOutpoints(CWallet& wallet, const std::string& release_id)
+{
+    std::vector<COutPoint> out;
+    for (const auto& notice : ListModelFundingNotices(wallet, release_id)) {
+        const auto txid = Txid::FromHex(notice.funding_txid);
+        if (!txid) continue;
+        out.emplace_back(*txid, notice.vout);
+    }
+    return out;
+}
+
+bool FillQuoteFromFundingNotice(const ModelFundingNotice& notice, FrozenFundingQuote& q, std::string& err)
+{
+    if (q.release_id.empty()) q.release_id = notice.release_id;
+    if (!q.release_id.empty() && ToLower(q.release_id) != notice.release_id) {
+        err = "funding notice release_id does not match the quote";
+        return false;
+    }
+    if (q.key_hash_hex.empty()) q.key_hash_hex = notice.key_hash;
+    if (q.claimant_key.empty()) q.claimant_key = notice.claimant;
+    if (q.refund_key.empty()) q.refund_key = notice.refund_pubkey;
+    if (q.refund_height == 0) q.refund_height = notice.refund_height;
+    if (q.amount_atoms == 0) q.amount_atoms = notice.amount_atoms;
+    std::string claimant;
+    std::string refund;
+    if (!NormalizePqDescriptorKey(q.claimant_key, claimant, err)) return false;
+    if (!NormalizePqDescriptorKey(q.refund_key, refund, err)) return false;
+    q.claimant_key = claimant;
+    q.refund_key = refund;
+    if (ToLower(q.key_hash_hex) != notice.key_hash || q.claimant_key != notice.claimant ||
+        q.refund_key != notice.refund_pubkey || q.refund_height != notice.refund_height ||
+        (q.amount_atoms != 0 && q.amount_atoms != notice.amount_atoms)) {
+        err = "funding notice terms do not match the quote";
+        return false;
+    }
+    return BuildHtlcSha256Descriptor(q, err);
 }
 
 } // namespace wallet

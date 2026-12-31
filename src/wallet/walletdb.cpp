@@ -49,6 +49,7 @@ const std::string HDCHAIN{"hdchain"};
 const std::string KEYMETA{"keymeta"};
 const std::string KEY{"key"};
 const std::string LOCKED_UTXO{"lockedutxo"};
+const std::string MODELFUNDNOTICE{"modelfundnotice"};
 const std::string MASTER_KEY{"mkey"};
 const std::string MINVERSION{"minversion"};
 const std::string NAME{"name"};
@@ -230,6 +231,11 @@ bool WalletBatch::WriteReorgSettlementHold(const WalletReorgSettlementHold& hold
 bool WalletBatch::ReadReorgSettlementHold(WalletReorgSettlementHold& hold)
 {
     return m_batch->Read(DBKeys::REORGSETTLEMENTHOLD, hold);
+}
+
+bool WalletBatch::WriteModelFundingNotice(const std::string& notice_id, const std::string& notice_json)
+{
+    return WriteIC(std::make_pair(DBKeys::MODELFUNDNOTICE, notice_id), notice_json);
 }
 
 bool WalletBatch::IsEncrypted()
@@ -1506,6 +1512,25 @@ static DBErrors LoadPendingBridgeRecords(CWallet* pwallet, DatabaseBatch& batch)
     return pending_res.m_result;
 }
 
+static DBErrors LoadModelFundingNoticeRecords(CWallet* pwallet, DatabaseBatch& batch) EXCLUSIVE_LOCKS_REQUIRED(pwallet->cs_wallet)
+{
+    AssertLockHeld(pwallet->cs_wallet);
+    LoadResult notice_res = LoadRecords(pwallet, batch, DBKeys::MODELFUNDNOTICE,
+        [](CWallet* pwallet, DataStream& key, DataStream& value, std::string& err) EXCLUSIVE_LOCKS_REQUIRED(pwallet->cs_wallet) {
+            std::string notice_id;
+            std::string notice_json;
+            key >> notice_id;
+            value >> notice_json;
+            if (notice_id.empty() || notice_json.empty()) {
+                err = "Model funding notice record is empty";
+                return DBErrors::NONCRITICAL_ERROR;
+            }
+            pwallet->m_model_funding_notices[notice_id] = std::move(notice_json);
+            return DBErrors::LOAD_OK;
+        });
+    return notice_res.m_result;
+}
+
 static DBErrors LoadArchivedBridgeRecords(CWallet* pwallet, DatabaseBatch& batch) EXCLUSIVE_LOCKS_REQUIRED(pwallet->cs_wallet)
 {
     AssertLockHeld(pwallet->cs_wallet);
@@ -1619,6 +1644,7 @@ DBErrors WalletBatch::LoadWallet(CWallet* pwallet)
         // Load pending bridge recovery journal
         result = std::max(LoadPendingBridgeRecords(pwallet, *m_batch), result);
         result = std::max(LoadArchivedBridgeRecords(pwallet, *m_batch), result);
+        result = std::max(LoadModelFundingNoticeRecords(pwallet, *m_batch), result);
 
         // Load SPKMs
         result = std::max(LoadActiveSPKMs(pwallet, *m_batch), result);

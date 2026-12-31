@@ -77,6 +77,7 @@ extern const std::string HDCHAIN;
 extern const std::string KEY;
 extern const std::string KEYMETA;
 extern const std::string LOCKED_UTXO;
+extern const std::string MODELFUNDNOTICE;
 extern const std::string MASTER_KEY;
 extern const std::string MINVERSION;
 extern const std::string NAME;
@@ -289,6 +290,7 @@ public:
     bool ReadBestBlock(CBlockLocator& locator);
     bool WriteReorgSettlementHold(const WalletReorgSettlementHold& hold);
     bool ReadReorgSettlementHold(WalletReorgSettlementHold& hold);
+    bool WriteModelFundingNotice(const std::string& notice_id, const std::string& notice_json);
 
     // Returns true if wallet stores encryption keys
     bool IsEncrypted();

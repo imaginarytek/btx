@@ -645,6 +645,10 @@ public:
      * interested in, including received and sent transactions. */
     std::unordered_map<uint256, CWalletTx, SaltedTxidHasher> mapWallet GUARDED_BY(cs_wallet);
 
+    /** Wallet-local signed model-funding notices, keyed by funding_txid:vout.
+     *  Values are canonical notice JSON. Never copied into helper peer views. */
+    std::map<std::string, std::string> m_model_funding_notices GUARDED_BY(cs_wallet);
+
     typedef std::multimap<int64_t, CWalletTx*> TxItems;
     TxItems wtxOrdered;
 

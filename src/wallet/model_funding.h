@@ -79,6 +79,37 @@ UniValue ObserveReleaseFunding(const std::vector<CWallet*>& wallets, const std::
                                uint32_t refund_height, const std::vector<CScript>& output_scripts,
                                const std::vector<COutPoint>& funding_outpoints);
 
+/** Signed funder-to-publisher notice of one campaign funding. Public terms only.
+ *  The signature is by the refund key. Notices stay wallet-local. */
+struct ModelFundingNotice {
+    uint32_t version{1};
+    std::string release_id;
+    std::string funding_txid;
+    uint32_t vout{0};
+    int64_t amount_atoms{0};
+    std::string key_hash;
+    std::string claimant;
+    std::string refund_pubkey;
+    uint32_t refund_height{0};
+    std::string network_genesis;
+    std::string signature;
+};
+
+static constexpr size_t MAX_MODEL_FUNDING_NOTICES_PER_CAMPAIGN = 32;
+
+uint256 ModelFundingNoticeDigest(const ModelFundingNotice& notice);
+UniValue ModelFundingNoticeToJson(const ModelFundingNotice& notice);
+bool ParseModelFundingNotice(const UniValue& obj, ModelFundingNotice& notice, std::string& err);
+bool SignModelFundingNotice(CWallet& wallet, ModelFundingNotice& notice, std::string& err);
+bool VerifyModelFundingNotice(const ModelFundingNotice& notice, std::string& err);
+bool StoreModelFundingNotice(CWallet& wallet, const ModelFundingNotice& notice, std::string& err);
+bool LoadModelFundingNotice(CWallet& wallet, const std::string& notice_id, ModelFundingNotice& notice, std::string& err);
+std::vector<ModelFundingNotice> ListModelFundingNotices(CWallet& wallet, const std::string& release_id = {});
+bool FindModelFundingNoticeByTxid(CWallet& wallet, const std::string& funding_txid, ModelFundingNotice& notice);
+std::vector<COutPoint> ModelFundingNoticeOutpoints(CWallet& wallet, const std::string& release_id);
+bool FillQuoteFromFundingNotice(const ModelFundingNotice& notice, FrozenFundingQuote& q, std::string& err);
+std::string ModelFundingNoticeId(const ModelFundingNotice& notice);
+
 } // namespace wallet
 
 #endif // BITCOIN_WALLET_MODEL_FUNDING_H
