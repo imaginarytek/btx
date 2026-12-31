@@ -1,0 +1,130 @@
+BTX mainnet catch-up measurement (macOS Metal attempt)
+=====================================================
+
+SHA: e03d47993a3b3e38a37db5a40d70c6adff0cb41a
+branch fetched: release-0.34.20 from https://github.com/btxchain/btx.git
+git ls-remote before build and after stop: e03d47993a3b3e38a37db5a40d70c6adff0cb41a
+
+Binary:
+  obtained by: RelWithDebInfo source build of that SHA
+    prior macOS qualification artifacts were not present on this VM
+  path: build/bin/btxd
+  btx-cli: build/bin/btx-cli
+  version: BTX daemon version v0.34.20
+  embedded commit: e03d47993a3b3e38a37db5a40d70c6adff0cb41a
+  CMAKE_BUILD_TYPE: RelWithDebInfo
+  compiler: AppleClang 21.0.0
+  C++ flags: -O2 -g, no -DNDEBUG
+  BTX_ENABLE_METAL=ON WITH_MODELNET=OFF BUILD_GUI=OFF BUILD_TESTS=OFF WITH_ZMQ=OFF
+  btxd sha256: eda528b3b0f56902c635128382cbdfb10ae079c33c4bda349cab6c4c52fc25e1
+  btx-cli sha256: db62d3066a98939cdb651f0bdc28a22d595b1326ff73957d378b37159fd0082b
+  host: macOS 26.6.2, Darwin arm64, Apple M5 Pro (Virtual), 6 CPUs, 10 GiB RAM
+  Metal runtime device: Apple Paravirtual device
+
+Datadir: private measurement datadir
+  private, prune=4096, disablewallet=1, -matmulvalidation=consensus
+  rpcport=19432 port=19433
+  -swapnet=0 -autoupdate=0
+  BTX_MATMUL_BACKEND=metal BTX_MATMUL_V4_BACKEND=metal
+  no production btxd was running
+  ~/Library/Application Support/BTX was not used as the measurement datadir
+
+Snapshot:
+  published assumeutxo-228000.dat
+  sha256: 45392da4550a66ccd4ed949cc0e47cb2197dbf2fd238f79367c921adf8508890
+  loadtxoutset succeeded at 2026-12-31T11:34:00Z
+  coins_loaded: 141474
+  base_height: 228000
+  tip_hash: 0104909051a017c9045faf7382627e89c5b83c4bbd3c1270706d5d2ef2ab0c87
+
+Backend checks:
+  btx-matmul-backend-info --backend metal:
+    active_backend=metal
+    selection_reason=requested_backend_available
+    device_name=Apple Paravirtual device
+    library_source=precompiled_metallib
+  daemon v4_dispatch:
+    requested_backend=metal
+    active_backend=cpu
+    admission_warning=metal_inadmissible_fallback_to_cpu:no_integer_tensor_path_verification_only:arch=other
+  daemon rc_exact_replay:
+    requested_provider=metal
+    resolved_provider=cpu
+    resolution_reason=no_rc_self_qualified_device_backend
+    production_canary.outcome=local_accelerator_failure
+    production_canary.attempted=false
+    self_qualified=false
+    startup_canary_passed=false
+
+Startup log (second start, measurement process):
+  2026-12-31T11:29:41Z MatMul accelerator request: metal
+  2026-12-31T11:29:42Z MatMul-v4 mining backend: cpu [WARNING: requested metal but the v4 certification registry did not admit it -> metal_inadmissible_fallback_to_cpu:no_integer_tensor_path_verification_only:arch=other]
+  2026-12-31T11:29:42Z MatMul RC strict-device provider is not ready (provider=cpu, reason=no_rc_self_qualified_device_backend:canary=local_accelerator_failure, production_goldens=1, startup_canary=0, workspace_required=5164972400, workspace_capacity=0)
+  2026-12-31T11:29:42Z MatMul RC DEGRADED START: NO qualified ExactReplay device
+
+Measurement window (snapshot chainstate):
+  start height: 228000
+  start time: 2026-12-31T11:34:00Z (2026-12-31 21:34:00 Australia/Brisbane)
+  end height: 228000
+  end time: 2026-12-31T11:36:18Z (2026-12-31 21:36:18 Australia/Brisbane)
+  elapsed: 138 seconds
+  blocks advanced: 0
+  seconds per block: undefined (no snapshot block connected)
+  peer count at stop: 5
+  peer advertised tip: 322760
+  gap at stop: 94760 blocks
+  gained on the tip: no
+  followed headers at stop: 243999
+  peer synced_headers: 322760
+  background chainstate at stop: 889
+
+Window samples:
+  2026-12-31T11:34:07Z elapsed=0s snap_blocks=228000 headers=243999 peers=3 peer_tip=282639 bg=889 rc_provider=cpu
+  2026-12-31T11:34:17Z elapsed=10s snap_blocks=228000 headers=243999 peers=3 peer_tip=322758 bg=889 rc_provider=cpu
+  2026-12-31T11:34:28Z elapsed=21s snap_blocks=228000 headers=243999 peers=4 peer_tip=322759 bg=889 rc_provider=cpu
+  2026-12-31T11:34:38Z elapsed=31s snap_blocks=228000 headers=243999 peers=4 peer_tip=322759 bg=889 rc_provider=cpu
+  2026-12-31T11:34:48Z elapsed=41s snap_blocks=228000 headers=243999 peers=4 peer_tip=322759 bg=889 rc_provider=cpu
+  2026-12-31T11:34:58Z elapsed=51s snap_blocks=228000 headers=243999 peers=4 peer_tip=322759 bg=889 rc_provider=cpu
+  2026-12-31T11:35:08Z elapsed=61s snap_blocks=228000 headers=243999 peers=4 peer_tip=322759 bg=889 rc_provider=cpu
+  2026-12-31T11:35:19Z elapsed=72s snap_blocks=228000 headers=243999 peers=5 peer_tip=322759 bg=889 rc_provider=cpu
+  2026-12-31T11:35:29Z elapsed=82s snap_blocks=228000 headers=243999 peers=5 peer_tip=322759 bg=889 rc_provider=cpu
+  2026-12-31T11:35:39Z elapsed=92s snap_blocks=228000 headers=243999 peers=5 peer_tip=322760 bg=889 rc_provider=cpu
+  2026-12-31T11:35:49Z elapsed=102s snap_blocks=228000 headers=243999 peers=5 peer_tip=322760 bg=889 rc_provider=cpu
+  2026-12-31T11:36:00Z elapsed=113s snap_blocks=228000 headers=243999 peers=5 peer_tip=322760 bg=889 rc_provider=cpu
+  2026-12-31T11:36:10Z elapsed=123s snap_blocks=228000 headers=243999 peers=5 peer_tip=322760 bg=889 rc_provider=cpu
+  2026-12-31T11:36:18Z final snap_blocks=228000 headers=243999 peers=5 peer_tip=322760 bg=889 rc_provider=cpu
+
+Why the snapshot tip did not move:
+  After snapshot load, getblockchaininfo warned that the node is at 228000 and
+  cannot connect block 228001; provider=cpu reason=required_device_backend_absent.
+  First failure: 2026-12-31T11:34:03Z
+    matmul async RC replay deferred: height=228001
+    detail=ExactReplay: local execution failed
+  Last recorded 228001 failure: 2026-12-31T11:35:24Z
+  Replay-fail count for 228001: 5
+  Unique budget-deferred bodies: 286
+  snapshot UpdateTip count after load: 0
+  2026-12-31T11:36:01Z Convergence note: tip-critical block height=228001
+    remained the recovery root for 120s; BODY retained / waiting for verification.
+    Not a network availability stall.
+
+This is an operational limit on this host: Apple Paravirtual Metal did not pass
+the integer TensorOps / RC self-qualification gate, so ExactReplay ran as CPU
+and refused 228001. It is not a reproduced remaining catch-up scheduling bug
+on e03d4799. No code change.
+
+Disk:
+  free before start: 55630872 KiB (~53 GiB)
+  datadir at stop: 295028 KiB
+  work directory at stop: about 3.8 GiB
+  filesystem after stop: 48714632 KiB free
+  node stopped cleanly with btx-cli stop at 2026-12-31T11:36:23Z
+
+What was not run:
+  qualified Metal ExactReplay that connected 228001
+  published v0.34.20 Apple archive
+  trusted-mirror mode
+  full ~95k-block replay from 228000 to the live tip
+  unit tests (BUILD_TESTS=OFF)
+  a code fix
+  GitHub comment, pull request, or push

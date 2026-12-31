@@ -1,0 +1,80 @@
+BTX mainnet catch-up measurement
+================================
+
+SHA: e03d47993a3b3e38a37db5a40d70c6adff0cb41a
+branch fetched: release-0.34.20 from https://github.com/btxchain/btx.git
+FETCH_HEAD matched the requested SHA before the build.
+
+Binary:
+  obtained by: RelWithDebInfo source build of that SHA
+  path: build/bin/btxd
+  btx-cli: build/bin/btx-cli
+  version: BTX daemon version v0.34.20
+  CMAKE_BUILD_TYPE: RelWithDebInfo
+  compiler: GNU 13.3.0
+  C++ flags: -O2 -g, no -DNDEBUG
+  WITH_MODELNET=OFF BUILD_GUI=OFF BUILD_TESTS=OFF ENABLE_WALLET=ON
+  btxd sha256: 297777d0de5377f36a109db5a27b7e778311f59bb5b43b09868df0650384490f
+  btx-cli sha256: ede2f0ea0f2a05156c5503b2bf215206a553a77f0a9eafb9d93a2a0930c19872
+  host: Ubuntu 24.04.5, 4 CPUs, 15 GiB RAM, no NVIDIA device, no nvidia-smi
+
+Datadir: private measurement datadir
+  private, prune=4096, disablewallet=1, -matmulvalidation=consensus
+  no production btxd was running
+
+Snapshot:
+  published assumeutxo-228000.dat
+  sha256: 45392da4550a66ccd4ed949cc0e47cb2197dbf2fd238f79367c921adf8508890
+  loadtxoutset succeeded at 2026-12-31T10:56:01Z
+  coins_loaded: 141474
+  base_height: 228000
+  tip_hash: 0104909051a017c9045faf7382627e89c5b83c4bbd3c1270706d5d2ef2ab0c87
+
+Measurement window (snapshot chainstate):
+  start height: 228000
+  start time: 2026-12-31T10:56:01Z (2026-12-31 20:56:01 Australia/Brisbane)
+  end height: 228000
+  end time: 2026-12-31T11:01:48Z (2026-12-31 21:01:48 Australia/Brisbane)
+  elapsed: 347 seconds
+  blocks advanced: 0
+  seconds per block: undefined (no snapshot block connected)
+  peer count at stop: 12
+  peer advertised tip: 322731
+  gap at stop: 94731 blocks
+  gained on the tip: no
+  followed headers at stop: 243999
+  peer synced_headers: 322731
+  background chainstate at stop: 468
+
+Why the snapshot tip did not move:
+  Startup log: MatMul RC DEGRADED START, no qualified ExactReplay device,
+  provider=cpu, reason=no_rc_self_qualified_device_backend:canary=local_accelerator_failure,
+  workspace_required=5164972400, workspace_capacity=0.
+  After snapshot load, getblockchaininfo warned that the node is at 228000 and
+  cannot connect block 228001; provider=cpu reason=required_device_backend_absent.
+  First failure: 2026-12-31T10:56:14Z
+    matmul async RC replay deferred: height=228001
+    detail=ExactReplay: local execution failed
+  Replay-fail count: 7
+  budget-deferred count: 176
+  snapshot UpdateTip count after load: 0
+
+This is an operational limit on this host (no GPU). It is not a reproduced
+remaining catch-up scheduling bug on e03d4799. No code change. No branch
+cursor/mainnet-catchup-503b. before.log was not written.
+
+Disk:
+  free before start: 263868178432 bytes (~246 GiB)
+  datadir at stop: 201732377 bytes
+  build tree: 6628274542 bytes
+  work directory at stop: 6995749863 bytes
+  filesystem after stop: 255593439232 bytes free
+
+What was not run:
+  CUDA / Metal / qualified-GPU ExactReplay
+  published v0.34.20 Linux CPU or CUDA archives
+  trusted-mirror mode
+  full ~94k-block replay from 228000 to the live tip
+  unit tests (BUILD_TESTS=OFF)
+  a code fix
+  GitHub comment, pull request, or push
