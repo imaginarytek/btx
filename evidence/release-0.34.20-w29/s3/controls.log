@@ -1,0 +1,17 @@
+slot: s3 windows portability
+live tip confirmed: e03d47993a3b3e38a37db5a40d70c6adff0cb41a
+work branch: cursor/windows-build-portability-503b
+files changed: src/test/resource_governor_tests.cpp only
+lock check: src/test/resource_governor_tests.cpp is absent from open PR #1792 (345 files)
+CMakeCache CMAKE_BUILD_TYPE:STRING=RelWithDebInfo
+configure printed CMAKE_BUILD_TYPE RelWithDebInfo
+resource_governor_tests.cpp.o rebuilt in this RelWithDebInfo build
+Linux-only setenv in gov_e2e_battery_sysfs remains under #ifdef __linux__
+gov_e2e_battery_sysfs printed: not linux
+shared checkout /Users/lume/agent/repos/btx stayed on main 476f3f23e15228bb3e6119ed1e139a9b25424ce8
+stale binary from 32dbdbc8 was not used as proof; this binary mtime is 2026-12-31T01:26:22-0800 (19:26 AEST)
+Windows cannot be run on this Mac and was not run
+no Release build
+no pull request
+no GitHub comment
+btx.dev left alone

@@ -1,0 +1,14 @@
+slot: s3 windows portability
+live tip: e03d47993a3b3e38a37db5a40d70c6adff0cb41a
+fetched release-0.34.20: e03d47993a3b3e38a37db5a40d70c6adff0cb41a
+stale reviewed commit: 32dbdbc802cfd4c9f9386504f2109921417f7051 parent c105fec174c5d0cd9c314aa3594d54da35534348
+src/test/resource_governor_tests.cpp unchanged between c105fec1 and e03d4799
+lock check: src/test/resource_governor_tests.cpp not in open PR #1792 files
+Windows not run
+
+live tip src/test/resource_governor_tests.cpp lines 1213-1215:
+    setenv("BTX_GOV_SIGNALS_FILE", path_str.c_str(), 1);
+    BOOST_CHECK_NO_THROW((void)SampleHostSignals());
+    unsetenv("BTX_GOV_SIGNALS_FILE");
+
+MSVC has no setenv/unsetenv. This is the unfixed source state on the live tip.

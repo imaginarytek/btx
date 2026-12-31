@@ -1,0 +1,20 @@
+=== CONTROLS: wallet_p2mr_timelock_domains.py --descriptors ===
+Matured seed HTLC must stay out of automatic selection; caller-selected p2mr_leaf still spends it and keeps the leaf lock.
+2026-12-31T09:31:09Z
+2026-12-31T09:31:10.019000Z TestFramework (INFO): PRNG seed is: 5305994836455691739
+2026-12-31T09:31:10.019000Z TestFramework (INFO): Initializing test directory /var/folders/bk/tfnwp0_s16x7q640h3lzyb940000gn/T/bitcoin_func_test_tqwy1s3e
+2026-12-31T09:31:19.356000Z TestFramework (INFO): nLockTime: raised from zero or from a lower value in the same unit
+2026-12-31T09:31:19.383000Z TestFramework (INFO): nLockTime: a lock in the other unit is refused
+2026-12-31T09:31:19.384000Z TestFramework (INFO): nLockTime: signrawtransactionwithwallet does the same
+2026-12-31T09:31:20.415000Z TestFramework (INFO): nSequence: raised when no relative lock is active or a lower one in the same unit
+2026-12-31T09:31:20.432000Z TestFramework (INFO): nSequence: an active lock in the other unit is refused
+2026-12-31T09:31:20.501000Z TestFramework (INFO): Funding: the wallet's own anti-fee-sniping height does not conflict with a time leaf
+2026-12-31T09:31:20.864000Z TestFramework (INFO): Funding: a matured seed HTLC stays out of automatic selection
+2026-12-31T09:31:24.919000Z TestFramework (INFO): Funding: a caller-selected input still spends a coin with a time leaf
+2026-12-31T09:31:24.926000Z TestFramework (INFO): Funding: a caller-selected input still spends a coin with a time leaf
+2026-12-31T09:31:24.930000Z TestFramework (INFO): Funding: send raises the lock but does not replace the caller's locktime
+2026-12-31T09:31:25.083000Z TestFramework (INFO): Funding: anti-fee-sniping still applies to other coins
+2026-12-31T09:31:25.277000Z TestFramework (INFO): Stopping nodes
+2026-12-31T09:31:25.452000Z TestFramework (INFO): Cleaning up /var/folders/bk/tfnwp0_s16x7q640h3lzyb940000gn/T/bitcoin_func_test_tqwy1s3e on exit
+2026-12-31T09:31:25.452000Z TestFramework (INFO): Tests successful
+TIMELOCK_EXIT:0

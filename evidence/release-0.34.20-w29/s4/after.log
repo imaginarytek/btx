@@ -1,0 +1,28 @@
+=== AFTER: wallet_p2mr_coin_selection.py --descriptors ===
+HEAD 95d6be04c4e223bd605479a12c88949f0ed6ccc7 (uncommitted timelock test update only)
+2026-12-31T09:30:51Z
+2026-12-31T09:30:52.057000Z TestFramework (INFO): PRNG seed is: 8953361102250520119
+2026-12-31T09:30:52.057000Z TestFramework (INFO): Initializing test directory /var/folders/bk/tfnwp0_s16x7q640h3lzyb940000gn/T/bitcoin_func_test_1t0cp2pm
+2026-12-31T09:31:02.025000Z TestFramework (INFO): Height lock: cltv_multi_pq
+2026-12-31T09:31:02.209000Z TestFramework (INFO): - an ordinary coin is used, the locked one is not
+2026-12-31T09:31:02.397000Z TestFramework (INFO): - one block early it is still left out
+2026-12-31T09:31:02.529000Z TestFramework (INFO): Height lock: refund beside multisig
+2026-12-31T09:31:02.714000Z TestFramework (INFO): - an ordinary coin is used, the locked one is not
+2026-12-31T09:31:02.898000Z TestFramework (INFO): - one block early it is still left out
+2026-12-31T09:31:03.031000Z TestFramework (INFO): Height lock: seed-descriptor HTLC stays out after the refund matures
+2026-12-31T09:31:03.149000Z TestFramework (INFO): - an ordinary coin is used, the locked HTLC is not
+2026-12-31T09:31:03.320000Z TestFramework (INFO): - one block early it is still left out
+2026-12-31T09:31:03.391000Z TestFramework (INFO): - the caller can still select the matured HTLC input
+2026-12-31T09:31:03.435000Z TestFramework (INFO): Height lock: seed-descriptor council escrow stays out after the refund matures
+2026-12-31T09:31:03.916000Z TestFramework (INFO): Relative lock in blocks
+2026-12-31T09:31:04.398000Z TestFramework (INFO): Fixed pubkeys with own keys: mr(621d2bc8140...
+2026-12-31T09:31:04.663000Z TestFramework (INFO): Fixed pubkeys with own keys: mr(multi_pq(1,...
+2026-12-31T09:31:04.849000Z TestFramework (INFO): A locked leaf does not hide an own key leaf the wallet signs with
+2026-12-31T09:31:05.115000Z TestFramework (INFO): An output someone else holds a key to is not picked, even if we could sign
+2026-12-31T09:31:05.606000Z TestFramework (INFO): Encrypted wallet, reloaded while locked
+2026-12-31T09:31:06.554000Z TestFramework (INFO): Absolute lock by median time past
+2026-12-31T09:31:08.403000Z TestFramework (INFO): Relative lock by median time past
+2026-12-31T09:31:09.687000Z TestFramework (INFO): Stopping nodes
+2026-12-31T09:31:09.940000Z TestFramework (INFO): Cleaning up /var/folders/bk/tfnwp0_s16x7q640h3lzyb940000gn/T/bitcoin_func_test_1t0cp2pm on exit
+2026-12-31T09:31:09.940000Z TestFramework (INFO): Tests successful
+COIN_SELECTION_EXIT:0
