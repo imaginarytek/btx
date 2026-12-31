@@ -27,6 +27,9 @@
 #include <ws2tcpip.h>
 #include <windows.h>
 #include <aclapi.h>
+#ifdef DELETE
+#undef DELETE
+#endif
 #if defined(_MSC_VER)
 #pragma comment(lib, "advapi32.lib")
 #pragma comment(lib, "ws2_32.lib")
@@ -108,7 +111,7 @@ bool outsider_allow(PACL dacl,bool any_access){
     std::array<std::array<unsigned char,SECURITY_MAX_SID_SIZE>,3> storage{};std::array<PSID,3> outsiders{};
     const WELL_KNOWN_SID_TYPE kinds[]={WinWorldSid,WinAuthenticatedUserSid,WinBuiltinUsersSid};
     for(int i=0;i<3;++i){DWORD len=SECURITY_MAX_SID_SIZE;if(!CreateWellKnownSid(kinds[i],nullptr,storage[static_cast<std::size_t>(i)].data(),&len))return true;outsiders[static_cast<std::size_t>(i)]=storage[static_cast<std::size_t>(i)].data();}
-    constexpr DWORD write_bits=FILE_WRITE_DATA|FILE_APPEND_DATA|FILE_WRITE_ATTRIBUTES|FILE_WRITE_EA|GENERIC_WRITE|GENERIC_ALL|DELETE|WRITE_DAC|WRITE_OWNER;
+    constexpr DWORD write_bits=FILE_WRITE_DATA|FILE_APPEND_DATA|FILE_WRITE_ATTRIBUTES|FILE_WRITE_EA|GENERIC_WRITE|GENERIC_ALL|0x00010000L|WRITE_DAC|WRITE_OWNER;
     constexpr DWORD any_bits=write_bits|FILE_READ_DATA|FILE_READ_ATTRIBUTES|FILE_READ_EA|GENERIC_READ|GENERIC_EXECUTE|READ_CONTROL;
     const DWORD interesting=any_access?any_bits:write_bits;
     for(DWORD i=0;i<size.AceCount;++i){LPVOID ace=nullptr;if(!GetAce(dacl,i,&ace)||!ace)return true;auto type=static_cast<ACE_HEADER*>(ace)->AceType;if(type==ACCESS_ALLOWED_OBJECT_ACE_TYPE)return true;if(type!=ACCESS_ALLOWED_ACE_TYPE)continue;
