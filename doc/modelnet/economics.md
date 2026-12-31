@@ -21,6 +21,12 @@ chain yet; see "What is paid".
   `htlc_sha256_tx`. `submitmodelfunding` journals the txid and does not
   verify chain inclusion either (`paid_chain_verify=false`);
   `getmodelfundingsettlement` observes the funding HTLC on chain.
+  After `submitmodelfunding`, the funder can `exportmodelfundingnotice`.
+  The publisher of that campaign imports the signed notice with
+  `importmodelfundingnotice`, then observes settlement and rebuilds the
+  claim without a private refund-key handoff. The notice stays
+  wallet-local. The funder keeps the refund path. `automatic_spend_atoms`
+  stays 0.
 
 Buyers or sponsors pay in ordinary BTX. A sponsor may pay a mirror while
 downloaders still see price zero.

@@ -931,6 +931,7 @@ static const CRPCConvertParam vRPCConvertParams[] =
     { "signmodelfunding", 1, "options" },
     { "submitmodelfunding", 1, "options" },
     { "getmodelfundingsettlement", 1, "options" },
+    { "importmodelfundingnotice", 0, "notice" },
     { "exportmodelrecovery", 0, "release_id", /*also_string=*/true },
     { "exportmodelrecovery", 1, "options" },
     { "buildmodelhtlcclaim", 0, "options" },

@@ -746,4 +746,49 @@ BOOST_FIXTURE_TEST_CASE(submission_refuses_input_not_owned_by_wallet, TestChain1
 }
 #endif // ENABLE_WALLET
 
+BOOST_AUTO_TEST_CASE(model_funding_notice_signature_binds_refund_terms)
+{
+#ifdef ENABLE_WALLET
+    CPQKey refund;
+    refund.MakeNewKey(PQAlgorithm::ML_DSA_44);
+    CPQKey claimant;
+    claimant.MakeNewKey(PQAlgorithm::ML_DSA_44);
+
+    wallet::ModelFundingNotice notice;
+    notice.version = 1;
+    notice.release_id = std::string(96, 'a');
+    notice.funding_txid = std::string(64, 'b');
+    notice.vout = 0;
+    notice.amount_atoms = 2000000;
+    notice.key_hash = std::string(64, 'c');
+    notice.claimant = HexStr(claimant.GetPubKey());
+    notice.refund_pubkey = HexStr(refund.GetPubKey());
+    notice.refund_height = 1024;
+    notice.network_genesis = std::string(64, 'd');
+
+    const uint256 digest = wallet::ModelFundingNoticeDigest(notice);
+    std::vector<unsigned char> sig;
+    BOOST_REQUIRE(refund.Sign(digest, sig));
+    notice.signature = HexStr(sig);
+
+    std::string err;
+    BOOST_CHECK_MESSAGE(wallet::VerifyModelFundingNotice(notice, err), err);
+
+    wallet::ModelFundingNotice tampered = notice;
+    tampered.refund_height = 2048;
+    BOOST_CHECK(!wallet::VerifyModelFundingNotice(tampered, err));
+
+    tampered = notice;
+    tampered.signature[0] = tampered.signature[0] == '0' ? '1' : '0';
+    BOOST_CHECK(!wallet::VerifyModelFundingNotice(tampered, err));
+
+    UniValue json = wallet::ModelFundingNoticeToJson(notice);
+    wallet::ModelFundingNotice parsed;
+    BOOST_REQUIRE_MESSAGE(wallet::ParseModelFundingNotice(json, parsed, err), err);
+    BOOST_CHECK_EQUAL(parsed.refund_height, notice.refund_height);
+    BOOST_CHECK_EQUAL(parsed.amount_atoms, notice.amount_atoms);
+    BOOST_CHECK_EQUAL(json["automatic_spend_atoms"].get_str(), "0");
+#endif
+}
+
 BOOST_AUTO_TEST_SUITE_END()

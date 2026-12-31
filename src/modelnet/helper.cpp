@@ -10603,13 +10603,22 @@ bool DispatchHelperRpc(ModelCatalog& cat, const UniValue& request, UniValue& res
             if (e.pledged_percent_known) one.pushKV("pledged_percent", MilliToDisplayPercent(e.pledged_percent_milli));
             one.pushKV("actions", EconomyActionsJson(e.actions));
             one.pushKV("ciphertext_available", e.ciphertext_available);
+            {
+                std::lock_guard<std::recursive_mutex> lock(g_campaign_mu);
+                one.pushKV("created_locally", !g_local_releases_untrusted && g_local_releases.count(camp.release_id.Hex()) > 0);
+            }
             arr.push_back(one);
         } else {
             const std::vector<ReleaseCampaign> camps = [&] {
                 std::lock_guard<std::recursive_mutex> lock(g_campaign_mu);
                 return g_campaigns.List();
             }();
-            for (const auto& c : camps) arr.push_back(CampaignToJson(c));
+            for (const auto& c : camps) {
+                UniValue one = CampaignToJson(c);
+                std::lock_guard<std::recursive_mutex> lock(g_campaign_mu);
+                one.pushKV("created_locally", !g_local_releases_untrusted && g_local_releases.count(c.release_id.Hex()) > 0);
+                arr.push_back(one);
+            }
         }
         result.pushKV("campaigns", arr);
         result.pushKV("automatic_spend_atoms", 0);

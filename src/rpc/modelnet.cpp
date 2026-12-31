@@ -6,6 +6,7 @@
 
 #include <common/args.h>
 #include <addresstype.h>
+#include <chainparams.h>
 #include <coins.h>
 #include <key_io.h>
 #include <modelnet/pay02/pay02.h>
@@ -15,6 +16,7 @@
 #include <script/signingprovider.h>
 #include <modelnet/catalog.h>
 #include <modelnet/helper.h>
+#include <modelnet/release.h>
 #include <modelnet/research_rpc.h>
 #include <modelnet/bridge.h>
 #include <modelnet/economy.h>
@@ -309,6 +311,18 @@ RPCHelpMan ProxyOrLocal(const std::string& name, const std::string& help, std::v
                                 const int64_t vout = fp["vout"].getInt<int64_t>();
                                 if (!txid || vout < 0 || vout > static_cast<int64_t>(std::numeric_limits<uint32_t>::max())) continue;
                                 funding_ops.emplace_back(*txid, static_cast<uint32_t>(vout));
+                            }
+                        }
+                        std::string notice_release;
+                        if (rel->exists("release_id") && (*rel)["release_id"].isStr()) notice_release = (*rel)["release_id"].get_str();
+                        else if (card.exists("release_id") && card["release_id"].isStr()) notice_release = card["release_id"].get_str();
+                        if (!notice_release.empty()) {
+                            const std::vector<std::shared_ptr<wallet::CWallet>> notice_wallets = WalletsForObservation(request);
+                            for (const auto& w : notice_wallets) {
+                                if (!w) continue;
+                                for (const COutPoint& op : wallet::ModelFundingNoticeOutpoints(*w, notice_release)) {
+                                    funding_ops.push_back(op);
+                                }
                             }
                         }
                         if (kh.empty() && scripts.empty() && funding_ops.empty()) return;
@@ -1723,21 +1737,234 @@ private:
 };
 #endif
 
+#ifdef ENABLE_WALLET
+static bool LookupFundingTx(node::NodeContext& node, wallet::CWallet& wallet, const Txid& txid,
+                            CTransactionRef& tx, uint256& block_hash, int& confirmations, std::string& err)
+{
+    tx.reset();
+    block_hash.SetNull();
+    confirmations = 0;
+    {
+        LOCK(wallet.cs_wallet);
+        if (const wallet::CWalletTx* wtx = wallet.GetWalletTx(txid.ToUint256())) {
+            tx = wtx->tx;
+            if (const auto* confirmed = wtx->state<wallet::TxStateConfirmed>()) {
+                block_hash = confirmed->confirmed_block_hash;
+            }
+        }
+    }
+    if (!tx) {
+        auto found = node::GetTransaction(nullptr, node.mempool.get(), txid.ToUint256(), block_hash, EnsureChainman(node).m_blockman);
+        if (!found || !*found) {
+            err = found ? "funding transaction unknown; enable txindex or wait until it confirms" : found.error();
+            return false;
+        }
+        tx = *found;
+    }
+    if (!block_hash.IsNull()) {
+        LOCK(cs_main);
+        const CBlockIndex* block = EnsureChainman(node).m_blockman.LookupBlockIndex(block_hash);
+        if (block && EnsureChainman(node).ActiveChain().Contains(block)) {
+            confirmations = EnsureChainman(node).ActiveChain().Height() - block->nHeight + 1;
+        }
+    }
+    err.clear();
+    return true;
+}
+
+static bool FundingOutpointUnspent(node::NodeContext& node, const COutPoint& op, bool confirmed)
+{
+    if (node.mempool && node.mempool->isSpent(op)) return false;
+    LOCK(cs_main);
+    const Coin& coin = EnsureChainman(node).ActiveChainstate().CoinsTip().AccessCoin(op);
+    if (!coin.IsSpent()) return true;
+    return !confirmed && node.mempool && node.mempool->exists(GenTxid::Txid(op.hash));
+}
+#endif
+
+static RPCHelpMan exportmodelfundingnotice()
+{
+    return RPCHelpMan{
+        "exportmodelfundingnotice",
+        "Export a signed funder-to-publisher notice for a journaled campaign funding.\n"
+        "The notice carries public refund terms and is signed by the refund key. It never spends.\n"
+        "automatic_spend_atoms stays 0. Hand the notice to the publisher; do not put it in search or the feed.\n",
+        {
+            {"funding_txid", RPCArg::Type::STR_HEX, RPCArg::Optional::NO, "Funding transaction id from submitmodelfunding"},
+        },
+        RPCResult{RPCResult::Type::OBJ, "", "", {
+            {RPCResult::Type::ELISION, "", "signed notice fields"},
+            {RPCResult::Type::STR, "schema", "BTX/ModelFundingNotice/v1"},
+            {RPCResult::Type::STR, "signature", "Refund-key signature hex"},
+            {RPCResult::Type::STR, "automatic_spend_atoms", "Always 0"},
+        }},
+        RPCExamples{HelpExampleCli("exportmodelfundingnotice", "\"<funding_txid>\"")},
+        [](const RPCHelpMan&, const JSONRPCRequest& request) -> UniValue {
+#ifdef ENABLE_WALLET
+            auto pwallet = WalletForModelFunding(request);
+            const Txid funding = Txid::FromUint256(ParseHashV(request.params[0], "funding_txid"));
+            wallet::ModelFundingNotice notice;
+            {
+                LOCK(pwallet->cs_wallet);
+                const wallet::CWalletTx* wtx = pwallet->GetWalletTx(funding.ToUint256());
+                if (!wtx) throw JSONRPCError(RPC_INVALID_ADDRESS_OR_KEY, "funding transaction is not in this wallet");
+                const auto need = [&](const char* key) -> std::string {
+                    const auto it = wtx->mapValue.find(key);
+                    if (it == wtx->mapValue.end() || it->second.empty()) {
+                        throw JSONRPCError(RPC_INVALID_PARAMETER, std::string("journaled funding is missing ") + key);
+                    }
+                    return it->second;
+                };
+                notice.release_id = need("model_release_id");
+                notice.key_hash = need("model_key_hash");
+                notice.claimant = need("model_claimant");
+                notice.refund_pubkey = need("model_refund_pubkey");
+                notice.refund_height = static_cast<uint32_t>(LocaleIndependentAtoi<int64_t>(need("model_refund_height")));
+                notice.vout = static_cast<uint32_t>(LocaleIndependentAtoi<int64_t>(need("model_output_vout")));
+                if (notice.vout >= wtx->tx->vout.size()) {
+                    throw JSONRPCError(RPC_INVALID_PARAMETER, "journaled funding vout is out of range");
+                }
+                notice.amount_atoms = wtx->tx->vout[notice.vout].nValue;
+            }
+            notice.version = 1;
+            notice.funding_txid = funding.GetHex();
+            notice.network_genesis = Params().GenesisBlock().GetHash().GetHex();
+            std::string err;
+            if (!wallet::SignModelFundingNotice(*pwallet, notice, err)) {
+                throw JSONRPCError(RPC_WALLET_ERROR, err);
+            }
+            UniValue out = wallet::ModelFundingNoticeToJson(notice);
+            out.pushKV("automatic_spend", 0);
+            return out;
+#else
+            throw JSONRPCError(RPC_WALLET_NOT_FOUND, "Wallet support is not compiled into this btxd");
+#endif
+        },
+    };
+}
+
+static RPCHelpMan importmodelfundingnotice()
+{
+    return RPCHelpMan{
+        "importmodelfundingnotice",
+        "Import a signed funder-to-publisher notice for a campaign this node publishes.\n"
+        "Checks the refund-key signature, campaign terms, and the funding output, then stores the notice wallet-locally.\n"
+        "Peer views still drop output_script and funding_outpoints. Never spends. automatic_spend_atoms stays 0.\n",
+        {
+            {"notice", RPCArg::Type::OBJ, RPCArg::Optional::NO, "Signed notice from exportmodelfundingnotice", {
+                {"release_id", RPCArg::Type::STR, RPCArg::Optional::NO, "Campaign release id"},
+                {"funding_txid", RPCArg::Type::STR, RPCArg::Optional::NO, "Funding txid"},
+                {"vout", RPCArg::Type::NUM, RPCArg::Optional::NO, "Funding output index"},
+                {"amount_atoms", RPCArg::Type::STR, RPCArg::Optional::NO, "Canonical principal atoms or legacy integer", RPCArgOptions{.skip_type_check = true}},
+                {"key_hash", RPCArg::Type::STR, RPCArg::Optional::NO, "SHA-256 hashlock"},
+                {"claimant", RPCArg::Type::STR, RPCArg::Optional::NO, "Claimant PQ public key"},
+                {"refund_pubkey", RPCArg::Type::STR, RPCArg::Optional::NO, "Funder refund PQ public key"},
+                {"refund_height", RPCArg::Type::NUM, RPCArg::Optional::NO, "CLTV refund height"},
+                {"network_genesis", RPCArg::Type::STR, RPCArg::Optional::NO, "Network genesis hash"},
+                {"signature", RPCArg::Type::STR, RPCArg::Optional::NO, "Refund-key signature hex"},
+            }},
+        },
+        RPCResult{RPCResult::Type::OBJ, "", "", {
+            {RPCResult::Type::ELISION, "", "stored notice, rebuilt descriptor, and observation"},
+            {RPCResult::Type::BOOL, "accepted", "true when the notice was stored"},
+            {RPCResult::Type::STR, "automatic_spend_atoms", "Always 0"},
+        }},
+        RPCExamples{HelpExampleCli("importmodelfundingnotice", "'<notice>'")},
+        [](const RPCHelpMan&, const JSONRPCRequest& request) -> UniValue {
+#ifdef ENABLE_WALLET
+            auto pwallet = WalletForModelFunding(request);
+            wallet::ModelFundingNotice notice;
+            std::string err;
+            if (!wallet::ParseModelFundingNotice(request.params[0], notice, err)) {
+                throw JSONRPCError(RPC_INVALID_PARAMETER, err);
+            }
+            if (notice.network_genesis != Params().GenesisBlock().GetHash().GetHex()) {
+                throw JSONRPCError(RPC_INVALID_PARAMETER, "funding notice network_genesis does not match this chain");
+            }
+            if (!wallet::VerifyModelFundingNotice(notice, err)) {
+                throw JSONRPCError(RPC_INVALID_PARAMETER, err);
+            }
+            UniValue helper;
+            std::string helper_err;
+            UniValue helper_params(UniValue::VARR);
+            helper_params.push_back(notice.release_id);
+            if (!HelperCall("getmodelrelease", helper_params, helper, helper_err)) {
+                throw JSONRPCError(RPC_MISC_ERROR, "model helper unavailable: " + helper_err);
+            }
+            if (!helper.exists("campaigns") || !helper["campaigns"].isArray() || helper["campaigns"].empty()) {
+                throw JSONRPCError(RPC_INVALID_PARAMETER, "unknown release campaign");
+            }
+            const UniValue& camp = helper["campaigns"][0];
+            if (!camp.isObject() || !camp.exists("created_locally") || !camp["created_locally"].isTrue()) {
+                throw JSONRPCError(RPC_INVALID_PARAMETER, "funding notice is only accepted for a campaign this node publishes");
+            }
+            modelnet::ReleaseCampaign parsed;
+            if (!modelnet::CampaignFromJson(camp, parsed, err) || !modelnet::VerifyReleaseCampaign(parsed, err)) {
+                throw JSONRPCError(RPC_INVALID_PARAMETER, err.empty() ? "campaign signature is invalid" : err);
+            }
+            if (parsed.refund_height != notice.refund_height) {
+                throw JSONRPCError(RPC_INVALID_PARAMETER, "funding notice refund_height does not match the signed campaign");
+            }
+            if (ToLower(parsed.key_hash.Hex()) != notice.key_hash) {
+                throw JSONRPCError(RPC_INVALID_PARAMETER, "funding notice key_hash does not match the signed campaign");
+            }
+            wallet::FrozenFundingQuote quote;
+            if (!wallet::FillQuoteFromFundingNotice(notice, quote, err)) {
+                throw JSONRPCError(RPC_INVALID_PARAMETER, err);
+            }
+            const auto funding_txid = Txid::FromHex(notice.funding_txid);
+            if (!funding_txid) throw JSONRPCError(RPC_INVALID_PARAMETER, "funding_txid");
+            node::NodeContext& node = EnsureAnyNodeContext(request.context);
+            CTransactionRef tx;
+            uint256 block_hash;
+            int confirmations = 0;
+            if (!LookupFundingTx(node, *pwallet, *funding_txid, tx, block_hash, confirmations, err)) {
+                throw JSONRPCError(RPC_INVALID_ADDRESS_OR_KEY, err);
+            }
+            if (notice.vout >= tx->vout.size() || tx->vout[notice.vout].scriptPubKey != quote.output_script ||
+                tx->vout[notice.vout].nValue != notice.amount_atoms) {
+                throw JSONRPCError(RPC_INVALID_PARAMETER, "funding output does not match the notice terms");
+            }
+            const COutPoint op{*funding_txid, notice.vout};
+            if (!FundingOutpointUnspent(node, op, confirmations > 0)) {
+                throw JSONRPCError(RPC_INVALID_PARAMETER, "funding outpoint is spent");
+            }
+            if (!wallet::StoreModelFundingNotice(*pwallet, notice, err)) {
+                throw JSONRPCError(RPC_WALLET_ERROR, err);
+            }
+            UniValue out = wallet::ModelFundingNoticeToJson(notice);
+            out.pushKV("accepted", true);
+            out.pushKV("descriptor", quote.descriptor);
+            out.pushKV("output_script", HexStr(quote.output_script));
+            out.pushKV("confirmations", confirmations);
+            out.pushKV("confirmed", confirmations > 0);
+            out.pushKV("automatic_spend", 0);
+            out.pushKV("automatic_spend_atoms", "0");
+            out.pushKV("note", "Stored wallet-locally. Observe with getmodelfundingsettlement or getmodelreleaseeconomics. Claim with buildhtlcclaim. Never auto_pay.");
+            return out;
+#else
+            throw JSONRPCError(RPC_WALLET_NOT_FOUND, "Wallet support is not compiled into this btxd");
+#endif
+        },
+    };
+}
+
 static RPCHelpMan getmodelfundingsettlement()
 {
     return RPCHelpMan{
         "getmodelfundingsettlement",
         "Observe an exact native model/objective HTLC against the local active chain. Never signs or broadcasts.\n"
         "An unsigned plan, a mempool acknowledgement, an orphaned block, and a peer receipt are not settlement.\n"
-        "The settlement profile is one HTLC input and one explicit destination; quote terms are rebuilt locally.\n",
+        "The settlement profile is one HTLC input and one explicit destination; quote terms are rebuilt locally.\n"
+        "If refund terms are omitted, a wallet-local imported funding notice for funding_txid may supply them.\n",
         {
             {"funding_txid", RPCArg::Type::STR_HEX, RPCArg::Optional::NO, "Funding transaction id"},
             {"options", RPCArg::Type::OBJ, RPCArg::Optional::NO, "Frozen quote plus observation expectations", {
-                {"key_hash", RPCArg::Type::STR, RPCArg::Optional::NO, "SHA-256 hashlock"},
-                {"claimant", RPCArg::Type::STR, RPCArg::Optional::NO, "Claimant PQ public key"},
-                {"refund_pubkey", RPCArg::Type::STR, RPCArg::Optional::NO, "Owner refund PQ public key"},
-                {"refund_height", RPCArg::Type::NUM, RPCArg::Optional::NO, "CLTV block height"},
-                {"amount_atoms", RPCArg::Type::STR, RPCArg::Optional::NO, "Canonical principal atoms or legacy integer", RPCArgOptions{.skip_type_check = true}},
+                {"key_hash", RPCArg::Type::STR, RPCArg::Optional::OMITTED, "SHA-256 hashlock"},
+                {"claimant", RPCArg::Type::STR, RPCArg::Optional::OMITTED, "Claimant PQ public key"},
+                {"refund_pubkey", RPCArg::Type::STR, RPCArg::Optional::OMITTED, "Owner refund PQ public key, or omit to use an imported funding notice"},
+                {"refund_height", RPCArg::Type::NUM, RPCArg::Optional::OMITTED, "CLTV block height"},
+                {"amount_atoms", RPCArg::Type::STR, RPCArg::Optional::OMITTED, "Canonical principal atoms or legacy integer", RPCArgOptions{.skip_type_check = true}},
                 {"destination", RPCArg::Type::STR, RPCArg::Optional::OMITTED, "Expected claim/refund destination address; required with settlement_txid"},
                 {"max_settlement_fee_atoms", RPCArg::Type::STR, RPCArg::Optional::OMITTED, "Explicit settlement fee ceiling; required with settlement_txid", RPCArgOptions{.skip_type_check = true}},
                 {"min_confirmations", RPCArg::Type::NUM, RPCArg::Optional::OMITTED, "Minimum active-chain depth, default 1"},
@@ -1759,11 +1986,21 @@ static RPCHelpMan getmodelfundingsettlement()
             node::NodeContext& node = EnsureAnyNodeContext(request.context);
             const UniValue& opts = request.params[1];
             auto quote = QuoteFromRequest("", opts);
+            const Txid funding = Txid::FromUint256(ParseHashV(request.params[0], "funding_txid"));
             std::string err;
+            if (quote.refund_key.empty() || quote.claimant_key.empty() || quote.key_hash_hex.empty() ||
+                quote.refund_height == 0 || quote.amount_atoms == 0) {
+                wallet::ModelFundingNotice notice;
+                if (!wallet::FindModelFundingNoticeByTxid(*pwallet, funding.GetHex(), notice)) {
+                    throw JSONRPCError(RPC_INVALID_PARAMETER, "refund_pubkey and refund_height are required unless a funding notice is imported");
+                }
+                if (!wallet::FillQuoteFromFundingNotice(notice, quote, err)) {
+                    throw JSONRPCError(RPC_INVALID_PARAMETER, err);
+                }
+            }
             if (!wallet::ValidateFundingAmount(quote.amount_atoms, err) || !wallet::BuildHtlcSha256Descriptor(quote, err)) {
                 throw JSONRPCError(RPC_INVALID_PARAMETER, err);
             }
-            const Txid funding = Txid::FromUint256(ParseHashV(request.params[0], "funding_txid"));
             std::optional<Txid> settlement;
             if (!request.params[2].isNull()) settlement = Txid::FromUint256(ParseHashV(request.params[2], "settlement_txid"));
             std::map<Txid, uint256> hints;
@@ -2924,6 +3161,8 @@ void RegisterModelNetRPCCommands(CRPCTable& t)
         {"modelnet", &preparemodelfunding},
         {"modelnet", &signmodelfunding},
         {"modelnet", &submitmodelfunding},
+        {"modelnet", &exportmodelfundingnotice},
+        {"modelnet", &importmodelfundingnotice},
         {"modelnet", &getmodelfundingsettlement},
         {"modelnet", &exportmodelrecovery},
         {"modelnet", &buildmodelhtlcclaim},
