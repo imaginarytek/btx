@@ -1,0 +1,5 @@
+Running 1 test case...
+../worktrees/live-build-0.34.20/src/test/matmul_v4_rc_stage3_v5_v6_bus_tests.cpp(1210): [4;31;49mfatal error: in "matmul_v4_rc_stage3_v5_v6_bus_tests/packed_sha_air_produces_six_air_lambda_feedback_cells_in_same_parent": stage3:v5_v6_bus:sha_feedback:air_lambda_sha:native_value[0;39;49m
+
+[1;31;49m*** 1 failure is detected in the test module "Bitcoin Core Test Suite"
+[0;39;49m

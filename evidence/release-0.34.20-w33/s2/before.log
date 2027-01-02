@@ -1,0 +1,49 @@
+=== s2 BEFORE (unpatched ledger.cpp/service.cpp with new regression tests) ===
+PASS cut_write_leaves_the_lease_alone
+PASS canonical_codec_and_real_cryptocore
+PASS refused_changes_keep_the_records
+PASS reservation_needs_journal_room
+PASS signature_domain_and_sender_binding
+PASS cumulative_rounding_vectors
+PASS default_zero_spend_owner_authority
+PASS immutable_quote_policy_revision
+PASS reservation_idempotency
+PASS concurrent_capacity_reservation
+PASS usage_acceptance_obligation_separation
+PASS meter_bound_epoch_overlap
+PASS cancel_attestation_physical_observation
+PASS provider_fault_no_charge
+PASS mandate_revocation_drain
+PASS replay_clock_expiry
+PASS durable_restart_fence
+PASS corrupt_journal_fail_closed
+PASS torn_journal_exclusive_lock
+PASS journal_genesis_symlink_protection
+PASS bounded_catalog_pagination
+PASS quota_failure_atomicity
+PASS held_cancel_without_worker
+PASS unstarted_expiry_durable_idempotent
+PASS running_not_released_by_clock
+PASS quote_request_exact_response_restart
+PASS quote_request_budget_recipient
+PASS public_result_bytes_digest_binding
+PASS ready_deadline_no_false_never_created
+PASS no_execution_observation_durable
+PASS revocation_immediate_billing_cutoff
+PASS revoked_unstarted_tombstone_safe_release
+PASS pause_does_not_bill_the_gap
+PASS resume_continues_the_same_hold
+PASS checkpoint_retains_accepted_liability
+PASS payout_request_does_not_invent_a_transaction
+PASS commercial_terms_stay_off_the_meter
+PASS epoch_rolls_unstarted_interruption
+PASS advisory_quota_and_owner_safety_headroom
+PASS backdated_usage_cannot_bypass_mandate_expiry
+PASS resume_reap_epoch_and_note_quota_invariants
+PASS older_fault_after_stop_still_replays
+FAIL fault_reserve_and_has_meter_room_record_quota: HasMeterRoom returns false once record count hits record_limit
+{"suite":"computenet_core_native","cryptocore_mode":"public_test","tests":43,"passed":42,"failed":1,"synthetic_meter_vectors":true,"physical_worker_qualified_by_this_suite":false}
+CORE_TESTS_RC=1
+{"suite":"computenet_service_native","status":"PASS","active_ms":1107,"usage_receipts":2,"lost_ack_retry_verified":true,"physical_stop_confirmed":true,"restart_verified":true,"recovery_prefix_model_verified":true,"obligations":1,"funded_payment":false,"cryptocore_mode":"public_test"}
+FAIL computenet_service_native: RESULT at record quota must not fence service: {"enabled":true,"status":"FENCED","network_genesis":"3fb5a1f7a3d8cfc3643776c5dd1d818ff35f3a0f24c87400df757650cfcc86d8","provider_identity":"3f6309d6227e6a28c7ff56f07ed67e5609ceecbdce0f894effed753a766457ae","owner_identity":"aba0b706c9533a1274b413e99c98a13fd5edf5a341923a8a203f8faf25228e55","owner_epoch":0,"next_local_sequence":"11","hosting_enabled":false,"isolation_qualified":true,"measured_cpu_slots":4,"performance_qualified":true,"delivered_active_ms":95,"capacity_authenticated":true,"isolation_qualification_id":"11379a692355fa5223d7c2f13214f033dc336144e20cd9440512c6fa604eea26","worker_configured":true,"runtime_profile":"btx-cpu-matmul-v1","isolation_profile":"linux-exec-sealed-seccomp-cpu-v1","private_workloads_qualified":false,"gpu_qualified":false,"cryptocore_mode":"PUBLIC_TEST","settlement_qualified":false,"automatic_spend_atoms":"0","wallet_authority_present":false,"held_slots":0,"active_slots":1,"paused_slots":0,"draining_slots":0,"outstanding_atoms":"0","records":14,"leases":1,"failure":"RESOURCE_EXHAUSTED","protocol_version":1}
+SERVICE_TESTS_RC=1

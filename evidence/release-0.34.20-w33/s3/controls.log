@@ -1,0 +1,14 @@
+2027-01-02T12:48:26.733000Z TestFramework (INFO): PRNG seed is: 7017985135420447532
+2027-01-02T12:48:26.734000Z TestFramework (INFO): Initializing test directory /tmp/w33-s3-ctrl-run
+2027-01-02T12:48:45.495000Z TestFramework (INFO): nLockTime: raised from zero or from a lower value in the same unit
+2027-01-02T12:48:45.776000Z TestFramework (INFO): nLockTime: a lock in the other unit is refused
+2027-01-02T12:48:45.785000Z TestFramework (INFO): nLockTime: signrawtransactionwithwallet does the same
+2027-01-02T12:48:48.953000Z TestFramework (INFO): nSequence: raised when no relative lock is active or a lower one in the same unit
+2027-01-02T12:48:49.031000Z TestFramework (INFO): nSequence: an active lock in the other unit is refused
+2027-01-02T12:48:49.974000Z TestFramework (INFO): Funding: the wallet's own anti-fee-sniping height does not conflict with a time leaf
+2027-01-02T12:48:54.351000Z TestFramework (INFO): Funding: payments the wallet builds itself still spend a coin with a time leaf
+2027-01-02T12:48:58.803000Z TestFramework (INFO): Funding: send raises the lock but does not replace the caller's locktime
+2027-01-02T12:49:00.543000Z TestFramework (INFO): Funding: anti-fee-sniping still applies to other coins
+2027-01-02T12:49:02.401000Z TestFramework (INFO): Stopping nodes
+2027-01-02T12:49:02.708000Z TestFramework (INFO): Cleaning up /tmp/w33-s3-ctrl-run on exit
+2027-01-02T12:49:02.708000Z TestFramework (INFO): Tests successful

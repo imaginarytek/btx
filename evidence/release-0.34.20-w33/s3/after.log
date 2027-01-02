@@ -1,0 +1,24 @@
+2027-01-02T12:46:45.089000Z TestFramework (INFO): PRNG seed is: 2035058093793342652
+2027-01-02T12:46:45.091000Z TestFramework (INFO): Initializing test directory /tmp/w33-s3-after-run
+2027-01-02T12:47:04.687000Z TestFramework (INFO): Height lock: refund, key in the same descriptor
+2027-01-02T12:47:06.932000Z TestFramework (INFO): - an ordinary coin is used, the locked one is not
+2027-01-02T12:47:08.679000Z TestFramework (INFO): - one block early it is still left out
+2027-01-02T12:47:09.171000Z TestFramework (INFO): Height lock: cltv_multi_pq
+2027-01-02T12:47:11.639000Z TestFramework (INFO): - an ordinary coin is used, the locked one is not
+2027-01-02T12:47:13.256000Z TestFramework (INFO): - one block early it is still left out
+2027-01-02T12:47:13.749000Z TestFramework (INFO): Height lock: refund beside multisig
+2027-01-02T12:47:15.857000Z TestFramework (INFO): - an ordinary coin is used, the locked one is not
+2027-01-02T12:47:17.651000Z TestFramework (INFO): - one block early it is still left out
+2027-01-02T12:47:18.109000Z TestFramework (INFO): Relative lock in blocks
+2027-01-02T12:47:22.702000Z TestFramework (INFO): Fixed pubkeys with own keys: mr(4b5145128d3...
+2027-01-02T12:47:25.927000Z TestFramework (INFO): Fixed pubkeys with own keys: mr(multi_pq(1,...
+2027-01-02T12:47:27.314000Z TestFramework (INFO): A locked leaf does not hide an own key leaf the wallet signs with
+2027-01-02T12:47:30.309000Z TestFramework (INFO): A future refund leaf does not shadow an immediately spendable own key leaf
+2027-01-02T12:47:32.835000Z TestFramework (INFO): A timelocked multisig leaf does not shadow an untimelocked multisig leaf
+2027-01-02T12:47:38.406000Z TestFramework (INFO): An output someone else holds a key to is not picked, even if we could sign
+2027-01-02T12:47:42.663000Z TestFramework (INFO): Encrypted wallet, reloaded while locked
+2027-01-02T12:47:46.613000Z TestFramework (INFO): Absolute lock by median time past
+2027-01-02T12:47:53.700000Z TestFramework (INFO): Relative lock by median time past
+2027-01-02T12:47:59.054000Z TestFramework (INFO): Stopping nodes
+2027-01-02T12:47:59.558000Z TestFramework (INFO): Cleaning up /tmp/w33-s3-after-run on exit
+2027-01-02T12:47:59.558000Z TestFramework (INFO): Tests successful
