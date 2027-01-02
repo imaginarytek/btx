@@ -288,6 +288,10 @@ jobs:
               if ($LASTEXITCODE -eq 0) {
                 $lastNetInfo = ($out -join "`n")
                 Write-Host "getmodelnetworkinfo: $lastNetInfo"
+                $netObj = $lastNetInfo | ConvertFrom-Json
+                if ($netObj.identity_error) {
+                  throw "Unexpected ModelNet identity_error on fresh Windows datadir: $($netObj.identity_error)"
+                }
                 $helperReady = $true
                 break
               }

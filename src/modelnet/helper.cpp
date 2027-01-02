@@ -1298,12 +1298,16 @@ bool ReadJsonFile(const fs::path& path, UniValue& out)
 bool JsonStoreUnreadable(const fs::path& path, UniValue& out)
 {
     std::error_code ec;
-    const bool regular{fs::is_regular_file(path, ec)};
-    if (ec && ec != std::errc::no_such_file_or_directory) {
+    const fs::file_status st{fs::status(path, ec)};
+    if (st.type() == fs::file_type::not_found) {
+        out = UniValue(UniValue::VOBJ);
+        return false;
+    }
+    if (ec) {
         out = UniValue(UniValue::VOBJ);
         return true;
     }
-    if (!regular) {
+    if (!fs::is_regular_file(st)) {
         out = UniValue(UniValue::VOBJ);
         return false;
     }
