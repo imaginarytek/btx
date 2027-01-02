@@ -734,16 +734,48 @@ bool HelperSupervisor::SpawnLocked(std::string& err)
         }
     }
 
-    STARTUPINFOW si{};
-    si.cb = sizeof(si);
-    si.dwFlags = STARTF_USESTDHANDLES;
-    si.hStdInput = (nul_in && nul_in != INVALID_HANDLE_VALUE) ? nul_in : GetStdHandle(STD_INPUT_HANDLE);
-    si.hStdOutput = (nul_out && nul_out != INVALID_HANDLE_VALUE) ? nul_out : log_write;
-    si.hStdError = log_write;
+    STARTUPINFOEXW si{};
+    si.StartupInfo.cb = sizeof(si);
+    si.StartupInfo.dwFlags = STARTF_USESTDHANDLES;
+    const bool has_nul_in = (nul_in && nul_in != INVALID_HANDLE_VALUE);
+    const bool has_nul_out = (nul_out && nul_out != INVALID_HANDLE_VALUE);
+    si.StartupInfo.hStdInput = has_nul_in ? nul_in : GetStdHandle(STD_INPUT_HANDLE);
+    si.StartupInfo.hStdOutput = has_nul_out ? nul_out : log_write;
+    si.StartupInfo.hStdError = log_write;
+
+    // Explicitly limit inherited handles to only the helper's stdio handles so
+    // btxd sockets, debug.log, and atomic-write temp files never leak into btx-modeld.exe.
+    std::vector<HANDLE> allowed_handles;
+    allowed_handles.reserve(3);
+    allowed_handles.push_back(log_write);
+    if (has_nul_in) allowed_handles.push_back(nul_in);
+    if (has_nul_out) allowed_handles.push_back(nul_out);
+
+    SIZE_T attr_size = 0;
+    InitializeProcThreadAttributeList(nullptr, 1, 0, &attr_size);
+    std::vector<unsigned char> attr_buf(attr_size);
+    bool attr_initialized = false;
+    bool attr_configured = false;
+    if (attr_size > 0) {
+        si.lpAttributeList = reinterpret_cast<LPPROC_THREAD_ATTRIBUTE_LIST>(attr_buf.data());
+        attr_initialized = InitializeProcThreadAttributeList(si.lpAttributeList, 1, 0, &attr_size) != 0;
+        if (attr_initialized) {
+            attr_configured = UpdateProcThreadAttribute(
+                si.lpAttributeList,
+                0,
+                PROC_THREAD_ATTRIBUTE_HANDLE_LIST,
+                allowed_handles.data(),
+                allowed_handles.size() * sizeof(HANDLE),
+                nullptr,
+                nullptr) != 0;
+        }
+    }
 
     PROCESS_INFORMATION pi{};
     const std::wstring exe_w = m_cfg.helper_exe.wstring();
-    const DWORD create_flags = CREATE_NO_WINDOW | CREATE_UNICODE_ENVIRONMENT | (job ? CREATE_SUSPENDED : 0);
+    const DWORD create_flags = CREATE_NO_WINDOW | CREATE_UNICODE_ENVIRONMENT |
+                               (attr_configured ? EXTENDED_STARTUPINFO_PRESENT : 0) |
+                               (job ? CREATE_SUSPENDED : 0);
     const BOOL ok = CreateProcessW(
         exe_w.c_str(),
         cmd_buf.data(),
@@ -753,9 +785,10 @@ bool HelperSupervisor::SpawnLocked(std::string& err)
         create_flags,
         env_block.data(),
         nullptr,
-        &si,
+        attr_configured ? &si.StartupInfo : reinterpret_cast<LPSTARTUPINFOW>(&si.StartupInfo),
         &pi);
     const DWORD last_err = ok ? 0 : GetLastError();
+    if (attr_initialized) DeleteProcThreadAttributeList(si.lpAttributeList);
     if (nul_in && nul_in != INVALID_HANDLE_VALUE) CloseHandle(nul_in);
     if (nul_out && nul_out != INVALID_HANDLE_VALUE) CloseHandle(nul_out);
     CloseHandle(log_write);

@@ -269,7 +269,7 @@ bool GetCurrentUserSidWin(std::vector<unsigned char>& out_sid, std::string& err)
     return true;
 }
 
-bool BuildCurrentUserOnlySecurityDescriptor(PSECURITY_DESCRIPTOR& out_sd, std::string& err)
+bool BuildCurrentUserOnlySecurityDescriptor(PSECURITY_DESCRIPTOR& out_sd, std::string& err, bool is_directory = false)
 {
     out_sd = nullptr;
     std::vector<unsigned char> sid;
@@ -280,7 +280,9 @@ bool BuildCurrentUserOnlySecurityDescriptor(PSECURITY_DESCRIPTOR& out_sd, std::s
         return false;
     }
     // Protected DACL (disables inherited ACEs) granting FILE_ALL_ACCESS only to current user SID.
-    std::wstring sddl = L"D:P(A;;FA;;;";
+    // Directories must include OICI so SetNamedSecurityInfoW propagates owner access instead of
+    // stripping inherited ACEs from existing child files and subdirectories.
+    std::wstring sddl = is_directory ? L"D:P(A;OICI;FA;;;" : L"D:P(A;;FA;;;";
     sddl += sid_str;
     sddl += L")";
     LocalFree(sid_str);
@@ -292,10 +294,10 @@ bool BuildCurrentUserOnlySecurityDescriptor(PSECURITY_DESCRIPTOR& out_sd, std::s
     return true;
 }
 
-bool ApplyOwnerOnlyDaclPathWin(const fs::path& path, std::string& err)
+bool ApplyOwnerOnlyDaclPathWin(const fs::path& path, std::string& err, bool is_directory = false)
 {
     PSECURITY_DESCRIPTOR sd = nullptr;
-    if (!BuildCurrentUserOnlySecurityDescriptor(sd, err)) return false;
+    if (!BuildCurrentUserOnlySecurityDescriptor(sd, err, is_directory)) return false;
     BOOL dacl_present = FALSE;
     BOOL dacl_defaulted = FALSE;
     PACL dacl = nullptr;
@@ -1593,7 +1595,7 @@ bool WritePublisherIdentityFiles(const fs::path& dir, const std::vector<unsigned
 
 bool LoadPublisherSecret(const fs::path& dir, const std::string& hexid, std::vector<unsigned char>& sk)
 {
-    std::ifstream skf(fs::PathToString(PublisherSecretPath(dir, hexid)), std::ios::binary);
+    std::ifstream skf(PublisherSecretPath(dir, hexid), std::ios::binary);
     if (!skf) return false;
     sk.assign((std::istreambuf_iterator<char>(skf)), std::istreambuf_iterator<char>());
     // A key file that is not a whole ML-DSA-44 secret key cannot sign.
@@ -2046,7 +2048,7 @@ int ListenUnix(fs::path& path, std::string& err)
         err = "unix dir not private";
         return -1;
     }
-    if (!ApplyOwnerOnlyDaclPathWin(parent, err)) {
+    if (!ApplyOwnerOnlyDaclPathWin(parent, err, /*is_directory=*/true)) {
         err = "unix dir acl: " + err;
         return -1;
     }

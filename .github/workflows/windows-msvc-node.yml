@@ -292,6 +292,9 @@ jobs:
                 if ($netObj.identity_error) {
                   throw "Unexpected ModelNet identity_error on fresh Windows datadir: $($netObj.identity_error)"
                 }
+                if (-not $netObj.identity_ready) {
+                  throw "Expected ModelNet identity_ready=true on fresh Windows datadir"
+                }
                 $helperReady = $true
                 break
               }
@@ -301,10 +304,19 @@ jobs:
               throw "ModelNet helper did not become ready via Windows AF_UNIX RPC (last=$lastNetInfo)"
             }
 
-            # Verify TLS key/cert were minted on Windows with WritePrivatePem
+            # Verify TLS key/cert were minted on Windows with WritePrivatePem and remain owner-readable
             $tlsFiles = Get-ChildItem -Path $smokeDir -Recurse -Filter "*.pem" -ErrorAction SilentlyContinue
             Write-Host "Minted PEM files:"
             $tlsFiles | Format-Table FullName, Length | Out-Host
+            if (($tlsFiles | Measure-Object).Count -lt 2) {
+              throw "Expected minted cert.pem and key.pem to be readable after Windows directory DACL setup"
+            }
+            if (Test-Path "$smokeDir\regtest\debug.log") {
+              $renameErr = Select-String -Path "$smokeDir\regtest\debug.log" -Pattern "swarm guard status: RENAME" -SimpleMatch
+              if ($renameErr) {
+                throw "Unexpected Windows swarm guard RENAME error in debug.log: $($renameErr.Line)"
+              }
+            }
 
             # Wallet + regtest block mining smoke test
             & $btxCli -regtest "-datadir=$smokeDir" createwallet smoke | Out-Null
