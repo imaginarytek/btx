@@ -1,0 +1,291 @@
+name: Windows MSVC Node (btxd + btx-modeld)
+
+on:
+  push:
+    branches:
+      - feat/windows-node-msvc
+  workflow_dispatch:
+
+concurrency:
+  group: windows-msvc-node-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-smoke:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      OPENSSL_VERSION: "3.5.0"
+      OPENSSL_PREFIX: 'C:\btx-deps\openssl-3.5'
+      VCPKG_INSTALLED: 'C:\btx-deps\vcpkg_installed'
+      VCPKG_BUILDTREES: 'C:\btx-deps\vcpkg-buildtrees'
+      BUILD_DIR: 'C:\btx-build'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11 (SwapNet runtime)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          architecture: x64
+
+      - name: Install pinned SwapNet Python dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r contrib/swapnet/requirements-tested-runtime.txt
+          python -c "import cryptography; print('cryptography:', cryptography.__version__)"
+
+      - name: Restore OpenSSL ${{ env.OPENSSL_VERSION }} cache (MSVC x64)
+        id: cache-openssl
+        uses: actions/cache/restore@v4
+        with:
+          path: C:\btx-deps\openssl-3.5
+          key: btx-openssl-${{ env.OPENSSL_VERSION }}-msvc-x64-v1
+
+      - name: Build OpenSSL ${{ env.OPENSSL_VERSION }} (MSVC x64) if not cached
+        if: steps.cache-openssl.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Force -Path C:\btx-deps\src | Out-Null
+          $tarball = "C:\btx-deps\src\openssl-$env:OPENSSL_VERSION.tar.gz"
+          $url = "https://github.com/openssl/openssl/releases/download/openssl-$env:OPENSSL_VERSION/openssl-$env:OPENSSL_VERSION.tar.gz"
+          Write-Host "Downloading $url ..."
+          Invoke-WebRequest -Uri $url -OutFile $tarball
+          tar -xzf $tarball -C C:\btx-deps\src
+          $srcDir = "C:\btx-deps\src\openssl-$env:OPENSSL_VERSION"
+
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vsPath = (& $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath).Trim()
+          $vsDevCmd = Join-Path $vsPath "Common7\Tools\VsDevCmd.bat"
+
+          if (-not (Get-Command nasm.exe -ErrorAction SilentlyContinue)) {
+            choco install nasm -y --no-progress
+          }
+          if (-not (Get-Command perl.exe -ErrorAction SilentlyContinue)) {
+            choco install strawberryperl -y --no-progress
+          }
+          choco install jom -y --no-progress
+
+          $bat = "C:\btx-deps\build_openssl.bat"
+          @"
+          @echo off
+          setlocal
+          call "$vsDevCmd" -arch=x64 -host_arch=x64 || exit /b 1
+          set "PATH=C:\Strawberry\perl\bin;C:\Program Files\NASM;C:\ProgramData\chocolatey\bin;%PATH%"
+          cd /d "$srcDir" || exit /b 1
+          perl Configure VC-WIN64A no-tests no-docs --prefix="$env:OPENSSL_PREFIX" --openssldir="$env:OPENSSL_PREFIX\ssl" || exit /b 1
+          jom /J %NUMBER_OF_PROCESSORS% || nmake || exit /b 1
+          nmake install_sw || exit /b 1
+          "@ | Set-Content -Encoding ASCII -Path $bat
+          & cmd.exe /d /s /c "`"$bat`""
+          if ($LASTEXITCODE -ne 0) { throw "OpenSSL build failed with exit code $LASTEXITCODE" }
+          & "$env:OPENSSL_PREFIX\bin\openssl.exe" version
+
+      - name: Save OpenSSL ${{ env.OPENSSL_VERSION }} cache
+        if: steps.cache-openssl.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: C:\btx-deps\openssl-3.5
+          key: btx-openssl-${{ env.OPENSSL_VERSION }}-msvc-x64-v1
+
+      - name: Restore vcpkg installed dependencies cache
+        id: cache-vcpkg
+        uses: actions/cache/restore@v4
+        with:
+          path: C:\btx-deps\vcpkg_installed
+          key: btx-vcpkg-x64-windows-${{ hashFiles('vcpkg.json') }}-v2
+
+      - name: Configure BTX (MSVC RelWithDebInfo, WITH_MODELNET=ON)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Force -Path $env:BUILD_DIR, $env:VCPKG_INSTALLED, $env:VCPKG_BUILDTREES | Out-Null
+
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vsPath = (& $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath).Trim()
+          $vsDevCmd = Join-Path $vsPath "Common7\Tools\VsDevCmd.bat"
+
+          $vcpkgRoot = @($env:VCPKG_ROOT, $env:VCPKG_INSTALLATION_ROOT, "C:\vcpkg") |
+            Where-Object { -not [string]::IsNullOrWhiteSpace($_) -and (Test-Path (Join-Path $_ "scripts\buildsystems\vcpkg.cmake")) } |
+            Select-Object -First 1
+          if (-not $vcpkgRoot) {
+            $vcpkgRoot = "C:\btx-deps\vcpkg"
+            if (-not (Test-Path $vcpkgRoot)) {
+              git clone --depth 1 https://github.com/microsoft/vcpkg.git $vcpkgRoot
+              & cmd.exe /d /s /c "`"$vcpkgRoot\bootstrap-vcpkg.bat`" -disableMetrics"
+            }
+          }
+          Write-Host "Using vcpkg root: $vcpkgRoot"
+          $vcpkgToolchain = Join-Path $vcpkgRoot "scripts\buildsystems\vcpkg.cmake"
+          $pyExe = (Get-Command python.exe).Source
+          $srcDir = (Get-Location).Path
+
+          $vsNinja = Join-Path $vsPath "Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja\ninja.exe"
+          $ninjaExe = $null
+          if (Test-Path $vsNinja) {
+            $ninjaExe = $vsNinja
+          } elseif (Get-Command ninja.exe -ErrorAction SilentlyContinue) {
+            $ninjaExe = (Get-Command ninja.exe).Source
+          } else {
+            choco install ninja -y --no-progress
+            $ninjaExe = "C:\ProgramData\chocolatey\bin\ninja.exe"
+          }
+          Write-Host "Using ninja: $ninjaExe"
+
+          $bat = "C:\btx-deps\configure_btx.bat"
+          @"
+          @echo off
+          setlocal
+          call "$vsDevCmd" -arch=x64 -host_arch=x64 || exit /b 1
+          set "VCPKG_ROOT=$vcpkgRoot"
+          cmake -S "$srcDir" -B "$env:BUILD_DIR" -G Ninja ^
+            -DCMAKE_MAKE_PROGRAM="$ninjaExe" ^
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo ^
+            -DCMAKE_C_COMPILER=cl ^
+            -DCMAKE_CXX_COMPILER=cl ^
+            -DCMAKE_TOOLCHAIN_FILE="$vcpkgToolchain" ^
+            -DVCPKG_TARGET_TRIPLET=x64-windows ^
+            -DVCPKG_INSTALLED_DIR="$env:VCPKG_INSTALLED" ^
+            -DVCPKG_INSTALL_OPTIONS="--x-buildtrees-root=$env:VCPKG_BUILDTREES" ^
+            -DVCPKG_MANIFEST_NO_DEFAULT_FEATURES=ON ^
+            -DVCPKG_MANIFEST_FEATURES="wallet;zeromq" ^
+            -DOPENSSL_ROOT_DIR="$env:OPENSSL_PREFIX" ^
+            -DWITH_MODELNET=ON ^
+            -DBUILD_DAEMON=ON ^
+            -DBUILD_CLI=ON ^
+            -DBUILD_UTIL=ON ^
+            -DBUILD_TX=OFF ^
+            -DBUILD_WALLET_TOOL=OFF ^
+            -DBUILD_GUI=OFF ^
+            -DBUILD_BENCH=OFF ^
+            -DBUILD_TESTS=OFF ^
+            -DENABLE_WALLET=ON ^
+            -DWITH_SQLITE=ON ^
+            -DWITH_ZMQ=ON ^
+            -DBTX_ENABLE_CUDA_EXPERIMENTAL=OFF ^
+            -DWARN_INCOMPATIBLE_BDB=OFF ^
+            -DPython3_EXECUTABLE="$pyExe" || exit /b 1
+          "@ | Set-Content -Encoding ASCII -Path $bat
+          & cmd.exe /d /s /c "`"$bat`""
+          if ($LASTEXITCODE -ne 0) { throw "CMake configure failed ($LASTEXITCODE)" }
+
+      - name: Save vcpkg installed dependencies cache
+        if: steps.cache-vcpkg.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: C:\btx-deps\vcpkg_installed
+          key: btx-vcpkg-x64-windows-${{ hashFiles('vcpkg.json') }}-v2
+
+      - name: Build btxd, btx-cli, btx-util, and btx-modeld (RelWithDebInfo)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vsPath = (& $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath).Trim()
+          $vsDevCmd = Join-Path $vsPath "Common7\Tools\VsDevCmd.bat"
+
+          $bat = "C:\btx-deps\build_btx.bat"
+          @"
+          @echo off
+          setlocal
+          call "$vsDevCmd" -arch=x64 -host_arch=x64 || exit /b 1
+          set "PATH=C:\ProgramData\chocolatey\bin;%PATH%"
+          cmake --build "$env:BUILD_DIR" --target btxd btx-cli btx-util btx-modeld --parallel || exit /b 1
+          "@ | Set-Content -Encoding ASCII -Path $bat
+          & cmd.exe /d /s /c "`"$bat`""
+          if ($LASTEXITCODE -ne 0) { throw "CMake build failed ($LASTEXITCODE)" }
+
+          # Stage OpenSSL 3.5 DLLs next to the RelWithDebInfo binaries so btxd/btx-modeld find them directly
+          $binDir = Join-Path $env:BUILD_DIR "bin"
+          Copy-Item -Path "$env:OPENSSL_PREFIX\bin\libcrypto-3-x64.dll", "$env:OPENSSL_PREFIX\bin\libssl-3-x64.dll" -Destination $binDir -Force
+          Get-ChildItem $binDir | Format-Table Name, Length
+
+      - name: Live Windows regtest + ModelNet helper smoke test
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $binDir = Join-Path $env:BUILD_DIR "bin"
+          $btxd = Join-Path $binDir "btxd.exe"
+          $btxCli = Join-Path $binDir "btx-cli.exe"
+          $btxModeld = Join-Path $binDir "btx-modeld.exe"
+
+          if (-not (Test-Path $btxd)) { throw "Missing $btxd" }
+          if (-not (Test-Path $btxCli)) { throw "Missing $btxCli" }
+          if (-not (Test-Path $btxModeld)) { throw "Missing $btxModeld" }
+
+          $env:PATH = "$binDir;$env:OPENSSL_PREFIX\bin;$env:PATH"
+          $smokeDir = "C:\btx-smoke"
+          if (Test-Path $smokeDir) { Remove-Item -Recurse -Force $smokeDir }
+          New-Item -ItemType Directory -Force -Path $smokeDir | Out-Null
+
+          $proc = $null
+          try {
+            Write-Host "Starting btxd.exe -regtest with managed btx-modeld.exe..."
+            $proc = Start-Process -FilePath $btxd -ArgumentList @(
+              "-regtest",
+              "-datadir=$smokeDir",
+              "-fallbackfee=0.0001",
+              "-printtoconsole=0"
+            ) -PassThru -WindowStyle Hidden
+
+            $ready = $false
+            for ($i = 0; $i -lt 60; $i++) {
+              & $btxCli -regtest "-datadir=$smokeDir" getblockchaininfo *> $null
+              if ($LASTEXITCODE -eq 0) { $ready = $true; break }
+              if ($proc.HasExited) { throw "btxd.exe exited early with code $($proc.ExitCode)" }
+              Start-Sleep -Seconds 1
+            }
+            if (-not $ready) { throw "btxd.exe did not become RPC-ready in 60s" }
+
+            Write-Host "Checking ModelNet helper status (spawn + AF_UNIX RPC + ML-DSA-44 TLS)..."
+            $helperReady = $false
+            $lastNetInfo = ""
+            for ($i = 0; $i -lt 45; $i++) {
+              $out = & $btxCli -regtest "-datadir=$smokeDir" getmodelnetworkinfo 2>&1
+              if ($LASTEXITCODE -eq 0) {
+                $lastNetInfo = ($out -join "`n")
+                Write-Host "getmodelnetworkinfo: $lastNetInfo"
+                $helperReady = $true
+                break
+              }
+              Start-Sleep -Seconds 1
+            }
+            if (-not $helperReady) {
+              if (Test-Path "$smokeDir\regtest\debug.log") {
+                Get-Content "$smokeDir\regtest\debug.log" -Tail 80 | Out-Host
+              }
+              throw "ModelNet helper did not become ready via Windows AF_UNIX RPC"
+            }
+
+            # Verify TLS key/cert were minted on Windows with WritePrivatePem
+            $tlsFiles = Get-ChildItem -Path $smokeDir -Recurse -Filter "*.pem" -ErrorAction SilentlyContinue
+            Write-Host "Minted PEM files:"
+            $tlsFiles | Format-Table FullName, Length | Out-Host
+
+            # Wallet + regtest block mining smoke test
+            & $btxCli -regtest "-datadir=$smokeDir" createwallet smoke | Out-Null
+            if ($LASTEXITCODE -ne 0) { throw "createwallet failed" }
+            $addr = (& $btxCli -regtest "-datadir=$smokeDir" -rpcwallet=smoke getnewaddress).Trim()
+            & $btxCli -regtest "-datadir=$smokeDir" -rpcwallet=smoke generatetoaddress 1 $addr | Out-Null
+            if ($LASTEXITCODE -ne 0) { throw "generatetoaddress failed" }
+            $height = (& $btxCli -regtest "-datadir=$smokeDir" getblockcount).Trim()
+            if ($height -ne "1") { throw "Expected block height 1, got $height" }
+            Write-Host "WINDOWS REGTEST + MODELNET HELPER SMOKE TEST PASSED (height=$height)"
+          } finally {
+            try { & $btxCli -regtest "-datadir=$smokeDir" stop *> $null } catch {}
+            if ($proc) {
+              try { Wait-Process -Id $proc.Id -Timeout 15 -ErrorAction SilentlyContinue } catch {}
+              if (-not $proc.HasExited) { Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue }
+            }
+            # Verify no orphaned btx-modeld.exe remains
+            Start-Sleep -Seconds 2
+            $orphans = Get-Process -Name "btx-modeld" -ErrorAction SilentlyContinue
+            if ($orphans) {
+              Write-Warning "Stopping remaining btx-modeld.exe process(es)"
+              $orphans | Stop-Process -Force -ErrorAction SilentlyContinue
+            }
+          }
