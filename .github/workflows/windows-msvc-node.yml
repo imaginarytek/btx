@@ -248,9 +248,17 @@ jobs:
           if (-not (Test-Path $btxModeld)) { throw "Missing $btxModeld" }
 
           $env:PATH = "$binDir;$env:OPENSSL_PREFIX\bin;$env:PATH"
+          Write-Host "btxd --version:"
+          & $btxd --version
+          if ($LASTEXITCODE -ne 0) { throw "btxd --version failed ($LASTEXITCODE)" }
+          Write-Host "btx-modeld --version:"
+          & $btxModeld --version
+
           $smokeDir = "C:\btx-smoke"
           if (Test-Path $smokeDir) { Remove-Item -Recurse -Force $smokeDir }
           New-Item -ItemType Directory -Force -Path $smokeDir | Out-Null
+          $stdoutLog = Join-Path $smokeDir "btxd.stdout.log"
+          $stderrLog = Join-Path $smokeDir "btxd.stderr.log"
 
           $proc = $null
           try {
@@ -259,14 +267,15 @@ jobs:
               "-regtest",
               "-datadir=$smokeDir",
               "-fallbackfee=0.0001",
+              "-debug=modelnet",
               "-printtoconsole=0"
-            ) -PassThru -WindowStyle Hidden
+            ) -RedirectStandardOutput $stdoutLog -RedirectStandardError $stderrLog -PassThru -WindowStyle Hidden
 
             $ready = $false
             for ($i = 0; $i -lt 60; $i++) {
+              if ($proc.HasExited) { throw "btxd.exe exited early with code $($proc.ExitCode)" }
               & $btxCli -regtest "-datadir=$smokeDir" getblockchaininfo *> $null
               if ($LASTEXITCODE -eq 0) { $ready = $true; break }
-              if ($proc.HasExited) { throw "btxd.exe exited early with code $($proc.ExitCode)" }
               Start-Sleep -Seconds 1
             }
             if (-not $ready) { throw "btxd.exe did not become RPC-ready in 60s" }
@@ -285,10 +294,7 @@ jobs:
               Start-Sleep -Seconds 1
             }
             if (-not $helperReady) {
-              if (Test-Path "$smokeDir\regtest\debug.log") {
-                Get-Content "$smokeDir\regtest\debug.log" -Tail 80 | Out-Host
-              }
-              throw "ModelNet helper did not become ready via Windows AF_UNIX RPC"
+              throw "ModelNet helper did not become ready via Windows AF_UNIX RPC (last=$lastNetInfo)"
             }
 
             # Verify TLS key/cert were minted on Windows with WritePrivatePem
@@ -305,6 +311,14 @@ jobs:
             $height = (& $btxCli -regtest "-datadir=$smokeDir" getblockcount).Trim()
             if ($height -ne "1") { throw "Expected block height 1, got $height" }
             Write-Host "WINDOWS REGTEST + MODELNET HELPER SMOKE TEST PASSED (height=$height)"
+          } catch {
+            Write-Host "=== SMOKE TEST FAILURE DIAGNOSTICS ==="
+            if (Test-Path $stdoutLog) { Write-Host "--- btxd.stdout.log ---"; Get-Content $stdoutLog -Tail 80 | Out-Host }
+            if (Test-Path $stderrLog) { Write-Host "--- btxd.stderr.log ---"; Get-Content $stderrLog -Tail 80 | Out-Host }
+            if (Test-Path "$smokeDir\regtest\debug.log") { Write-Host "--- regtest/debug.log ---"; Get-Content "$smokeDir\regtest\debug.log" -Tail 120 | Out-Host }
+            Write-Host "--- smokeDir tree ---"
+            Get-ChildItem -Path $smokeDir -Recurse -ErrorAction SilentlyContinue | Format-Table FullName, Length | Out-Host
+            throw
           } finally {
             try { & $btxCli -regtest "-datadir=$smokeDir" stop *> $null } catch {}
             if ($proc) {
