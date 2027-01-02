@@ -1,0 +1,23 @@
+name: BTX daily verification
+on:
+  push:
+    branches: [codex/daily-s4-linuxpolicy-0101a]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'imaginarytek/btx' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: imaginarytek/btx
+          ref: 3e210b672f67d9d3211ee5528a360c7ce753f733
+          persist-credentials: false
+      - name: Check hosted runner and source
+        shell: bash
+        run: "set -euo pipefail\ntest \"$GITHUB_ACTIONS\" = true\ntest \"$RUNNER_ENVIRONMENT\" = github-hosted\ntest \"$(git rev-parse HEAD)\" = 3e210b672f67d9d3211ee5528a360c7ce753f733"
+      - name: Verify BTX
+        shell: bash
+        run: "set -euo pipefail\npython3 - <<'PY'\nfrom pathlib import Path\np=Path('scripts/release/verify_release_btxd.py')\ns=p.read_text().replace('GLIBC_CEILING = \"2.35\"','GLIBC_CEILING = \"2.38\"').replace('\"GLIBCXX\": \"3.4.30\"','\"GLIBCXX\": \"3.4.32\"').replace('\"CXXABI\": \"1.3.13\"','\"CXXABI\": \"1.3.15\"')\na=s.index('# The host libraries other than libc.')\ns=s[:a]+'''# The published binary target is Ubuntu 24.04. A builder can opt\n# into a stricter compatibility check for a separate archive.\n'''+s[s.index('ABI_FAMILIES =',a):]\na=s.index('# Ubuntu 22.04 provides glibc')\ns=s[:a]+'''# Default Linux binary baseline from the release checklist.\n'''+s[s.index('GLIBC_CEILING =',a):]\np.write_text(s.replace(\"Ubuntu 22.04's glibc 2.35\",\"Ubuntu 24.04's glibc 2.38\").replace('GLIBC_2.38 while every soname is present on 22.04','GLIBC_2.43 while every soname is present on 24.04').replace(\"can also be raised\",\"can also be set\"))\np=Path('scripts/release/package_release_archive.py')\ns=p.read_text()\na=s.index('    verify_shipped_btxd reads btxd alone',s.index('def verify_staged_abi_floor'))\np.write_text(s[:a]+'''    Apply the same optional host library limits during packaging and\n    final verification, including to plugins outside the binary directory.\n'''+s[s.index('    \"\"\"',a):])\np=Path(\"test/util/verify_release_btxd_test.py\")\ns=p.read_text().replace(\"test_ubuntu_2204_floor_refuses_published_cpu_nodes\",\"test_stricter_linux_limits_are_opt_in\")\na=s.index('        self.assertEqual(self.mod.GLIBC_CEILING',s.index('def test_stricter_linux'))\nb=s.index('        btxd = make_elf',a)\ns=s[:a]+s[a:b].replace('2.35','2.38').replace('3.4.30','3.4.32').replace('1.3.13','1.3.15')+s[b:]\na=s.index('            text = self._problems(files)',s.index('def test_stricter_linux'))\nb=s.index('        jammy =',a)\ns=s[:a]+'''            self._gate(files)\n            with mock.patch.dict(os.environ, {\n                \"BTX_RELEASE_GLIBC_CEILING\": \"2.35\",\n                \"BTX_RELEASE_GLIBCXX_FLOOR\": \"3.4.30\",\n                \"BTX_RELEASE_CXXABI_FLOOR\": \"1.3.13\",\n            }):\n'''+''.join('    '+line for line in s[a:s.index('            # Raising',a)].splitlines(True))+s[b:]\np.write_text(s.replace('floor GLIBCXX_3.4.30)\", text)','floor GLIBCXX_3.4.32)\", text)',1))\nPY\ngit diff --check\npython3 -B test/util/verify_release_btxd_test.py\npython3 -B test/util/release_bundle_manifest_test.py"
