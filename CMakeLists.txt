@@ -465,6 +465,7 @@ if(WIN32)
       /Zc:preprocessor
       /Zc:__cplusplus
       /sdl
+      /bigobj
     )
     # Improve parallelism in MSBuild.
     # See: https://devblogs.microsoft.com/cppblog/improved-parallelism-in-msbuild/.

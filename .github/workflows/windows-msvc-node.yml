@@ -99,11 +99,25 @@ jobs:
           path: C:\btx-deps\vcpkg_installed
           key: btx-vcpkg-x64-windows-${{ hashFiles('vcpkg.json') }}-v2
 
+      - name: Restore sccache cache
+        uses: actions/cache/restore@v4
+        with:
+          path: C:\btx-deps\sccache
+          key: btx-sccache-win-msvc-${{ github.sha }}
+          restore-keys: |
+            btx-sccache-win-msvc-
+
       - name: Configure BTX (MSVC RelWithDebInfo, WITH_MODELNET=ON)
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-          New-Item -ItemType Directory -Force -Path $env:BUILD_DIR, $env:VCPKG_INSTALLED, $env:VCPKG_BUILDTREES | Out-Null
+          New-Item -ItemType Directory -Force -Path $env:BUILD_DIR, $env:VCPKG_INSTALLED, $env:VCPKG_BUILDTREES, "C:\btx-deps\sccache" | Out-Null
+
+          if (-not (Get-Command sccache.exe -ErrorAction SilentlyContinue)) {
+            choco install sccache -y --no-progress
+          }
+          $sccacheExe = if (Get-Command sccache.exe -ErrorAction SilentlyContinue) { (Get-Command sccache.exe).Source } else { "C:\ProgramData\chocolatey\bin\sccache.exe" }
+          Write-Host "Using sccache: $sccacheExe"
 
           $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
           $vsPath = (& $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath).Trim()
@@ -142,11 +156,17 @@ jobs:
           setlocal
           call "$vsDevCmd" -arch=x64 -host_arch=x64 || exit /b 1
           set "VCPKG_ROOT=$vcpkgRoot"
+          set "SCCACHE_DIR=C:\btx-deps\sccache"
+          set "SCCACHE_CACHE_SIZE=4G"
           cmake -S "$srcDir" -B "$env:BUILD_DIR" -G Ninja ^
             -DCMAKE_MAKE_PROGRAM="$ninjaExe" ^
             -DCMAKE_BUILD_TYPE=RelWithDebInfo ^
+            -DCMAKE_POLICY_DEFAULT_CMP0141=NEW ^
+            -DCMAKE_MSVC_DEBUG_INFORMATION_FORMAT=Embedded ^
             -DCMAKE_C_COMPILER=cl ^
             -DCMAKE_CXX_COMPILER=cl ^
+            -DCMAKE_C_COMPILER_LAUNCHER="$sccacheExe" ^
+            -DCMAKE_CXX_COMPILER_LAUNCHER="$sccacheExe" ^
             -DCMAKE_TOOLCHAIN_FILE="$vcpkgToolchain" ^
             -DVCPKG_TARGET_TRIPLET=x64-windows ^
             -DVCPKG_INSTALLED_DIR="$env:VCPKG_INSTALLED" ^
@@ -194,7 +214,10 @@ jobs:
           setlocal
           call "$vsDevCmd" -arch=x64 -host_arch=x64 || exit /b 1
           set "PATH=C:\ProgramData\chocolatey\bin;%PATH%"
+          set "SCCACHE_DIR=C:\btx-deps\sccache"
+          set "SCCACHE_CACHE_SIZE=4G"
           cmake --build "$env:BUILD_DIR" --target btxd btx-cli btx-util btx-modeld --parallel || exit /b 1
+          sccache --show-stats
           "@ | Set-Content -Encoding ASCII -Path $bat
           & cmd.exe /d /s /c "`"$bat`""
           if ($LASTEXITCODE -ne 0) { throw "CMake build failed ($LASTEXITCODE)" }
@@ -203,6 +226,13 @@ jobs:
           $binDir = Join-Path $env:BUILD_DIR "bin"
           Copy-Item -Path "$env:OPENSSL_PREFIX\bin\libcrypto-3-x64.dll", "$env:OPENSSL_PREFIX\bin\libssl-3-x64.dll" -Destination $binDir -Force
           Get-ChildItem $binDir | Format-Table Name, Length
+
+      - name: Save sccache cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: C:\btx-deps\sccache
+          key: btx-sccache-win-msvc-${{ github.sha }}
 
       - name: Live Windows regtest + ModelNet helper smoke test
         shell: pwsh
