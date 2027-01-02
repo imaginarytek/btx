@@ -852,6 +852,8 @@ static bool ExtractP2MRLeafInfo(Span<const unsigned char> script, P2MRLeafInfo& 
 
 static std::array<PQAlgorithm, 2> GetP2MRAlgoPreferenceOrder(PQAlgorithm preferred_algo);
 static int P2MRPriority(PQAlgorithm algo, PQAlgorithm preferred_algo, int preferred_priority, int non_preferred_priority);
+static int P2MRChecksigPriority(P2MRLeafType type, PQAlgorithm algo, PQAlgorithm preferred_algo);
+static int P2MRMultisigPriority(P2MRLeafType type, int non_preferred_selected);
 
 namespace {
 
@@ -945,7 +947,7 @@ std::optional<P2MRWitness> SelectedP2MRLeafWitness(
     case P2MRLeafType::CHECKSIG:
     case P2MRLeafType::CLTV_CHECKSIG:
         if (!IsUsableP2MRKey(provider, info.pubkey, info.algo)) return std::nullopt;
-        priority = P2MRPriority(info.algo, preferred_algo, /*preferred_priority=*/0, /*non_preferred_priority=*/10);
+        priority = P2MRChecksigPriority(info.type, info.algo, preferred_algo);
         return P2MRWitness{MaximumP2MRScriptSignature(info.algo)};
     case P2MRLeafType::MULTISIG:
     case P2MRLeafType::CLTV_MULTISIG:
@@ -973,7 +975,7 @@ std::optional<P2MRWitness> SelectedP2MRLeafWitness(
             }
         }
         if (selected_count != info.multisig_threshold) return std::nullopt;
-        priority = non_preferred_selected;
+        priority = P2MRMultisigPriority(info.type, non_preferred_selected);
         return selected;
     }
     case P2MRLeafType::CTV_ONLY:
@@ -1132,10 +1134,10 @@ static bool HasExplicitLeafSigningKeys(const P2MRLeafInfo& info, const SigningPr
 
 using P2MRScriptEntry = decltype(P2MRSpendData::scripts)::value_type;
 
-/** The order in which SignP2MR tries the leaves: preferred checksig leaves first.
- *  The script map is ordered by bytes, and an SLH-DSA leaf sorts before ML-DSA.
- *  Signing that leaf first computes a signature that is thrown away when the
- *  preferred leaf succeeds. */
+/** The order in which SignP2MR tries the leaves: preferred untimelocked
+ *  checksig leaves first. The script map is ordered by bytes, so timelocked
+ *  and SLH-DSA leaves sort before ML-DSA. Signing those first computes a
+ *  signature that is thrown away when an untimelocked preferred leaf succeeds. */
 static std::vector<const P2MRScriptEntry*> OrderP2MRLeavesForSigning(const P2MRSpendData& spenddata, PQAlgorithm preferred_algo)
 {
     std::vector<const P2MRScriptEntry*> leaf_order;
@@ -1146,7 +1148,6 @@ static std::vector<const P2MRScriptEntry*> OrderP2MRLeavesForSigning(const P2MRS
         const bool preferred_checksig =
             ExtractP2MRLeafInfo(entry.first, info) &&
             (info.type == P2MRLeafType::CHECKSIG ||
-             info.type == P2MRLeafType::CLTV_CHECKSIG ||
              info.type == P2MRLeafType::CTV_CHECKSIG) &&
             info.algo == preferred_algo;
         (preferred_checksig ? leaf_order : deferred_leaves).push_back(&entry);
@@ -1184,7 +1185,7 @@ std::optional<int64_t> CalculateSelectedP2MRInputWeight(
         int64_t sigops{0};
         const int64_t weight{FinalizeP2MRWeightAndSigOps(script_pubkey, std::move(*witness), script, *control, &sigops)};
 
-        // SignP2MR immediately accepts a fully preferred checksig/multisig leaf
+        // SignP2MR immediately accepts an untimelocked preferred checksig leaf
         // in this order; otherwise it retains the lowest priority.
         if (priority == 0) {
             if (sigop_cost) *sigop_cost = sigops;
@@ -1323,6 +1324,34 @@ static int P2MRPriority(PQAlgorithm algo, PQAlgorithm preferred_algo, int prefer
     return algo == preferred_algo ? preferred_priority : non_preferred_priority;
 }
 
+static bool IsP2MRTimelockedLeaf(P2MRLeafType type)
+{
+    return type == P2MRLeafType::CLTV_CHECKSIG ||
+           type == P2MRLeafType::CLTV_MULTISIG ||
+           type == P2MRLeafType::CSV_MULTISIG;
+}
+
+/** Priority tiers shared by SelectedP2MRLeafWitness and SignP2MR (lower wins):
+ *  - 0: untimelocked preferred checksig (CHECKSIG/CTV_CHECKSIG/CSFS_VERIFY_CHECKSIG/HTLC_TX/HTLC_SHA256)
+ *  - 1: timelocked preferred checksig (CLTV_CHECKSIG)
+ *  - 2 + 2*k (+1 if timelocked): multisig with k fallback-algorithm signatures
+ *    (range 2..19 for MAX_PQ_PUBKEYS_PER_MULTISIG == 8; preferred CLTV_CHECKSIG still outranks multisig)
+ *  - 20: untimelocked non-preferred checksig
+ *  - 21: timelocked non-preferred checksig (CLTV_CHECKSIG)
+ *  - 30 / 40: CSFS_ONLY / CTV_CSFS_ONLY / HTLC (preferred / non-preferred)
+ *  - 100: CTV_ONLY */
+static int P2MRChecksigPriority(P2MRLeafType type, PQAlgorithm algo, PQAlgorithm preferred_algo)
+{
+    static_assert(2U + 2U * MAX_PQ_PUBKEYS_PER_MULTISIG + 1U < 20U);
+    const int base = P2MRPriority(algo, preferred_algo, /*preferred_priority=*/0, /*non_preferred_priority=*/20);
+    return base + (IsP2MRTimelockedLeaf(type) ? 1 : 0);
+}
+
+static int P2MRMultisigPriority(P2MRLeafType type, int non_preferred_selected)
+{
+    return 2 + 2 * non_preferred_selected + (IsP2MRTimelockedLeaf(type) ? 1 : 0);
+}
+
 /** The htlc_sha256 claim leaf with its own OP_SIZE 32 check, not the recovery-only
  *  htlc_sha256_legacy leaf. Opt-in presign is limited to this leaf format, whatever
  *  P2MRClaimLeafPinsPreimageLength covers for consensus. */
@@ -1417,7 +1446,7 @@ static bool SignP2MR(const SigningProvider& provider,
                 continue;
             }
             std::vector<valtype> candidate = Vector(sig, script_bytes, *control);
-            const int priority = P2MRPriority(leaf_info.algo, preferred_algo, /*preferred_priority=*/0, /*non_preferred_priority=*/10);
+            const int priority = P2MRChecksigPriority(leaf_info.type, leaf_info.algo, preferred_algo);
             if (priority == 0) {
                 sigdata.p2mr_leaf_script = script;
                 sigdata.p2mr_control_block = *control;
@@ -1472,14 +1501,9 @@ static bool SignP2MR(const SigningProvider& provider,
             candidate.push_back(script_bytes);
             candidate.push_back(*control);
 
-            if (non_preferred_selected == 0) {
-                sigdata.p2mr_leaf_script = script;
-                sigdata.p2mr_control_block = *control;
-                result = std::move(candidate);
-                return true;
-            }
-            // Lower priority is better; fewer fallback-algorithm signatures is preferred.
-            commit_candidate(non_preferred_selected, std::move(candidate), script_bytes, *control);
+            // Lower priority is better; fewer fallback-algorithm signatures and
+            // untimelocked multisig leaves are preferred.
+            commit_candidate(P2MRMultisigPriority(leaf_info.type, non_preferred_selected), std::move(candidate), script_bytes, *control);
             continue;
         }
         case P2MRLeafType::CTV_ONLY: {
@@ -1496,7 +1520,7 @@ static bool SignP2MR(const SigningProvider& provider,
             std::vector<unsigned char> sig_csfs;
             if (!CreateP2MRCSFSSig(sigdata, provider, sig_csfs, leaf_info.csfs_pubkey, leaf_info.csfs_algo, leaf_hash, it_msg->second, creator.SlhdsaFips205())) continue;
             std::vector<valtype> candidate = Vector(sig_csfs, it_msg->second, script_bytes, *control);
-            const int priority = P2MRPriority(leaf_info.csfs_algo, preferred_algo, /*preferred_priority=*/20, /*non_preferred_priority=*/30);
+            const int priority = P2MRPriority(leaf_info.csfs_algo, preferred_algo, /*preferred_priority=*/30, /*non_preferred_priority=*/40);
             commit_candidate(priority, std::move(candidate), script_bytes, *control);
             continue;
         }
@@ -1514,7 +1538,7 @@ static bool SignP2MR(const SigningProvider& provider,
                 continue;
             }
             std::vector<valtype> candidate = Vector(sig_checksig, sig_csfs, it_msg_csfs->second, script_bytes, *control);
-            const int priority = P2MRPriority(leaf_info.algo, preferred_algo, /*preferred_priority=*/0, /*non_preferred_priority=*/10);
+            const int priority = P2MRChecksigPriority(leaf_info.type, leaf_info.algo, preferred_algo);
             if (priority == 0) {
                 sigdata.p2mr_leaf_script = script;
                 sigdata.p2mr_control_block = *control;
@@ -1535,7 +1559,7 @@ static bool SignP2MR(const SigningProvider& provider,
             // Witness (bottom->top), then leaf+control: <csfs_sig> <preimage>. The CSFS boolean result
             // is the single truthy stack element required by cleanstack.
             std::vector<valtype> candidate = Vector(sig_csfs, preimage, script_bytes, *control);
-            const int priority = P2MRPriority(leaf_info.csfs_algo, preferred_algo, /*preferred_priority=*/20, /*non_preferred_priority=*/30);
+            const int priority = P2MRPriority(leaf_info.csfs_algo, preferred_algo, /*preferred_priority=*/30, /*non_preferred_priority=*/40);
             commit_candidate(priority, std::move(candidate), script_bytes, *control);
             continue;
         }
@@ -1556,8 +1580,7 @@ static bool SignP2MR(const SigningProvider& provider,
                 continue;
             }
             std::vector<valtype> candidate = Vector(sig, it_pre->second, script_bytes, *control);
-            const int priority = P2MRPriority(
-                leaf_info.htlc_algo, preferred_algo, /*preferred_priority=*/0, /*non_preferred_priority=*/10);
+            const int priority = P2MRChecksigPriority(leaf_info.type, leaf_info.htlc_algo, preferred_algo);
             if (priority == 0) {
                 sigdata.p2mr_leaf_script = script;
                 sigdata.p2mr_control_block = *control;
@@ -1603,8 +1626,7 @@ static bool SignP2MR(const SigningProvider& provider,
                 continue;
             }
             std::vector<valtype> candidate = Vector(sig, it_pre->second, script_bytes, *control);
-            const int priority = P2MRPriority(
-                leaf_info.htlc_algo, preferred_algo, /*preferred_priority=*/0, /*non_preferred_priority=*/10);
+            const int priority = P2MRChecksigPriority(leaf_info.type, leaf_info.htlc_algo, preferred_algo);
             if (priority == 0) {
                 sigdata.p2mr_leaf_script = script;
                 sigdata.p2mr_control_block = *control;

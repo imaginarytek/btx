@@ -184,6 +184,25 @@ class WalletP2MRCoinSelectionTest(BitcoinTestFramework):
         self.fund(wallet, f"mr({key},cltv_multi_pq(100000,1,{key},{self.new_key(wallet)}))")
         self.assert_sends(wallet)
 
+        self.log.info("A future refund leaf does not shadow an immediately spendable own key leaf")
+        wallet = self.new_wallet("unlocked_beside_refund")
+        key = self.new_key(wallet)
+        refund_key = self.new_key(wallet)
+        utxo = self.fund(wallet, f"mr({key},refund(100000,{refund_key}))")
+        assert_equal((utxo["solvable"], utxo["spendable"]), (True, True))
+        self.assert_sends(wallet)
+
+        self.log.info("A timelocked multisig leaf does not shadow an untimelocked multisig leaf")
+        for suffix, locked_leaf in (
+            ("cltv", lambda a, b: f"cltv_multi_pq(100000,1,{a},{b})"),
+            ("csv", lambda a, b: f"csv_multi_pq(100,1,{a},{b})"),
+        ):
+            wallet = self.new_wallet(f"unlocked_multisig_{suffix}")
+            a, b = self.new_key(wallet), self.new_key(wallet)
+            utxo = self.fund(wallet, f"mr(multi_pq(1,{a},{b}),{locked_leaf(a, b)})")
+            assert_equal((utxo["solvable"], utxo["spendable"]), (True, True))
+            self.assert_sends(wallet)
+
         self.log.info("An output someone else holds a key to is not picked, even if we could sign")
         wallet = self.new_wallet("not_ours")
         own = self.new_key(wallet)
