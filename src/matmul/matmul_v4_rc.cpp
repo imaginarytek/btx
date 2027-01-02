@@ -67,6 +67,24 @@ uint256 Sha256dBytes(const unsigned char* data, size_t len)
     return uint256{Span<const unsigned char>{d2, sizeof(d2)}};
 }
 
+void HashRCLeafInto(CSHA256& hasher, const unsigned char* leaf, size_t len, uint256& out)
+{
+    uint8_t d1[CSHA256::OUTPUT_SIZE];
+    hasher.Reset().Write(&kRCLeafTag, 1).Write(leaf, len).Finalize(d1);
+    hasher.Reset().Write(d1, sizeof(d1)).Finalize(out.data());
+}
+
+void HashRCNodeInto(CSHA256& hasher, const uint256& left, const uint256& right, uint256& out)
+{
+    uint8_t d1[CSHA256::OUTPUT_SIZE];
+    hasher.Reset()
+        .Write(&kRCNodeTag, 1)
+        .Write(left.data(), uint256::size())
+        .Write(right.data(), uint256::size())
+        .Finalize(d1);
+    hasher.Reset().Write(d1, sizeof(d1)).Finalize(out.data());
+}
+
 uint256 DeriveOperandSeed(const uint256& seed_r, const char* tag)
 {
     return Sha256Tagged(tag, std::strlen(tag), seed_r.data(), 32);
@@ -79,27 +97,57 @@ uint32_t ClampLocalThreads(uint32_t threads, size_t jobs)
     return std::max<uint32_t>(1, std::min<uint32_t>(threads, static_cast<uint32_t>(jobs)));
 }
 
+/**
+ * Partition [0, jobs) into contiguous static chunks whose interior boundaries
+ * satisfy (base_offset + boundary) % align == 0. For 32-byte uint256 arrays,
+ * align=2 places every worker split on an even index (64-byte cache line) so
+ * adjacent workers never false-share the same cache line.
+ */
+template <typename Fn>
+void ParallelForRangeLocal(size_t jobs, uint32_t threads, size_t align,
+                           size_t base_offset, const Fn& fn)
+{
+    if (jobs == 0) return;
+    if (align == 0) align = 1;
+    const size_t first_block = base_offset / align;
+    const size_t last_block = (base_offset + jobs + align - 1) / align;
+    const size_t total_blocks = last_block - first_block;
+    threads = ClampLocalThreads(threads, total_blocks);
+    if (threads <= 1) {
+        fn(0, jobs);
+        return;
+    }
+
+    const size_t q = total_blocks / threads;
+    const size_t r = total_blocks % threads;
+    auto chunk_bounds = [&](uint32_t t) -> std::pair<size_t, size_t> {
+        const size_t blk_begin = first_block + static_cast<size_t>(t) * q +
+                                 std::min<size_t>(t, r);
+        const size_t blk_end = blk_begin + q + (t < r ? 1 : 0);
+        const size_t local_begin = (t == 0) ? 0 : (blk_begin * align - base_offset);
+        const size_t local_end =
+            (t + 1 == threads) ? jobs : (blk_end * align - base_offset);
+        return {local_begin, local_end};
+    };
+
+    std::vector<std::thread> workers;
+    workers.reserve(threads - 1);
+    for (uint32_t t = 1; t < threads; ++t) {
+        const auto [begin, end] = chunk_bounds(t);
+        workers.emplace_back([&, begin, end]() { fn(begin, end); });
+    }
+    const auto [begin0, end0] = chunk_bounds(0);
+    fn(begin0, end0);
+    for (auto& worker : workers) worker.join();
+}
+
 template <typename Fn>
 void ParallelForLocal(size_t jobs, uint32_t threads, const Fn& fn)
 {
-    threads = ClampLocalThreads(threads, jobs);
-    if (threads <= 1) {
-        for (size_t i = 0; i < jobs; ++i) fn(i);
-        return;
-    }
-    std::atomic<size_t> next{0};
-    std::vector<std::thread> workers;
-    workers.reserve(threads);
-    for (uint32_t t = 0; t < threads; ++t) {
-        workers.emplace_back([&]() {
-            for (;;) {
-                const size_t i = next.fetch_add(1, std::memory_order_relaxed);
-                if (i >= jobs) break;
-                fn(i);
-            }
-        });
-    }
-    for (auto& worker : workers) worker.join();
+    ParallelForRangeLocal(jobs, threads, /*align=*/1, /*base_offset=*/0,
+                          [&](size_t begin, size_t end) {
+                              for (size_t i = begin; i < end; ++i) fn(i);
+                          });
 }
 
 // --- ExactGemm helpers ------------------------------------------------------
@@ -1582,32 +1630,89 @@ void AppendInt64LEMatrix(std::vector<int8_t>& stream, const std::vector<int64_t>
     }
 }
 
-/** Fold leaf hashes to Merkle root (R.4.2). */
-uint256 FoldTileTreeRoot(std::vector<uint256> level)
-{
-    assert(!level.empty());
-    while (level.size() > 1) {
-        std::vector<uint256> parent;
-        parent.reserve(level.size() / 2);
-        for (size_t i = 0; i < level.size(); i += 2) {
-            unsigned char buf[1 + 64];
-            buf[0] = kRCNodeTag;
-            std::memcpy(buf + 1, level[i].data(), 32);
-            std::memcpy(buf + 1 + 32, level[i + 1].data(), 32);
-            parent.push_back(Sha256dBytes(buf, sizeof(buf)));
-        }
-        level.swap(parent);
-    }
-    return level.front();
-}
-
 uint256 PadLeafHash()
 {
-    std::vector<unsigned char> pre;
-    pre.push_back(kRCPadLeafTag);
-    pre.insert(pre.end(), reinterpret_cast<const unsigned char*>(kRCPadTag),
-               reinterpret_cast<const unsigned char*>(kRCPadTag) + sizeof(kRCPadTag) - 1);
-    return Sha256dBytes(pre.data(), pre.size());
+    uint8_t d1[CSHA256::OUTPUT_SIZE];
+    CSHA256 hasher;
+    hasher.Write(&kRCPadLeafTag, 1)
+        .Write(reinterpret_cast<const unsigned char*>(kRCPadTag), sizeof(kRCPadTag) - 1)
+        .Finalize(d1);
+    uint256 out;
+    hasher.Reset().Write(d1, sizeof(d1)).Finalize(out.data());
+    return out;
+}
+
+/** Fold leaf hashes to Merkle root (R.4.2). Handles unpadded, non-pow2, and
+ *  already-padded pow2 vectors identically to pow2 PadLeafHash() padding. */
+uint256 FoldTileTreeRoot(std::vector<uint256> level)
+{
+    const size_t n = level.size();
+    if (n == 0) return PadLeafHash();
+
+    size_t height = 0;
+    for (size_t v = n - 1; v > 0; v >>= 1) {
+        ++height;
+    }
+    if (height == 0) return level.front();
+
+    // Pad-subtree shortcut (R.4.2): pad_hash[lvl] is the root of a complete
+    // 2^lvl subtree of PadLeafHash() leaves. Tracking the active prefix lets us
+    // fold both unpadded non-pow2 and already-padded pow2 vectors identically
+    // without hashing any pad-only pair.
+    const uint256 pad_leaf = PadLeafHash();
+    std::vector<uint256> pad_hash(height + 1);
+    pad_hash[0] = pad_leaf;
+    {
+        CSHA256 hasher;
+        for (size_t lvl = 0; lvl < height; ++lvl) {
+            HashRCNodeInto(hasher, pad_hash[lvl], pad_hash[lvl], pad_hash[lvl + 1]);
+        }
+    }
+
+    // Trim trailing pad leaves while preserving the canonical tree height.
+    size_t active = n;
+    while (active > 0 && level[active - 1] == pad_leaf) {
+        --active;
+    }
+    if (active == 0) {
+        return pad_hash[height];
+    }
+
+    const uint32_t hw_threads = std::max(1u, std::thread::hardware_concurrency());
+    constexpr size_t kFoldParallelThreshold = 2048;
+
+    std::vector<uint256> parent;
+    parent.reserve((active + 1) / 2);
+
+    for (size_t lvl = 0; lvl < height; ++lvl) {
+        const size_t active_next = (active + 1) / 2;
+        const size_t full_pairs = active / 2;
+        parent.resize(active_next);
+        const uint256& pad_sib = pad_hash[lvl];
+
+        auto fold_range = [&](size_t begin, size_t end) {
+            CSHA256 hasher;
+            const size_t pair_end = std::min(end, full_pairs);
+            for (size_t j = begin; j < pair_end; ++j) {
+                HashRCNodeInto(hasher, level[j * 2], level[j * 2 + 1], parent[j]);
+            }
+            if (end > full_pairs) {
+                HashRCNodeInto(hasher, level[full_pairs * 2], pad_sib, parent[full_pairs]);
+            }
+        };
+
+        if (active_next >= kFoldParallelThreshold && hw_threads > 1) {
+            ParallelForRangeLocal(
+                active_next, hw_threads, /*align=*/2, /*base_offset=*/0, fold_range);
+        } else {
+            fold_range(0, active_next);
+        }
+
+        level.swap(parent);
+        active = active_next;
+    }
+
+    return level.front();
 }
 
 /** Recompute X[layer] from the nearest resident checkpoint using retained W/prf. */
@@ -2203,11 +2308,9 @@ RoundMerkleStream::RoundMerkleStream(
 void RoundMerkleStream::EmitLeafCpu(
     const unsigned char* leaf_bytes)
 {
-    std::vector<unsigned char> pre;
-    pre.reserve(1 + m_t_leaf);
-    pre.push_back(kRCLeafTag);
-    pre.insert(pre.end(), leaf_bytes, leaf_bytes + m_t_leaf);
-    m_leaves.push_back(Sha256dBytes(pre.data(), pre.size()));
+    CSHA256 hasher;
+    m_leaves.emplace_back();
+    HashRCLeafInto(hasher, leaf_bytes, m_t_leaf, m_leaves.back());
 }
 
 void RoundMerkleStream::FlushDeviceLeafBatch()
@@ -2233,9 +2336,15 @@ void RoundMerkleStream::FlushDeviceLeafBatch()
             m_leaves.end(), hashes.begin(), hashes.end());
     } else {
         m_device_leaves_complete = false;
+        CSHA256 hasher;
+        const size_t base = m_leaves.size();
+        m_leaves.resize(base + count);
         for (size_t i = 0; i < count; ++i) {
-            EmitLeafCpu(
-                m_device_leaf_batch.data() + i * m_t_leaf);
+            HashRCLeafInto(
+                hasher,
+                m_device_leaf_batch.data() + i * m_t_leaf,
+                m_t_leaf,
+                m_leaves[base + i]);
         }
     }
     m_device_leaf_batch.clear();
@@ -2263,38 +2372,62 @@ void RoundMerkleStream::Absorb(const int8_t* data, size_t len)
     if (len == 0) return;
     m_absorbed += len;
 
-    // Host fast path (CUDA ExactReplay has no device Merkle lane yet): empty
-    // partial + T_leaf-aligned payload → parallel leaf SHA256d. Skip when the
-    // Metal device-leaves lane is active so EmitLeaf batching stays authoritative.
-    if (!m_device_leaves_complete && m_partial.empty() && m_t_leaf > 0 &&
-        (len % m_t_leaf) == 0) {
-        const size_t n_leaves = len / m_t_leaf;
-        if (n_leaves >= 64) {
-            const size_t base = m_leaves.size();
-            m_leaves.resize(base + n_leaves);
-            const uint32_t workers = std::max(
-                1u, std::min(static_cast<uint32_t>(n_leaves),
-                             std::thread::hardware_concurrency()));
-            const uint32_t t_leaf = m_t_leaf;
-            ParallelForLocal(n_leaves, workers, [&](size_t i) {
-                std::vector<unsigned char> pre;
-                pre.reserve(1 + t_leaf);
-                pre.push_back(kRCLeafTag);
-                const auto* leaf =
-                    reinterpret_cast<const unsigned char*>(data) + i * t_leaf;
-                pre.insert(pre.end(), leaf, leaf + t_leaf);
-                m_leaves[base + i] = Sha256dBytes(pre.data(), pre.size());
-            });
-            return;
+    const auto* raw = reinterpret_cast<const unsigned char*>(data);
+    size_t off = 0;
+
+    // Host fast path (CUDA ExactReplay has no device Merkle lane yet): stream
+    // full T_leaf blocks directly into per-worker CSHA256 using static
+    // cache-line-aligned chunks without per-leaf heap allocations or atomic
+    // contention. Skip when Metal device-leaves batching is active.
+    if (!m_device_leaves_complete && m_t_leaf > 0) {
+        if (len >= m_t_leaf) {
+            const size_t add_leaves = (m_partial.size() + len) / m_t_leaf;
+            if (add_leaves > 0 && m_leaves.size() + add_leaves > m_leaves.capacity()) {
+                m_leaves.reserve(
+                    std::max(m_leaves.capacity() * 2, m_leaves.size() + add_leaves));
+            }
         }
+        if (!m_partial.empty()) {
+            const size_t space = static_cast<size_t>(m_t_leaf) - m_partial.size();
+            const size_t n = std::min(space, len);
+            m_partial.insert(m_partial.end(), raw, raw + n);
+            off += n;
+            if (m_partial.size() == m_t_leaf) {
+                EmitLeafCpu(m_partial.data());
+                m_partial.clear();
+            }
+        }
+        if (off < len) {
+            const size_t t_leaf = m_t_leaf;
+            const size_t n_leaves = (len - off) / t_leaf;
+            if (n_leaves > 0) {
+                const size_t base = m_leaves.size();
+                m_leaves.resize(base + n_leaves);
+                const unsigned char* full_ptr = raw + off;
+                const uint32_t workers =
+                    (n_leaves >= 64) ? std::max(1u, std::thread::hardware_concurrency()) : 1u;
+                ParallelForRangeLocal(
+                    n_leaves, workers, /*align=*/2, /*base_offset=*/base,
+                    [&](size_t begin, size_t end) {
+                        CSHA256 hasher;
+                        for (size_t i = begin; i < end; ++i) {
+                            HashRCLeafInto(
+                                hasher, full_ptr + i * t_leaf, t_leaf, m_leaves[base + i]);
+                        }
+                    });
+                off += n_leaves * t_leaf;
+            }
+            if (off < len) {
+                m_partial.insert(m_partial.end(), raw + off, raw + len);
+            }
+        }
+        return;
     }
 
-    size_t off = 0;
     while (off < len) {
         const size_t space = static_cast<size_t>(m_t_leaf) - m_partial.size();
         const size_t n = std::min(space, len - off);
-        m_partial.insert(m_partial.end(), reinterpret_cast<const unsigned char*>(data + off),
-                         reinterpret_cast<const unsigned char*>(data + off) + n);
+        m_partial.insert(m_partial.end(), raw + off, raw + off + n);
         off += n;
         if (m_partial.size() == m_t_leaf) {
             EmitLeaf(m_partial.data());
@@ -2334,14 +2467,15 @@ std::vector<uint256> RoundMerkleStream::FinalizeLeaves()
     };
     const size_t target = next_pow2(m_leaves.empty() ? 1 : m_leaves.size());
     const uint256 pad_leaf = PadLeafHash();
-    while (m_leaves.size() < target) m_leaves.push_back(pad_leaf);
+    m_leaves.resize(target, pad_leaf);
     return std::move(m_leaves);
 }
 
 uint256 RoundMerkleStream::FinalizeRoot()
 {
-    const std::vector<uint256> leaves{FinalizeLeaves()};
     if (m_device_root != nullptr) {
+        // Device Merkle root backends (Metal) expect pow2-padded leaves.
+        std::vector<uint256> leaves{FinalizeLeaves()};
         uint256 root;
         bool ok{false};
         try {
@@ -2353,8 +2487,22 @@ uint256 RoundMerkleStream::FinalizeRoot()
             m_device_root_complete = true;
             return root;
         }
+        return FoldTileTreeRoot(std::move(leaves));
     }
-    return FoldTileTreeRoot(leaves);
+    // Host path: do not materialize pow2 pad leaves; FoldTileTreeRoot applies
+    // the exact pad-subtree shortcut over the real leaves.
+    assert(!m_finalized);
+    m_finalized = true;
+    if (m_absorbed == 0 && m_leaves.empty()) {
+        std::vector<unsigned char> leaf(m_t_leaf, 0);
+        EmitLeaf(leaf.data());
+    } else if (!m_partial.empty()) {
+        m_partial.resize(m_t_leaf, 0);
+        EmitLeaf(m_partial.data());
+        m_partial.clear();
+    }
+    FlushDeviceLeafBatch();
+    return FoldTileTreeRoot(std::move(m_leaves));
 }
 
 RCMerkleProof OpenMerkleProof(const std::vector<uint256>& leaves, uint32_t index)

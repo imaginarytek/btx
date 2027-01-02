@@ -2,6 +2,7 @@
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
+#include <crypto/sha256.h>
 #include <matmul/matmul_v4_rc.h>
 #include <matmul/matmul_v4_rc_transcript.h>
 #include <primitives/block.h>
@@ -269,5 +270,203 @@ BOOST_AUTO_TEST_CASE(rc_streamed_soft_memory_note)
     BOOST_CHECK_LT(stream_ws, t_leaf + 64 * 32);
 }
 #endif
+
+BOOST_AUTO_TEST_CASE(rc_merkle_stream_and_fold_matches_naive_reference)
+{
+    auto naive_sha256d = [](const unsigned char* data, size_t len) -> uint256 {
+        uint8_t d1[CSHA256::OUTPUT_SIZE];
+        CSHA256().Write(data, len).Finalize(d1);
+        uint8_t d2[CSHA256::OUTPUT_SIZE];
+        CSHA256().Write(d1, sizeof(d1)).Finalize(d2);
+        return uint256{Span<const unsigned char>{d2, sizeof(d2)}};
+    };
+    auto naive_pad_leaf = [&]() -> uint256 {
+        std::vector<unsigned char> pre;
+        pre.push_back(rc::kRCPadLeafTag);
+        pre.insert(pre.end(),
+                   reinterpret_cast<const unsigned char*>(rc::kRCPadTag),
+                   reinterpret_cast<const unsigned char*>(rc::kRCPadTag) +
+                       sizeof(rc::kRCPadTag) - 1);
+        return naive_sha256d(pre.data(), pre.size());
+    };
+    auto naive_leaf = [&](const unsigned char* bytes, size_t len) -> uint256 {
+        std::vector<unsigned char> pre;
+        pre.reserve(1 + len);
+        pre.push_back(rc::kRCLeafTag);
+        pre.insert(pre.end(), bytes, bytes + len);
+        return naive_sha256d(pre.data(), pre.size());
+    };
+    auto next_pow2 = [](size_t n) -> size_t {
+        size_t p = 1;
+        while (p < n) p <<= 1;
+        return p;
+    };
+    const uint256 pad_leaf = naive_pad_leaf();
+    auto naive_fold = [&](std::vector<uint256> level) -> uint256 {
+        const size_t target = next_pow2(level.empty() ? 1 : level.size());
+        while (level.size() < target) level.push_back(pad_leaf);
+        while (level.size() > 1) {
+            std::vector<uint256> parent;
+            parent.reserve(level.size() / 2);
+            for (size_t i = 0; i < level.size(); i += 2) {
+                unsigned char buf[1 + 64];
+                buf[0] = rc::kRCNodeTag;
+                std::memcpy(buf + 1, level[i].data(), 32);
+                std::memcpy(buf + 1 + 32, level[i + 1].data(), 32);
+                parent.push_back(naive_sha256d(buf, sizeof(buf)));
+            }
+            level.swap(parent);
+        }
+        return level.front();
+    };
+
+    // Declining device_root forces FinalizeRoot() through FinalizeLeaves()
+    // (materializing pow2-padded leaves) and then falls back to CPU
+    // FoldTileTreeRoot on the already-padded pow2 vector.
+    auto declining_device_root = +[](const std::vector<uint256>& leaves, uint256&) -> bool {
+        BOOST_CHECK(!leaves.empty());
+        BOOST_CHECK((leaves.size() & (leaves.size() - 1)) == 0);
+        return false;
+    };
+
+    constexpr uint32_t t_leaf = 64;
+
+    // 0-byte empty stream edge case.
+    {
+        std::vector<unsigned char> zero_leaf(t_leaf, 0);
+        const uint256 expected_empty = naive_leaf(zero_leaf.data(), zero_leaf.size());
+        rc::RoundMerkleStream empty_stream(t_leaf);
+        BOOST_CHECK(empty_stream.FinalizeRoot() == expected_empty);
+        BOOST_CHECK(rc::BuildTileTreeRoot({}, t_leaf) == expected_empty);
+        const auto empty_leaves = rc::BuildTileTreeLeaves({}, t_leaf);
+        BOOST_REQUIRE_EQUAL(empty_leaves.size(), 1u);
+        BOOST_CHECK(empty_leaves[0] == expected_empty);
+    }
+
+    // All-pad and trailing-pad canonical height preservation via device_leaves.
+    {
+        auto all_pad_leaves = +[](const unsigned char*, uint32_t, size_t count,
+                                  std::vector<uint256>& out) -> bool {
+            out.assign(count, rc::RCTranscriptPadLeafHash());
+            return true;
+        };
+        auto one_real_rest_pad_leaves = +[](const unsigned char* payloads, uint32_t leaf_bytes,
+                                            size_t count, std::vector<uint256>& out) -> bool {
+            out.assign(count, rc::RCTranscriptPadLeafHash());
+            if (count > 0) {
+                uint8_t d1[CSHA256::OUTPUT_SIZE];
+                CSHA256().Write(&rc::kRCLeafTag, 1).Write(payloads, leaf_bytes).Finalize(d1);
+                CSHA256().Write(d1, sizeof(d1)).Finalize(out[0].data());
+            }
+            return true;
+        };
+
+        std::vector<int8_t> dummy4(4 * t_leaf, 0x7a);
+        rc::RoundMerkleStream all_pad_stream(t_leaf, all_pad_leaves);
+        all_pad_stream.Absorb(dummy4);
+        BOOST_CHECK(all_pad_stream.FinalizeRoot() ==
+                    naive_fold(std::vector<uint256>(4, pad_leaf)));
+
+        std::vector<unsigned char> leaf0_bytes(t_leaf, 0x7a);
+        const uint256 l0 = naive_leaf(leaf0_bytes.data(), leaf0_bytes.size());
+        rc::RoundMerkleStream one_real_4_stream(t_leaf, one_real_rest_pad_leaves);
+        one_real_4_stream.Absorb(dummy4);
+        BOOST_CHECK(one_real_4_stream.FinalizeRoot() ==
+                    naive_fold({l0, pad_leaf, pad_leaf, pad_leaf}));
+
+        std::vector<int8_t> dummy8192(8192 * t_leaf, 0x7a);
+        rc::RoundMerkleStream one_real_8192_stream(t_leaf, one_real_rest_pad_leaves);
+        one_real_8192_stream.Absorb(dummy8192);
+        std::vector<uint256> one_real_8192(8192, pad_leaf);
+        one_real_8192[0] = l0;
+        BOOST_CHECK(one_real_8192_stream.FinalizeRoot() == naive_fold(one_real_8192));
+    }
+
+    // Sweep leaf counts across edge cases, parallel Absorb (>=64), and parallel
+    // FoldTileTreeRoot (active_next >= 2048 at 4097 and 8193 leaves).
+    const size_t counts[] = {1, 2, 3, 5, 64, 65, 1024, 1025, 4097, 8193};
+    for (size_t n : counts) {
+        std::vector<int8_t> stream(n * t_leaf);
+        for (size_t i = 0; i < stream.size(); ++i) {
+            stream[i] = static_cast<int8_t>((i * 131u + (i >> 6) * 17u + n) & 0xffu);
+        }
+
+        std::vector<uint256> real_leaves;
+        real_leaves.reserve(n);
+        for (size_t i = 0; i < n; ++i) {
+            real_leaves.push_back(naive_leaf(
+                reinterpret_cast<const unsigned char*>(stream.data() + i * t_leaf), t_leaf));
+        }
+
+        std::vector<uint256> padded_leaves = real_leaves;
+        padded_leaves.resize(next_pow2(n), pad_leaf);
+        const uint256 expected_root = naive_fold(real_leaves);
+
+        // Single-shot BuildTileTreeRoot and RoundMerkleStream (unpadded CPU fold).
+        BOOST_CHECK(rc::BuildTileTreeRoot(stream, t_leaf) == expected_root);
+        {
+            rc::RoundMerkleStream merkle(t_leaf);
+            merkle.Absorb(stream);
+            BOOST_CHECK(merkle.FinalizeRoot() == expected_root);
+        }
+
+        // Declining device_root path (already-padded pow2 CPU fold fallback).
+        {
+            rc::RoundMerkleStream merkle(t_leaf, nullptr, declining_device_root);
+            merkle.Absorb(stream);
+            BOOST_CHECK(merkle.FinalizeRoot() == expected_root);
+            BOOST_CHECK(!merkle.FullyDeviceBacked());
+        }
+
+        // FinalizeLeaves and BuildTileTreeLeaves must return exact pow2-padded leaves.
+        {
+            rc::RoundMerkleStream merkle(t_leaf);
+            merkle.Absorb(stream);
+            BOOST_CHECK(merkle.FinalizeLeaves() == padded_leaves);
+            BOOST_CHECK(rc::BuildTileTreeLeaves(stream, t_leaf) == padded_leaves);
+        }
+
+        // Multi-chunk RoundMerkleStream exercising odd base_offset (1 leaf) and
+        // unaligned partial splits across leaf boundaries.
+        {
+            rc::RoundMerkleStream merkle(t_leaf);
+            if (n >= 2) {
+                // First absorb 1 leaf so base == 1 (odd) on subsequent Absorb.
+                merkle.Absorb(stream.data(), t_leaf);
+                // Absorb an unaligned prefix (17 bytes) then the rest in one shot.
+                const size_t split = t_leaf + 17;
+                if (split < stream.size()) {
+                    merkle.Absorb(stream.data() + t_leaf, 17);
+                    merkle.Absorb(stream.data() + split, stream.size() - split);
+                } else {
+                    merkle.Absorb(stream.data() + t_leaf, stream.size() - t_leaf);
+                }
+            } else {
+                merkle.Absorb(stream.data(), 19);
+                merkle.Absorb(stream.data() + 19, stream.size() - 19);
+            }
+            BOOST_CHECK(merkle.FinalizeRoot() == expected_root);
+        }
+    }
+
+    // Non-multiple-of-T_leaf stream (final zero-padded partial leaf across parallel threshold).
+    {
+        std::vector<int8_t> unaligned(4096 * t_leaf + 19);
+        for (size_t i = 0; i < unaligned.size(); ++i) {
+            unaligned[i] = static_cast<int8_t>((i * 73u + 11u) & 0xffu);
+        }
+        std::vector<uint256> ref_leaves;
+        ref_leaves.reserve(4097);
+        for (size_t i = 0; i < 4096; ++i) {
+            ref_leaves.push_back(naive_leaf(
+                reinterpret_cast<const unsigned char*>(unaligned.data() + i * t_leaf), t_leaf));
+        }
+        std::vector<unsigned char> tail_leaf(t_leaf, 0);
+        std::memcpy(tail_leaf.data(), unaligned.data() + 4096 * t_leaf, 19);
+        ref_leaves.push_back(naive_leaf(tail_leaf.data(), t_leaf));
+        const uint256 expected_root = naive_fold(ref_leaves);
+        BOOST_CHECK(rc::BuildTileTreeRoot(unaligned, t_leaf) == expected_root);
+    }
+}
 
 BOOST_AUTO_TEST_SUITE_END()
