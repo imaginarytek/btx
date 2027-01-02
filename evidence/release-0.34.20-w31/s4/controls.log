@@ -1,0 +1,37 @@
+Internal ctest changing into directory: /tmp/w31-s4-build
+Test project /tmp/w31-s4-build
+      Start  1: cryptocore_provider
+ 1/14 Test  #1: cryptocore_provider .................   Passed    9.54 sec
+      Start  2: cryptocore_hsm_policy
+ 2/14 Test  #2: cryptocore_hsm_policy ...............   Passed    0.03 sec
+      Start  3: cryptocore_hsm_bridge
+ 3/14 Test  #3: cryptocore_hsm_bridge ...............   Passed    0.01 sec
+      Start  4: cryptocore_public_transport
+ 4/14 Test  #4: cryptocore_public_transport .........   Passed    0.01 sec
+      Start  5: cryptocore_enrollment_state
+ 5/14 Test  #5: cryptocore_enrollment_state .........   Passed    0.14 sec
+      Start  6: cryptocore_swapnet_private
+ 6/14 Test  #6: cryptocore_swapnet_private ..........   Passed    2.50 sec
+      Start  7: cryptocore_swapnet_private_config
+ 7/14 Test  #7: cryptocore_swapnet_private_config ...   Passed    1.87 sec
+      Start  8: cryptocore_swapnet_identity
+ 8/14 Test  #8: cryptocore_swapnet_identity .........   Passed    0.50 sec
+      Start  9: cryptocore_swapnet_identity_high
+ 9/14 Test  #9: cryptocore_swapnet_identity_high ....   Passed    0.56 sec
+      Start 10: cryptocore_policy_socket
+10/14 Test #10: cryptocore_policy_socket ............***Skipped   0.01 sec
+      Start 11: cryptocore_transport
+11/14 Test #11: cryptocore_transport ................   Passed    0.32 sec
+      Start 12: cryptocore_gateway
+12/14 Test #12: cryptocore_gateway ..................   Passed    5.31 sec
+      Start 13: cryptocore_replay_store
+13/14 Test #13: cryptocore_replay_store .............   Passed    0.20 sec
+      Start 14: cryptocore_native_interop
+14/14 Test #14: cryptocore_native_interop ...........   Passed   13.39 sec
+
+100% tests passed, 0 tests failed out of 14
+
+Total Test time (real) =  34.44 sec
+
+The following tests did not run:
+	 10 - cryptocore_policy_socket (Skipped)

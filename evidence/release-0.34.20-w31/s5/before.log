@@ -1,0 +1,389 @@
+TAP version 13
+# Subtest: wallet Addresses tab ignores stale listlabels response after switching tabs
+ok 1 - wallet Addresses tab ignores stale listlabels response after switching tabs
+  ---
+  duration_ms: 14.739004
+  type: 'test'
+  ...
+# Subtest: wallet Addresses tab handles non-array listlabels response without throwing TypeError
+ok 2 - wallet Addresses tab handles non-array listlabels response without throwing TypeError
+  ---
+  duration_ms: 1.752868
+  type: 'test'
+  ...
+# Subtest: wallet Address book pins target wallet and cancels stale writes across awaits
+ok 3 - wallet Address book pins target wallet and cancels stale writes across awaits
+  ---
+  duration_ms: 47.683362
+  type: 'test'
+  ...
+# Subtest: wallet Send disables Sign and Broadcast buttons while money calls are in-flight
+ok 4 - wallet Send disables Sign and Broadcast buttons while money calls are in-flight
+  ---
+  duration_ms: 7.560246
+  type: 'test'
+  ...
+# Subtest: swapnet-invitation-entry clears prepared id before execute and re-enables review on error
+ok 5 - swapnet-invitation-entry clears prepared id before execute and re-enables review on error
+  ---
+  duration_ms: 11.002741
+  type: 'test'
+  ...
+# Subtest: swapnet-invitation-entry invalidates prepared review when endpoint or policy flags change
+not ok 6 - swapnet-invitation-entry invalidates prepared review when endpoint or policy flags change
+  ---
+  duration_ms: 7.357963
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/atlas-web-races-swapnet-network.test.mjs:263:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   'op-1'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'op-1'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/atlas-web-races-swapnet-network.test.mjs:309:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: swapnet-invitation-entry cancels in-flight prepare if options change before it resolves
+not ok 7 - swapnet-invitation-entry cancels in-flight prepare if options change before it resolves
+  ---
+  duration_ms: 5.091086
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/atlas-web-races-swapnet-network.test.mjs:343:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    changing options during in-flight prepare must re-enable Review
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/atlas-web-races-swapnet-network.test.mjs:386:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: swapnetWorkspace distinguishes unnamed wallet from Use node binding without collision
+ok 8 - swapnetWorkspace distinguishes unnamed wallet from Use node binding without collision
+  ---
+  duration_ms: 8.817418
+  type: 'test'
+  ...
+# Subtest: swapnetWorkspace rejects invalid or non-positive market lifetime hours
+ok 9 - swapnetWorkspace rejects invalid or non-positive market lifetime hours
+  ---
+  duration_ms: 21.223452
+  type: 'test'
+  ...
+# Subtest: networkView cleanup cancels in-flight loadBlocks RPC loop
+ok 10 - networkView cleanup cancels in-flight loadBlocks RPC loop
+  ---
+  duration_ms: 5.267431
+  type: 'test'
+  ...
+# Subtest: Bridge.invoke handles null rejection without throwing TypeError
+ok 11 - Bridge.invoke handles null rejection without throwing TypeError
+  ---
+  duration_ms: 4.914848
+  type: 'test'
+  ...
+# Subtest: an older catalogue load cannot replace a newer search
+ok 12 - an older catalogue load cannot replace a newer search
+  ---
+  duration_ms: 47.873796
+  type: 'test'
+  ...
+# Subtest: a late search cannot replace a newly selected tab
+ok 13 - a late search cannot replace a newly selected tab
+  ---
+  duration_ms: 5.726566
+  type: 'test'
+  ...
+# Subtest: a late subtab reply or error leaves the active tab visible
+    # Subtest: reply
+    ok 1 - reply
+      ---
+      duration_ms: 8.892298
+      type: 'test'
+      ...
+    # Subtest: error
+    ok 2 - error
+      ---
+      duration_ms: 2.979632
+      type: 'test'
+      ...
+    1..2
+ok 14 - a late subtab reply or error leaves the active tab visible
+  ---
+  duration_ms: 13.089725
+  type: 'test'
+  ...
+# Subtest: current native local and approved network search replies show their model rows
+ok 15 - current native local and approved network search replies show their model rows
+  ---
+  duration_ms: 4.494239
+  type: 'test'
+  ...
+# Subtest: a current tab error is rendered and Downloads still shows its own row
+ok 16 - a current tab error is rendered and Downloads still shows its own row
+  ---
+  duration_ms: 3.27149
+  type: 'test'
+  ...
+# Subtest: network search cancels prepared id when tab changes during prepare
+not ok 17 - network search cancels prepared id when tab changes during prepare
+  ---
+  duration_ms: 4.975333
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/model-navigation.test.mjs:136:1'
+  failureType: 'testCodeFailure'
+  error: 'stale prepared id must be cancelled'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/model-navigation.test.mjs:157:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: network search cancels on epoch change during prepare and ignores stale execute on epoch change
+    # Subtest: epoch change during prepare
+    not ok 1 - epoch change during prepare
+      ---
+      duration_ms: 15.774533
+      type: 'test'
+      location: '/home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/model-navigation.test.mjs:164:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        The expression evaluated to a falsy value:
+        
+          assert.ok(calls.some(([op, id]) => op === 'cancel' && id === 'epoch-stale-1'))
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/model-navigation.test.mjs:182:12)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/model-navigation.test.mjs:164:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: epoch change during execute
+    not ok 2 - epoch change during execute
+      ---
+      duration_ms: 5.973001
+      type: 'test'
+      location: '/home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/model-navigation.test.mjs:187:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input was expected to not match the regular expression /stale epoch network hit/. Input:
+        
+        'ModelsAcquire, preserve, inspect and run verified local models. Downloads are not execution grants.This node on the model networkThis page does not fetch a model or spend.automatic_spend_atoms: unknownshowmodelgetmodelwatchstatusgetmodelpolicyCatalogueDownloadsSharedCollectionsPreservationPeersIdentityCapabilitiesLocal catalogueNetwork search — explicit disclosureSearchImport / hostOpen model linkDirectoryBrowseTrendingNewSimilarSearch indexLAN discoverySearch coverage is partial. Availability advertisements do not prove byte verification or runtime permission.ModelFormatSizeVerified bytesIncompletemodel_idstale epoch network hit—————1–1 of 1 shown within the loaded scopePreviousNext'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: 'ModelsAcquire, preserve, inspect and run verified local models. Downloads are not execution grants.This node on the model networkThis page does not fetch a model or spend.automatic_spend_atoms: unknownshowmodelgetmodelwatchstatusgetmodelpolicyCatalogueDownloadsSharedCollectionsPreservationPeersIdentityCapabilitiesLocal catalogueNetwork search — explicit disclosureSearchImport / hostOpen model linkDirectoryBrowseTrendingNewSimilarSearch indexLAN discoverySearch coverage is partial. Availability advertisements do not prove byte verification or runtime permission.ModelFormatSizeVerified bytesIncompletemodel_idstale epoch network hit—————1–1 of 1 shown within the loaded scopePreviousNext'
+      operator: 'doesNotMatch'
+      stack: |-
+        TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/model-navigation.test.mjs:203:12)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/model-navigation.test.mjs:187:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 18 - network search cancels on epoch change during prepare and ignores stale execute on epoch change
+  ---
+  duration_ms: 22.987132
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/model-navigation.test.mjs:163:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: a receiving request keeps its clicked fields after edits during the pending reply
+ok 19 - a receiving request keeps its clicked fields after edits during the pending reply
+  ---
+  duration_ms: 73.479317
+  type: 'test'
+  ...
+# Subtest: ordinary consecutive requests capture each click independently
+ok 20 - ordinary consecutive requests capture each click independently
+  ---
+  duration_ms: 7.511235
+  type: 'test'
+  ...
+# Subtest: a declined native review leaves no request and allows another attempt
+ok 21 - a declined native review leaves no request and allows another attempt
+  ---
+  duration_ms: 3.546714
+  type: 'test'
+  ...
+# Subtest: switching tabs while receive prepare is pending cancels prepared id and skips execute
+not ok 22 - switching tabs while receive prepare is pending cancels prepared id and skips execute
+  ---
+  duration_ms: 7.016711
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/wallet-receive-request.test.mjs:122:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   'stale-prepare-1'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'stale-prepare-1'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/wallet-receive-request.test.mjs:163:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: leaving Receive, switching wallet, changing epoch, or cleanup while execute is pending skips storage and QR
+    # Subtest: tab
+    not ok 1 - tab
+      ---
+      duration_ms: 7.02244
+      type: 'test'
+      location: '/home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/wallet-receive-request.test.mjs:171:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + '[{"address":"btx1qaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","amount":"","label":"","message":"","at":1798853873109}]'
+        - undefined
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      actual: '[{"address":"btx1qaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","amount":"","label":"","message":"","at":1798853873109}]'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/wallet-receive-request.test.mjs:220:14)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/wallet-receive-request.test.mjs:171:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: wallet
+    not ok 2 - wallet
+      ---
+      duration_ms: 4.0514
+      type: 'test'
+      location: '/home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/wallet-receive-request.test.mjs:171:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + '[{"address":"btx1qaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","amount":"","label":"","message":"","at":1798853873116}]'
+        - undefined
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      actual: '[{"address":"btx1qaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","amount":"","label":"","message":"","at":1798853873116}]'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/wallet-receive-request.test.mjs:220:14)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/wallet-receive-request.test.mjs:171:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: epoch
+    not ok 3 - epoch
+      ---
+      duration_ms: 7.222726
+      type: 'test'
+      location: '/home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/wallet-receive-request.test.mjs:171:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + '[{"address":"btx1qaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","amount":"","label":"","message":"","at":1798853873123}]'
+        - undefined
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      actual: '[{"address":"btx1qaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","amount":"","label":"","message":"","at":1798853873123}]'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/wallet-receive-request.test.mjs:220:14)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/wallet-receive-request.test.mjs:171:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: cleanup
+    not ok 4 - cleanup
+      ---
+      duration_ms: 4.234233
+      type: 'test'
+      location: '/home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/wallet-receive-request.test.mjs:171:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + '[{"address":"btx1qaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","amount":"","label":"","message":"","at":1798853873128}]'
+        - undefined
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      actual: '[{"address":"btx1qaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","amount":"","label":"","message":"","at":1798853873128}]'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/wallet-receive-request.test.mjs:220:14)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/wallet-receive-request.test.mjs:171:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..4
+not ok 23 - leaving Receive, switching wallet, changing epoch, or cleanup while execute is pending skips storage and QR
+  ---
+  duration_ms: 25.551275
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/w31-s5/gui/atlas/tests/wallet-receive-request.test.mjs:169:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..23
+# tests 31
+# suites 0
+# pass 19
+# fail 12
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 330.610923

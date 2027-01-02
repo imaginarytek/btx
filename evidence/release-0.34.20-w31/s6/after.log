@@ -1,0 +1,79 @@
+=== AFTER: wallet_sweeptoself.py ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/w31-s6/test/functional/wallet_sweeptoself.py tmpdir=/tmp/bt-JjYV6w cachedir=/tmp/btx-func-cache
+2027-01-02T01:48:05.620000Z TestFramework (INFO): PRNG seed is: 8990322228272055155
+2027-01-02T01:48:05.622000Z TestFramework (INFO): Initializing test directory /tmp/bt-JjYV6w
+2027-01-02T01:48:10.652000Z TestFramework (INFO): funding wallet with mature coinbase outputs
+2027-01-02T01:48:18.950000Z TestFramework (INFO): create multiple UTXOs in sweep wallet
+2027-01-02T01:48:21.640000Z TestFramework (INFO): reject invalid preferred_pq_algo and malformed options
+2027-01-02T01:48:21.654000Z TestFramework (INFO): sweep to a new internal destination using SLH-DSA preference with explicit null options
+2027-01-02T01:48:31.394000Z TestFramework (INFO): minconf filter should reject when no UTXOs qualify
+2027-01-02T01:48:31.398000Z TestFramework (INFO): a locked wallet is asked for the passphrase, not reported as empty
+2027-01-02T01:48:34.814000Z TestFramework (INFO): a wallet with more UTXOs than fit in one transaction is swept in several calls
+2027-01-02T01:52:04.145000Z TestFramework (INFO):   first call: 313 inputs, weight 1195091
+2027-01-02T01:52:06.781000Z TestFramework (INFO): the inputs of one call also stay under -maxtxfee
+2027-01-02T01:52:39.777000Z TestFramework (INFO): Stopping nodes
+2027-01-02T01:52:40.339000Z TestFramework (INFO): Cleaning up /tmp/bt-JjYV6w on exit
+2027-01-02T01:52:40.339000Z TestFramework (INFO): Tests successful
+=== PASSED: wallet_sweeptoself.py ===
+=== AFTER: wallet_htlc_presign.py ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/w31-s6/test/functional/wallet_htlc_presign.py tmpdir=/tmp/bt-X9EBXX cachedir=/tmp/btx-func-cache
+2027-01-02T01:52:41.435000Z TestFramework (INFO): PRNG seed is: 1839198521505700025
+2027-01-02T01:52:41.437000Z TestFramework (INFO): Initializing test directory /tmp/bt-X9EBXX
+2027-01-02T01:52:54.947000Z TestFramework (INFO): createpsbt refuses a p2mr_leaf it cannot store without the descriptor
+2027-01-02T01:52:55.195000Z TestFramework (INFO): Without htlc_presign the claim leaf is not signed without the preimage
+2027-01-02T01:52:55.197000Z TestFramework (INFO): htlc_presign needs sign=true and a selected leaf
+2027-01-02T01:52:55.211000Z TestFramework (INFO): htlc_presign needs sighashtype DEFAULT or ALL
+2027-01-02T01:52:55.228000Z TestFramework (INFO): Explicit pre-refund margin is strict, bounded and shared with buildhtlcclaim
+2027-01-02T01:52:55.270000Z TestFramework (INFO): Explicit null options are treated as omitted and non-integer guard numbers return -8
+2027-01-02T01:52:55.285000Z TestFramework (INFO): Presign the claim leaf; the PSBT stays incomplete and holds no preimage
+2027-01-02T01:52:55.293000Z TestFramework (INFO): A wrong preimage is still rejected when the PSBT is read
+2027-01-02T01:52:55.295000Z TestFramework (INFO): The presignature commits to the transaction: a changed output does not finalize
+2027-01-02T01:52:55.304000Z TestFramework (INFO): finalizepsbt preimages: only a preimage that the selected claim leaf locks, 32 bytes, hex
+2027-01-02T01:52:55.313000Z TestFramework (INFO): finalizepsbt preimages gives the same claim as adding PSBT_IN_SHA256 by hand
+2027-01-02T01:52:55.333000Z TestFramework (INFO): A wallet without the claimer key gets an error that says so
+2027-01-02T01:52:57.184000Z TestFramework (INFO): An htlc_sha256_legacy claim leaf is not presigned
+2027-01-02T01:52:57.715000Z TestFramework (INFO): finalizepsbt preimages adds nothing to an htlc_sha256_legacy leaf
+2027-01-02T01:52:57.722000Z TestFramework (INFO): The funding and refund options apply only with htlc_presign
+2027-01-02T01:52:57.725000Z TestFramework (INFO): No presign against funding that is unconfirmed or not known, unless allow_unconfirmed_funding is set
+2027-01-02T01:52:58.268000Z TestFramework (INFO): min_confirmations is checked against the funding depth
+2027-01-02T01:52:58.408000Z TestFramework (INFO): No presign once the refund path is final, unless allow_late_claim is set
+2027-01-02T01:52:59.037000Z TestFramework (INFO): The refund leaf of a funding that is not broadcast yet can still be signed
+2027-01-02T01:52:59.047000Z TestFramework (INFO): Watchtower: pass the real preimage to finalizepsbt without the wallet, broadcast
+2027-01-02T01:52:59.304000Z TestFramework (INFO): RBF claim presign while original claim is unconfirmed requires allow_mempool_spent_funding
+2027-01-02T01:52:59.403000Z TestFramework (INFO): Stopping nodes
+2027-01-02T01:52:59.710000Z TestFramework (INFO): Cleaning up /tmp/bt-X9EBXX on exit
+2027-01-02T01:52:59.710000Z TestFramework (INFO): Tests successful
+=== PASSED: wallet_htlc_presign.py ===
+=== AFTER: wallet_shielded_psbt_3of3.py ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/w31-s6/test/functional/wallet_shielded_psbt_3of3.py tmpdir=/tmp/bt-T4ZeGJ cachedir=/tmp/btx-func-cache
+2027-01-02T01:53:00.304000Z TestFramework (INFO): PRNG seed is: 6943040028868074853
+2027-01-02T01:53:00.306000Z TestFramework (INFO): Initializing test directory /tmp/bt-T4ZeGJ
+2027-01-02T01:53:02.923000Z TestFramework (INFO): Create three signer wallets and a miner wallet
+2027-01-02T01:54:02.706000Z TestFramework (INFO): Fund signer wallets via raw transactions
+2027-01-02T01:54:03.859000Z TestFramework (INFO): Export PQ keys from each signer
+2027-01-02T01:54:04.719000Z TestFramework (INFO): Create watch-only 3-of-3 PQ multisig wallet
+2027-01-02T01:54:04.762000Z TestFramework (INFO): Multisig address: btxrt1z8rj33lklfdxxyzkgtsuy2fp7adsva9lv22g86frr8u85nw6t8d8qk9pqrh
+2027-01-02T01:54:04.762000Z TestFramework (INFO): Fund the multisig address
+2027-01-02T01:54:04.972000Z TestFramework (INFO): Test z_fundpsbt: shielding policy option validation
+2027-01-02T01:54:04.980000Z TestFramework (INFO): Test z_fundpsbt: create unsigned shielded PSBT with explicit null max_inputs_per_chunk
+2027-01-02T01:54:05.094000Z TestFramework (INFO): z_fundpsbt: 1 inputs, 1 shielded outputs
+2027-01-02T01:54:05.094000Z TestFramework (INFO): walletprocesspsbt: signer1 partially signs
+2027-01-02T01:54:05.640000Z TestFramework (INFO): walletprocesspsbt: signer2 partially signs
+2027-01-02T01:54:06.161000Z TestFramework (INFO): walletprocesspsbt: signer3 completes signing
+2027-01-02T01:54:06.713000Z TestFramework (INFO): z_finalizepsbt: finalize and broadcast (this crashes without fix)
+2027-01-02T01:54:06.733000Z TestFramework (INFO): Finalized txid: 60a5f9c1754494d69b315fc130aee721b1c4d4f8dd27537892356d0232c24abd
+2027-01-02T01:54:06.734000Z TestFramework (INFO): Mine a block and verify confirmation
+2027-01-02T01:54:06.897000Z TestFramework (INFO): Create a second 3-of-3 multisig address for large-input stress
+2027-01-02T01:54:07.113000Z TestFramework (INFO): Fund stress multisig with 26 transparent UTXOs for the large-input finalize path
+2027-01-02T01:54:08.084000Z TestFramework (INFO): Sign the large-input PSBT with all three signers
+2027-01-02T01:54:08.383000Z TestFramework (INFO): Low-fee large-input PSBTs should be detectable before broadcast
+2027-01-02T01:54:08.804000Z TestFramework (INFO): Malformed PSBT bytes should be rejected during decode
+2027-01-02T01:54:08.821000Z TestFramework (INFO): broadcast=false should finalize but not submit to the mempool
+2027-01-02T01:54:08.865000Z TestFramework (INFO): Advance the chain before actual finalize to exercise wallet resync
+2027-01-02T01:54:09.314000Z TestFramework (INFO): Create a third 3-of-3 multisig address for the 50-input shielded PSBT scenario
+2027-01-02T01:54:11.012000Z TestFramework (INFO): Fund the large-input multisig with 50 x 0.80000000 BTX UTXOs
+2027-01-02T01:54:23.925000Z TestFramework (INFO): 3-of-3 shielded PSBT regression and stress test passed
+2027-01-02T01:54:23.928000Z TestFramework (INFO): Stopping nodes
+2027-01-02T01:54:24.338000Z TestFramework (INFO): Cleaning up /tmp/bt-T4ZeGJ on exit
+2027-01-02T01:54:24.338000Z TestFramework (INFO): Tests successful
+=== PASSED: wallet_shielded_psbt_3of3.py ===

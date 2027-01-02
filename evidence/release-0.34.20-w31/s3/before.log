@@ -1,0 +1,65 @@
+=== BEFORE FIX: Unpatched SignalWorker() in src/computenet/service.cpp:63-76 ===
+    63	void SignalWorker(worker::WorkerController* worker, const std::string& job_hex, int signo) noexcept {
+    64	#ifdef __linux__
+    65	    if (!worker || job_hex.empty() || signo == 0) return;
+    66	    try {
+    67	        const auto snap = worker->Get(job_hex);
+    68	        if (snap.child_pid > 1 && !snap.physical_stop_confirmed) {
+    69	            ::kill(-snap.child_pid, signo);
+    70	            ::kill(snap.child_pid, signo);
+    71	        }
+    72	    } catch (...) {}
+    73	#else
+    74	    (void)worker; (void)job_hex; (void)signo;
+    75	#endif
+    76	}
+
+=== BEFORE FIX: Unpatched Reap() in src/computenet/worker/controller.cpp:528-544 ===
+   528	    void Reap(Entry& entry){
+   529	        int status=0;struct rusage usage{};const auto result=wait4(entry.pid,&status,WNOHANG,&usage);
+   530	        if(result==0||(result<0&&errno==EINTR))return;
+   531	        if(result!=entry.pid)Refuse("RECOVERY_REQUIRED","cannot confirm worker process ownership and stop");
+   532	        // A reaped PID must never remain eligible for kill(): the OS may reuse it
+   533	        // immediately, including if final-frame validation below throws.
+   534	        entry.pid=-1;
+   535	        // Drain final queued frames before physical stop is recorded.
+   536	        Receive(entry);entry.snapshot.child_exit_code=WIFEXITED(status)?WEXITSTATUS(status):128+(WIFSIGNALED(status)?WTERMSIG(status):0);
+   537	        const auto actual_us=static_cast<std::uint64_t>(usage.ru_utime.tv_sec+usage.ru_stime.tv_sec)*1'000'000ULL+usage.ru_utime.tv_usec+usage.ru_stime.tv_usec;
+   538	        entry.snapshot.process_cpu_us=actual_us;
+   539	        if(entry.snapshot.active_ms>actual_us/1000+2)entry.end_fault="METER_PROCESS_MISMATCH";
+   540	        if(entry.end_fault.empty()&&(entry.snapshot.child_exit_code!=0||entry.snapshot.output_digest.empty()))entry.end_fault="WORKER_EXIT_FAILURE";
+   541	        entry.channel=Fd();
+   542	        Record(entry,EventKind::STOP,entry.snapshot.active_ms,entry.started_ns,MonotonicNs(),entry.end_fault,{}, {},true);
+   543	        entry.snapshot.cpu_id=-1;
+   544	    }
+
+=== BEFORE FIX: Building computenet_worker_tests with locked Signal() test ===
+ninja: Entering directory `/tmp/w31-s3-build'
+[0/2] Re-checking globbed directories...
+[1/2] Building CXX object src/computenet/CMakeFiles/computenet_worker_tests.dir/worker/tests/controller_tests.cpp.o
+FAILED: src/computenet/CMakeFiles/computenet_worker_tests.dir/worker/tests/controller_tests.cpp.o 
+/usr/bin/ccache /usr/bin/c++  -I/tmp/w31-s3-build/src -I/home/antigravity/btx-daily-run/worktrees/w31-s3/src -I/home/antigravity/btx-daily-run/worktrees/w31-s3/src/computenet/.. -I/home/antigravity/btx-daily-run/worktrees/w31-s3/src/cryptocore/include -isystem /home/antigravity/.local/openssl-3.5/include -O2 -g -std=c++20 -fPIE -MD -MT src/computenet/CMakeFiles/computenet_worker_tests.dir/worker/tests/controller_tests.cpp.o -MF src/computenet/CMakeFiles/computenet_worker_tests.dir/worker/tests/controller_tests.cpp.o.d -o src/computenet/CMakeFiles/computenet_worker_tests.dir/worker/tests/controller_tests.cpp.o -c /home/antigravity/btx-daily-run/worktrees/w31-s3/src/computenet/worker/tests/controller_tests.cpp  
+../../home/antigravity/btx-daily-run/worktrees/w31-s3/src/computenet/worker/tests/controller_tests.cpp: In lambda function:
+../../home/antigravity/btx-daily-run/worktrees/w31-s3/src/computenet/worker/tests/controller_tests.cpp:280:24: error: ‘class computenet::worker::WorkerController’ has no member named ‘Signal’
+  280 |             Require(!c.Signal(Id(p,"unknown-job"),SIGSTOP),"unknown job must return false");
+      |                        ^~~~~~
+../../home/antigravity/btx-daily-run/worktrees/w31-s3/src/computenet/worker/tests/controller_tests.cpp:281:24: error: ‘class computenet::worker::WorkerController’ has no member named ‘Signal’
+  281 |             Require(!c.Signal("",SIGSTOP),"empty job id must return false");
+      |                        ^~~~~~
+../../home/antigravity/btx-daily-run/worktrees/w31-s3/src/computenet/worker/tests/controller_tests.cpp:286:24: error: ‘class computenet::worker::WorkerController’ has no member named ‘Signal’
+  286 |             Require(!c.Signal(q.binding.job_id,0),"zero signal number is rejected");
+      |                        ^~~~~~
+../../home/antigravity/btx-daily-run/worktrees/w31-s3/src/computenet/worker/tests/controller_tests.cpp:287:23: error: ‘class computenet::worker::WorkerController’ has no member named ‘Signal’
+  287 |             Require(c.Signal(q.binding.job_id,SIGSTOP),"SIGSTOP succeeds on live worker");
+      |                       ^~~~~~
+../../home/antigravity/btx-daily-run/worktrees/w31-s3/src/computenet/worker/tests/controller_tests.cpp:302:23: error: ‘class computenet::worker::WorkerController’ has no member named ‘Signal’
+  302 |             Require(c.Signal(q.binding.job_id,SIGCONT),"SIGCONT succeeds on stopped live worker");
+      |                       ^~~~~~
+../../home/antigravity/btx-daily-run/worktrees/w31-s3/src/computenet/worker/tests/controller_tests.cpp:307:24: error: ‘class computenet::worker::WorkerController’ has no member named ‘Signal’
+  307 |             Require(!c.Signal(q.binding.job_id,SIGSTOP),"Signal must return false after worker is reaped");
+      |                        ^~~~~~
+../../home/antigravity/btx-daily-run/worktrees/w31-s3/src/computenet/worker/tests/controller_tests.cpp:308:24: error: ‘class computenet::worker::WorkerController’ has no member named ‘Signal’
+  308 |             Require(!c.Signal(q.binding.job_id,SIGCONT),"SIGCONT must return false after worker is reaped");
+      |                        ^~~~~~
+ninja: build stopped: subcommand failed.
+EXIT_CODE=1

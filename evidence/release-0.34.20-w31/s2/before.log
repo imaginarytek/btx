@@ -1,0 +1,115 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/w31-s2/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+contrib/swapnet/tests/test_fee_bump_evm_claim_fallback.py::EvmClaimFallbackFeeBumpTests::test_accepts_fresh_claim_within_requested_ceiling_and_reserve PASSED [ 14%]
+contrib/swapnet/tests/test_fee_bump_evm_claim_fallback.py::EvmClaimFallbackFeeBumpTests::test_rejects_finish_claim_fee_exceeding_requested_ceiling FAILED [ 28%]
+contrib/swapnet/tests/test_fee_bump_evm_claim_fallback.py::EvmClaimFallbackFeeBumpTests::test_rejects_new_fee_exceeding_withdrawal_gas_reserve 
+contrib/swapnet/tests/test_fee_bump_evm_claim_fallback.py::EvmClaimFallbackFeeBumpTests::test_rejects_new_fee_exceeding_withdrawal_gas_reserve PASSED [ 42%]
+contrib/swapnet/tests/test_fee_bump_evm_claim_fallback.py::EvmClaimFallbackFeeBumpTests::test_rejects_unlinked_broadcast_claim_op_at_same_fee FAILED [ 57%]
+contrib/swapnet/tests/test_fee_bump_evm_claim_fallback.py::EvmClaimFallbackFeeBumpTests::test_rejects_unlinked_claim_op_when_requested_fee_below_existing FAILED [ 71%]
+contrib/swapnet/tests/test_fee_bump_evm_claim_fallback.py::EvmClaimFallbackFeeBumpTests::test_replaces_unlinked_claim_op_via_rbf_when_new_fee_exceeds_old_fee FAILED [ 85%]
+contrib/swapnet/tests/test_fee_bump_evm_claim_fallback.py::EvmClaimFallbackFeeBumpTests::test_reuses_and_links_unlinked_prepared_claim_op_without_duplicating FAILED [100%]
+
+=================================== FAILURES ===================================
+_ EvmClaimFallbackFeeBumpTests.test_rejects_finish_claim_fee_exceeding_requested_ceiling _
+
+self = <test_fee_bump_evm_claim_fallback.EvmClaimFallbackFeeBumpTests testMethod=test_rejects_finish_claim_fee_exceeding_requested_ceiling>
+
+    def test_rejects_finish_claim_fee_exceeding_requested_ceiling(self):
+        # Caller caps fee at 2 * 10^15 (within cap // 2 = 5 * 10^15), but finish_claim builds 3 * 10^15.
+        coord, state, ops, broadcasts, saves, calls, _ = self._fixture(finish_fee='3000000000000000')
+>       with self.assertRaises(SwapError) as cm:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: SwapError not raised
+
+contrib/swapnet/tests/test_fee_bump_evm_claim_fallback.py:236: AssertionError
+_ EvmClaimFallbackFeeBumpTests.test_rejects_new_fee_exceeding_withdrawal_gas_reserve (requested='5000000000000001') _
+
+self = <test_fee_bump_evm_claim_fallback.EvmClaimFallbackFeeBumpTests testMethod=test_rejects_new_fee_exceeding_withdrawal_gas_reserve>
+
+    def test_rejects_new_fee_exceeding_withdrawal_gas_reserve(self):
+        # max_claim_fee_atoms = 10^16, so withdrawal gas reserve requires new <= 5 * 10^15.
+        for requested in ('5000000000000001', '10000000000000000'):
+            with self.subTest(requested=requested):
+                coord, state, ops, broadcasts, saves, calls, _ = self._fixture()
+>               with self.assertRaises(SwapError) as cm:
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError: SwapError not raised
+
+contrib/swapnet/tests/test_fee_bump_evm_claim_fallback.py:223: AssertionError
+_ EvmClaimFallbackFeeBumpTests.test_rejects_new_fee_exceeding_withdrawal_gas_reserve (requested='10000000000000000') _
+
+self = <test_fee_bump_evm_claim_fallback.EvmClaimFallbackFeeBumpTests testMethod=test_rejects_new_fee_exceeding_withdrawal_gas_reserve>
+
+    def test_rejects_new_fee_exceeding_withdrawal_gas_reserve(self):
+        # max_claim_fee_atoms = 10^16, so withdrawal gas reserve requires new <= 5 * 10^15.
+        for requested in ('5000000000000001', '10000000000000000'):
+            with self.subTest(requested=requested):
+                coord, state, ops, broadcasts, saves, calls, _ = self._fixture()
+>               with self.assertRaises(SwapError) as cm:
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError: SwapError not raised
+
+contrib/swapnet/tests/test_fee_bump_evm_claim_fallback.py:223: AssertionError
+_ EvmClaimFallbackFeeBumpTests.test_rejects_unlinked_broadcast_claim_op_at_same_fee _
+
+self = <test_fee_bump_evm_claim_fallback.EvmClaimFallbackFeeBumpTests testMethod=test_rejects_unlinked_broadcast_claim_op_at_same_fee>
+
+    def test_rejects_unlinked_broadcast_claim_op_at_same_fee(self):
+        eth_asset = _agreement().short_leg.asset
+        existing = self._unlinked_claim_op(eth_asset, state='broadcast', fee_atoms='2000000000000000')
+        coord, state, ops, broadcasts, saves, calls, _ = self._fixture(existing_ops=[existing])
+>       with self.assertRaises(SwapError) as cm:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: SwapError not raised
+
+contrib/swapnet/tests/test_fee_bump_evm_claim_fallback.py:303: AssertionError
+_ EvmClaimFallbackFeeBumpTests.test_rejects_unlinked_claim_op_when_requested_fee_below_existing _
+
+self = <test_fee_bump_evm_claim_fallback.EvmClaimFallbackFeeBumpTests testMethod=test_rejects_unlinked_claim_op_when_requested_fee_below_existing>
+
+    def test_rejects_unlinked_claim_op_when_requested_fee_below_existing(self):
+        eth_asset = _agreement().short_leg.asset
+        existing = self._unlinked_claim_op(eth_asset, state='prepared', fee_atoms='3000000000000000')
+        coord, state, ops, broadcasts, saves, calls, _ = self._fixture(existing_ops=[existing])
+>       with self.assertRaises(SwapError) as cm:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: SwapError not raised
+
+contrib/swapnet/tests/test_fee_bump_evm_claim_fallback.py:290: AssertionError
+_ EvmClaimFallbackFeeBumpTests.test_replaces_unlinked_claim_op_via_rbf_when_new_fee_exceeds_old_fee _
+
+self = <test_fee_bump_evm_claim_fallback.EvmClaimFallbackFeeBumpTests testMethod=test_replaces_unlinked_claim_op_via_rbf_when_new_fee_exceeds_old_fee>
+
+    def test_replaces_unlinked_claim_op_via_rbf_when_new_fee_exceeds_old_fee(self):
+        eth_asset = _agreement().short_leg.asset
+        existing = self._unlinked_claim_op(eth_asset, state='prepared', fee_atoms='2000000000000000')
+        coord, state, ops, broadcasts, saves, calls, _ = self._fixture(existing_ops=[existing])
+        res = bump(coord, {}, 'sid1', 'claim', '4000000000000000')
+>       self.assertEqual(res['txid'], '0x' + 'bb' * 32)
+E       AssertionError: '0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' != '0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
+E       - 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+E       + 0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+contrib/swapnet/tests/test_fee_bump_evm_claim_fallback.py:276: AssertionError
+_ EvmClaimFallbackFeeBumpTests.test_reuses_and_links_unlinked_prepared_claim_op_without_duplicating _
+
+self = <test_fee_bump_evm_claim_fallback.EvmClaimFallbackFeeBumpTests testMethod=test_reuses_and_links_unlinked_prepared_claim_op_without_duplicating>
+
+    def test_reuses_and_links_unlinked_prepared_claim_op_without_duplicating(self):
+        eth_asset = _agreement().short_leg.asset
+        existing = self._unlinked_claim_op(eth_asset, state='prepared', fee_atoms='2000000000000000')
+        coord, state, ops, broadcasts, saves, calls, _ = self._fixture(existing_ops=[existing])
+        res = bump(coord, {}, 'sid1', 'claim', '2000000000000000')
+>       self.assertEqual(res['txid'], existing['txid'])
+E       AssertionError: '0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' != '0x0101010101010101010101010101010101010101010101010101010101010101'
+E       - 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+E       + 0x0101010101010101010101010101010101010101010101010101010101010101
+
+contrib/swapnet/tests/test_fee_bump_evm_claim_fallback.py:262: AssertionError
+========================= 7 failed, 2 passed in 0.82s ==========================

@@ -1,0 +1,28 @@
+Internal ctest changing into directory: /tmp/w31-s3-build
+Test project /tmp/w31-s3-build
+      Start 12: computenet_core
+ 1/11 Test #12: computenet_core .....................   Passed    9.43 sec
+      Start 13: computenet_commercial_book
+ 2/11 Test #13: computenet_commercial_book ..........   Passed    0.11 sec
+      Start 14: computenet_private_transport
+ 3/11 Test #14: computenet_private_transport ........   Passed    0.13 sec
+      Start 15: computenet_transport
+ 4/11 Test #15: computenet_transport ................   Passed   31.19 sec
+      Start 16: computenet_remote_flow
+ 5/11 Test #16: computenet_remote_flow ..............   Passed    7.75 sec
+      Start 17: computenet_multi_provider_session
+ 6/11 Test #17: computenet_multi_provider_session ...   Passed    7.22 sec
+      Start 18: computenet_service
+ 7/11 Test #18: computenet_service ..................   Passed   22.97 sec
+      Start 19: computenet_mailbox
+ 8/11 Test #19: computenet_mailbox ..................   Passed  162.50 sec
+      Start 21: computenet_worker
+ 9/11 Test #21: computenet_worker ...................   Passed    9.11 sec
+      Start 22: computenet_worker_sandbox
+10/11 Test #22: computenet_worker_sandbox ...........   Passed    0.04 sec
+      Start 23: computenet_codec_fuzz_smoke
+11/11 Test #23: computenet_codec_fuzz_smoke .........   Passed    0.40 sec
+
+100% tests passed, 0 tests failed out of 11
+
+Total Test time (real) = 251.00 sec

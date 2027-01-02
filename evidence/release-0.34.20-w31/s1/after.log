@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/w31-s1/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 16 items
+
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_mature_refund_recovers_when_counterparty_offline[False] PASSED [  6%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_mature_refund_recovers_when_counterparty_offline[True] PASSED [ 12%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_unfunded_short_lock_closes_when_counterparty_offline PASSED [ 18%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_actual_http_error_on_counterparty_does_not_authorize_refund PASSED [ 25%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_offline_refund_preserves_safety_fences[immature] PASSED [ 31%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_offline_refund_preserves_safety_fences[secret] PASSED [ 37%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_offline_refund_preserves_safety_fences[unconfirmed] PASSED [ 43%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_offline_refund_preserves_safety_fences[noncanonical] PASSED [ 50%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_offline_refund_preserves_safety_fences[claimed] PASSED [ 56%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_generic_unavailable_does_not_authorize_refund PASSED [ 62%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_records_revealed_preimage_even_when_counterparty_offline PASSED [ 68%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_evm_offline_refund_materializes_reference_and_retries PASSED [ 75%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_evm_offline_refund_accepts_legacy_empty_reference PASSED [ 81%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_evm_offline_refund_rejects_tampered_legacy_op[to] PASSED [ 87%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_evm_offline_refund_rejects_tampered_legacy_op[data] PASSED [ 93%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_evm_offline_refund_rejects_tampered_legacy_op[nonempty_ref] PASSED [100%]
+
+============================= 16 passed in 41.00s ==============================

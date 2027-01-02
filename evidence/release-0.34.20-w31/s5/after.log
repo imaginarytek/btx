@@ -1,0 +1,199 @@
+TAP version 13
+# Subtest: wallet Addresses tab ignores stale listlabels response after switching tabs
+ok 1 - wallet Addresses tab ignores stale listlabels response after switching tabs
+  ---
+  duration_ms: 26.818013
+  type: 'test'
+  ...
+# Subtest: wallet Addresses tab handles non-array listlabels response without throwing TypeError
+ok 2 - wallet Addresses tab handles non-array listlabels response without throwing TypeError
+  ---
+  duration_ms: 10.747807
+  type: 'test'
+  ...
+# Subtest: wallet Address book pins target wallet and cancels stale writes across awaits
+ok 3 - wallet Address book pins target wallet and cancels stale writes across awaits
+  ---
+  duration_ms: 61.347402
+  type: 'test'
+  ...
+# Subtest: wallet Send disables Sign and Broadcast buttons while money calls are in-flight
+ok 4 - wallet Send disables Sign and Broadcast buttons while money calls are in-flight
+  ---
+  duration_ms: 14.019491
+  type: 'test'
+  ...
+# Subtest: swapnet-invitation-entry clears prepared id before execute and re-enables review on error
+ok 5 - swapnet-invitation-entry clears prepared id before execute and re-enables review on error
+  ---
+  duration_ms: 17.197373
+  type: 'test'
+  ...
+# Subtest: swapnet-invitation-entry invalidates prepared review when endpoint or policy flags change
+ok 6 - swapnet-invitation-entry invalidates prepared review when endpoint or policy flags change
+  ---
+  duration_ms: 12.822949
+  type: 'test'
+  ...
+# Subtest: swapnet-invitation-entry cancels in-flight prepare if options change before it resolves
+ok 7 - swapnet-invitation-entry cancels in-flight prepare if options change before it resolves
+  ---
+  duration_ms: 14.833772
+  type: 'test'
+  ...
+# Subtest: swapnetWorkspace distinguishes unnamed wallet from Use node binding without collision
+ok 8 - swapnetWorkspace distinguishes unnamed wallet from Use node binding without collision
+  ---
+  duration_ms: 18.540743
+  type: 'test'
+  ...
+# Subtest: swapnetWorkspace rejects invalid or non-positive market lifetime hours
+ok 9 - swapnetWorkspace rejects invalid or non-positive market lifetime hours
+  ---
+  duration_ms: 38.229376
+  type: 'test'
+  ...
+# Subtest: networkView cleanup cancels in-flight loadBlocks RPC loop
+ok 10 - networkView cleanup cancels in-flight loadBlocks RPC loop
+  ---
+  duration_ms: 12.681585
+  type: 'test'
+  ...
+# Subtest: Bridge.invoke handles null rejection without throwing TypeError
+ok 11 - Bridge.invoke handles null rejection without throwing TypeError
+  ---
+  duration_ms: 6.341008
+  type: 'test'
+  ...
+# Subtest: an older catalogue load cannot replace a newer search
+ok 12 - an older catalogue load cannot replace a newer search
+  ---
+  duration_ms: 103.8276
+  type: 'test'
+  ...
+# Subtest: a late search cannot replace a newly selected tab
+ok 13 - a late search cannot replace a newly selected tab
+  ---
+  duration_ms: 11.62997
+  type: 'test'
+  ...
+# Subtest: a late subtab reply or error leaves the active tab visible
+    # Subtest: reply
+    ok 1 - reply
+      ---
+      duration_ms: 15.955082
+      type: 'test'
+      ...
+    # Subtest: error
+    ok 2 - error
+      ---
+      duration_ms: 5.378794
+      type: 'test'
+      ...
+    1..2
+ok 14 - a late subtab reply or error leaves the active tab visible
+  ---
+  duration_ms: 22.49078
+  type: 'test'
+  ...
+# Subtest: current native local and approved network search replies show their model rows
+ok 15 - current native local and approved network search replies show their model rows
+  ---
+  duration_ms: 5.744587
+  type: 'test'
+  ...
+# Subtest: a current tab error is rendered and Downloads still shows its own row
+ok 16 - a current tab error is rendered and Downloads still shows its own row
+  ---
+  duration_ms: 3.699055
+  type: 'test'
+  ...
+# Subtest: network search cancels prepared id when tab changes during prepare
+ok 17 - network search cancels prepared id when tab changes during prepare
+  ---
+  duration_ms: 15.065487
+  type: 'test'
+  ...
+# Subtest: network search cancels on epoch change during prepare and ignores stale execute on epoch change
+    # Subtest: epoch change during prepare
+    ok 1 - epoch change during prepare
+      ---
+      duration_ms: 7.317204
+      type: 'test'
+      ...
+    # Subtest: epoch change during execute
+    ok 2 - epoch change during execute
+      ---
+      duration_ms: 5.334291
+      type: 'test'
+      ...
+    1..2
+ok 18 - network search cancels on epoch change during prepare and ignores stale execute on epoch change
+  ---
+  duration_ms: 14.507837
+  type: 'test'
+  ...
+# Subtest: a receiving request keeps its clicked fields after edits during the pending reply
+ok 19 - a receiving request keeps its clicked fields after edits during the pending reply
+  ---
+  duration_ms: 118.972298
+  type: 'test'
+  ...
+# Subtest: ordinary consecutive requests capture each click independently
+ok 20 - ordinary consecutive requests capture each click independently
+  ---
+  duration_ms: 14.523648
+  type: 'test'
+  ...
+# Subtest: a declined native review leaves no request and allows another attempt
+ok 21 - a declined native review leaves no request and allows another attempt
+  ---
+  duration_ms: 7.706431
+  type: 'test'
+  ...
+# Subtest: switching tabs while receive prepare is pending cancels prepared id and skips execute
+ok 22 - switching tabs while receive prepare is pending cancels prepared id and skips execute
+  ---
+  duration_ms: 7.68427
+  type: 'test'
+  ...
+# Subtest: leaving Receive, switching wallet, changing epoch, or cleanup while execute is pending skips storage and QR
+    # Subtest: tab
+    ok 1 - tab
+      ---
+      duration_ms: 15.332942
+      type: 'test'
+      ...
+    # Subtest: wallet
+    ok 2 - wallet
+      ---
+      duration_ms: 2.061397
+      type: 'test'
+      ...
+    # Subtest: epoch
+    ok 3 - epoch
+      ---
+      duration_ms: 8.31932
+      type: 'test'
+      ...
+    # Subtest: cleanup
+    ok 4 - cleanup
+      ---
+      duration_ms: 2.249021
+      type: 'test'
+      ...
+    1..4
+ok 23 - leaving Receive, switching wallet, changing epoch, or cleanup while execute is pending skips storage and QR
+  ---
+  duration_ms: 30.155881
+  type: 'test'
+  ...
+1..23
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 589.297862

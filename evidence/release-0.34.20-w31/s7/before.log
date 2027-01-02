@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: rejects traversal and special path segments without sending requests
+not ok 1 - rejects traversal and special path segments without sending requests
+  ---
+  duration_ms: 10.264663
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/w31-s7/contrib/modelnet/hcp-sdk/typescript/src/security.test.ts:83:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception: pollOperation should reject ""'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w31-s7/contrib/modelnet/hcp-sdk/typescript/src/security.test.ts:102:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: accepts valid path IDs against live HTTP server
+ok 2 - accepts valid path IDs against live HTTP server
+  ---
+  duration_ms: 62.652658
+  type: 'test'
+  ...
+# Subtest: refuses 302 redirect on GET and never forwards credentials
+not ok 3 - refuses 302 redirect on GET and never forwards credentials
+  ---
+  duration_ms: 21.277825
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/w31-s7/contrib/modelnet/hcp-sdk/typescript/src/security.test.ts:147:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w31-s7/contrib/modelnet/hcp-sdk/typescript/src/security.test.ts:155:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: refuses 307 redirect on POST and never forwards Authorization, DPoP, Idempotency-Key, or body
+not ok 4 - refuses 307 redirect on POST and never forwards Authorization, DPoP, Idempotency-Key, or body
+  ---
+  duration_ms: 19.112239
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/w31-s7/contrib/modelnet/hcp-sdk/typescript/src/security.test.ts:169:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w31-s7/contrib/modelnet/hcp-sdk/typescript/src/security.test.ts:177:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: refuses 302 redirect on binary and SSE endpoints
+not ok 5 - refuses 302 redirect on binary and SSE endpoints
+  ---
+  duration_ms: 10.181543
+  type: 'test'
+  location: '/home/antigravity/btx-daily-run/worktrees/w31-s7/contrib/modelnet/hcp-sdk/typescript/src/security.test.ts:198:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///home/antigravity/btx-daily-run/worktrees/w31-s7/contrib/modelnet/hcp-sdk/typescript/src/security.test.ts:206:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Error: Test "rejects traversal and special path segments without sending requests" at src/security.test.ts:83:1 generated asynchronous activity after the test ended. This activity created the error "TypeError: fetch failed" and would have caused the test to fail, but instead triggered an unhandledRejection event.
+1..5
+# tests 5
+# suites 0
+# pass 1
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 475.386878

@@ -1,0 +1,64 @@
+=== TypeScript body_id.test.ts ===
+TAP version 13
+# PASS CapabilityHandoff.unsigned.json
+# PASS CapabilityOffer.unsigned.json
+# PASS FinanceIntent.unsigned.json
+# PASS FinancialReceipt.unsigned.json
+# PASS FundingQuote.unsigned.json
+# PASS LocalReadinessReport.unsigned.json
+# PASS ProviderProfile.unsigned.json
+# 7/7 matched
+# Subtest: unsigned.json body_id vectors match Python test_body_id.py
+ok 1 - unsigned.json body_id vectors match Python test_body_id.py
+  ---
+  duration_ms: 8.138131
+  type: 'test'
+  ...
+# Subtest: atom amounts stay decimal strings in canonical JSON
+ok 2 - atom amounts stay decimal strings in canonical JSON
+  ---
+  duration_ms: 0.439174
+  type: 'test'
+  ...
+# Subtest: bodyId is SHA384(BTX/HCP/kind/v1 || 0x00 || LE64(len) || body)
+ok 3 - bodyId is SHA384(BTX/HCP/kind/v1 || 0x00 || LE64(len) || body)
+  ---
+  duration_ms: 0.270451
+  type: 'test'
+  ...
+# Subtest: HcpClient covers all 34 catalog operations
+ok 4 - HcpClient covers all 34 catalog operations
+  ---
+  duration_ms: 0.961303
+  type: 'test'
+  ...
+# Subtest: HTTP 202 is UNKNOWN and does not auto-submit
+ok 5 - HTTP 202 is UNKNOWN and does not auto-submit
+  ---
+  duration_ms: 34.568527
+  type: 'test'
+  ...
+# Subtest: POST bodies keep *_atoms as decimal strings
+ok 6 - POST bodies keep *_atoms as decimal strings
+  ---
+  duration_ms: 0.762705
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 260.643083
+=== Python test_hcp_client_security.py ===
+test_disables_redirect_following_to_prevent_header_leak (contrib.modelnet.hcp-sdk.python.test_hcp_client_security.HcpClientSecurityTests.test_disables_redirect_following_to_prevent_header_leak) ... ok
+test_rejects_traversal_and_special_path_segments (contrib.modelnet.hcp-sdk.python.test_hcp_client_security.HcpClientSecurityTests.test_rejects_traversal_and_special_path_segments) ... ok
+test_valid_operation_id_succeeds (contrib.modelnet.hcp-sdk.python.test_hcp_client_security.HcpClientSecurityTests.test_valid_operation_id_succeeds) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.510s
+
+OK

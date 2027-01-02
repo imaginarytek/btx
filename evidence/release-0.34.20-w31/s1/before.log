@@ -1,0 +1,559 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venvs/btx/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/btx-daily-run/worktrees/w31-s1/contrib/swapnet
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 16 items
+
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_mature_refund_recovers_when_counterparty_offline[False] PASSED [  6%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_mature_refund_recovers_when_counterparty_offline[True] PASSED [ 12%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_unfunded_short_lock_closes_when_counterparty_offline PASSED [ 18%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_actual_http_error_on_counterparty_does_not_authorize_refund PASSED [ 25%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_offline_refund_preserves_safety_fences[immature] PASSED [ 31%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_offline_refund_preserves_safety_fences[secret] PASSED [ 37%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_offline_refund_preserves_safety_fences[unconfirmed] PASSED [ 43%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_offline_refund_preserves_safety_fences[noncanonical] PASSED [ 50%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_offline_refund_preserves_safety_fences[claimed] PASSED [ 56%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_generic_unavailable_does_not_authorize_refund PASSED [ 62%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_records_revealed_preimage_even_when_counterparty_offline PASSED [ 68%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_evm_offline_refund_materializes_reference_and_retries FAILED [ 75%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_evm_offline_refund_accepts_legacy_empty_reference FAILED [ 81%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_evm_offline_refund_rejects_tampered_legacy_op[to] PASSED [ 87%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_evm_offline_refund_rejects_tampered_legacy_op[data] PASSED [ 93%]
+contrib/swapnet/tests/test_responder_offline_refund.py::test_responder_evm_offline_refund_rejects_tampered_legacy_op[nonempty_ref] PASSED [100%]
+
+=================================== FAILURES ===================================
+_____ test_responder_evm_offline_refund_materializes_reference_and_retries _____
+
+tmp_path = PosixPath('/tmp/pytest-of-antigravity/pytest-60/test_responder_evm_offline_ref0')
+
+    def test_responder_evm_offline_refund_materializes_reference_and_retries(tmp_path):
+        from swapnet.terms import Agreement
+        with responder_evm_funded_pair(tmp_path / 'evm_pair') as p, refused_client(tmp_path) as client:
+            c = wire_offline_a(p, client)
+            # Tick 1: materialize EVM refund and broadcast while counterparty BTX node is offline.
+            c.tick_one(p.sid)
+            s = p.state('bob')
+            assert s['stage'] == 'refund_broadcast'
+            assert s['last_action'] == 'refund_local_leg'
+            assert s['last_error'] is None
+            refund_op = next(o for o in p.nodes['bob'][1].operations(p.sid, private=True) if o['kind'] == 'refund')
+>           assert refund_op['metadata']['reference'] == s['refs']['b']
+E           AssertionError: assert {} == {'lock_id': '...19de7c91121e'}
+E             
+E             Right contains 3 more items:
+E             {'lock_id': 'ce137a10e2624e8b16c98b4ea0b1ea7ce66bf84a7421ef3dfd8346b4c9c77e03',
+E              'salt': 'bf2238aa66662de745aee94848b3112b14f1a64a09e2586b6c424b96ff4a9992',
+E              'txid': '0xe40d7af77a3584e9b1d148cfabb79285872a548bb9a485b724ff19de7c91121e'}
+E             
+E             Full diff: (-: missing in left side, +: extra in left side)...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+contrib/swapnet/tests/test_responder_offline_refund.py:469: AssertionError
+_______ test_responder_evm_offline_refund_accepts_legacy_empty_reference _______
+
+self = <urllib.request.HTTPHandler object at 0x7fa14c4ae810>
+http_class = <class 'http.client.HTTPConnection'>
+req = <urllib.request.Request object at 0x7fa14c4affb0>, http_conn_args = {}
+
+    def do_open(self, http_class, req, **http_conn_args):
+        """Return an HTTPResponse object for the request, using http_class.
+    
+        http_class must implement the HTTPConnection API from http.client.
+        """
+        host = req.host
+        if not host:
+            raise URLError('no host given')
+    
+        # will parse host:port
+        h = http_class(host, timeout=req.timeout, **http_conn_args)
+        h.set_debuglevel(self._debuglevel)
+    
+        headers = dict(req.unredirected_hdrs)
+        headers.update({k: v for k, v in req.headers.items()
+                        if k not in headers})
+    
+        # TODO(jhylton): Should this be redesigned to handle
+        # persistent connections?
+    
+        # We want to make an HTTP/1.1 request, but the addinfourl
+        # class isn't prepared to deal with a persistent connection.
+        # It will try to read all remaining data from the socket,
+        # which will block while the server waits for the next request.
+        # So make sure the connection gets closed after the (only)
+        # request.
+        headers["Connection"] = "close"
+        headers = {name.title(): val for name, val in headers.items()}
+    
+        if req._tunnel_host:
+            tunnel_headers = {}
+            proxy_auth_hdr = "Proxy-Authorization"
+            if proxy_auth_hdr in headers:
+                tunnel_headers[proxy_auth_hdr] = headers[proxy_auth_hdr]
+                # Proxy-Authorization should not be sent to origin
+                # server.
+                del headers[proxy_auth_hdr]
+            h.set_tunnel(req._tunnel_host, headers=tunnel_headers)
+    
+        try:
+            try:
+>               h.request(req.get_method(), req.selector, req.data, headers,
+                          encode_chunked=req.has_header('Transfer-encoding'))
+
+/opt/pyenv/versions/3.12.16/lib/python3.12/urllib/request.py:1357: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/pyenv/versions/3.12.16/lib/python3.12/http/client.py:1386: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+/opt/pyenv/versions/3.12.16/lib/python3.12/http/client.py:1432: in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+/opt/pyenv/versions/3.12.16/lib/python3.12/http/client.py:1381: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+/opt/pyenv/versions/3.12.16/lib/python3.12/http/client.py:1141: in _send_output
+    self.send(msg)
+/opt/pyenv/versions/3.12.16/lib/python3.12/http/client.py:1085: in send
+    self.connect()
+/opt/pyenv/versions/3.12.16/lib/python3.12/http/client.py:1051: in connect
+    self.sock = self._create_connection(
+/opt/pyenv/versions/3.12.16/lib/python3.12/socket.py:865: in create_connection
+    raise exceptions[0]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+address = ('127.0.0.1', 53405), timeout = 1, source_address = None
+all_errors = False
+
+    def create_connection(address, timeout=_GLOBAL_DEFAULT_TIMEOUT,
+                          source_address=None, *, all_errors=False):
+        """Connect to *address* and return the socket object.
+    
+        Convenience function.  Connect to *address* (a 2-tuple ``(host,
+        port)``) and return the socket object.  Passing the optional
+        *timeout* parameter will set the timeout on the socket instance
+        before attempting to connect.  If no *timeout* is supplied, the
+        global default timeout setting returned by :func:`getdefaulttimeout`
+        is used.  If *source_address* is set it must be a tuple of (host, port)
+        for the socket to bind as a source address before making the connection.
+        A host of '' or port 0 tells the OS to use the default. When a connection
+        cannot be created, raises the last error if *all_errors* is False,
+        and an ExceptionGroup of all errors if *all_errors* is True.
+        """
+    
+        host, port = address
+        exceptions = []
+        for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+            af, socktype, proto, canonname, sa = res
+            sock = None
+            try:
+                sock = socket(af, socktype, proto)
+                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:
+                    sock.settimeout(timeout)
+                if source_address:
+                    sock.bind(source_address)
+>               sock.connect(sa)
+E               ConnectionRefusedError: [Errno 111] Connection refused
+
+/opt/pyenv/versions/3.12.16/lib/python3.12/socket.py:850: ConnectionRefusedError
+
+During handling of the above exception, another exception occurred:
+
+self = <swapnet.rpcclient.LocalRPC object at 0x7fa14c4ae300>
+method = 'getblockcount', params = ()
+
+    def __call__(self,method,*params):
+        require(type(method) is str and len(method)<=64,'RPC_METHOD','Invalid RPC method')
+        payload=json.dumps({'jsonrpc':'2.0','id':'swapnet','method':method,'params':list(params)},allow_nan=False,separators=(',',':')).encode()
+        headers={'Content-Type':'application/json'}
+        if self.cookie_path:
+            require(self.cookie_path.is_file() and not self.cookie_path.is_symlink(),'RPC_COOKIE','RPC cookie unavailable')
+            if os.name!='nt':
+                st=self.cookie_path.stat()
+                require(st.st_uid==os.getuid() and not st.st_mode&0o077,'RPC_COOKIE','RPC cookie permissions unsafe')
+            cookie=self.cookie_path.read_text().strip()
+            require(0<len(cookie)<=4096 and ':' in cookie,'RPC_COOKIE','Malformed RPC cookie')
+            headers['Authorization']='Basic '+base64.b64encode(cookie.encode()).decode()
+        request=urllib.request.Request(self.url,data=payload,headers=headers)
+        try:
+>           try: response=self.opener.open(request,timeout=self.timeout)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+contrib/swapnet/swapnet/rpcclient.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/pyenv/versions/3.12.16/lib/python3.12/urllib/request.py:515: in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/pyenv/versions/3.12.16/lib/python3.12/urllib/request.py:532: in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+/opt/pyenv/versions/3.12.16/lib/python3.12/urllib/request.py:492: in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+/opt/pyenv/versions/3.12.16/lib/python3.12/urllib/request.py:1386: in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <urllib.request.HTTPHandler object at 0x7fa14c4ae810>
+http_class = <class 'http.client.HTTPConnection'>
+req = <urllib.request.Request object at 0x7fa14c4affb0>, http_conn_args = {}
+
+    def do_open(self, http_class, req, **http_conn_args):
+        """Return an HTTPResponse object for the request, using http_class.
+    
+        http_class must implement the HTTPConnection API from http.client.
+        """
+        host = req.host
+        if not host:
+            raise URLError('no host given')
+    
+        # will parse host:port
+        h = http_class(host, timeout=req.timeout, **http_conn_args)
+        h.set_debuglevel(self._debuglevel)
+    
+        headers = dict(req.unredirected_hdrs)
+        headers.update({k: v for k, v in req.headers.items()
+                        if k not in headers})
+    
+        # TODO(jhylton): Should this be redesigned to handle
+        # persistent connections?
+    
+        # We want to make an HTTP/1.1 request, but the addinfourl
+        # class isn't prepared to deal with a persistent connection.
+        # It will try to read all remaining data from the socket,
+        # which will block while the server waits for the next request.
+        # So make sure the connection gets closed after the (only)
+        # request.
+        headers["Connection"] = "close"
+        headers = {name.title(): val for name, val in headers.items()}
+    
+        if req._tunnel_host:
+            tunnel_headers = {}
+            proxy_auth_hdr = "Proxy-Authorization"
+            if proxy_auth_hdr in headers:
+                tunnel_headers[proxy_auth_hdr] = headers[proxy_auth_hdr]
+                # Proxy-Authorization should not be sent to origin
+                # server.
+                del headers[proxy_auth_hdr]
+            h.set_tunnel(req._tunnel_host, headers=tunnel_headers)
+    
+        try:
+            try:
+                h.request(req.get_method(), req.selector, req.data, headers,
+                          encode_chunked=req.has_header('Transfer-encoding'))
+            except OSError as err: # timeout error
+>               raise URLError(err)
+E               urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+
+/opt/pyenv/versions/3.12.16/lib/python3.12/urllib/request.py:1360: URLError
+
+The above exception was the direct cause of the following exception:
+
+args = (LegTerms(asset='btx:1111111111111111111111111111111111111111111111111111111111111111:0:native', amount_atoms='10000',..., max_refund_fee_atoms='100'), {'txid': 'db2e80edbe5cc537ff981652204de75ec0a7dc0b044bd67784476b0e8bd412e5', 'vout': 0})
+
+    def checked_observe(*args):
+>       client('getblockcount')
+
+contrib/swapnet/tests/test_responder_offline_refund.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <swapnet.rpcclient.LocalRPC object at 0x7fa14c4ae300>
+method = 'getblockcount', params = ()
+
+    def __call__(self,method,*params):
+        require(type(method) is str and len(method)<=64,'RPC_METHOD','Invalid RPC method')
+        payload=json.dumps({'jsonrpc':'2.0','id':'swapnet','method':method,'params':list(params)},allow_nan=False,separators=(',',':')).encode()
+        headers={'Content-Type':'application/json'}
+        if self.cookie_path:
+            require(self.cookie_path.is_file() and not self.cookie_path.is_symlink(),'RPC_COOKIE','RPC cookie unavailable')
+            if os.name!='nt':
+                st=self.cookie_path.stat()
+                require(st.st_uid==os.getuid() and not st.st_mode&0o077,'RPC_COOKIE','RPC cookie permissions unsafe')
+            cookie=self.cookie_path.read_text().strip()
+            require(0<len(cookie)<=4096 and ':' in cookie,'RPC_COOKIE','Malformed RPC cookie')
+            headers['Authorization']='Basic '+base64.b64encode(cookie.encode()).decode()
+        request=urllib.request.Request(self.url,data=payload,headers=headers)
+        try:
+            try: response=self.opener.open(request,timeout=self.timeout)
+            except urllib.error.HTTPError as e:
+                if e.code in (400,404,500):response=e
+                else:raise
+            except urllib.error.URLError as e:
+                if isinstance(e.reason,ConnectionRefusedError):
+>                   raise RPCConnectionRefused() from e
+E                   swapnet.errors.RPCConnectionRefused: RPC_UNAVAILABLE: Local chain client connection refused
+
+contrib/swapnet/swapnet/rpcclient.py:51: RPCConnectionRefused
+
+During handling of the above exception, another exception occurred:
+
+self = <urllib.request.HTTPHandler object at 0x7fa14c4ae810>
+http_class = <class 'http.client.HTTPConnection'>
+req = <urllib.request.Request object at 0x7fa14c4aed20>, http_conn_args = {}
+
+    def do_open(self, http_class, req, **http_conn_args):
+        """Return an HTTPResponse object for the request, using http_class.
+    
+        http_class must implement the HTTPConnection API from http.client.
+        """
+        host = req.host
+        if not host:
+            raise URLError('no host given')
+    
+        # will parse host:port
+        h = http_class(host, timeout=req.timeout, **http_conn_args)
+        h.set_debuglevel(self._debuglevel)
+    
+        headers = dict(req.unredirected_hdrs)
+        headers.update({k: v for k, v in req.headers.items()
+                        if k not in headers})
+    
+        # TODO(jhylton): Should this be redesigned to handle
+        # persistent connections?
+    
+        # We want to make an HTTP/1.1 request, but the addinfourl
+        # class isn't prepared to deal with a persistent connection.
+        # It will try to read all remaining data from the socket,
+        # which will block while the server waits for the next request.
+        # So make sure the connection gets closed after the (only)
+        # request.
+        headers["Connection"] = "close"
+        headers = {name.title(): val for name, val in headers.items()}
+    
+        if req._tunnel_host:
+            tunnel_headers = {}
+            proxy_auth_hdr = "Proxy-Authorization"
+            if proxy_auth_hdr in headers:
+                tunnel_headers[proxy_auth_hdr] = headers[proxy_auth_hdr]
+                # Proxy-Authorization should not be sent to origin
+                # server.
+                del headers[proxy_auth_hdr]
+            h.set_tunnel(req._tunnel_host, headers=tunnel_headers)
+    
+        try:
+            try:
+>               h.request(req.get_method(), req.selector, req.data, headers,
+                          encode_chunked=req.has_header('Transfer-encoding'))
+
+/opt/pyenv/versions/3.12.16/lib/python3.12/urllib/request.py:1357: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/pyenv/versions/3.12.16/lib/python3.12/http/client.py:1386: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+/opt/pyenv/versions/3.12.16/lib/python3.12/http/client.py:1432: in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+/opt/pyenv/versions/3.12.16/lib/python3.12/http/client.py:1381: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+/opt/pyenv/versions/3.12.16/lib/python3.12/http/client.py:1141: in _send_output
+    self.send(msg)
+/opt/pyenv/versions/3.12.16/lib/python3.12/http/client.py:1085: in send
+    self.connect()
+/opt/pyenv/versions/3.12.16/lib/python3.12/http/client.py:1051: in connect
+    self.sock = self._create_connection(
+/opt/pyenv/versions/3.12.16/lib/python3.12/socket.py:865: in create_connection
+    raise exceptions[0]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+address = ('127.0.0.1', 53405), timeout = 1, source_address = None
+all_errors = False
+
+    def create_connection(address, timeout=_GLOBAL_DEFAULT_TIMEOUT,
+                          source_address=None, *, all_errors=False):
+        """Connect to *address* and return the socket object.
+    
+        Convenience function.  Connect to *address* (a 2-tuple ``(host,
+        port)``) and return the socket object.  Passing the optional
+        *timeout* parameter will set the timeout on the socket instance
+        before attempting to connect.  If no *timeout* is supplied, the
+        global default timeout setting returned by :func:`getdefaulttimeout`
+        is used.  If *source_address* is set it must be a tuple of (host, port)
+        for the socket to bind as a source address before making the connection.
+        A host of '' or port 0 tells the OS to use the default. When a connection
+        cannot be created, raises the last error if *all_errors* is False,
+        and an ExceptionGroup of all errors if *all_errors* is True.
+        """
+    
+        host, port = address
+        exceptions = []
+        for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+            af, socktype, proto, canonname, sa = res
+            sock = None
+            try:
+                sock = socket(af, socktype, proto)
+                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:
+                    sock.settimeout(timeout)
+                if source_address:
+                    sock.bind(source_address)
+>               sock.connect(sa)
+E               ConnectionRefusedError: [Errno 111] Connection refused
+
+/opt/pyenv/versions/3.12.16/lib/python3.12/socket.py:850: ConnectionRefusedError
+
+During handling of the above exception, another exception occurred:
+
+self = <swapnet.rpcclient.LocalRPC object at 0x7fa14c4ae300>
+method = 'getblockcount', params = ()
+
+    def __call__(self,method,*params):
+        require(type(method) is str and len(method)<=64,'RPC_METHOD','Invalid RPC method')
+        payload=json.dumps({'jsonrpc':'2.0','id':'swapnet','method':method,'params':list(params)},allow_nan=False,separators=(',',':')).encode()
+        headers={'Content-Type':'application/json'}
+        if self.cookie_path:
+            require(self.cookie_path.is_file() and not self.cookie_path.is_symlink(),'RPC_COOKIE','RPC cookie unavailable')
+            if os.name!='nt':
+                st=self.cookie_path.stat()
+                require(st.st_uid==os.getuid() and not st.st_mode&0o077,'RPC_COOKIE','RPC cookie permissions unsafe')
+            cookie=self.cookie_path.read_text().strip()
+            require(0<len(cookie)<=4096 and ':' in cookie,'RPC_COOKIE','Malformed RPC cookie')
+            headers['Authorization']='Basic '+base64.b64encode(cookie.encode()).decode()
+        request=urllib.request.Request(self.url,data=payload,headers=headers)
+        try:
+>           try: response=self.opener.open(request,timeout=self.timeout)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+contrib/swapnet/swapnet/rpcclient.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/pyenv/versions/3.12.16/lib/python3.12/urllib/request.py:515: in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/pyenv/versions/3.12.16/lib/python3.12/urllib/request.py:532: in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+/opt/pyenv/versions/3.12.16/lib/python3.12/urllib/request.py:492: in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+/opt/pyenv/versions/3.12.16/lib/python3.12/urllib/request.py:1386: in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <urllib.request.HTTPHandler object at 0x7fa14c4ae810>
+http_class = <class 'http.client.HTTPConnection'>
+req = <urllib.request.Request object at 0x7fa14c4aed20>, http_conn_args = {}
+
+    def do_open(self, http_class, req, **http_conn_args):
+        """Return an HTTPResponse object for the request, using http_class.
+    
+        http_class must implement the HTTPConnection API from http.client.
+        """
+        host = req.host
+        if not host:
+            raise URLError('no host given')
+    
+        # will parse host:port
+        h = http_class(host, timeout=req.timeout, **http_conn_args)
+        h.set_debuglevel(self._debuglevel)
+    
+        headers = dict(req.unredirected_hdrs)
+        headers.update({k: v for k, v in req.headers.items()
+                        if k not in headers})
+    
+        # TODO(jhylton): Should this be redesigned to handle
+        # persistent connections?
+    
+        # We want to make an HTTP/1.1 request, but the addinfourl
+        # class isn't prepared to deal with a persistent connection.
+        # It will try to read all remaining data from the socket,
+        # which will block while the server waits for the next request.
+        # So make sure the connection gets closed after the (only)
+        # request.
+        headers["Connection"] = "close"
+        headers = {name.title(): val for name, val in headers.items()}
+    
+        if req._tunnel_host:
+            tunnel_headers = {}
+            proxy_auth_hdr = "Proxy-Authorization"
+            if proxy_auth_hdr in headers:
+                tunnel_headers[proxy_auth_hdr] = headers[proxy_auth_hdr]
+                # Proxy-Authorization should not be sent to origin
+                # server.
+                del headers[proxy_auth_hdr]
+            h.set_tunnel(req._tunnel_host, headers=tunnel_headers)
+    
+        try:
+            try:
+                h.request(req.get_method(), req.selector, req.data, headers,
+                          encode_chunked=req.has_header('Transfer-encoding'))
+            except OSError as err: # timeout error
+>               raise URLError(err)
+E               urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+
+/opt/pyenv/versions/3.12.16/lib/python3.12/urllib/request.py:1360: URLError
+
+The above exception was the direct cause of the following exception:
+
+    def checked_clock():
+>       client('getblockcount')
+
+contrib/swapnet/tests/test_responder_offline_refund.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <swapnet.rpcclient.LocalRPC object at 0x7fa14c4ae300>
+method = 'getblockcount', params = ()
+
+    def __call__(self,method,*params):
+        require(type(method) is str and len(method)<=64,'RPC_METHOD','Invalid RPC method')
+        payload=json.dumps({'jsonrpc':'2.0','id':'swapnet','method':method,'params':list(params)},allow_nan=False,separators=(',',':')).encode()
+        headers={'Content-Type':'application/json'}
+        if self.cookie_path:
+            require(self.cookie_path.is_file() and not self.cookie_path.is_symlink(),'RPC_COOKIE','RPC cookie unavailable')
+            if os.name!='nt':
+                st=self.cookie_path.stat()
+                require(st.st_uid==os.getuid() and not st.st_mode&0o077,'RPC_COOKIE','RPC cookie permissions unsafe')
+            cookie=self.cookie_path.read_text().strip()
+            require(0<len(cookie)<=4096 and ':' in cookie,'RPC_COOKIE','Malformed RPC cookie')
+            headers['Authorization']='Basic '+base64.b64encode(cookie.encode()).decode()
+        request=urllib.request.Request(self.url,data=payload,headers=headers)
+        try:
+            try: response=self.opener.open(request,timeout=self.timeout)
+            except urllib.error.HTTPError as e:
+                if e.code in (400,404,500):response=e
+                else:raise
+            except urllib.error.URLError as e:
+                if isinstance(e.reason,ConnectionRefusedError):
+>                   raise RPCConnectionRefused() from e
+E                   swapnet.errors.RPCConnectionRefused: RPC_UNAVAILABLE: Local chain client connection refused
+
+contrib/swapnet/swapnet/rpcclient.py:51: RPCConnectionRefused
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-antigravity/pytest-60/test_responder_evm_offline_ref1')
+
+    def test_responder_evm_offline_refund_accepts_legacy_empty_reference(tmp_path):
+        with responder_evm_funded_pair(tmp_path / 'evm_legacy') as p, refused_client(tmp_path) as client:
+            c = wire_offline_a(p, client)
+            c.tick_one(p.sid)
+            s = p.state('bob')
+            assert s['stage'] == 'refund_broadcast'
+            refund_id = s['refund_op']
+            refund_op = next(o for o in p.nodes['bob'][1].operations(p.sid, private=True) if o['id'] == refund_id)
+    
+            # Simulate a legacy already-persisted EVM refund op with reference == {} and mixed-case contract address.
+            _rewrite_op_metadata(
+                p.nodes['bob'][0],
+                refund_id,
+                lambda m: m.update(reference={}, to='0x' + ETH_CONTRACT[2:].upper()),
+            )
+    
+            # Tick 2 (in mempool): accepted without RECOVERY_CONFLICT.
+>           c.tick_one(p.sid)
+
+contrib/swapnet/tests/test_responder_offline_refund.py:514: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contrib/swapnet/swapnet/coordinator.py:642: in tick_one
+    return self._tick_responder_without_counterparty(sid,s,rev,agr,b,error)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+contrib/swapnet/swapnet/coordinator.py:893: in _tick_responder_without_counterparty
+    if not self._refund_short_without_counterparty(sid,s,rev,agr,b,rb):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+contrib/swapnet/swapnet/coordinator.py:930: in _refund_short_without_counterparty
+    require(op and op['kind']=='refund' and op['asset']==short.asset and s['refs'].get('b')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'RECOVERY_CONFLICT'
+message = 'Saved refund does not match local funding'
+
+    def require(condition, code, message):
+        if not condition:
+>           raise SwapError(code, message)
+E           swapnet.errors.SwapError: RECOVERY_CONFLICT: Saved refund does not match local funding
+
+contrib/swapnet/swapnet/errors.py:11: SwapError
+======================== 2 failed, 14 passed in 30.58s =========================

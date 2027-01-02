@@ -1,0 +1,40 @@
+=== Unfixed gateway.cpp lines 187-205 (Windows) & 219-234 (POSIX) ===
+   187	    std::vector<std::future<void>> workers;
+   188	    std::atomic<int> handshakes{0};
+   189	    while(!stopped){
+   190	        for(auto it=workers.begin();it!=workers.end();)if(it->wait_for(std::chrono::milliseconds(0))==std::future_status::ready){it->get();it=workers.erase(it);}else ++it;
+   191	        WSAPOLLFD pol{fd.n,POLLIN,0};if(WSAPoll(&pol,1,200)<=0)continue;SOCKET client=accept(fd.n,nullptr,nullptr);if(client==INVALID_SOCKET)continue;
+   192	        struct ClientCloser{SOCKET n;~ClientCloser(){if(n!=INVALID_SOCKET)closesocket(n);}SOCKET release(){SOCKET out=n;n=INVALID_SOCKET;return out;}} accepted{client};
+   193	        if(handshakes.load()>=8||workers.size()>=16)continue;
+   194	        SetHandleInformation(reinterpret_cast<HANDLE>(client),HANDLE_FLAG_INHERIT,0);
+   195	        try{
+   196	            const int native=narrow_socket(accepted.n);
+   197	            ++handshakes;
+   198	            try{
+   199	                workers.push_back(std::async(std::launch::async,[gateway,native,&handshakes]{serve_connection(gateway,native,&handshakes);}));
+   200	                accepted.release();
+   201	            }catch(const std::exception&){--handshakes;throw;}
+   202	        }catch(const std::exception&){}
+   203	    }
+   204	    for(auto& worker:workers)worker.get();return 0;
+   205	#endif
+   219	    std::vector<std::future<void>> workers;
+   220	    std::atomic<int> handshakes{0};
+   221	    while(!stopped){
+   222	        for(auto it=workers.begin();it!=workers.end();)if(it->wait_for(std::chrono::milliseconds(0))==std::future_status::ready){it->get();it=workers.erase(it);}else ++it;
+   223	        pollfd pol{fd.n,POLLIN,0};if(poll(&pol,1,200)<=0)continue;int client=accept(fd.n,nullptr,nullptr);if(client<0)continue;
+   224	        Fd accepted(client);
+   225	        if(handshakes.load()>=8||workers.size()>=16)continue;
+   226	        fcntl(accepted.n,F_SETFD,FD_CLOEXEC);
+   227	        const int native=accepted.n;
+   228	        ++handshakes;
+   229	        try{
+   230	            workers.push_back(std::async(std::launch::async,[gateway,native,&handshakes]{serve_connection(gateway,native,&handshakes);}));
+   231	            accepted.n=-1;
+   232	        }catch(const std::exception&){--handshakes;}
+   233	    }
+   234	    for(auto& worker:workers)worker.get();return 0;
+=== Running live regression probe ===
+after catch: accepted.n=3 handshakes=-1
+final: close_count=2 handshakes=-1
+FAIL: double-close (close_count=2) and handshakes underflow (handshakes=-1)

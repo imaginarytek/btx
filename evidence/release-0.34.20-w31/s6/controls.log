@@ -1,0 +1,30 @@
+=== CONTROL: wallet_pq_sigop_limit.py ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/w31-s6/test/functional/wallet_pq_sigop_limit.py tmpdir=/tmp/bt-BSo1Ex cachedir=/tmp/btx-func-cache
+2027-01-02T01:54:34.217000Z TestFramework (INFO): PRNG seed is: 4506475979839541653
+2027-01-02T01:54:34.222000Z TestFramework (INFO): Initializing test directory /tmp/bt-BSo1Ex
+2027-01-02T01:54:47.049000Z TestFramework (INFO): Import a 1-of-8 multisig wallet: its own ML-DSA key and seven SLH-DSA public keys
+2027-01-02T01:54:48.112000Z TestFramework (INFO): The mempool refuses 5 inputs (175250 sigops) far below the weight limit
+2027-01-02T01:54:48.162000Z TestFramework (INFO):   weight 20220
+2027-01-02T01:54:48.170000Z TestFramework (INFO): sendall refuses it
+2027-01-02T01:54:48.476000Z TestFramework (INFO): send with the inputs preset refuses it
+2027-01-02T01:54:48.790000Z TestFramework (INFO): Nothing was stored or broadcast
+2027-01-02T01:54:48.802000Z TestFramework (INFO): 4 inputs (140200 sigops) stay under the limit and relay
+2027-01-02T01:54:49.127000Z TestFramework (INFO): sweeptoself sweeps the inputs under the limit and reports the one it left out
+2027-01-02T01:54:49.989000Z TestFramework (INFO): Stopping nodes
+2027-01-02T01:54:50.296000Z TestFramework (INFO): Cleaning up /tmp/bt-BSo1Ex on exit
+2027-01-02T01:54:50.297000Z TestFramework (INFO): Tests successful
+=== PASSED: wallet_pq_sigop_limit.py ===
+=== CONTROL: wallet_fundedpsbt_p2mr_leaf.py ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/w31-s6/test/functional/wallet_fundedpsbt_p2mr_leaf.py tmpdir=/tmp/bt-85fOAD cachedir=/tmp/btx-func-cache
+2027-01-02T01:54:50.906000Z TestFramework (INFO): PRNG seed is: 3032012948168531535
+2027-01-02T01:54:50.910000Z TestFramework (INFO): Initializing test directory /tmp/bt-85fOAD
+2027-01-02T01:55:05.273000Z TestFramework (INFO): 1. p2mr_leaf index 1 (SLH-DSA leaf) sizes fee for 10,000 vB sigops
+2027-01-02T01:55:08.859000Z TestFramework (INFO): 2. p2mr_leaf script hex selects and sizes the same SLH-DSA leaf
+2027-01-02T01:55:12.027000Z TestFramework (INFO): 3. Control: p2mr_leaf 0 uses ML-DSA-44 and needs only u_tight
+2027-01-02T01:55:13.455000Z TestFramework (INFO): 4. With p2mr_leaf 1 (SLH-DSA), coin selection must add u_extra
+2027-01-02T01:55:17.269000Z TestFramework (INFO): 5. HTLC descriptor: explicit p2mr_leaf sizes chosen SLH-DSA claim leaf
+2027-01-02T01:55:22.871000Z TestFramework (INFO): 6. Invalid p2mr_leaf rejects before locking UTXOs
+2027-01-02T01:55:23.134000Z TestFramework (INFO): Stopping nodes
+2027-01-02T01:55:23.548000Z TestFramework (INFO): Cleaning up /tmp/bt-85fOAD on exit
+2027-01-02T01:55:23.548000Z TestFramework (INFO): Tests successful
+=== PASSED: wallet_fundedpsbt_p2mr_leaf.py ===

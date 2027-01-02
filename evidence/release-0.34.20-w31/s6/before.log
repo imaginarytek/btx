@@ -1,0 +1,94 @@
+=== BEFORE: wallet_sweeptoself.py ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/w31-s6/test/functional/wallet_sweeptoself.py tmpdir=/tmp/bt-q9ZLxa cachedir=/tmp/btx-func-cache
+2027-01-02T01:38:21.543000Z TestFramework (INFO): PRNG seed is: 7678077869309159556
+2027-01-02T01:38:21.546000Z TestFramework (INFO): Initializing test directory /tmp/bt-q9ZLxa
+2027-01-02T01:38:25.410000Z TestFramework (INFO): funding wallet with mature coinbase outputs
+2027-01-02T01:38:33.592000Z TestFramework (INFO): create multiple UTXOs in sweep wallet
+2027-01-02T01:38:37.267000Z TestFramework (INFO): reject invalid preferred_pq_algo and malformed options
+2027-01-02T01:38:39.678000Z TestFramework (ERROR): Unexpected exception
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/w31-s6/test/functional/test_framework/test_framework.py", line 153, in main
+    self.run_test()
+  File "/home/antigravity/btx-daily-run/worktrees/w31-s6/test/functional/wallet_sweeptoself.py", line 94, in run_test
+    assert_raises_rpc_error(
+  File "/home/antigravity/btx-daily-run/worktrees/w31-s6/test/functional/test_framework/util.py", line 155, in assert_raises_rpc_error
+    assert try_rpc(code, message, fun, *args, **kwds), "No exception raised"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: No exception raised
+2027-01-02T01:38:39.734000Z TestFramework (INFO): Not stopping nodes as test failed. The dangling processes will be cleaned up later.
+2027-01-02T01:38:39.734000Z TestFramework (WARNING): Not cleaning up dir /tmp/bt-q9ZLxa
+2027-01-02T01:38:39.734000Z TestFramework (ERROR): Test failed. Test logging available at /tmp/bt-q9ZLxa/test_framework.log
+2027-01-02T01:38:39.734000Z TestFramework (ERROR): 
+2027-01-02T01:38:39.734000Z TestFramework (ERROR): Hint: Call /home/antigravity/btx-daily-run/worktrees/w31-s6/test/functional/combine_logs.py '/tmp/bt-q9ZLxa' to consolidate all logs
+2027-01-02T01:38:39.734000Z TestFramework (ERROR): 
+2027-01-02T01:38:39.734000Z TestFramework (ERROR): If this failure happened unexpectedly or intermittently, please file a bug and provide a link or upload of the combined log.
+2027-01-02T01:38:39.734000Z TestFramework (ERROR): https://github.com/btxchain/btx/issues
+2027-01-02T01:38:39.734000Z TestFramework (ERROR): 
+[node 0] Cleaning up leftover process
+EXIT_CODE=1
+=== BEFORE: wallet_htlc_presign.py ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/w31-s6/test/functional/wallet_htlc_presign.py tmpdir=/tmp/bt-tsPj1l cachedir=/tmp/btx-func-cache
+2027-01-02T01:38:41.592000Z TestFramework (INFO): PRNG seed is: 2477072735563466660
+2027-01-02T01:38:41.602000Z TestFramework (INFO): Initializing test directory /tmp/bt-tsPj1l
+2027-01-02T01:39:06.505000Z TestFramework (INFO): createpsbt refuses a p2mr_leaf it cannot store without the descriptor
+2027-01-02T01:39:06.925000Z TestFramework (INFO): Without htlc_presign the claim leaf is not signed without the preimage
+2027-01-02T01:39:06.931000Z TestFramework (INFO): htlc_presign needs sign=true and a selected leaf
+2027-01-02T01:39:06.934000Z TestFramework (INFO): htlc_presign needs sighashtype DEFAULT or ALL
+2027-01-02T01:39:06.958000Z TestFramework (INFO): Explicit pre-refund margin is strict, bounded and shared with buildhtlcclaim
+2027-01-02T01:39:07.003000Z TestFramework (INFO): Explicit null options are treated as omitted and non-integer guard numbers return -8
+2027-01-02T01:39:07.014000Z TestFramework (ERROR): Unexpected exception
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/w31-s6/test/functional/test_framework/test_framework.py", line 153, in main
+    self.run_test()
+  File "/home/antigravity/btx-daily-run/worktrees/w31-s6/test/functional/wallet_htlc_presign.py", line 204, in run_test
+    null_opts_unsigned = claimer.walletprocesspsbt(psbt, {
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/w31-s6/test/functional/test_framework/coverage.py", line 50, in __call__
+    return_val = self.auth_service_proxy_instance.__call__(*args, **kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/btx-daily-run/worktrees/w31-s6/test/functional/test_framework/authproxy.py", line 151, in __call__
+    raise JSONRPCException(response['error'], status)
+test_framework.authproxy.JSONRPCException: JSON value of type null is not of expected type bool (-3)
+2027-01-02T01:39:07.070000Z TestFramework (INFO): Not stopping nodes as test failed. The dangling processes will be cleaned up later.
+2027-01-02T01:39:07.071000Z TestFramework (WARNING): Not cleaning up dir /tmp/bt-tsPj1l
+2027-01-02T01:39:07.071000Z TestFramework (ERROR): Test failed. Test logging available at /tmp/bt-tsPj1l/test_framework.log
+2027-01-02T01:39:07.077000Z TestFramework (ERROR): 
+2027-01-02T01:39:07.078000Z TestFramework (ERROR): Hint: Call /home/antigravity/btx-daily-run/worktrees/w31-s6/test/functional/combine_logs.py '/tmp/bt-tsPj1l' to consolidate all logs
+2027-01-02T01:39:07.078000Z TestFramework (ERROR): 
+2027-01-02T01:39:07.078000Z TestFramework (ERROR): If this failure happened unexpectedly or intermittently, please file a bug and provide a link or upload of the combined log.
+2027-01-02T01:39:07.078000Z TestFramework (ERROR): https://github.com/btxchain/btx/issues
+2027-01-02T01:39:07.078000Z TestFramework (ERROR): 
+[node 0] Cleaning up leftover process
+EXIT_CODE=1
+=== BEFORE: wallet_shielded_psbt_3of3.py ===
+[run_func_test] test=/home/antigravity/btx-daily-run/worktrees/w31-s6/test/functional/wallet_shielded_psbt_3of3.py tmpdir=/tmp/bt-jmRoSr cachedir=/tmp/btx-func-cache
+2027-01-02T01:39:08.728000Z TestFramework (INFO): PRNG seed is: 5893512841220880769
+2027-01-02T01:39:08.738000Z TestFramework (INFO): Initializing test directory /tmp/bt-jmRoSr
+2027-01-02T01:39:12.753000Z TestFramework (INFO): Create three signer wallets and a miner wallet
+2027-01-02T01:40:51.305000Z TestFramework (INFO): Fund signer wallets via raw transactions
+2027-01-02T01:40:53.171000Z TestFramework (INFO): Export PQ keys from each signer
+2027-01-02T01:40:54.281000Z TestFramework (INFO): Create watch-only 3-of-3 PQ multisig wallet
+2027-01-02T01:40:54.326000Z TestFramework (INFO): Multisig address: btxrt1zlw8jevuw37wxlgq3w7admmg7xka2nleam9222qtp3zct74kvqd6qmks3sz
+2027-01-02T01:40:54.327000Z TestFramework (INFO): Fund the multisig address
+2027-01-02T01:40:54.471000Z TestFramework (INFO): Test z_fundpsbt: shielding policy option validation
+2027-01-02T01:40:54.675000Z TestFramework (ERROR): Unexpected exception
+Traceback (most recent call last):
+  File "/home/antigravity/btx-daily-run/worktrees/w31-s6/test/functional/test_framework/test_framework.py", line 153, in main
+    self.run_test()
+  File "/home/antigravity/btx-daily-run/worktrees/w31-s6/test/functional/wallet_shielded_psbt_3of3.py", line 126, in run_test
+    assert_raises_rpc_error(
+  File "/home/antigravity/btx-daily-run/worktrees/w31-s6/test/functional/test_framework/util.py", line 155, in assert_raises_rpc_error
+    assert try_rpc(code, message, fun, *args, **kwds), "No exception raised"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: No exception raised
+2027-01-02T01:40:54.733000Z TestFramework (INFO): Not stopping nodes as test failed. The dangling processes will be cleaned up later.
+2027-01-02T01:40:54.733000Z TestFramework (WARNING): Not cleaning up dir /tmp/bt-jmRoSr
+2027-01-02T01:40:54.734000Z TestFramework (ERROR): Test failed. Test logging available at /tmp/bt-jmRoSr/test_framework.log
+2027-01-02T01:40:54.734000Z TestFramework (ERROR): 
+2027-01-02T01:40:54.735000Z TestFramework (ERROR): Hint: Call /home/antigravity/btx-daily-run/worktrees/w31-s6/test/functional/combine_logs.py '/tmp/bt-jmRoSr' to consolidate all logs
+2027-01-02T01:40:54.735000Z TestFramework (ERROR): 
+2027-01-02T01:40:54.735000Z TestFramework (ERROR): If this failure happened unexpectedly or intermittently, please file a bug and provide a link or upload of the combined log.
+2027-01-02T01:40:54.735000Z TestFramework (ERROR): https://github.com/btxchain/btx/issues
+2027-01-02T01:40:54.736000Z TestFramework (ERROR): 
+[node 0] Cleaning up leftover process
+EXIT_CODE=1
