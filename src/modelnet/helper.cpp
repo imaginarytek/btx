@@ -217,6 +217,183 @@ fs::path RuntimeSockDir()
     return {};
 }
 
+#ifdef _WIN32
+#ifndef SIO_AF_UNIX_GETPEERPID
+#define SIO_AF_UNIX_GETPEERPID _WSAIOR(IOC_VENDOR, 256)
+#endif
+#ifndef IO_REPARSE_TAG_AF_UNIX
+#define IO_REPARSE_TAG_AF_UNIX 0x80000023UL
+#endif
+
+bool EnsureWsaStarted()
+{
+    static std::once_flag once;
+    static bool ok = false;
+    std::call_once(once, [] {
+        WSADATA wsa{};
+        ok = (WSAStartup(MAKEWORD(2, 2), &wsa) == 0);
+    });
+    return ok;
+}
+
+bool GetCurrentUserSidWin(std::vector<unsigned char>& out_sid, std::string& err)
+{
+    HANDLE token = nullptr;
+    if (!OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &token)) {
+        err = "OpenProcessToken failed";
+        return false;
+    }
+    DWORD needed = 0;
+    GetTokenInformation(token, TokenUser, nullptr, 0, &needed);
+    if (needed == 0) {
+        CloseHandle(token);
+        err = "GetTokenInformation size failed";
+        return false;
+    }
+    std::vector<unsigned char> buf(needed);
+    if (!GetTokenInformation(token, TokenUser, buf.data(), needed, &needed)) {
+        CloseHandle(token);
+        err = "GetTokenInformation failed";
+        return false;
+    }
+    CloseHandle(token);
+    auto* user = reinterpret_cast<TOKEN_USER*>(buf.data());
+    const DWORD len = GetLengthSid(user->User.Sid);
+    out_sid.resize(len);
+    if (!CopySid(len, out_sid.data(), user->User.Sid)) {
+        err = "CopySid failed";
+        return false;
+    }
+    return true;
+}
+
+bool BuildCurrentUserOnlySecurityDescriptor(PSECURITY_DESCRIPTOR& out_sd, std::string& err)
+{
+    out_sd = nullptr;
+    std::vector<unsigned char> sid;
+    if (!GetCurrentUserSidWin(sid, err)) return false;
+    LPWSTR sid_str = nullptr;
+    if (!ConvertSidToStringSidW(reinterpret_cast<PSID>(sid.data()), &sid_str) || !sid_str) {
+        err = "ConvertSidToStringSidW failed";
+        return false;
+    }
+    // Protected DACL (disables inherited ACEs) granting FILE_ALL_ACCESS only to current user SID.
+    std::wstring sddl = L"D:P(A;;FA;;;";
+    sddl += sid_str;
+    sddl += L")";
+    LocalFree(sid_str);
+    if (!ConvertStringSecurityDescriptorToSecurityDescriptorW(
+            sddl.c_str(), SDDL_REVISION_1, &out_sd, nullptr) || !out_sd) {
+        err = "ConvertStringSecurityDescriptorToSecurityDescriptorW failed";
+        return false;
+    }
+    return true;
+}
+
+bool ApplyOwnerOnlyDaclPathWin(const fs::path& path, std::string& err)
+{
+    PSECURITY_DESCRIPTOR sd = nullptr;
+    if (!BuildCurrentUserOnlySecurityDescriptor(sd, err)) return false;
+    BOOL dacl_present = FALSE;
+    BOOL dacl_defaulted = FALSE;
+    PACL dacl = nullptr;
+    if (!GetSecurityDescriptorDacl(sd, &dacl_present, &dacl, &dacl_defaulted) || !dacl_present || !dacl) {
+        LocalFree(sd);
+        err = "GetSecurityDescriptorDacl failed";
+        return false;
+    }
+    std::wstring wpath = path.wstring();
+    const DWORD rc = SetNamedSecurityInfoW(
+        wpath.data(),
+        SE_FILE_OBJECT,
+        DACL_SECURITY_INFORMATION | PROTECTED_DACL_SECURITY_INFORMATION,
+        nullptr, nullptr, dacl, nullptr);
+    LocalFree(sd);
+    if (rc != ERROR_SUCCESS) {
+        err = "SetNamedSecurityInfoW failed";
+        return false;
+    }
+    return true;
+}
+
+bool ApplyOwnerOnlyDaclHandleWin(HANDLE h, std::string& err)
+{
+    PSECURITY_DESCRIPTOR sd = nullptr;
+    if (!BuildCurrentUserOnlySecurityDescriptor(sd, err)) return false;
+    BOOL dacl_present = FALSE;
+    BOOL dacl_defaulted = FALSE;
+    PACL dacl = nullptr;
+    if (!GetSecurityDescriptorDacl(sd, &dacl_present, &dacl, &dacl_defaulted) || !dacl_present || !dacl) {
+        LocalFree(sd);
+        err = "GetSecurityDescriptorDacl failed";
+        return false;
+    }
+    const DWORD rc = SetSecurityInfo(
+        h,
+        SE_FILE_OBJECT,
+        DACL_SECURITY_INFORMATION | PROTECTED_DACL_SECURITY_INFORMATION,
+        nullptr, nullptr, dacl, nullptr);
+    LocalFree(sd);
+    if (rc != ERROR_SUCCESS) {
+        err = "SetSecurityInfo failed";
+        return false;
+    }
+    return true;
+}
+
+bool GetUnixPeerPidWin(int fd, ULONG& out_pid)
+{
+    out_pid = 0;
+    DWORD returned = 0;
+    const int rc = WSAIoctl(
+        static_cast<SOCKET>(fd),
+        SIO_AF_UNIX_GETPEERPID,
+        nullptr, 0,
+        &out_pid, sizeof(out_pid),
+        &returned,
+        nullptr, nullptr);
+    return rc == 0 && returned == sizeof(out_pid) && out_pid != 0;
+}
+
+bool ProcessSidMatchesCurrentUserWin(ULONG pid, std::string& err)
+{
+    std::vector<unsigned char> self_sid;
+    if (!GetCurrentUserSidWin(self_sid, err)) return false;
+    HANDLE proc = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+    if (!proc) {
+        err = "peer process inaccessible";
+        return false;
+    }
+    HANDLE token = nullptr;
+    if (!OpenProcessToken(proc, TOKEN_QUERY, &token)) {
+        CloseHandle(proc);
+        err = "peer token inaccessible";
+        return false;
+    }
+    CloseHandle(proc);
+    DWORD needed = 0;
+    GetTokenInformation(token, TokenUser, nullptr, 0, &needed);
+    if (needed == 0) {
+        CloseHandle(token);
+        err = "peer token size failed";
+        return false;
+    }
+    std::vector<unsigned char> buf(needed);
+    if (!GetTokenInformation(token, TokenUser, buf.data(), needed, &needed)) {
+        CloseHandle(token);
+        err = "peer token query failed";
+        return false;
+    }
+    CloseHandle(token);
+    auto* peer_user = reinterpret_cast<TOKEN_USER*>(buf.data());
+    if (!EqualSid(peer_user->User.Sid, reinterpret_cast<PSID>(self_sid.data()))) {
+        err = "peer sid mismatch";
+        return false;
+    }
+    return true;
+}
+#endif
+
 } // namespace
 
 fs::path UnixRpcListenPath(const fs::path& requested)
@@ -234,16 +411,50 @@ fs::path UnixRpcListenPath(const fs::path& requested)
     if (fs::PathToString(sock).size() >= sizeof(sockaddr_un::sun_path)) return requested;
     return sock;
 #else
-    return requested;
+    const std::string p = fs::PathToString(requested);
+    if (p.size() < sizeof(sockaddr_un::sun_path)) return requested;
+    fs::path base;
+    if (const char* local = std::getenv("LOCALAPPDATA"); local && local[0] != '\0') {
+        base = fs::PathFromString(local) / "btx-md";
+    } else if (const char* tmp = std::getenv("TEMP"); tmp && tmp[0] != '\0') {
+        base = fs::PathFromString(tmp) / "btx-md";
+    }
+    if (base.empty()) return requested;
+    unsigned char digest[32];
+    CSHA256().Write(UCharCast(p.data()), p.size()).Finalize(digest);
+    const fs::path sock = base / fs::PathFromString(HexStr(std::vector<unsigned char>(digest, digest + 8)) + ".sock");
+    if (fs::PathToString(sock).size() >= sizeof(sockaddr_un::sun_path)) return requested;
+    return sock;
 #endif
 }
 
 bool UnixSocketSafeToAdopt(const fs::path& sock, std::string& err)
 {
 #ifdef _WIN32
-    (void)sock;
-    err = "helper Unix RPC is not supported on this platform";
-    return false;
+    err.clear();
+    const std::wstring wsock = sock.wstring();
+    WIN32_FIND_DATAW fd{};
+    HANDLE find = FindFirstFileW(wsock.c_str(), &fd);
+    if (find == INVALID_HANDLE_VALUE) {
+        err = "socket missing";
+        return false;
+    }
+    FindClose(find);
+    // Windows AF_UNIX sockets are stored as reparse points tagged IO_REPARSE_TAG_AF_UNIX.
+    if ((fd.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT) == 0 ||
+        fd.dwReserved0 != IO_REPARSE_TAG_AF_UNIX) {
+        err = "not a socket";
+        return false;
+    }
+    const fs::path parent = sock.parent_path();
+    const DWORD pattr = parent.empty() ? INVALID_FILE_ATTRIBUTES : GetFileAttributesW(parent.wstring().c_str());
+    if (pattr == INVALID_FILE_ATTRIBUTES ||
+        (pattr & FILE_ATTRIBUTE_DIRECTORY) == 0 ||
+        (pattr & FILE_ATTRIBUTE_REPARSE_POINT) != 0) {
+        err = "socket directory unsafe";
+        return false;
+    }
+    return true;
 #else
     err.clear();
     if (LooksLikeTmpFallbackSock(sock) || StickyWorldWritableDir(sock.parent_path())) {
@@ -278,9 +489,13 @@ bool UnixSocketSafeToAdopt(const fs::path& sock, std::string& err)
 bool UnixConnectedPeerIsSelf(int fd, std::string& err)
 {
 #ifdef _WIN32
-    (void)fd;
-    err = "helper peer identity is not supported on this platform";
-    return false;
+    err.clear();
+    ULONG peer_pid = 0;
+    if (!GetUnixPeerPidWin(fd, peer_pid)) {
+        err = "peer pid unavailable";
+        return false;
+    }
+    return ProcessSidMatchesCurrentUserWin(peer_pid, err);
 #else
     err.clear();
 #if defined(SO_PEERCRED)
@@ -1796,9 +2011,66 @@ int ListenTcp(const std::string& bind, std::string& err)
 int ListenUnix(fs::path& path, std::string& err)
 {
 #ifdef _WIN32
-    (void)path;
-    err = "helper Unix RPC is not supported on this platform";
-    return -1;
+    if (!EnsureWsaStarted()) {
+        err = "WSAStartup failed";
+        return -1;
+    }
+    const fs::path requested = path;
+    path = UnixRpcListenPath(requested);
+    const std::string p = fs::PathToString(path);
+    if (path != requested) {
+        LogPrintf("btx-modeld: unix RPC path %s is not a private sun_path; listening at %s\n",
+                  fs::PathToString(requested), p);
+    }
+    const fs::path parent = path.parent_path();
+    try {
+        if (!parent.empty()) fs::create_directories(parent);
+    } catch (const fs::filesystem_error&) {
+        err = "unix dir create failed";
+        return -1;
+    }
+    if (parent.empty()) {
+        err = "unix dir missing";
+        return -1;
+    }
+    const DWORD pattr = GetFileAttributesW(parent.wstring().c_str());
+    if (pattr == INVALID_FILE_ATTRIBUTES ||
+        (pattr & FILE_ATTRIBUTE_DIRECTORY) == 0 ||
+        (pattr & FILE_ATTRIBUTE_REPARSE_POINT) != 0) {
+        err = "unix dir not private";
+        return -1;
+    }
+    if (!ApplyOwnerOnlyDaclPathWin(parent, err)) {
+        err = "unix dir acl: " + err;
+        return -1;
+    }
+    DeleteFileW(path.wstring().c_str());
+    const SOCKET s = ::socket(AF_UNIX, SOCK_STREAM, 0);
+    if (s == INVALID_SOCKET) {
+        err = strprintf("unix socket failed (%d)", WSAGetLastError());
+        return -1;
+    }
+    sockaddr_un addr{};
+    addr.sun_family = AF_UNIX;
+    if (p.size() >= sizeof(addr.sun_path)) {
+        err = "unix path too long";
+        closesocket(s);
+        return -1;
+    }
+    std::memcpy(addr.sun_path, p.data(), p.size());
+    addr.sun_path[p.size()] = '\0';
+    if (::bind(s, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) != 0) {
+        err = strprintf("unix bind failed (%d)", WSAGetLastError());
+        closesocket(s);
+        return -1;
+    }
+    if (!ApplyOwnerOnlyDaclPathWin(path, err) || ::listen(s, 16) != 0) {
+        if (err.empty()) err = strprintf("unix listen failed (%d)", WSAGetLastError());
+        closesocket(s);
+        DeleteFileW(path.wstring().c_str());
+        return -1;
+    }
+    return static_cast<int>(s);
 #else
     const fs::path requested = path;
     path = UnixRpcListenPath(requested);
@@ -12323,9 +12595,42 @@ template <typename Writer>
 bool WritePrivatePem(const fs::path& path, Writer&& write)
 {
 #ifdef _WIN32
-    // Do not create or truncate a private key without a native ACL contract.
-    (void)path; (void)write;
-    return false;
+    std::string acl_err;
+    PSECURITY_DESCRIPTOR sd = nullptr;
+    if (!BuildCurrentUserOnlySecurityDescriptor(sd, acl_err)) return false;
+    SECURITY_ATTRIBUTES sa{};
+    sa.nLength = sizeof(sa);
+    sa.lpSecurityDescriptor = sd;
+    sa.bInheritHandle = FALSE;
+    HANDLE h = CreateFileW(
+        path.wstring().c_str(),
+        GENERIC_WRITE | WRITE_DAC,
+        0,
+        &sa,
+        CREATE_ALWAYS,
+        FILE_ATTRIBUTE_NORMAL | FILE_FLAG_OPEN_REPARSE_POINT,
+        nullptr);
+    LocalFree(sd);
+    if (h == INVALID_HANDLE_VALUE) return false;
+    BY_HANDLE_FILE_INFORMATION info{};
+    if (!GetFileInformationByHandle(h, &info) ||
+        (info.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT) != 0 ||
+        !ApplyOwnerOnlyDaclHandleWin(h, acl_err)) {
+        CloseHandle(h);
+        return false;
+    }
+    const int fd = _open_osfhandle(reinterpret_cast<intptr_t>(h), _O_WRONLY | _O_TEXT);
+    if (fd < 0) {
+        CloseHandle(h);
+        return false;
+    }
+    FILE* f = _fdopen(fd, "w");
+    if (!f) {
+        _close(fd);
+        return false;
+    }
+    const bool ok = write(f);
+    return std::fclose(f) == 0 && ok;
 #else
     const int fd = ::open(fs::PathToString(path).c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0600);
     if (fd < 0) return false;
@@ -13534,7 +13839,15 @@ bool HelperRefusalFromError(const std::string& err, std::string& code, std::stri
 
 static bool UnixConnectedPeerMatchesPid(int fd, int64_t expected_pid, std::string& err)
 {
-#ifndef _WIN32
+#ifdef _WIN32
+    ULONG peer_pid = 0;
+    std::string sid_err;
+    if (GetUnixPeerPidWin(fd, peer_pid) &&
+        static_cast<int64_t>(peer_pid) == expected_pid &&
+        ProcessSidMatchesCurrentUserWin(peer_pid, sid_err)) {
+        return true;
+    }
+#else
 #if defined(__linux__) && defined(SO_PEERCRED)
     struct ucred peer {};
     socklen_t len = sizeof(peer);
@@ -13555,16 +13868,23 @@ static bool UnixConnectedPeerMatchesPid(int fd, int64_t expected_pid, std::strin
 bool CallUnixRpc(const fs::path& socket_path, const std::string& method, const UniValue& params, UniValue& result, std::string& err, std::atomic<bool>* stop, int reply_timeout_ms, bool check_peer, int64_t expected_peer_pid)
 {
 #ifdef _WIN32
-    (void)stop; (void)reply_timeout_ms; (void)check_peer; (void)expected_peer_pid;
-    (void)socket_path; (void)method; (void)params; (void)result;
-    err = "helper Unix RPC is not supported on this platform";
-    return false;
+    if (!EnsureWsaStarted()) {
+        err = "WSAStartup failed";
+        return false;
+    }
+    const SOCKET s = ::socket(AF_UNIX, SOCK_STREAM, 0);
+    if (s == INVALID_SOCKET) {
+        err = "unix socket";
+        return false;
+    }
+    const int fd = static_cast<int>(s);
 #else
     const int fd = ::socket(AF_UNIX, SOCK_STREAM, 0);
     if (fd < 0) {
         err = "unix socket";
         return false;
     }
+#endif
     sockaddr_un addr{};
     addr.sun_family = AF_UNIX;
     const std::string p = fs::PathToString(UnixRpcListenPath(socket_path));
@@ -13617,7 +13937,7 @@ bool CallUnixRpc(const fs::path& socket_path, const std::string& method, const U
                 CloseSock(fd);
                 return false;
             }
-            const ssize_t n = ::send(fd, wire.data() + sent, wire.size() - sent, 0);
+            const ssize_t n = send(fd, wire.data() + sent, wire.size() - sent, 0);
             if (n > 0) {
                 sent += static_cast<size_t>(n);
             } else if (n == 0 || (errno != EINTR && errno != EAGAIN && errno != EWOULDBLOCK)) {
@@ -13626,12 +13946,16 @@ bool CallUnixRpc(const fs::path& socket_path, const std::string& method, const U
                 return false;
             }
         }
-    } else if (::send(fd, wire.data(), wire.size(), 0) < 0) {
+    } else if (send(fd, wire.data(), wire.size(), 0) < 0) {
         err = "unix write";
         CloseSock(fd);
         return false;
     }
+#ifdef _WIN32
+    ::shutdown(static_cast<SOCKET>(fd), SD_SEND);
+#else
     ::shutdown(fd, SHUT_WR);
+#endif
     const int timeout_ms = reply_timeout_ms > 0 ? reply_timeout_ms : UnixRpcReplyTimeoutMs(method);
     const std::string raw = RecvUntil(fd, MAX_UNIX_RPC_REPLY, stop, timeout_ms);
     CloseSock(fd);
@@ -13646,7 +13970,6 @@ bool CallUnixRpc(const fs::path& socket_path, const std::string& method, const U
     }
     result = reply["result"];
     return true;
-#endif
 }
 
 namespace {
@@ -14499,6 +14822,12 @@ static void TryPreserveRareTick(ModelCatalog& cat, Pq1Context& pq, const fs::pat
 
 int RunModelDaemon(HelperConfig cfg, std::atomic<bool>* stop)
 {
+#ifdef _WIN32
+    if (!EnsureWsaStarted()) {
+        std::cerr << "btx-modeld: WSAStartup failed\n";
+        return 1;
+    }
+#endif
 #if defined(__linux__)
     // btxd sets this when it spawns the helper. If btxd crashes, the kernel
     // delivers SIGTERM so the helper does not keep the model port.
