@@ -66,8 +66,13 @@ void csr(Provider& provider, const std::map<std::string,std::string>& args)
     const long key_length=BIO_get_mem_data(key_bio.get(),&key_data), csr_length=BIO_get_mem_data(csr_bio.get(),&csr_data);
     require(key_length>0 && csr_length>0, "CSR/key PEM bytes");
     std::filesystem::path target(args.at("output-directory"));
+#if defined(_WIN32)
+    Fd parent(directory(target.parent_path(),false,false));
+    require(mkdirat(parent.n,utf8_name(target).c_str(),0700)==0, "identity output directory already exists or unavailable");
+#else
     Fd parent(directory(target.parent_path(),false));
     require(mkdirat(parent.n,target.filename().c_str(),0700)==0, "identity output directory already exists or unavailable");
+#endif
     createfile(target.string(),"key.pem",{reinterpret_cast<unsigned char*>(key_data),static_cast<size_t>(key_length)});
     createfile(target.string(),"request.pem",{reinterpret_cast<unsigned char*>(csr_data),static_cast<size_t>(csr_length)});
     UniValue provenance(UniValue::VOBJ);

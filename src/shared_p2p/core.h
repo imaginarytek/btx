@@ -1,6 +1,17 @@
 // Copyright (c) 2026 The BTX developers. Distributed under the MIT license.
 #ifndef BTX_SHARED_P2P_CORE_H
 #define BTX_SHARED_P2P_CORE_H
+#if defined(_WIN32)
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#ifdef min
+#undef min
+#endif
+#ifdef max
+#undef max
+#endif
+#endif
 #include <algorithm>
 #include <cerrno>
 #include <chrono>

@@ -8,6 +8,7 @@
 // Coordinator wires DispatchCapabilityRpc to these symbols.
 
 #include <modelnet/capability.h>
+#include <modelnet/win_posix_io.h>
 #ifdef _WIN32
 #include <modelnet/security_v2/common.h>
 #endif
@@ -823,7 +824,11 @@ bool EnsureCapability(ModelCatalog& cat, const UniValue& request, UniValue& resu
     if (!EnsurePrivateDir(dest_dir, dir_err)) return FailResult(result, err_code, err, "IO", dir_err, "materialize");
     const Generation16 file_gen = NewGeneration();
     static std::atomic<uint64_t> dest_seq{0};
+#ifdef _WIN32
+    const std::string dest_name = std::to_string(::_getpid()) + "-" + std::to_string(dest_seq.fetch_add(1)) + "-" +
+#else
     const std::string dest_name = std::to_string(::getpid()) + "-" + std::to_string(dest_seq.fetch_add(1)) + "-" +
+#endif
                                  GenerationHex(file_gen) + ".st";
     const std::string dest = fs::PathToString(dest_dir / fs::PathFromString(dest_name));
     std::vector<std::vector<unsigned char>> pieces{fixture};
@@ -832,22 +837,22 @@ bool EnsureCapability(ModelCatalog& cat, const UniValue& request, UniValue& resu
         return false;
     }
     std::vector<unsigned char> on_disk(fixture.size());
-    const int rfd = ::open(dest.c_str(), O_RDONLY | O_NOFOLLOW);
+    const int rfd = ModelOpen(dest.c_str(), O_RDONLY | O_NOFOLLOW);
     if (rfd < 0) {
-        (void)::unlink(dest.c_str());
-        (void)::unlink((dest + ".gen").c_str());
+        (void)ModelUnlink(dest.c_str());
+        (void)ModelUnlink((dest + ".gen").c_str());
         return FailResult(result, err_code, err, "UNVERIFIED_RANGE", "dest open after materialize", "verify");
     }
     const ssize_t nread = ::pread(rfd, on_disk.data(), on_disk.size(), 0);
-    ::close(rfd);
+    ModelCloseFile(rfd);
     if (nread < 0 || static_cast<size_t>(nread) != fixture.size() || on_disk != fixture) {
-        (void)::unlink(dest.c_str());
-        (void)::unlink((dest + ".gen").c_str());
+        (void)ModelUnlink(dest.c_str());
+        (void)ModelUnlink((dest + ".gen").c_str());
         return FailResult(result, err_code, err, "UNVERIFIED_RANGE", "dest bytes do not match verified fixture",
                           "verify");
     }
-    (void)::unlink(dest.c_str());
-    (void)::unlink((dest + ".gen").c_str());
+    (void)ModelUnlink(dest.c_str());
+    (void)ModelUnlink((dest + ".gen").c_str());
     mark(3, stages);
 
     Digest48 man{};

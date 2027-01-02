@@ -15,6 +15,9 @@
 #include <windows.h>
 #include <aclapi.h>
 #include <sddl.h>
+#ifdef DELETE
+#undef DELETE
+#endif
 #include <array>
 #include <cstddef>
 #include <filesystem>
@@ -57,7 +60,7 @@ inline bool outsider_write(PACL dacl) {
     if (!GetAclInformation(dacl, &size, sizeof(size), AclSizeInformation)) return true;
     const WELL_KNOWN_SID_TYPE kinds[] = {WinWorldSid, WinAuthenticatedUserSid, WinBuiltinUsersSid};
     std::array<std::array<unsigned char, SECURITY_MAX_SID_SIZE>, 3> storage{};
-    constexpr DWORD write_bits = FILE_WRITE_DATA | FILE_APPEND_DATA | FILE_WRITE_ATTRIBUTES | FILE_WRITE_EA | FILE_DELETE_CHILD | GENERIC_WRITE | GENERIC_ALL | DELETE | WRITE_DAC | WRITE_OWNER;
+    constexpr DWORD write_bits = FILE_WRITE_DATA | FILE_APPEND_DATA | FILE_WRITE_ATTRIBUTES | FILE_WRITE_EA | FILE_DELETE_CHILD | GENERIC_WRITE | GENERIC_ALL | 0x00010000L | WRITE_DAC | WRITE_OWNER;
     for (DWORD i = 0; i < size.AceCount; ++i) {
         LPVOID ace = nullptr;
         if (!GetAce(dacl, i, &ace) || !ace) return true;

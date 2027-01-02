@@ -15,6 +15,11 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#else
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
 #endif
 
 namespace modelnet {
@@ -101,7 +106,9 @@ bool SwarmFormWrite(const fs::path& path, const std::string& body, std::string& 
         std::filesystem::remove(tmp, ec);
     }
 #else
-    FILE* file = fsbridge::fopen(tmp, "wb");
+    // "N" (_O_NOINHERIT) keeps the temp file handle private to this process so
+    // concurrent helper spawns cannot hold it open across the atomic rename.
+    FILE* file = fsbridge::fopen(tmp, "wbN");
 #endif
     if (!file) {
         err = "WRITE";
@@ -113,6 +120,27 @@ bool SwarmFormWrite(const fs::path& path, const std::string& body, std::string& 
         std::filesystem::remove(tmp, ec);
         return false;
     }
+    ec.clear();
+#ifdef WIN32
+    bool renamed = false;
+    for (int attempt = 0; attempt < 6; ++attempt) {
+        if (MoveFileExW(tmp.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH) != 0) {
+            renamed = true;
+            break;
+        }
+        const DWORD last_err = GetLastError();
+        if (last_err != ERROR_SHARING_VIOLATION && last_err != ERROR_ACCESS_DENIED) {
+            break;
+        }
+        Sleep(15);
+    }
+    if (!renamed) {
+        err = "RENAME";
+        std::error_code ignore;
+        std::filesystem::remove(tmp, ignore);
+        return false;
+    }
+#else
     fs::rename(tmp, path, ec);
     if (ec) {
         err = "RENAME";
@@ -120,6 +148,7 @@ bool SwarmFormWrite(const fs::path& path, const std::string& body, std::string& 
         std::filesystem::remove(tmp, ignore);
         return false;
     }
+#endif
     DirectoryCommit(path.parent_path());
     err.clear();
     return true;

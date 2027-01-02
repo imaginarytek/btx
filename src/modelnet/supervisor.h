@@ -123,7 +123,9 @@ class HelperSupervisor {
     mutable std::mutex m_mu;
     HelperStatus m_st;
 #ifdef WIN32
-    int m_pid{-1}; // Helper spawning is not supported on Windows.
+    int64_t m_pid{-1};
+    void* m_process_handle{nullptr};
+    void* m_job_handle{nullptr};
 #else
     pid_t m_pid{-1};
 #ifdef __linux__
@@ -141,7 +143,11 @@ class HelperSupervisor {
     std::deque<std::string> m_last_lines;
 
     void Loop();
+#ifdef WIN32
+    void StartHelperLogWin(void* read_handle);
+#else
     void StartHelperLog(int fd);
+#endif
     /** Read what the helper left behind, then end the reader. */
     void FinishHelperLog();
     void LogHelperLine(std::string line);

@@ -40,6 +40,14 @@
 #endif
 extern char** environ;
 #else
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <winsock2.h>
+#include <afunix.h>
 #include <windows.h>
 #endif
 
@@ -47,6 +55,85 @@ namespace modelnet {
 namespace {
 
 HelperSupervisor* g_managed = nullptr;
+
+#ifdef WIN32
+std::wstring Utf8ToWide(const std::string& s)
+{
+    if (s.empty()) return {};
+    const int n = MultiByteToWideChar(CP_UTF8, 0, s.data(), static_cast<int>(s.size()), nullptr, 0);
+    if (n <= 0) return {};
+    std::wstring out(static_cast<size_t>(n), L'\0');
+    MultiByteToWideChar(CP_UTF8, 0, s.data(), static_cast<int>(s.size()), out.data(), n);
+    return out;
+}
+
+std::string WideToUtf8(const wchar_t* s, int len = -1)
+{
+    if (!s || (len == 0)) return {};
+    const int n = WideCharToMultiByte(CP_UTF8, 0, s, len, nullptr, 0, nullptr, nullptr);
+    if (n <= 0) return {};
+    std::string out(static_cast<size_t>(n), '\0');
+    WideCharToMultiByte(CP_UTF8, 0, s, len, out.data(), n, nullptr, nullptr);
+    if (len < 0 && !out.empty() && out.back() == '\0') out.pop_back();
+    return out;
+}
+
+std::wstring QuoteWindowsArg(const std::wstring& arg)
+{
+    if (!arg.empty() && arg.find_first_of(L" \t\n\v\"") == std::wstring::npos) {
+        return arg;
+    }
+    std::wstring out;
+    out.push_back(L'"');
+    for (auto it = arg.begin();; ++it) {
+        size_t backslashes = 0;
+        while (it != arg.end() && *it == L'\\') {
+            ++it;
+            ++backslashes;
+        }
+        if (it == arg.end()) {
+            out.append(backslashes * 2, L'\\');
+            break;
+        } else if (*it == L'"') {
+            out.append(backslashes * 2 + 1, L'\\');
+            out.push_back(L'"');
+        } else {
+            out.append(backslashes, L'\\');
+            out.push_back(*it);
+        }
+    }
+    out.push_back(L'"');
+    return out;
+}
+
+std::vector<wchar_t> BuildSanitizedWindowsEnvBlock()
+{
+    std::vector<wchar_t> block;
+    LPWCH raw = GetEnvironmentStringsW();
+    if (raw) {
+        for (const wchar_t* p = raw; *p != L'\0'; p += wcslen(p) + 1) {
+            const std::wstring entry(p);
+            const auto eq = entry.find(L'=');
+            // Skip Windows drive-current-directory pseudo-vars like "=C:=..." (eq == 0)
+            // only if empty key; otherwise check wallet secret filter on the key.
+            if (eq != 0) {
+                const std::wstring wkey = eq == std::wstring::npos ? entry : entry.substr(0, eq);
+                if (EnvLooksLikeWalletSecret(WideToUtf8(wkey.c_str(), static_cast<int>(wkey.size())))) {
+                    continue;
+                }
+            }
+            block.insert(block.end(), entry.begin(), entry.end());
+            block.push_back(L'\0');
+        }
+        FreeEnvironmentStringsW(raw);
+    }
+    const std::wstring watch = L"BTX_HELPER_PARENT_WATCH=1";
+    block.insert(block.end(), watch.begin(), watch.end());
+    block.push_back(L'\0');
+    block.push_back(L'\0');
+    return block;
+}
+#endif
 
 } // namespace
 
@@ -364,9 +451,53 @@ std::string HelperSupervisor::LastHelperLines()
     return util::Join(m_last_lines, std::string{"; "});
 }
 
-void HelperSupervisor::StartHelperLog([[maybe_unused]] int fd)
+#ifdef WIN32
+void HelperSupervisor::StartHelperLogWin(void* read_handle)
 {
-#ifndef WIN32
+    {
+        std::lock_guard<std::mutex> lock(m_log_mu);
+        m_last_lines.clear();
+    }
+    m_log_stop.store(false);
+    m_log_thread = std::thread([this, read_handle] {
+        HANDLE h = static_cast<HANDLE>(read_handle);
+        std::string pending;
+        char buf[1024];
+        while (true) {
+            const bool last_pass = m_log_stop.load();
+            DWORD avail = 0;
+            if (!PeekNamedPipe(h, nullptr, 0, nullptr, &avail, nullptr)) {
+                break;
+            }
+            if (avail == 0) {
+                if (last_pass) break;
+                std::this_thread::sleep_for(std::chrono::milliseconds(50));
+                continue;
+            }
+            DWORD n = 0;
+            const DWORD want = avail < sizeof(buf) ? avail : static_cast<DWORD>(sizeof(buf));
+            if (!ReadFile(h, buf, want, &n, nullptr) || n == 0) break;
+            pending.append(buf, static_cast<size_t>(n));
+            size_t end;
+            while ((end = pending.find('\n')) != std::string::npos) {
+                std::string line = pending.substr(0, end);
+                if (!line.empty() && line.back() == '\r') line.pop_back();
+                LogHelperLine(std::move(line));
+                pending.erase(0, end + 1);
+            }
+            if (pending.size() > sizeof(buf)) {
+                LogHelperLine(std::move(pending));
+                pending.clear();
+            }
+        }
+        if (!pending.empty() && pending.back() == '\r') pending.pop_back();
+        LogHelperLine(std::move(pending));
+        CloseHandle(h);
+    });
+}
+#else
+void HelperSupervisor::StartHelperLog(int fd)
+{
     {
         std::lock_guard<std::mutex> lock(m_log_mu);
         m_last_lines.clear();
@@ -404,8 +535,8 @@ void HelperSupervisor::StartHelperLog([[maybe_unused]] int fd)
         LogHelperLine(std::move(pending));
         ::close(fd);
     });
-#endif
 }
+#endif
 
 void HelperSupervisor::FinishHelperLog()
 {
@@ -542,14 +673,164 @@ bool HelperSupervisor::SpawnLocked(std::string& err)
     m_st.state = HelperState::STARTING;
     return true;
 #else
-    err = "helper spawn is not supported on this platform";
-    return false;
+    if (m_cfg.helper_exe.empty()) {
+        err = "btx-modeld not found next to btxd";
+        return false;
+    }
+    if (!fs::exists(m_cfg.helper_exe)) {
+        err = "btx-modeld missing: " + fs::PathToString(m_cfg.helper_exe);
+        return false;
+    }
+    fs::create_directories(m_cfg.modeldir);
+    fs::create_directories(m_cfg.rpc_socket.parent_path());
+    std::string sock_err;
+    if (!SocketReady(m_cfg.rpc_socket, sock_err, &m_stop)) {
+        if (m_stop.load()) return false;
+        std::error_code rec;
+        std::filesystem::remove(m_cfg.rpc_socket, rec);
+    } else {
+        err = "socket already live";
+        return false;
+    }
+
+    const auto argv_s = BuildHelperArgv(m_cfg);
+    if (ArgvContainsWalletMaterial(argv_s)) {
+        err = "refusing to spawn helper with wallet material in argv";
+        return false;
+    }
+    std::wstring cmdline;
+    for (size_t i = 0; i < argv_s.size(); ++i) {
+        if (i > 0) cmdline.push_back(L' ');
+        cmdline += QuoteWindowsArg(Utf8ToWide(argv_s[i]));
+    }
+    std::vector<wchar_t> cmd_buf(cmdline.begin(), cmdline.end());
+    cmd_buf.push_back(L'\0');
+    auto env_block = BuildSanitizedWindowsEnvBlock();
+
+    FinishHelperLog();
+    SECURITY_ATTRIBUTES pipe_sa{};
+    pipe_sa.nLength = sizeof(pipe_sa);
+    pipe_sa.bInheritHandle = TRUE;
+    HANDLE log_read = nullptr;
+    HANDLE log_write = nullptr;
+    if (!CreatePipe(&log_read, &log_write, &pipe_sa, 0)) {
+        err = strprintf("CreatePipe failed (%lu)", static_cast<unsigned long>(GetLastError()));
+        return false;
+    }
+    SetHandleInformation(log_read, HANDLE_FLAG_INHERIT, 0);
+
+    HANDLE nul_in = CreateFileW(L"NUL", GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, &pipe_sa, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+    HANDLE nul_out = CreateFileW(L"NUL", GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, &pipe_sa, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+
+    // Job object with KILL_ON_JOB_CLOSE ensures btx-modeld.exe never survives
+    // a crashed btxd.exe (Windows equivalent of Linux PR_SET_PDEATHSIG).
+    HANDLE job = CreateJobObjectW(nullptr, nullptr);
+    if (job) {
+        JOBOBJECT_EXTENDED_LIMIT_INFORMATION jeli{};
+        jeli.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+        if (!SetInformationJobObject(job, JobObjectExtendedLimitInformation, &jeli, sizeof(jeli))) {
+            CloseHandle(job);
+            job = nullptr;
+        }
+    }
+
+    STARTUPINFOEXW si{};
+    si.StartupInfo.cb = sizeof(si);
+    si.StartupInfo.dwFlags = STARTF_USESTDHANDLES;
+    const bool has_nul_in = (nul_in && nul_in != INVALID_HANDLE_VALUE);
+    const bool has_nul_out = (nul_out && nul_out != INVALID_HANDLE_VALUE);
+    si.StartupInfo.hStdInput = has_nul_in ? nul_in : GetStdHandle(STD_INPUT_HANDLE);
+    si.StartupInfo.hStdOutput = has_nul_out ? nul_out : log_write;
+    si.StartupInfo.hStdError = log_write;
+
+    // Explicitly limit inherited handles to only the helper's stdio handles so
+    // btxd sockets, debug.log, and atomic-write temp files never leak into btx-modeld.exe.
+    std::vector<HANDLE> allowed_handles;
+    allowed_handles.reserve(3);
+    allowed_handles.push_back(log_write);
+    if (has_nul_in) allowed_handles.push_back(nul_in);
+    if (has_nul_out) allowed_handles.push_back(nul_out);
+
+    SIZE_T attr_size = 0;
+    InitializeProcThreadAttributeList(nullptr, 1, 0, &attr_size);
+    std::vector<unsigned char> attr_buf(attr_size);
+    bool attr_initialized = false;
+    bool attr_configured = false;
+    if (attr_size > 0) {
+        si.lpAttributeList = reinterpret_cast<LPPROC_THREAD_ATTRIBUTE_LIST>(attr_buf.data());
+        attr_initialized = InitializeProcThreadAttributeList(si.lpAttributeList, 1, 0, &attr_size) != 0;
+        if (attr_initialized) {
+            attr_configured = UpdateProcThreadAttribute(
+                si.lpAttributeList,
+                0,
+                PROC_THREAD_ATTRIBUTE_HANDLE_LIST,
+                allowed_handles.data(),
+                allowed_handles.size() * sizeof(HANDLE),
+                nullptr,
+                nullptr) != 0;
+        }
+    }
+
+    PROCESS_INFORMATION pi{};
+    const std::wstring exe_w = m_cfg.helper_exe.wstring();
+    const DWORD create_flags = CREATE_NO_WINDOW | CREATE_UNICODE_ENVIRONMENT |
+                               (attr_configured ? EXTENDED_STARTUPINFO_PRESENT : 0) |
+                               (job ? CREATE_SUSPENDED : 0);
+    const BOOL ok = CreateProcessW(
+        exe_w.c_str(),
+        cmd_buf.data(),
+        nullptr,
+        nullptr,
+        TRUE,
+        create_flags,
+        env_block.data(),
+        nullptr,
+        attr_configured ? &si.StartupInfo : reinterpret_cast<LPSTARTUPINFOW>(&si.StartupInfo),
+        &pi);
+    const DWORD last_err = ok ? 0 : GetLastError();
+    if (attr_initialized) DeleteProcThreadAttributeList(si.lpAttributeList);
+    if (nul_in && nul_in != INVALID_HANDLE_VALUE) CloseHandle(nul_in);
+    if (nul_out && nul_out != INVALID_HANDLE_VALUE) CloseHandle(nul_out);
+    CloseHandle(log_write);
+    if (!ok) {
+        CloseHandle(log_read);
+        if (job) CloseHandle(job);
+        err = strprintf("CreateProcessW failed (%lu)", static_cast<unsigned long>(last_err));
+        return false;
+    }
+    if (job) {
+        if (!AssignProcessToJobObject(job, pi.hProcess)) {
+            // Nested job objects on older Windows or CI sandboxes may disallow
+            // assignment; keep running the child rather than failing startup.
+            CloseHandle(job);
+            job = nullptr;
+        }
+        ResumeThread(pi.hThread);
+    }
+    CloseHandle(pi.hThread);
+    StartHelperLogWin(log_read);
+    m_process_handle = pi.hProcess;
+    m_job_handle = job;
+    m_pid = static_cast<int64_t>(pi.dwProcessId);
+    m_st.pid = m_pid;
+    m_st.managed_by_btxd = true;
+    m_st.state = HelperState::STARTING;
+    return true;
 #endif
 }
 
 void HelperSupervisor::ClearChildLocked()
 {
-#ifdef __linux__
+#ifdef WIN32
+    if (m_process_handle) {
+        CloseHandle(static_cast<HANDLE>(m_process_handle));
+        m_process_handle = nullptr;
+    }
+    if (m_job_handle) {
+        CloseHandle(static_cast<HANDLE>(m_job_handle));
+        m_job_handle = nullptr;
+    }
+#elif defined(__linux__)
     if (m_pidfd >= 0) ::close(m_pidfd);
     m_pidfd = -1;
 #endif
@@ -611,6 +892,33 @@ void HelperSupervisor::RequestStopOwned()
         LogPrintf("model helper: SIGKILL pid=%d failed (%s)\n", static_cast<int>(pid), std::strerror(errno));
     }
     (void)wait_child(0);
+#else
+    int64_t pid = -1;
+    HANDLE proc = nullptr;
+    {
+        std::lock_guard<std::mutex> lock(m_mu);
+        pid = m_pid;
+        proc = static_cast<HANDLE>(m_process_handle);
+    }
+    if (pid <= 0 || !proc) return;
+    if (WaitForSingleObject(proc, 0) == WAIT_OBJECT_0) {
+        std::lock_guard<std::mutex> lock(m_mu);
+        ClearChildLocked();
+        return;
+    }
+    UniValue ignore;
+    std::string err;
+    UniValue params(UniValue::VARR);
+    (void)CallUnixRpc(m_cfg.rpc_socket, "stop", params, ignore, err, nullptr, /*reply_timeout_ms=*/1000, /*check_peer=*/true, pid);
+    if (WaitForSingleObject(proc, 5000) != WAIT_OBJECT_0) {
+        if (!TerminateProcess(proc, 1)) {
+            LogPrintf("model helper: TerminateProcess pid=%lld failed (%lu)\n",
+                      static_cast<long long>(pid), static_cast<unsigned long>(GetLastError()));
+        }
+        WaitForSingleObject(proc, 2000);
+    }
+    std::lock_guard<std::mutex> lock(m_mu);
+    ClearChildLocked();
 #endif
 }
 
@@ -658,6 +966,40 @@ void HelperSupervisor::Loop()
                 std::string reason = "helper exited";
                 if (w == pid && WIFEXITED(status)) reason += strprintf(" with code %d", WEXITSTATUS(status));
                 if (w == pid && WIFSIGNALED(status)) reason += strprintf(" on signal %d", WTERMSIG(status));
+                if (const std::string lines = LastHelperLines(); !lines.empty()) reason += ": " + lines;
+                {
+                    std::lock_guard<std::mutex> lock(m_mu);
+                    if (m_pid == pid) {
+                        ClearChildLocked();
+                        m_st.state = HelperState::FAILED_RETRYING;
+                        ++m_st.restart_count;
+                        m_st.error = reason;
+                        m_st.advertised_host = false;
+                        m_st.public_host_reachable = false;
+                        died = true;
+                    }
+                    fails = m_st.restart_count;
+                }
+                if (died) SetNodeModelHostAdvertised(false);
+            }
+        }
+#else
+        int64_t pid = -1;
+        HANDLE proc = nullptr;
+        {
+            std::lock_guard<std::mutex> lock(m_mu);
+            pid = m_pid;
+            proc = static_cast<HANDLE>(m_process_handle);
+        }
+        if (pid > 0 && proc) {
+            const DWORD w = WaitForSingleObject(proc, 0);
+            if (w == WAIT_OBJECT_0 || w == WAIT_FAILED) {
+                DWORD exit_code = 0;
+                const bool have_code = (w == WAIT_OBJECT_0) && GetExitCodeProcess(proc, &exit_code);
+                bool died = false;
+                FinishHelperLog();
+                std::string reason = "helper exited";
+                if (have_code) reason += strprintf(" with code %lu", static_cast<unsigned long>(exit_code));
                 if (const std::string lines = LastHelperLines(); !lines.empty()) reason += ": " + lines;
                 {
                     std::lock_guard<std::mutex> lock(m_mu);
@@ -783,13 +1125,12 @@ bool HelperSupervisor::Start(std::string& err)
         // START-03: never start a spawn loop that could pick up a packaged substitute.
         return true;
     }
-#ifndef WIN32
     if (const std::string sock = fs::PathToString(m_cfg.rpc_socket);
         !m_cfg.external_socket && sock.size() >= sizeof(sockaddr_un::sun_path)) {
         // UnixRpcListenPath() found no short private directory. The helper
         // could never bind this path, so do not start a loop that respawns
         // it every 15 seconds.
-        err = strprintf("helper socket path %s is %u bytes, over the %u-byte limit; set XDG_RUNTIME_DIR to a private directory or use a shorter -datadir",
+        err = strprintf("helper socket path %s is %u bytes, over the %u-byte limit; use a shorter -datadir or -modelrpcsocket",
                         sock, sock.size(), sizeof(sockaddr_un::sun_path) - 1);
         std::lock_guard<std::mutex> lock(m_mu);
         m_st.state = HelperState::FAILED_RETRYING;
@@ -799,7 +1140,6 @@ bool HelperSupervisor::Start(std::string& err)
         LogPrintf("model helper: %s; monetary node continues\n", err);
         return true;
     }
-#endif
     m_stop.store(false);
     m_thread = std::thread([this] { Loop(); });
     if (m_cfg.required) {

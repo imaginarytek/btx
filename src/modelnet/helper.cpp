@@ -82,6 +82,8 @@
 #include <openssl/bn.h>
 #include <openssl/evp.h>
 #include <openssl/opensslv.h>
+#include <openssl/bio.h>
+#include <openssl/crypto.h>
 #include <openssl/pem.h>
 #include <openssl/rand.h>
 #include <openssl/ssl.h>
@@ -100,6 +102,10 @@
 #include <sys/un.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#ifdef _WIN32
+#include <io.h>
+#include <process.h>
+#endif
 
 #include <algorithm>
 #include <atomic>
@@ -137,6 +143,33 @@
 namespace modelnet {
 
 namespace {
+
+int CloseSock(int fd)
+{
+#ifdef _WIN32
+    return closesocket(static_cast<SOCKET>(fd));
+#else
+    return close(fd);
+#endif
+}
+
+int ClosePipeFd(int fd)
+{
+#ifdef _WIN32
+    return _close(fd);
+#else
+    return close(fd);
+#endif
+}
+
+int UnlinkPath(const char* path)
+{
+#ifdef _WIN32
+    return _unlink(path);
+#else
+    return ::unlink(path);
+#endif
+}
 
 bool StickyWorldWritableDir(const fs::path& dir)
 {
@@ -186,6 +219,185 @@ fs::path RuntimeSockDir()
     return {};
 }
 
+#ifdef _WIN32
+#ifndef SIO_AF_UNIX_GETPEERPID
+#define SIO_AF_UNIX_GETPEERPID _WSAIOR(IOC_VENDOR, 256)
+#endif
+#ifndef IO_REPARSE_TAG_AF_UNIX
+#define IO_REPARSE_TAG_AF_UNIX 0x80000023UL
+#endif
+
+bool EnsureWsaStarted()
+{
+    static std::once_flag once;
+    static bool ok = false;
+    std::call_once(once, [] {
+        WSADATA wsa{};
+        ok = (WSAStartup(MAKEWORD(2, 2), &wsa) == 0);
+    });
+    return ok;
+}
+
+bool GetCurrentUserSidWin(std::vector<unsigned char>& out_sid, std::string& err)
+{
+    HANDLE token = nullptr;
+    if (!OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &token)) {
+        err = "OpenProcessToken failed";
+        return false;
+    }
+    DWORD needed = 0;
+    GetTokenInformation(token, TokenUser, nullptr, 0, &needed);
+    if (needed == 0) {
+        CloseHandle(token);
+        err = "GetTokenInformation size failed";
+        return false;
+    }
+    std::vector<unsigned char> buf(needed);
+    if (!GetTokenInformation(token, TokenUser, buf.data(), needed, &needed)) {
+        CloseHandle(token);
+        err = "GetTokenInformation failed";
+        return false;
+    }
+    CloseHandle(token);
+    auto* user = reinterpret_cast<TOKEN_USER*>(buf.data());
+    const DWORD len = GetLengthSid(user->User.Sid);
+    out_sid.resize(len);
+    if (!CopySid(len, out_sid.data(), user->User.Sid)) {
+        err = "CopySid failed";
+        return false;
+    }
+    return true;
+}
+
+bool BuildCurrentUserOnlySecurityDescriptor(PSECURITY_DESCRIPTOR& out_sd, std::string& err, bool is_directory = false)
+{
+    out_sd = nullptr;
+    std::vector<unsigned char> sid;
+    if (!GetCurrentUserSidWin(sid, err)) return false;
+    LPWSTR sid_str = nullptr;
+    if (!ConvertSidToStringSidW(reinterpret_cast<PSID>(sid.data()), &sid_str) || !sid_str) {
+        err = "ConvertSidToStringSidW failed";
+        return false;
+    }
+    // Protected DACL (disables inherited ACEs) granting FILE_ALL_ACCESS only to current user SID.
+    // Directories must include OICI so SetNamedSecurityInfoW propagates owner access instead of
+    // stripping inherited ACEs from existing child files and subdirectories.
+    std::wstring sddl = is_directory ? L"D:P(A;OICI;FA;;;" : L"D:P(A;;FA;;;";
+    sddl += sid_str;
+    sddl += L")";
+    LocalFree(sid_str);
+    if (!ConvertStringSecurityDescriptorToSecurityDescriptorW(
+            sddl.c_str(), SDDL_REVISION_1, &out_sd, nullptr) || !out_sd) {
+        err = "ConvertStringSecurityDescriptorToSecurityDescriptorW failed";
+        return false;
+    }
+    return true;
+}
+
+bool ApplyOwnerOnlyDaclPathWin(const fs::path& path, std::string& err, bool is_directory = false)
+{
+    PSECURITY_DESCRIPTOR sd = nullptr;
+    if (!BuildCurrentUserOnlySecurityDescriptor(sd, err, is_directory)) return false;
+    BOOL dacl_present = FALSE;
+    BOOL dacl_defaulted = FALSE;
+    PACL dacl = nullptr;
+    if (!GetSecurityDescriptorDacl(sd, &dacl_present, &dacl, &dacl_defaulted) || !dacl_present || !dacl) {
+        LocalFree(sd);
+        err = "GetSecurityDescriptorDacl failed";
+        return false;
+    }
+    std::wstring wpath = path.wstring();
+    const DWORD rc = SetNamedSecurityInfoW(
+        wpath.data(),
+        SE_FILE_OBJECT,
+        DACL_SECURITY_INFORMATION | PROTECTED_DACL_SECURITY_INFORMATION,
+        nullptr, nullptr, dacl, nullptr);
+    LocalFree(sd);
+    if (rc != ERROR_SUCCESS) {
+        err = "SetNamedSecurityInfoW failed";
+        return false;
+    }
+    return true;
+}
+
+bool ApplyOwnerOnlyDaclHandleWin(HANDLE h, std::string& err)
+{
+    PSECURITY_DESCRIPTOR sd = nullptr;
+    if (!BuildCurrentUserOnlySecurityDescriptor(sd, err)) return false;
+    BOOL dacl_present = FALSE;
+    BOOL dacl_defaulted = FALSE;
+    PACL dacl = nullptr;
+    if (!GetSecurityDescriptorDacl(sd, &dacl_present, &dacl, &dacl_defaulted) || !dacl_present || !dacl) {
+        LocalFree(sd);
+        err = "GetSecurityDescriptorDacl failed";
+        return false;
+    }
+    const DWORD rc = SetSecurityInfo(
+        h,
+        SE_FILE_OBJECT,
+        DACL_SECURITY_INFORMATION | PROTECTED_DACL_SECURITY_INFORMATION,
+        nullptr, nullptr, dacl, nullptr);
+    LocalFree(sd);
+    if (rc != ERROR_SUCCESS) {
+        err = "SetSecurityInfo failed";
+        return false;
+    }
+    return true;
+}
+
+bool GetUnixPeerPidWin(int fd, ULONG& out_pid)
+{
+    out_pid = 0;
+    DWORD returned = 0;
+    const int rc = WSAIoctl(
+        static_cast<SOCKET>(fd),
+        SIO_AF_UNIX_GETPEERPID,
+        nullptr, 0,
+        &out_pid, sizeof(out_pid),
+        &returned,
+        nullptr, nullptr);
+    return rc == 0 && returned == sizeof(out_pid) && out_pid != 0;
+}
+
+bool ProcessSidMatchesCurrentUserWin(ULONG pid, std::string& err)
+{
+    std::vector<unsigned char> self_sid;
+    if (!GetCurrentUserSidWin(self_sid, err)) return false;
+    HANDLE proc = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+    if (!proc) {
+        err = "peer process inaccessible";
+        return false;
+    }
+    HANDLE token = nullptr;
+    if (!OpenProcessToken(proc, TOKEN_QUERY, &token)) {
+        CloseHandle(proc);
+        err = "peer token inaccessible";
+        return false;
+    }
+    CloseHandle(proc);
+    DWORD needed = 0;
+    GetTokenInformation(token, TokenUser, nullptr, 0, &needed);
+    if (needed == 0) {
+        CloseHandle(token);
+        err = "peer token size failed";
+        return false;
+    }
+    std::vector<unsigned char> buf(needed);
+    if (!GetTokenInformation(token, TokenUser, buf.data(), needed, &needed)) {
+        CloseHandle(token);
+        err = "peer token query failed";
+        return false;
+    }
+    CloseHandle(token);
+    auto* peer_user = reinterpret_cast<TOKEN_USER*>(buf.data());
+    if (!EqualSid(peer_user->User.Sid, reinterpret_cast<PSID>(self_sid.data()))) {
+        err = "peer sid mismatch";
+        return false;
+    }
+    return true;
+}
+#endif
+
 } // namespace
 
 fs::path UnixRpcListenPath(const fs::path& requested)
@@ -203,16 +415,50 @@ fs::path UnixRpcListenPath(const fs::path& requested)
     if (fs::PathToString(sock).size() >= sizeof(sockaddr_un::sun_path)) return requested;
     return sock;
 #else
-    return requested;
+    const std::string p = fs::PathToString(requested);
+    if (p.size() < sizeof(sockaddr_un::sun_path)) return requested;
+    fs::path base;
+    if (const char* local = std::getenv("LOCALAPPDATA"); local && local[0] != '\0') {
+        base = fs::PathFromString(local) / "btx-md";
+    } else if (const char* tmp = std::getenv("TEMP"); tmp && tmp[0] != '\0') {
+        base = fs::PathFromString(tmp) / "btx-md";
+    }
+    if (base.empty()) return requested;
+    unsigned char digest[32];
+    CSHA256().Write(UCharCast(p.data()), p.size()).Finalize(digest);
+    const fs::path sock = base / fs::PathFromString(HexStr(std::vector<unsigned char>(digest, digest + 8)) + ".sock");
+    if (fs::PathToString(sock).size() >= sizeof(sockaddr_un::sun_path)) return requested;
+    return sock;
 #endif
 }
 
 bool UnixSocketSafeToAdopt(const fs::path& sock, std::string& err)
 {
 #ifdef _WIN32
-    (void)sock;
-    err = "helper Unix RPC is not supported on this platform";
-    return false;
+    err.clear();
+    const std::wstring wsock = sock.wstring();
+    WIN32_FIND_DATAW fd{};
+    HANDLE find = FindFirstFileW(wsock.c_str(), &fd);
+    if (find == INVALID_HANDLE_VALUE) {
+        err = "socket missing";
+        return false;
+    }
+    FindClose(find);
+    // Windows AF_UNIX sockets are stored as reparse points tagged IO_REPARSE_TAG_AF_UNIX.
+    if ((fd.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT) == 0 ||
+        fd.dwReserved0 != IO_REPARSE_TAG_AF_UNIX) {
+        err = "not a socket";
+        return false;
+    }
+    const fs::path parent = sock.parent_path();
+    const DWORD pattr = parent.empty() ? INVALID_FILE_ATTRIBUTES : GetFileAttributesW(parent.wstring().c_str());
+    if (pattr == INVALID_FILE_ATTRIBUTES ||
+        (pattr & FILE_ATTRIBUTE_DIRECTORY) == 0 ||
+        (pattr & FILE_ATTRIBUTE_REPARSE_POINT) != 0) {
+        err = "socket directory unsafe";
+        return false;
+    }
+    return true;
 #else
     err.clear();
     if (LooksLikeTmpFallbackSock(sock) || StickyWorldWritableDir(sock.parent_path())) {
@@ -247,9 +493,13 @@ bool UnixSocketSafeToAdopt(const fs::path& sock, std::string& err)
 bool UnixConnectedPeerIsSelf(int fd, std::string& err)
 {
 #ifdef _WIN32
-    (void)fd;
-    err = "helper peer identity is not supported on this platform";
-    return false;
+    err.clear();
+    ULONG peer_pid = 0;
+    if (!GetUnixPeerPidWin(fd, peer_pid)) {
+        err = "peer pid unavailable";
+        return false;
+    }
+    return ProcessSidMatchesCurrentUserWin(peer_pid, err);
 #else
     err.clear();
 #if defined(SO_PEERCRED)
@@ -431,15 +681,15 @@ bool RunCudaLoader(const fs::path& loader, const fs::path& dir, UniValue& out, s
     }
     const pid_t pid = fork();
     if (pid < 0) {
-        close(pipefd[0]);
-        close(pipefd[1]);
+        ClosePipeFd(pipefd[0]);
+        ClosePipeFd(pipefd[1]);
         err = "fork";
         return false;
     }
     if (pid == 0) {
-        close(pipefd[0]);
+        ClosePipeFd(pipefd[0]);
         if (dup2(pipefd[1], STDOUT_FILENO) < 0) _exit(127);
-        close(pipefd[1]);
+        ClosePipeFd(pipefd[1]);
         CloseWorkerDescriptors();
         const std::string loader_s = fs::PathToString(loader);
         const std::string dir_s = fs::PathToString(dir);
@@ -452,7 +702,7 @@ bool RunCudaLoader(const fs::path& loader, const fs::path& dir, UniValue& out, s
         }
         _exit(127);
     }
-    close(pipefd[1]);
+    ClosePipeFd(pipefd[1]);
     std::string stdout_s;
     char buf[4096];
     ssize_t nread = 0;
@@ -461,7 +711,7 @@ bool RunCudaLoader(const fs::path& loader, const fs::path& dir, UniValue& out, s
         if (stdout_s.find('\n') != std::string::npos) break;
         if (stdout_s.size() > 1024 * 1024) break;
     }
-    close(pipefd[0]);
+    ClosePipeFd(pipefd[0]);
     const size_t nl = stdout_s.find('\n');
     const std::string line = nl == std::string::npos ? stdout_s : stdout_s.substr(0, nl);
     if (!out.read(line) || !out.isObject()) {
@@ -573,15 +823,15 @@ bool MaybeRunInferCmd(const fs::path& checkout, UniValue& result, std::string& e
     }
     const pid_t pid = fork();
     if (pid < 0) {
-        close(pipefd[0]);
-        close(pipefd[1]);
+        ClosePipeFd(pipefd[0]);
+        ClosePipeFd(pipefd[1]);
         err = "infer fork";
         return false;
     }
     if (pid == 0) {
-        close(pipefd[0]);
+        ClosePipeFd(pipefd[0]);
         if (dup2(pipefd[1], STDOUT_FILENO) < 0) _exit(127);
-        close(pipefd[1]);
+        ClosePipeFd(pipefd[1]);
         CloseWorkerDescriptors();
         const std::string exe = cmd;
         const std::string dir_s = fs::PathToString(checkout);
@@ -589,7 +839,7 @@ bool MaybeRunInferCmd(const fs::path& checkout, UniValue& result, std::string& e
         execv(exe.c_str(), const_cast<char* const*>(argv));
         _exit(127);
     }
-    close(pipefd[1]);
+    ClosePipeFd(pipefd[1]);
     std::string stdout_s;
     char buf[4096];
     ssize_t nread = 0;
@@ -597,7 +847,7 @@ bool MaybeRunInferCmd(const fs::path& checkout, UniValue& result, std::string& e
         stdout_s.append(buf, static_cast<size_t>(nread));
         if (stdout_s.size() > 256 * 1024) break;
     }
-    close(pipefd[0]);
+    ClosePipeFd(pipefd[0]);
     int st = 0;
     waitpid(pid, &st, 0);
     const size_t nl = stdout_s.find('\n');
@@ -645,8 +895,8 @@ bool RunGenerateAdapter(const fs::path& exe, const fs::path& dir, const std::str
         return false;
     }
     if (pipe(outpipe) != 0) {
-        close(inpipe[0]);
-        close(inpipe[1]);
+        ClosePipeFd(inpipe[0]);
+        ClosePipeFd(inpipe[1]);
         err = "generate pipe";
         return false;
     }
@@ -657,10 +907,10 @@ bool RunGenerateAdapter(const fs::path& exe, const fs::path& dir, const std::str
 #endif
     const pid_t pid = fork();
     if (pid < 0) {
-        close(inpipe[0]);
-        close(inpipe[1]);
-        close(outpipe[0]);
-        close(outpipe[1]);
+        ClosePipeFd(inpipe[0]);
+        ClosePipeFd(inpipe[1]);
+        ClosePipeFd(outpipe[0]);
+        ClosePipeFd(outpipe[1]);
         err = "generate fork";
         return false;
     }
@@ -674,12 +924,12 @@ bool RunGenerateAdapter(const fs::path& exe, const fs::path& dir, const std::str
         // Failure leaves the child in the helper's group; the timeout then
         // signals the pid directly. Do not skip exec.
         setpgid(0, 0);
-        close(inpipe[1]);
-        close(outpipe[0]);
+        ClosePipeFd(inpipe[1]);
+        ClosePipeFd(outpipe[0]);
         if (dup2(inpipe[0], STDIN_FILENO) < 0) _exit(127);
         if (dup2(outpipe[1], STDOUT_FILENO) < 0) _exit(127);
-        if (inpipe[0] != STDIN_FILENO) close(inpipe[0]);
-        if (outpipe[1] != STDOUT_FILENO) close(outpipe[1]);
+        if (inpipe[0] != STDIN_FILENO) ClosePipeFd(inpipe[0]);
+        if (outpipe[1] != STDOUT_FILENO) ClosePipeFd(outpipe[1]);
         CloseWorkerDescriptors();
         const std::string exe_s = fs::PathToString(exe);
         const std::string dir_s = fs::PathToString(dir);
@@ -689,9 +939,9 @@ bool RunGenerateAdapter(const fs::path& exe, const fs::path& dir, const std::str
         _exit(127);
     }
     setpgid(pid, pid);
-    close(inpipe[0]);
+    ClosePipeFd(inpipe[0]);
     inpipe[0] = -1;
-    close(outpipe[1]);
+    ClosePipeFd(outpipe[1]);
     outpipe[1] = -1;
 
     // The 1 MiB stdout cap still stops an adapter that streams without a newline.
@@ -712,11 +962,11 @@ bool RunGenerateAdapter(const fs::path& exe, const fs::path& dir, const std::str
     set_nonblock(outpipe[0]);
     auto close_parent = [&]() {
         if (inpipe[1] >= 0) {
-            close(inpipe[1]);
+            ClosePipeFd(inpipe[1]);
             inpipe[1] = -1;
         }
         if (outpipe[0] >= 0) {
-            close(outpipe[0]);
+            ClosePipeFd(outpipe[0]);
             outpipe[0] = -1;
         }
     };
@@ -809,7 +1059,7 @@ bool RunGenerateAdapter(const fs::path& exe, const fs::path& dir, const std::str
         if (n == 0) continue;
         off += static_cast<size_t>(n);
     }
-    close(inpipe[1]);
+    ClosePipeFd(inpipe[1]);
     inpipe[1] = -1;
 
     std::string stdout_s;
@@ -847,7 +1097,7 @@ bool RunGenerateAdapter(const fs::path& exe, const fs::path& dir, const std::str
             break;
         }
     }
-    close(outpipe[0]);
+    ClosePipeFd(outpipe[0]);
     outpipe[0] = -1;
     // No complete line: the child is still inside the deadline or already over
     // a limit. Kill and reap now. Waiting out the rest of the window would
@@ -898,20 +1148,20 @@ bool RunLlamaGenerate(const fs::path& exe, const fs::path& gguf, const std::stri
     }
     const pid_t pid = fork();
     if (pid < 0) {
-        close(outpipe[0]);
-        close(outpipe[1]);
+        ClosePipeFd(outpipe[0]);
+        ClosePipeFd(outpipe[1]);
         err = "llama fork";
         return false;
     }
     if (pid == 0) {
-        close(outpipe[0]);
+        ClosePipeFd(outpipe[0]);
         if (dup2(outpipe[1], STDOUT_FILENO) < 0) _exit(127);
         const int nullfd = open("/dev/null", O_WRONLY);
         if (nullfd >= 0) {
             dup2(nullfd, STDERR_FILENO);
-            close(nullfd);
+            ClosePipeFd(nullfd);
         }
-        close(outpipe[1]);
+        ClosePipeFd(outpipe[1]);
         CloseWorkerDescriptors();
         const std::string exe_s = fs::PathToString(exe);
         const std::string m_s = fs::PathToString(gguf);
@@ -922,7 +1172,7 @@ bool RunLlamaGenerate(const fs::path& exe, const fs::path& gguf, const std::stri
         execv(exe_s.c_str(), const_cast<char* const*>(argv));
         _exit(127);
     }
-    close(outpipe[1]);
+    ClosePipeFd(outpipe[1]);
     std::string stdout_s;
     char buf[4096];
     ssize_t nread = 0;
@@ -930,7 +1180,7 @@ bool RunLlamaGenerate(const fs::path& exe, const fs::path& gguf, const std::stri
         stdout_s.append(buf, static_cast<size_t>(nread));
         if (stdout_s.size() > 1024 * 1024) break;
     }
-    close(outpipe[0]);
+    ClosePipeFd(outpipe[0]);
     int st = 0;
     waitpid(pid, &st, 0);
     if (!WIFEXITED(st) || WEXITSTATUS(st) != 0) {
@@ -1050,12 +1300,16 @@ bool ReadJsonFile(const fs::path& path, UniValue& out)
 bool JsonStoreUnreadable(const fs::path& path, UniValue& out)
 {
     std::error_code ec;
-    const bool regular{fs::is_regular_file(path, ec)};
-    if (ec && ec != std::errc::no_such_file_or_directory) {
+    const fs::file_status st{fs::status(path, ec)};
+    if (st.type() == fs::file_type::not_found) {
+        out = UniValue(UniValue::VOBJ);
+        return false;
+    }
+    if (ec) {
         out = UniValue(UniValue::VOBJ);
         return true;
     }
-    if (!regular) {
+    if (!fs::is_regular_file(st)) {
         out = UniValue(UniValue::VOBJ);
         return false;
     }
@@ -1341,7 +1595,7 @@ bool WritePublisherIdentityFiles(const fs::path& dir, const std::vector<unsigned
 
 bool LoadPublisherSecret(const fs::path& dir, const std::string& hexid, std::vector<unsigned char>& sk)
 {
-    std::ifstream skf(fs::PathToString(PublisherSecretPath(dir, hexid)), std::ios::binary);
+    std::ifstream skf(PublisherSecretPath(dir, hexid), std::ios::binary);
     if (!skf) return false;
     sk.assign((std::istreambuf_iterator<char>(skf)), std::istreambuf_iterator<char>());
     // A key file that is not a whole ML-DSA-44 secret key cannot sign.
@@ -1733,12 +1987,12 @@ int ListenTcp(const std::string& bind, std::string& err)
             addr.sin6_addr = in6addr_any;
         } else if (inet_pton(AF_INET6, host.c_str(), &addr.sin6_addr) != 1) {
             err = "bind host";
-            close(fd);
+            CloseSock(fd);
             return -1;
         }
         if (::bind(fd, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) != 0 || listen(fd, 16) != 0) {
             err = "bind/listen failed";
-            close(fd);
+            CloseSock(fd);
             return -1;
         }
     } else {
@@ -1749,12 +2003,12 @@ int ListenTcp(const std::string& bind, std::string& err)
             addr.sin_addr.s_addr = INADDR_ANY;
         } else if (inet_pton(AF_INET, host.c_str(), &addr.sin_addr) != 1) {
             err = "bind host";
-            close(fd);
+            CloseSock(fd);
             return -1;
         }
         if (::bind(fd, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) != 0 || listen(fd, 16) != 0) {
             err = "bind/listen failed";
-            close(fd);
+            CloseSock(fd);
             return -1;
         }
     }
@@ -1765,9 +2019,66 @@ int ListenTcp(const std::string& bind, std::string& err)
 int ListenUnix(fs::path& path, std::string& err)
 {
 #ifdef _WIN32
-    (void)path;
-    err = "helper Unix RPC is not supported on this platform";
-    return -1;
+    if (!EnsureWsaStarted()) {
+        err = "WSAStartup failed";
+        return -1;
+    }
+    const fs::path requested = path;
+    path = UnixRpcListenPath(requested);
+    const std::string p = fs::PathToString(path);
+    if (path != requested) {
+        LogPrintf("btx-modeld: unix RPC path %s is not a private sun_path; listening at %s\n",
+                  fs::PathToString(requested), p);
+    }
+    const fs::path parent = path.parent_path();
+    try {
+        if (!parent.empty()) fs::create_directories(parent);
+    } catch (const fs::filesystem_error&) {
+        err = "unix dir create failed";
+        return -1;
+    }
+    if (parent.empty()) {
+        err = "unix dir missing";
+        return -1;
+    }
+    const DWORD pattr = GetFileAttributesW(parent.wstring().c_str());
+    if (pattr == INVALID_FILE_ATTRIBUTES ||
+        (pattr & FILE_ATTRIBUTE_DIRECTORY) == 0 ||
+        (pattr & FILE_ATTRIBUTE_REPARSE_POINT) != 0) {
+        err = "unix dir not private";
+        return -1;
+    }
+    if (!ApplyOwnerOnlyDaclPathWin(parent, err, /*is_directory=*/true)) {
+        err = "unix dir acl: " + err;
+        return -1;
+    }
+    DeleteFileW(path.wstring().c_str());
+    const SOCKET s = ::socket(AF_UNIX, SOCK_STREAM, 0);
+    if (s == INVALID_SOCKET) {
+        err = strprintf("unix socket failed (%d)", WSAGetLastError());
+        return -1;
+    }
+    sockaddr_un addr{};
+    addr.sun_family = AF_UNIX;
+    if (p.size() >= sizeof(addr.sun_path)) {
+        err = "unix path too long";
+        closesocket(s);
+        return -1;
+    }
+    std::memcpy(addr.sun_path, p.data(), p.size());
+    addr.sun_path[p.size()] = '\0';
+    if (::bind(s, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) != 0) {
+        err = strprintf("unix bind failed (%d)", WSAGetLastError());
+        closesocket(s);
+        return -1;
+    }
+    if (!ApplyOwnerOnlyDaclPathWin(path, err) || ::listen(s, 16) != 0) {
+        if (err.empty()) err = strprintf("unix listen failed (%d)", WSAGetLastError());
+        closesocket(s);
+        DeleteFileW(path.wstring().c_str());
+        return -1;
+    }
+    return static_cast<int>(s);
 #else
     const fs::path requested = path;
     path = UnixRpcListenPath(requested);
@@ -1798,7 +2109,7 @@ int ListenUnix(fs::path& path, std::string& err)
         err = "unix dir not private";
         return -1;
     }
-    ::unlink(p.c_str());
+    UnlinkPath(p.c_str());
     const int fd = ::socket(AF_UNIX, SOCK_STREAM, 0);
     if (fd < 0) {
         err = std::string("unix socket: ") + std::strerror(errno);
@@ -1808,13 +2119,13 @@ int ListenUnix(fs::path& path, std::string& err)
     addr.sun_family = AF_UNIX;
     if (p.size() >= sizeof(addr.sun_path)) {
         err = "unix path too long";
-        close(fd);
+        CloseSock(fd);
         return -1;
     }
     std::strncpy(addr.sun_path, p.c_str(), sizeof(addr.sun_path) - 1);
     if (::bind(fd, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) != 0) {
         err = "unix bind/listen failed";
-        close(fd);
+        CloseSock(fd);
         return -1;
     }
     // fchmod() on a bound AF_UNIX socket does not reach the path: Linux
@@ -1822,8 +2133,8 @@ int ListenUnix(fs::path& path, std::string& err)
     // mode on the path; the 0700 parent stays the access check.
     if (::chmod(p.c_str(), 0600) != 0 || listen(fd, 16) != 0) {
         err = "unix socket mode";
-        close(fd);
-        ::unlink(p.c_str());
+        CloseSock(fd);
+        UnlinkPath(p.c_str());
         return -1;
     }
     return fd;
@@ -1949,7 +2260,7 @@ struct Pq1Session {
             ssl = nullptr;
         }
         if (fd >= 0) {
-            close(fd);
+            CloseSock(fd);
             fd = -1;
         }
         transferred = 0;
@@ -7981,7 +8292,11 @@ bool DispatchHelperRpc(ModelCatalog& cat, const UniValue& request, UniValue& res
         result.pushKV("active_transfers", g_runtime.active_transfers);
         result.pushKV("helper_managed_by_btxd", false);
         result.pushKV("helper_state", "READY");
+#ifdef _WIN32
+        result.pushKV("helper_pid", static_cast<int>(_getpid()));
+#else
         result.pushKV("helper_pid", static_cast<int>(getpid()));
+#endif
         result.pushKV("helper_restart_count", 0);
         result.pushKV("propagation", PolicyToJson(cat.Policy()));
         result.pushKV("capabilities", CapabilitiesObject());
@@ -12282,15 +12597,65 @@ bool DispatchHelperRpc(ModelCatalog& cat, const UniValue& request, UniValue& res
 }
 
 namespace {
-// Write a PEM object to `path` through a 0600 file created for it, so key
-// material is never readable by others, not even between open and chmod.
+// Write a PEM object to `path` through a 0600 (POSIX) or owner-only DACL
+// (Windows) file created for it, so key material is never readable by others,
+// not even between open and chmod. Uses an in-memory OpenSSL BIO so no CRT
+// FILE* ever crosses the OpenSSL DLL boundary (avoiding Windows OPENSSL_Applink).
 template <typename Writer>
 bool WritePrivatePem(const fs::path& path, Writer&& write)
 {
+    std::unique_ptr<BIO, decltype(&BIO_free)> bio(BIO_new(BIO_s_mem()), BIO_free);
+    if (!bio || !write(bio.get())) return false;
+    char* data = nullptr;
+    const long len = BIO_get_mem_data(bio.get(), &data);
+    if (!data || len <= 0) return false;
+    struct CleanseGuard {
+        char* ptr;
+        size_t n;
+        ~CleanseGuard()
+        {
+            if (ptr && n > 0) OPENSSL_cleanse(ptr, n);
+        }
+    } cleanse{data, static_cast<size_t>(len)};
+
 #ifdef _WIN32
-    // Do not create or truncate a private key without a native ACL contract.
-    (void)path; (void)write;
-    return false;
+    std::string acl_err;
+    PSECURITY_DESCRIPTOR sd = nullptr;
+    if (!BuildCurrentUserOnlySecurityDescriptor(sd, acl_err)) return false;
+    SECURITY_ATTRIBUTES sa{};
+    sa.nLength = sizeof(sa);
+    sa.lpSecurityDescriptor = sd;
+    sa.bInheritHandle = FALSE;
+    HANDLE h = CreateFileW(
+        path.wstring().c_str(),
+        GENERIC_WRITE | WRITE_DAC,
+        0,
+        &sa,
+        CREATE_ALWAYS,
+        FILE_ATTRIBUTE_NORMAL | FILE_FLAG_OPEN_REPARSE_POINT,
+        nullptr);
+    LocalFree(sd);
+    if (h == INVALID_HANDLE_VALUE) return false;
+    BY_HANDLE_FILE_INFORMATION info{};
+    if (!GetFileInformationByHandle(h, &info) ||
+        (info.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT) != 0 ||
+        !ApplyOwnerOnlyDaclHandleWin(h, acl_err)) {
+        CloseHandle(h);
+        return false;
+    }
+    size_t off = 0;
+    const size_t total = static_cast<size_t>(len);
+    bool ok = true;
+    while (off < total) {
+        const DWORD chunk = static_cast<DWORD>(std::min<size_t>(total - off, 1U << 20));
+        DWORD written = 0;
+        if (!WriteFile(h, data + off, chunk, &written, nullptr) || written == 0) {
+            ok = false;
+            break;
+        }
+        off += written;
+    }
+    return CloseHandle(h) != 0 && ok;
 #else
     const int fd = ::open(fs::PathToString(path).c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0600);
     if (fd < 0) return false;
@@ -12298,13 +12663,23 @@ bool WritePrivatePem(const fs::path& path, Writer&& write)
         ::close(fd);
         return false;
     }
-    FILE* f = ::fdopen(fd, "w");
-    if (!f) {
-        ::close(fd);
-        return false;
+    size_t off = 0;
+    const size_t total = static_cast<size_t>(len);
+    bool ok = true;
+    while (off < total) {
+        const ssize_t n = ::write(fd, data + off, total - off);
+        if (n < 0) {
+            if (errno == EINTR) continue;
+            ok = false;
+            break;
+        }
+        if (n == 0) {
+            ok = false;
+            break;
+        }
+        off += static_cast<size_t>(n);
     }
-    const bool ok = write(f);
-    return std::fclose(f) == 0 && ok;
+    return ::close(fd) == 0 && ok;
 #endif
 }
 } // namespace
@@ -12360,8 +12735,8 @@ bool EnsureMlDsaTlsFiles(const fs::path& cert, const fs::path& key, std::string&
     // identity every peer has stored for this host).
     const fs::path key_tmp = fs::PathFromString(fs::PathToString(key) + ".tmp");
     const fs::path cert_tmp = fs::PathFromString(fs::PathToString(cert) + ".tmp");
-    if (!WritePrivatePem(key_tmp, [&](FILE* f) { return PEM_write_PrivateKey(f, pkey.get(), nullptr, nullptr, 0, nullptr, nullptr) == 1; }) ||
-        !WritePrivatePem(cert_tmp, [&](FILE* f) { return PEM_write_X509(f, x.get()) == 1; })) {
+    if (!WritePrivatePem(key_tmp, [&](BIO* bio) { return PEM_write_bio_PrivateKey(bio, pkey.get(), nullptr, nullptr, 0, nullptr, nullptr) == 1; }) ||
+        !WritePrivatePem(cert_tmp, [&](BIO* bio) { return PEM_write_bio_X509(bio, x.get()) == 1; })) {
         std::error_code ec;
         fs::remove(key_tmp, ec);
         fs::remove(cert_tmp, ec);
@@ -13499,7 +13874,15 @@ bool HelperRefusalFromError(const std::string& err, std::string& code, std::stri
 
 static bool UnixConnectedPeerMatchesPid(int fd, int64_t expected_pid, std::string& err)
 {
-#ifndef _WIN32
+#ifdef _WIN32
+    ULONG peer_pid = 0;
+    std::string sid_err;
+    if (GetUnixPeerPidWin(fd, peer_pid) &&
+        static_cast<int64_t>(peer_pid) == expected_pid &&
+        ProcessSidMatchesCurrentUserWin(peer_pid, sid_err)) {
+        return true;
+    }
+#else
 #if defined(__linux__) && defined(SO_PEERCRED)
     struct ucred peer {};
     socklen_t len = sizeof(peer);
@@ -13520,22 +13903,29 @@ static bool UnixConnectedPeerMatchesPid(int fd, int64_t expected_pid, std::strin
 bool CallUnixRpc(const fs::path& socket_path, const std::string& method, const UniValue& params, UniValue& result, std::string& err, std::atomic<bool>* stop, int reply_timeout_ms, bool check_peer, int64_t expected_peer_pid)
 {
 #ifdef _WIN32
-    (void)stop; (void)reply_timeout_ms; (void)check_peer; (void)expected_peer_pid;
-    (void)socket_path; (void)method; (void)params; (void)result;
-    err = "helper Unix RPC is not supported on this platform";
-    return false;
+    if (!EnsureWsaStarted()) {
+        err = "WSAStartup failed";
+        return false;
+    }
+    const SOCKET s = ::socket(AF_UNIX, SOCK_STREAM, 0);
+    if (s == INVALID_SOCKET) {
+        err = "unix socket";
+        return false;
+    }
+    const int fd = static_cast<int>(s);
 #else
     const int fd = ::socket(AF_UNIX, SOCK_STREAM, 0);
     if (fd < 0) {
         err = "unix socket";
         return false;
     }
+#endif
     sockaddr_un addr{};
     addr.sun_family = AF_UNIX;
     const std::string p = fs::PathToString(UnixRpcListenPath(socket_path));
     if (p.size() >= sizeof(addr.sun_path)) {
         err = "unix path too long";
-        close(fd);
+        CloseSock(fd);
         return false;
     }
     std::strncpy(addr.sun_path, p.c_str(), sizeof(addr.sun_path) - 1);
@@ -13544,7 +13934,7 @@ bool CallUnixRpc(const fs::path& socket_path, const std::string& method, const U
         const int flags = fcntl(fd, F_GETFL, 0);
         if (flags < 0 || fcntl(fd, F_SETFL, flags | O_NONBLOCK) != 0) {
             err = "unix nonblocking";
-            close(fd);
+            CloseSock(fd);
             return false;
         }
     }
@@ -13558,12 +13948,12 @@ bool CallUnixRpc(const fs::path& socket_path, const std::string& method, const U
     }
     if (!ready) {
         err = "helper unix connect failed (btx-modeld not running)";
-        close(fd);
+        CloseSock(fd);
         return false;
     }
     if ((expected_peer_pid > 0 && !UnixConnectedPeerMatchesPid(fd, expected_peer_pid, err)) ||
         (check_peer && !UnixConnectedPeerIsSelf(fd, err))) {
-        close(fd);
+        CloseSock(fd);
         return false;
     }
     UniValue req(UniValue::VOBJ);
@@ -13579,27 +13969,31 @@ bool CallUnixRpc(const fs::path& socket_path, const std::string& method, const U
             const auto left = std::chrono::duration_cast<std::chrono::milliseconds>(
                 deadline - std::chrono::steady_clock::now());
             if (left.count() <= 0 || !WaitFd(fd, true, static_cast<int>(left.count()), stop, err)) {
-                close(fd);
+                CloseSock(fd);
                 return false;
             }
-            const ssize_t n = ::send(fd, wire.data() + sent, wire.size() - sent, 0);
+            const ssize_t n = send(fd, wire.data() + sent, wire.size() - sent, 0);
             if (n > 0) {
                 sent += static_cast<size_t>(n);
             } else if (n == 0 || (errno != EINTR && errno != EAGAIN && errno != EWOULDBLOCK)) {
                 err = "unix write";
-                close(fd);
+                CloseSock(fd);
                 return false;
             }
         }
-    } else if (::send(fd, wire.data(), wire.size(), 0) < 0) {
+    } else if (send(fd, wire.data(), wire.size(), 0) < 0) {
         err = "unix write";
-        close(fd);
+        CloseSock(fd);
         return false;
     }
+#ifdef _WIN32
+    ::shutdown(static_cast<SOCKET>(fd), SD_SEND);
+#else
     ::shutdown(fd, SHUT_WR);
+#endif
     const int timeout_ms = reply_timeout_ms > 0 ? reply_timeout_ms : UnixRpcReplyTimeoutMs(method);
     const std::string raw = RecvUntil(fd, MAX_UNIX_RPC_REPLY, stop, timeout_ms);
-    close(fd);
+    CloseSock(fd);
     UniValue reply;
     if (!reply.read(raw) || !reply.isObject()) {
         err = "helper reply json";
@@ -13611,7 +14005,6 @@ bool CallUnixRpc(const fs::path& socket_path, const std::string& method, const U
     }
     result = reply["result"];
     return true;
-#endif
 }
 
 namespace {
@@ -13623,16 +14016,16 @@ int ConnectTcpTimed(const addrinfo* ai, int timeout_ms)
     if (fd < 0) return -1;
     const int flags = fcntl(fd, F_GETFL, 0);
     if (flags < 0) {
-        close(fd);
+        CloseSock(fd);
         return -1;
     }
     if (fcntl(fd, F_SETFL, flags | O_NONBLOCK) != 0) {
-        close(fd);
+        CloseSock(fd);
         return -1;
     }
     const int rc = ::connect(fd, ai->ai_addr, ai->ai_addrlen);
     if (rc != 0 && errno != EINPROGRESS) {
-        close(fd);
+        CloseSock(fd);
         return -1;
     }
     if (rc != 0) {
@@ -13641,13 +14034,13 @@ int ConnectTcpTimed(const addrinfo* ai, int timeout_ms)
         pfd.events = POLLOUT;
         const int pr = poll(&pfd, 1, timeout_ms);
         if (pr <= 0) {
-            close(fd);
+            CloseSock(fd);
             return -1;
         }
         int soerr = 0;
         socklen_t elen = sizeof(soerr);
         if (getsockopt(fd, SOL_SOCKET, SO_ERROR, &soerr, &elen) != 0 || soerr != 0) {
-            close(fd);
+            CloseSock(fd);
             return -1;
         }
     }
@@ -13716,7 +14109,7 @@ void HandleUnixFd(int cfd, ModelCatalog& cat, std::atomic<bool>* stop)
     }
     const std::string out = reply.write() + "\n";
     ::send(cfd, out.data(), out.size(), 0);
-    close(cfd);
+    CloseSock(cfd);
 }
 
 /** Where a served PQ1 connection is, for a hand-over of its worker. */
@@ -13749,7 +14142,7 @@ void HandlePq1Fd(int cfd, ModelCatalog& cat, Pq1Context& pq, std::atomic<bool>* 
     SetPq1SocketOpts(cfd, true);
     SSL* ssl = SSL_new(static_cast<SSL_CTX*>(pq.SslCtx()));
     if (!ssl) {
-        close(cfd);
+        CloseSock(cfd);
         return;
     }
     SSL_set_fd(ssl, cfd);
@@ -13759,7 +14152,7 @@ void HandlePq1Fd(int cfd, ModelCatalog& cat, Pq1Context& pq, std::atomic<bool>* 
         // A handshake this side cut short is not the peer's failure.
         if (!(stop && stop->load())) CountUnauthAndBump(netgroup);
         SSL_free(ssl);
-        close(cfd);
+        CloseSock(cfd);
         return;
     }
     NegotiatedPq1 n;
@@ -13768,7 +14161,7 @@ void HandlePq1Fd(int cfd, ModelCatalog& cat, Pq1Context& pq, std::atomic<bool>* 
         CountUnauthAndBump(netgroup);
         SSL_shutdown(ssl);
         SSL_free(ssl);
-        close(cfd);
+        CloseSock(cfd);
         return;
     }
     Digest48 pin;
@@ -13776,13 +14169,13 @@ void HandlePq1Fd(int cfd, ModelCatalog& cat, Pq1Context& pq, std::atomic<bool>* 
         CountUnauthAndBump(netgroup);
         SSL_shutdown(ssl);
         SSL_free(ssl);
-        close(cfd);
+        CloseSock(cfd);
         return;
     }
     if (!pq.AuthorizeSession(ssl, "", err)) {
         CountUnauthAndBump(netgroup);
         SSL_free(ssl);
-        close(cfd);
+        CloseSock(cfd);
         return;
     }
     (void)pinfile;
@@ -14001,7 +14394,7 @@ void HandlePq1Fd(int cfd, ModelCatalog& cat, Pq1Context& pq, std::atomic<bool>* 
                         break;
                     }
                 }
-                close(dfd);
+                CloseSock(dfd);
             }
             nresp.relay_conn.reset();
             {
@@ -14013,7 +14406,7 @@ void HandlePq1Fd(int cfd, ModelCatalog& cat, Pq1Context& pq, std::atomic<bool>* 
     }
     SSL_shutdown(ssl);
     SSL_free(ssl);
-    close(cfd);
+    CloseSock(cfd);
 }
 
 struct WorkerJob {
@@ -14464,6 +14857,12 @@ static void TryPreserveRareTick(ModelCatalog& cat, Pq1Context& pq, const fs::pat
 
 int RunModelDaemon(HelperConfig cfg, std::atomic<bool>* stop)
 {
+#ifdef _WIN32
+    if (!EnsureWsaStarted()) {
+        std::cerr << "btx-modeld: WSAStartup failed\n";
+        return 1;
+    }
+#endif
 #if defined(__linux__)
     // btxd sets this when it spawns the helper. If btxd crashes, the kernel
     // delivers SIGTERM so the helper does not keep the model port.
@@ -14680,7 +15079,7 @@ int RunModelDaemon(HelperConfig cfg, std::atomic<bool>* stop)
             // Readable with nothing to peek: the peer has closed, or the socket failed.
             if ((readable && ::recv(it->fd, &b, 1, MSG_PEEK) <= 0) ||
                 now - it->accepted >= std::chrono::milliseconds(PQ1_HANDSHAKE_MS)) {
-                close(it->fd);
+                CloseSock(it->fd);
                 GlobalConnLimits().ReleaseInbound(it->netgroup);
                 it = pq1_jobs.erase(it);
                 continue;
@@ -14745,7 +15144,7 @@ int RunModelDaemon(HelperConfig cfg, std::atomic<bool>* stop)
         if (!donor) return false;
         for (auto it = pq1_jobs.rbegin(); it != pq1_jobs.rend(); ++it) {
             if (it->netgroup != *donor) continue;
-            close(it->fd);
+            CloseSock(it->fd);
             GlobalConnLimits().ReleaseInbound(it->netgroup);
             pq1_jobs.erase(std::next(it).base());
             return true;
@@ -14924,7 +15323,7 @@ int RunModelDaemon(HelperConfig cfg, std::atomic<bool>* stop)
                 WorkerJob job;
                 job.fd = c;
                 job.unix_rpc = true;
-                if (!enqueue_unix(job)) close(c);
+                if (!enqueue_unix(job)) CloseSock(c);
             }
         }
         if (tcp_fd >= 0 && (fds[1].revents & POLLIN)) {
@@ -14934,11 +15333,11 @@ int RunModelDaemon(HelperConfig cfg, std::atomic<bool>* stop)
             if (c >= 0) {
                 const uint32_t ng = Ipv4Netgroup(reinterpret_cast<sockaddr*>(&peer), plen);
                 if (UnauthCount(ng) >= PQ1_UNAUTH_HANDSHAKE_LIMIT) {
-                    close(c);
+                    CloseSock(c);
                     continue;
                 }
                 if (!GlobalConnLimits().TryInbound(ng) && !(pq1_make_room(ng) && GlobalConnLimits().TryInbound(ng))) {
-                    close(c);
+                    CloseSock(c);
                     continue;
                 }
                 WorkerJob job;
@@ -14957,7 +15356,7 @@ int RunModelDaemon(HelperConfig cfg, std::atomic<bool>* stop)
                 job.accepted = std::chrono::steady_clock::now();
                 if (!enqueue_pq1(job)) {
                     GlobalConnLimits().ReleaseInbound(ng);
-                    close(c);
+                    CloseSock(c);
                 }
             }
         }
@@ -14979,10 +15378,10 @@ int RunModelDaemon(HelperConfig cfg, std::atomic<bool>* stop)
     g_native_lan_enabled.store(false);
     JoinRetrieveJobs();
     g_socks5_interrupt.reset();
-    close(unix_fd);
-    if (tcp_fd >= 0) close(tcp_fd);
+    CloseSock(unix_fd);
+    if (tcp_fd >= 0) CloseSock(tcp_fd);
     ReleaseModelPortMap(g_swarm.nat);
-    ::unlink(fs::PathToString(cfg.rpc_socket).c_str());
+    UnlinkPath(fs::PathToString(cfg.rpc_socket).c_str());
     return 0;
 }
 
