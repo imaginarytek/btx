@@ -116,6 +116,27 @@ ar::DualAlgAirProof ToyDualProof(
     return proved.proof;
 }
 
+bus::SameTraceComposition WithLegacyShaAirLambda(
+    const bus::SameTraceComposition& composition,
+    const ar::DualAlgAirProof& child,
+    const uint256& child_seed)
+{
+    bus::SameTraceComposition out = composition;
+    if (!out.lane_pis.empty()) {
+        const auto& pi0 = out.lane_pis[0];
+        const uint256 sha_digest = aq::AirChallengeDigest(
+            child_seed, "airq_lambda", {child.trace_commit},
+            {pi0.child_n_rows, pi0.child_quotient_len,
+             pi0.child_w});
+        const gf::Fp3 sha_lambda =
+            gf::FromChallengeBytes3(sha_digest.begin());
+        for (auto& lane_pi : out.lane_pis) {
+            lane_pi.air_lambda = sha_lambda;
+        }
+    }
+    return out;
+}
+
 size_t ProofBytes(
     const aq::AirQuotientProof<gf::Fp3, ParentB3>& proof)
 {
@@ -1204,9 +1225,39 @@ BOOST_AUTO_TEST_CASE(
             bus::TranscriptScope::FullTranscript, {});
     BOOST_REQUIRE_MESSAGE(full.valid, full.note);
 
+    bus::SameTraceComposition sha_full = full;
+    if (aq::kAirChallengeP2Activated) {
+        const bus::V5ShaProducedFeedbackComposition p2_refused =
+            bus::BuildV5ShaProducedFeedbackComposition(
+                full, child_seed);
+        BOOST_CHECK(!p2_refused.valid);
+        BOOST_CHECK_EQUAL(
+            p2_refused.note,
+            "stage3:v5_v6_bus:sha_feedback:"
+            "air_lambda_sha:p2_active");
+
+        bus::SameTraceComposition forged_full = full;
+        for (auto& lane_pi : forged_full.lane_pis) {
+            lane_pi.air_lambda =
+                gf::Add(lane_pi.air_lambda, gf::Fp3::One());
+        }
+        const bus::V5ShaProducedFeedbackComposition
+            forged_refused =
+                bus::BuildV5ShaProducedFeedbackComposition(
+                    forged_full, child_seed);
+        BOOST_CHECK(!forged_refused.valid);
+        BOOST_CHECK_EQUAL(
+            forged_refused.note,
+            "stage3:v5_v6_bus:sha_feedback:"
+            "air_lambda_sha:native_value");
+
+        sha_full = WithLegacyShaAirLambda(
+            full, child, child_seed);
+    }
+
     const bus::V5ShaProducedFeedbackComposition produced =
         bus::BuildV5ShaProducedFeedbackComposition(
-            full, child_seed);
+            sha_full, child_seed);
     BOOST_REQUIRE_MESSAGE(produced.valid, produced.note);
     BOOST_CHECK_EQUAL(
         produced.committed_same_trace_feedback_alias_cells,
@@ -3437,13 +3488,31 @@ BOOST_AUTO_TEST_CASE(
     const uint256 child_seed = Seed(64);
     const auto child =
         ToyDualProof(child_cs, child_seed);
-    const auto full =
+    const auto live_full =
         bus::BuildSameTraceComposition(
             child_cs, child, child_seed,
             PublicBoundary(),
             bus::TranscriptScope::FullTranscript,
             {});
-    BOOST_REQUIRE_MESSAGE(full.valid, full.note);
+    BOOST_REQUIRE_MESSAGE(live_full.valid, live_full.note);
+    if (aq::kAirChallengeP2Activated) {
+        const auto p2_refused =
+            bus::BuildV5ShaProducedFeedbackComposition(
+                live_full, child_seed);
+        BOOST_CHECK(!p2_refused.valid);
+        BOOST_CHECK_EQUAL(
+            p2_refused.note,
+            "stage3:v5_v6_bus:sha_feedback:"
+            "air_lambda_sha:p2_active");
+        const auto p2_split_refused =
+            bus::ProveV5AirLambdaSplitRapV1(
+                live_full, child_seed);
+        BOOST_CHECK(!p2_split_refused.valid);
+    }
+    const auto full = aq::kAirChallengeP2Activated
+        ? WithLegacyShaAirLambda(
+              live_full, child, child_seed)
+        : live_full;
     const auto plan =
         bus::BuildV5FullTranscriptWitnessShardPlan(
             full, child, child_seed);

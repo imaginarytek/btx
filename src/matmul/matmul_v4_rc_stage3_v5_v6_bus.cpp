@@ -678,13 +678,25 @@ AirLambdaShaPrefix BuildAirLambdaShaPrefix(
     const auto& pi = composition.lane_pis[0];
     const std::vector<uint8_t> preimage =
         AirLambdaPreimage(pi, child_fs_seed);
+    const uint256 trace_root =
+        Fri3AlgDigestToUint256(pi.rt_root);
+    const std::vector<uint32_t> extra{
+        pi.child_n_rows, pi.child_quotient_len, pi.child_w};
     const uint256 native_digest = aq::AirChallengeDigest(
-        child_fs_seed, "airq_lambda",
-        {Fri3AlgDigestToUint256(pi.rt_root)},
-        {pi.child_n_rows, pi.child_quotient_len, pi.child_w});
+        child_fs_seed, "airq_lambda", {trace_root}, extra);
     if (!gf::Eq(
             pi.air_lambda,
             gf::FromChallengeBytes3(native_digest.begin()))) {
+        if (aq::kAirChallengeP2Activated) {
+            const uint256 p2_digest = aq::AirChallengeDigestP2(
+                child_fs_seed, "airq_lambda", {trace_root}, extra);
+            if (gf::Eq(
+                    pi.air_lambda,
+                    gf::FromChallengeBytes3(p2_digest.begin()))) {
+                out.note = "air_lambda_sha:p2_active";
+                return out;
+            }
+        }
         out.note = "air_lambda_sha:native_value";
         return out;
     }
