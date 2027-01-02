@@ -760,7 +760,17 @@ void Service::HarvestLocked() {
                     }
                 }
             } else if (event.kind == worker::EventKind::RESULT && lease.state == LeaseState::Running && !lease.recovery_required && IsZero(lease.result_id)) {
-                auto fields = LeaseFields(lease); fields["evidence_digest"] = event.event_id; fields["output_digest"] = event.output_digest; fields["output_hex"] = event.output_hex;
+                auto fields = LeaseFields(lease);
+                if (!m_ledger.HasMeterRoom()) {
+                    // A result that does not fit would fence the service and leave
+                    // the lease open. End this job while its closing records fit.
+                    fields["fault_code"] = "RESOURCE_EXHAUSTED"; fields["last_receipt_id"] = Hex(lease.last_receipt_id);
+                    Sign(Kind::Fault, lease.requester, std::move(fields), MAX_ACTIVE_MS);
+                    CancelWorkerIfPresent(m_worker.get(), snapshot.binding.job_id);
+                    m_harvested[job_id] = event.sequence;
+                    continue;
+                }
+                fields["evidence_digest"] = event.event_id; fields["output_digest"] = event.output_digest; fields["output_hex"] = event.output_hex;
                 fields["output_size_bytes"] = std::to_string(event.output_hex.size() / 2); fields["result_class"] = "BATCH_CPU";
                 Sign(Kind::Result, lease.requester, std::move(fields), MAX_ACTIVE_MS);
             } else if (event.kind == worker::EventKind::RESULT && lease.state == LeaseState::Paused && !lease.recovery_required && IsZero(lease.result_id)) {

@@ -454,6 +454,49 @@ struct Suite {
         const auto rebuilt=counts();service->Stop();
         Check(rebuilt==live,"supervisor fault outcome matches after restart rebuild");
     }
+    // A RESULT arriving once record count reaches record_limit must fault the
+    // lease using the safety reserve instead of fencing the service.
+    void VerifyResultAtRecordQuotaFaultsWithoutFencing(){
+        service->Stop();service.reset();
+        config.ledger.max_records=16;
+        service=std::make_unique<Service>(crypto,config);
+        auto policy=Object({{"hosting_enabled",true},{"draining",false},{"capacity_slots",1},{"per_requester_slots",1},{"max_active_ms",2000},{"price_atoms_per_hour","3600000"},{"region","LOCAL_QUALIFICATION"}});
+        const auto installed=Call("setcomputenetpolicy",policy,owner_caller);
+        const auto published=Call("publishcomputenetoffer",Object({}),owner_caller);
+        const auto offer=FromJson(published);
+        worker::CpuWorkload workload;workload.dimension=16;workload.iterations=1;workload.seed=99;
+        const auto input=worker::InputDigest(*provider,workload);
+        const auto quote_json=Call("quotecomputenetlease",Object({{"offer_id",Hex(crypto->RecordId(offer))},{"requester_identity",Hex(buyer_id)},{"max_active_ms",2000},{"slots",1},{"max_atoms","2000"},{"artifact_digest",config.worker_sha256},{"input_digest",input}}));
+        const auto quote=FromJson(quote_json);const auto qid=crypto->RecordId(quote);
+        const auto lid=Named("result-quota-lease"),attempt=Named("result-quota-attempt"),job=Named("result-quota-job");
+        const auto mandate=Sign(Kind::Mandate,{{"asset","BTX"},{"max_active_ms","2000"},{"max_atoms","2000"},{"provider_identity",Hex(provider_id)},{"quote_id",Hex(qid)},{"requester_identity",Hex(buyer_id)},{"revocation_epoch","0"},{"slots","1"}},owner);
+        const auto reservation=Sign(Kind::Reservation,{{"attempt_id",Hex(attempt)},{"idempotency_key",Hex(lid)},{"lease_id",Hex(lid)},{"mandate_id",Hex(crypto->RecordId(mandate))},{"quote_id",Hex(qid)}},buyer);
+        Call("reservecomputenetlease",Object({{"mandate_hex",Hex(EncodeEnvelope(mandate))},{"reservation_hex",Hex(EncodeEnvelope(reservation))}}));
+        const auto fields=Fields{{"artifact_digest",config.worker_sha256},{"attempt_id",Hex(attempt)},{"data_class","PUBLIC"},{"input_digest",input},{"job_id",Hex(job)},{"lease_id",Hex(lid)},{"max_output_bytes","4096"},{"policy_digest",installed["policy_digest"].get_str()},{"quote_id",Hex(qid)},{"runtime_profile",worker::CPU_ENGINE},{"workload_dimension","16"},{"workload_iterations","1"},{"workload_seed","99"}};
+        Call("startcomputenetjob",Object({{"envelope_hex",Hex(EncodeEnvelope(Sign(Kind::Job,fields,buyer)))}}));
+        Envelope ready;bool found=false;for(const auto& e:Receipts(lid))if(e.kind==Kind::Ready){ready=e;found=true;}Check(found,"readiness receipt exists before record quota fill");
+        // Fill non-safety records up to record_limit - 1 (13) so Start lands on record_limit (14).
+        while(Call("getcomputenetstatus",Object({}))["records"].getInt<std::uint64_t>()<13){
+            Call("publishcomputenetoffer",Object({}),owner_caller);
+        }
+        const auto start=Sign(Kind::Start,{{"attempt_id",Hex(attempt)},{"job_id",Hex(job)},{"lease_id",Hex(lid)},{"meter_epoch",Field(ready.fields,"meter_epoch")},{"ready_id",Hex(crypto->RecordId(ready))}},buyer);
+        Call("startcomputenetjob",Object({{"envelope_hex",Hex(EncodeEnvelope(start))}}));
+        UniValue lease;
+        const auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(15);
+        do{lease=Call("getcomputenetlease",Object({{"lease_id",Hex(lid)}}));if(lease["state"].get_str()=="CLOSED")break;std::this_thread::sleep_for(std::chrono::milliseconds(15));}while(std::chrono::steady_clock::now()<deadline);
+        const auto status=Call("getcomputenetstatus",Object({}));
+        Check(status["status"].get_str()=="READY",(std::string("RESULT at record quota must not fence service: ")+status.write()).c_str());
+        Check(lease["state"].get_str()=="CLOSED"&&lease["physical_stop_confirmed"].get_bool(),"RESULT at record quota closes lease cleanly");
+        std::size_t faults=0,results=0;
+        for(const auto& e:Receipts(lid)){
+            if(e.kind==Kind::Fault&&Field(e.fields,"fault_code")=="RESOURCE_EXHAUSTED")++faults;
+            if(e.kind==Kind::Result)++results;
+        }
+        Check(faults==1&&results==0,"RESULT at record quota signs one RESOURCE_EXHAUSTED fault and no result");
+        service->Stop();service.reset();service=std::make_unique<Service>(crypto,config);
+        Check(Call("getcomputenetstatus",Object({}))["status"].get_str()=="READY","service restarts cleanly beside a record-quota-exhausted ledger");
+        service->Stop();
+    }
 };
 } // namespace
 int main(int argc,char** argv){if(argc<2||argc>3){std::cerr<<"usage: computenet_service_tests /absolute/btx-computed [fresh-evidence-directory]\n";return 2;}
@@ -471,6 +514,7 @@ int main(int argc,char** argv){if(argc<2||argc>3){std::cerr<<"usage: computenet_
         Suite policy_suite(argv[1],"");policy_suite.VerifyRefusedPolicyKeepsWorker();
         Suite outcome_suite(argv[1],"");outcome_suite.VerifyOutcomeAfterRestart();
         Suite supervisor_fault_suite(argv[1],"");supervisor_fault_suite.VerifySupervisorFaultRecordsFaulted();
+        Suite result_quota_suite(argv[1],"");result_quota_suite.VerifyResultAtRecordQuotaFaultsWithoutFencing();
         return 0;
     }catch(const std::exception& e){std::cerr<<"FAIL computenet_service_native: "<<e.what()<<'\n';return 1;}
 #endif

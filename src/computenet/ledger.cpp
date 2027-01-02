@@ -216,6 +216,9 @@ std::uint64_t Ledger::JournalLimit(bool safety) const
 }
 bool Ledger::HasRoom(const State& state,std::uint64_t entries_per_lease,std::uint64_t new_leases) const
 {
+    const std::size_t safety_reserve=m_config.max_records>=8?std::min<std::size_t>(64,m_config.max_records/8):(m_config.max_records>1?1:0);
+    const std::size_t record_limit=m_config.max_records>safety_reserve?m_config.max_records-safety_reserve:m_config.max_records;
+    if(state.records.size()>=record_limit)return false;
     auto leases=new_leases;for(const auto& [id,l]:state.leases)if(Occupies(l))++leases;
     const auto limit=JournalLimit(false);
     return m_journal_size<=limit&&leases*entries_per_lease<=(limit-m_journal_size)/JOURNAL_ENTRY_BYTES;
@@ -269,7 +272,7 @@ ApplyResult Ledger::ApplyTo(State& s,const Envelope& e,std::uint64_t now_ms,bool
     const auto id=m_crypto->RecordId(e);auto existing=s.records.find(id);const bool known=existing!=s.records.end()||s.suppressed.contains(id);
     m_crypto->Verify(e,m_config.genesis,now_ms,replay||known);
     if(known){ApplyResult r{id,{},true};if(e.fields.contains("lease_id"))r.lease_id=IdField(e.fields,"lease_id");return r;}
-    const bool safety_kind=e.kind==Kind::Revoke||e.kind==Kind::Cancel||e.kind==Kind::Stop;
+    const bool safety_kind=e.kind==Kind::Revoke||e.kind==Kind::Cancel||e.kind==Kind::Stop||e.kind==Kind::Fault;
     const bool advisory_kind=e.kind==Kind::CommercialTerms||e.kind==Kind::ReputationStatement;
     const std::size_t safety_reserve=(replay||safety_kind)?0:(m_config.max_records>=8?std::min<std::size_t>(64,m_config.max_records/8):(m_config.max_records>1?1:0));
     const std::size_t record_limit=m_config.max_records>safety_reserve?m_config.max_records-safety_reserve:m_config.max_records;
