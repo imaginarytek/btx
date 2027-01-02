@@ -5415,20 +5415,27 @@ BOOST_AUTO_TEST_CASE(rc_pending_cap_release_readmits_without_budget_wait)
     {
         REVERSE_LOCK(msgproc_lock);
         peerman.RetryMatMulDeferredBodiesForTest();
+        // Active-chain connection becomes visible before the async worker
+        // calls Terminal(*lifecycle_token) (TerminalConnected intentionally
+        // defers erasure while State::COMPLETING) and before BlockConnected
+        // drains on the scheduler thread. Wait for both connection and
+        // retained-body release while neither cs_main nor g_msgproc_mutex is
+        // held.
         BOOST_REQUIRE(PeermanWaitFor([&] {
-            LOCK(::cs_main);
-            const CBlockIndex* const idx{
-                m_node.chainman->m_blockman.LookupBlockIndex(target_hash)};
-            return idx != nullptr &&
-                   (idx->nStatus & BLOCK_HAVE_DATA) != 0 &&
-                   (idx->nStatus & BLOCK_EXACT_REPLAY_VERIFIED) != 0 &&
-                   m_node.chainman->ActiveChain().Contains(idx);
+            {
+                LOCK(::cs_main);
+                const CBlockIndex* const idx{
+                    m_node.chainman->m_blockman.LookupBlockIndex(target_hash)};
+                if (idx == nullptr ||
+                    (idx->nStatus & BLOCK_HAVE_DATA) == 0 ||
+                    (idx->nStatus & BLOCK_EXACT_REPLAY_VERIFIED) == 0 ||
+                    !m_node.chainman->ActiveChain().Contains(idx)) {
+                    return false;
+                }
+            }
+            m_node.validation_signals->SyncWithValidationInterfaceQueue();
+            return !peerman.HasMatMulRetainedBodyForTest(target_hash);
         }));
-        // Chain membership becomes visible before the queued BlockConnected
-        // callback terminates retained lifecycle state. Drain that callback
-        // while neither cs_main nor the message-processing mutex is held,
-        // then check the original cleanup contract below.
-        m_node.validation_signals->SyncWithValidationInterfaceQueue();
     }
     BOOST_CHECK(!peerman.HasMatMulRetainedBodyForTest(target_hash));
     BOOST_CHECK(!peer.fDisconnect);
@@ -5778,7 +5785,13 @@ BOOST_AUTO_TEST_CASE(budget_deferred_tip_child_retries_at_window_refill)
             std::this_thread::sleep_for(std::chrono::seconds{1});
             SetMockTime(std::chrono::seconds{++mock_now});
             peerman.RetryMatMulDeferredBodiesForTest();
-            ok = PeermanWaitFor(connected, std::chrono::milliseconds{500});
+            // UpdateTip runs before the worker's ack erases the retained
+            // body; wait for both so the check below does not race it.
+            ok = PeermanWaitFor([&] {
+                if (!connected()) return false;
+                m_node.validation_signals->SyncWithValidationInterfaceQueue();
+                return !peerman.HasMatMulRetainedBodyForTest(child_hash);
+            }, std::chrono::milliseconds{500});
         }
     }
     BOOST_CHECK_MESSAGE(ok,
@@ -8367,10 +8380,16 @@ BOOST_AUTO_TEST_CASE(local_signer_exactreplays_followed_tip_child_for_ibd)
     BOOST_CHECK(!peer.fDisconnect);
 
     BOOST_REQUIRE(PeermanWaitFor([&] {
-        LOCK(::cs_main);
-        const CBlockIndex* idx{
-            m_node.chainman->m_blockman.LookupBlockIndex(child_hash)};
-        return idx != nullptr && (idx->nStatus & BLOCK_HAVE_DATA) != 0;
+        {
+            LOCK(::cs_main);
+            const CBlockIndex* idx{
+                m_node.chainman->m_blockman.LookupBlockIndex(child_hash)};
+            if (idx == nullptr || (idx->nStatus & BLOCK_HAVE_DATA) == 0) {
+                return false;
+            }
+        }
+        m_node.validation_signals->SyncWithValidationInterfaceQueue();
+        return !peerman.HasMatMulRetainedBodyForTest(child_hash);
     }));
     BOOST_CHECK(!peerman.HasMatMulRetainedBodyForTest(child_hash));
 
