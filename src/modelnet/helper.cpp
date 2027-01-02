@@ -82,6 +82,8 @@
 #include <openssl/bn.h>
 #include <openssl/evp.h>
 #include <openssl/opensslv.h>
+#include <openssl/bio.h>
+#include <openssl/crypto.h>
 #include <openssl/pem.h>
 #include <openssl/rand.h>
 #include <openssl/ssl.h>
@@ -12589,11 +12591,27 @@ bool DispatchHelperRpc(ModelCatalog& cat, const UniValue& request, UniValue& res
 }
 
 namespace {
-// Write a PEM object to `path` through a 0600 file created for it, so key
-// material is never readable by others, not even between open and chmod.
+// Write a PEM object to `path` through a 0600 (POSIX) or owner-only DACL
+// (Windows) file created for it, so key material is never readable by others,
+// not even between open and chmod. Uses an in-memory OpenSSL BIO so no CRT
+// FILE* ever crosses the OpenSSL DLL boundary (avoiding Windows OPENSSL_Applink).
 template <typename Writer>
 bool WritePrivatePem(const fs::path& path, Writer&& write)
 {
+    std::unique_ptr<BIO, decltype(&BIO_free)> bio(BIO_new(BIO_s_mem()), BIO_free);
+    if (!bio || !write(bio.get())) return false;
+    char* data = nullptr;
+    const long len = BIO_get_mem_data(bio.get(), &data);
+    if (!data || len <= 0) return false;
+    struct CleanseGuard {
+        char* ptr;
+        size_t n;
+        ~CleanseGuard()
+        {
+            if (ptr && n > 0) OPENSSL_cleanse(ptr, n);
+        }
+    } cleanse{data, static_cast<size_t>(len)};
+
 #ifdef _WIN32
     std::string acl_err;
     PSECURITY_DESCRIPTOR sd = nullptr;
@@ -12619,18 +12637,19 @@ bool WritePrivatePem(const fs::path& path, Writer&& write)
         CloseHandle(h);
         return false;
     }
-    const int fd = _open_osfhandle(reinterpret_cast<intptr_t>(h), _O_WRONLY | _O_TEXT);
-    if (fd < 0) {
-        CloseHandle(h);
-        return false;
+    size_t off = 0;
+    const size_t total = static_cast<size_t>(len);
+    bool ok = true;
+    while (off < total) {
+        const DWORD chunk = static_cast<DWORD>(std::min<size_t>(total - off, 1U << 20));
+        DWORD written = 0;
+        if (!WriteFile(h, data + off, chunk, &written, nullptr) || written == 0) {
+            ok = false;
+            break;
+        }
+        off += written;
     }
-    FILE* f = _fdopen(fd, "w");
-    if (!f) {
-        _close(fd);
-        return false;
-    }
-    const bool ok = write(f);
-    return std::fclose(f) == 0 && ok;
+    return CloseHandle(h) != 0 && ok;
 #else
     const int fd = ::open(fs::PathToString(path).c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0600);
     if (fd < 0) return false;
@@ -12638,13 +12657,23 @@ bool WritePrivatePem(const fs::path& path, Writer&& write)
         ::close(fd);
         return false;
     }
-    FILE* f = ::fdopen(fd, "w");
-    if (!f) {
-        ::close(fd);
-        return false;
+    size_t off = 0;
+    const size_t total = static_cast<size_t>(len);
+    bool ok = true;
+    while (off < total) {
+        const ssize_t n = ::write(fd, data + off, total - off);
+        if (n < 0) {
+            if (errno == EINTR) continue;
+            ok = false;
+            break;
+        }
+        if (n == 0) {
+            ok = false;
+            break;
+        }
+        off += static_cast<size_t>(n);
     }
-    const bool ok = write(f);
-    return std::fclose(f) == 0 && ok;
+    return ::close(fd) == 0 && ok;
 #endif
 }
 } // namespace
@@ -12700,8 +12729,8 @@ bool EnsureMlDsaTlsFiles(const fs::path& cert, const fs::path& key, std::string&
     // identity every peer has stored for this host).
     const fs::path key_tmp = fs::PathFromString(fs::PathToString(key) + ".tmp");
     const fs::path cert_tmp = fs::PathFromString(fs::PathToString(cert) + ".tmp");
-    if (!WritePrivatePem(key_tmp, [&](FILE* f) { return PEM_write_PrivateKey(f, pkey.get(), nullptr, nullptr, 0, nullptr, nullptr) == 1; }) ||
-        !WritePrivatePem(cert_tmp, [&](FILE* f) { return PEM_write_X509(f, x.get()) == 1; })) {
+    if (!WritePrivatePem(key_tmp, [&](BIO* bio) { return PEM_write_bio_PrivateKey(bio, pkey.get(), nullptr, nullptr, 0, nullptr, nullptr) == 1; }) ||
+        !WritePrivatePem(cert_tmp, [&](BIO* bio) { return PEM_write_bio_X509(bio, x.get()) == 1; })) {
         std::error_code ec;
         fs::remove(key_tmp, ec);
         fs::remove(cert_tmp, ec);
